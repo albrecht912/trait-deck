@@ -21,6 +21,13 @@ signal item_added(id: String)
 
 var items: Array[String] = []
 var found: Array[String] = []
+# Lives on the autoload so the chime survives the collectible freeing itself.
+var _pickup_sfx := AudioStreamPlayer.new()
+
+func _ready() -> void:
+	_pickup_sfx.stream = load("res://sounds/sfx/pickup.wav")
+	_pickup_sfx.volume_db = -6.0
+	add_child(_pickup_sfx)
 
 func add(id: String) -> void:
 	assert(ITEMS.has(id), "Unknown item id: %s" % id)
@@ -29,6 +36,7 @@ func add(id: String) -> void:
 	found.append(id)
 	items.append(id)
 	item_added.emit(id)
+	_pickup_sfx.play()
 	# weight 0: Phase 3 will score the found/available ratio instead.
 	DatabaseManager.log_event("Open-Mindedness", "collectible_found", 5.0, 0.0, {"item": id})
 

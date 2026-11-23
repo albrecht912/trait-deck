@@ -22,6 +22,24 @@ var current_item_id: int   = 1
 var current_step: int      = 0
 const QTE_SCENE: PackedScene = preload("res://scenes/ui/qte_ui.tscn")
 
+## Chapter title shown on a black fade when this ITEM's room loads (DRAFT titles from the storyline doc).
+## Items not listed continue the current chapter without a transition.
+const CHAPTER_TITLES := {
+	1: "Act I\nArrival in Solitude",
+	3: "Room 304",
+	4: "Act II\nSea of White at SHAS Mosque",
+	5: "First Dinner at the Mahallah Cafe",
+	13: "The Queue Cutter",
+	14: "The Starving Kitten",
+	7: "Morning at the Sports Complex",
+	8: "My Mahallah, My Second Home",
+	15: "The Lost Student",
+	16: "Act III\nRainstorm on the Unfamiliar Path",
+	12: "Standing Together at the Bai'ah",
+}
+@onready var chapter_transition: ChapterTransition = preload("res://scenes/ui/chapter_transition.tscn").instantiate()
+var ambience := Ambience.new()
+
 ## Active player name — resolved from the database on _ready().
 var current_student_name: String = ""
 
@@ -74,6 +92,8 @@ var session_timeline: Array = [
 ## ==========================================
 
 func _ready() -> void:
+	add_child(chapter_transition)
+	add_child(ambience)
 	results_ui.visible = false
 	results_ui.restart_requested.connect(_on_restart_requested)
 
@@ -129,19 +149,24 @@ func _load_scenario(step: int) -> void:
 	current_item_id = item_id
 	var target_scene_path: String = session_timeline[step][1]
 
-	# --- Step B: Hard-purge old room — always, even for identical scene paths.
-	# remove_child + queue_free forces the PhysicsServer to flush the previous
-	# room's overlap cache tables, preventing stale collision hits on reload.
-	for old_child in current_room_slot.get_children():
-		current_room_slot.remove_child(old_child)
-		old_child.queue_free()
-
-	# --- Step C: Lock player input and freeze movement immediately ---
+	# --- Step B: Lock player input and freeze movement immediately ---
 	# Prevents the player from clicking during the transition frame.
 	if mouse_click_detector:
 		mouse_click_detector.input_enabled = false
 	if player:
 		player.velocity = Vector3.ZERO
+
+	# --- Step C: Chapter transition — fade to black over the old room before swapping ---
+	var chapter_title: String = CHAPTER_TITLES.get(item_id, "")
+	if chapter_title != "":
+		await chapter_transition.cover(chapter_title)
+
+	# --- Hard-purge old room — always, even for identical scene paths.
+	# remove_child + queue_free forces the PhysicsServer to flush the previous
+	# room's overlap cache tables, preventing stale collision hits on reload.
+	for old_child in current_room_slot.get_children():
+		current_room_slot.remove_child(old_child)
+		old_child.queue_free()
 
 	# --- Step D: Load and instance new room ---
 	var packed: PackedScene = load(target_scene_path) as PackedScene
@@ -204,6 +229,8 @@ func _load_scenario(step: int) -> void:
 
 	if DatabaseManager.db.query_result.is_empty():
 		push_warning("[TraitDeck] No ITEM found for item_id=%d." % item_id)
+		if chapter_title != "":
+			chapter_transition.reveal()
 		_on_assessment_completed()
 		return
 
@@ -228,6 +255,10 @@ func _load_scenario(step: int) -> void:
 
 	# --- Step L: Update global lighting ---
 	_process_environmental_updates()
+	ambience.set_room(target_scene_path, ITEM_MOODS.get(item_id, ""))
+
+	if chapter_title != "":
+		chapter_transition.reveal()
 
 ## ==========================================
 ## 3. ASSESS PHASE — triggered by ActiveWaypoint Area3D

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/chapter_transition.gd" id="1_chap"]
+[ext_resource type="Theme" uid="uid://bxy4ikbifr7mf" path="res://game_theme.tres" id="2_theme"]
+
+[node name="ChapterTransition" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_chap")
+
+[node name="Black" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="Black"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.953, 0.863, 1)
+theme_override_font_sizes/font_size = 56
+text = "Chapter"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

@@ -27,6 +27,11 @@ var _anim: AnimationPlayer
 ## How fast the body turns to face its walking direction (higher = snappier).
 const TURN_SPEED := 12.0
 
+## Metres walked between footstep sounds.
+const STEP_M := 0.7
+var _step_dist := 0.0
+var _step_sfx := AudioStreamPlayer.new()
+
 ## ==========================================
 ## LIFECYCLE
 ## ==========================================
@@ -36,6 +41,9 @@ func _ready() -> void:
 	# ready before its path queries are valid.
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	_anim = CharacterAnimator.attach(self)
+	_step_sfx.stream = load("res://sounds/sfx/footstep.wav")
+	_step_sfx.volume_db = -10.0
+	add_child(_step_sfx)
 
 ## ==========================================
 ## PUBLIC API
@@ -94,6 +102,12 @@ func _physics_process(delta: float) -> void:
 	CharacterAnimator.set_walking(_anim, direction.length_squared() > 0.0)
 
 	move_and_slide()
+
+	_step_dist += Vector2(velocity.x, velocity.z).length() * delta
+	if _step_dist >= STEP_M:
+		_step_dist = 0.0
+		_step_sfx.pitch_scale = randf_range(0.9, 1.1)  # vary each step so it doesn't sound looped
+		_step_sfx.play()
 
 ## ==========================================
 ## AVOIDANCE CALLBACK (optional)
