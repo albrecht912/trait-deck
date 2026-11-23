@@ -17,7 +17,6 @@ config/icon="uid://bm7q5bo5veh7q"
 
 [autoload]
 
-MCPRuntime="*uid://daqdv5hbmeqa3"
 DatabaseManager="*uid://fjwhnb67d1j2"
 DampedOscillator="*uid://bkqabubjo4g5a"
 InventoryManager="*res://inventory_manager.gd"
@@ -31,7 +30,7 @@ window/stretch/mode="viewport"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/DampedOscillator/plugin.cfg", "res://addons/godot-sqlite/plugin.cfg", "res://addons/godot_mcp/plugin.cfg")
+enabled=PackedStringArray("res://addons/DampedOscillator/plugin.cfg", "res://addons/godot-sqlite/plugin.cfg")
 
 [global_group]
 
