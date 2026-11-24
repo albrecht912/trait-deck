@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bxov87g2wlbba" path="res://assets/CardFront.svg" id="7_18nlu"]
 [ext_resource type="Script" uid="uid://bupa3tmga3i1a" path="res://scenes/mouse_click_detector.gd" id="7_e1cbu"]
 [ext_resource type="Texture2D" uid="uid://bmwmwo01wdehg" path="res://assets/CardShadow.svg" id="8_18nlu"]
-[ext_resource type="PackedScene" path="res://scenes/ui/inventory_hud.tscn" id="21_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="21_hud"]
 [ext_resource type="AudioStream" uid="uid://bfbcn25skrbll" path="res://sounds/swipe.wav" id="13_4w45t"]
 [ext_resource type="AudioStream" uid="uid://blkbrf47xohx" path="res://sounds/swoosh.wav" id="14_r6p65"]
 [ext_resource type="AudioStream" uid="uid://dvfoncbru4teh" path="res://sounds/fizz.mp3" id="15_si52b"]
@@ -119,7 +119,7 @@ position = Vector2(960, 540)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnswerUI/DropZone" unique_id=1003156704]
 shape = SubResource("RectangleShape2D_w2twt")
 
-[node name="InventoryHUD" parent="." instance=ExtResource("21_hud")]
+[node name="GameHUD" parent="." instance=ExtResource("21_hud")]
 
 [node name="ResultsUI" parent="." unique_id=1399925077 instance=ExtResource("5_gubc5")]
 visible = false

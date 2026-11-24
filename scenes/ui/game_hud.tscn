@@ -1,0 +1,228 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/game_hud.gd" id="1_hud"]
+[ext_resource type="Theme" uid="uid://bxy4ikbifr7mf" path="res://game_theme.tres" id="2_theme"]
+
+[sub_resource type="Environment" id="Env_portrait"]
+background_mode = 1
+background_color = Color(0.796, 0.925, 0.886, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.96, 0.9, 1)
+ambient_light_energy = 0.6
+
+[node name="GameHUD" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="ClockCard" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 412.0
+offset_bottom = 232.0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/ClockCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Time" type="Label" parent="Root/ClockCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_font_sizes/font_size = 76
+text = "17:30"
+
+[node name="DateRow" type="HBoxContainer" parent="Root/ClockCard/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="DayPill" type="PanelContainer" parent="Root/ClockCard/VBox/DateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Day" type="Label" parent="Root/ClockCard/VBox/DateRow/DayPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.976, 0.925, 1)
+theme_override_font_sizes/font_size = 22
+text = "Sun"
+
+[node name="Date" type="Label" parent="Root/ClockCard/VBox/DateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_font_sizes/font_size = 32
+text = "3 Oct"
+
+[node name="Rule" type="ColorRect" parent="Root/ClockCard/VBox"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.659, 0.592, 0.498, 0.35)
+
+[node name="Chapter" type="Label" parent="Root/ClockCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(336, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_font_sizes/font_size = 28
+text = "Chapter"
+autowrap_mode = 3
+
+[node name="ObjRow" type="HBoxContainer" parent="Root/ClockCard/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Diamond" type="Label" parent="Root/ClockCard/VBox/ObjRow"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.239, 0.722, 0.651, 1)
+theme_override_font_sizes/font_size = 22
+text = "◆"
+
+[node name="Objective" type="Label" parent="Root/ClockCard/VBox/ObjRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.522, 0.451, 0.38, 1)
+theme_override_font_sizes/font_size = 24
+text = "Objective"
+autowrap_mode = 3
+
+[node name="TopRight" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -700.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = 182.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 26
+alignment = 2
+
+[node name="Monologue" type="PanelContainer" parent="Root/TopRight"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="MonologueText" type="Label" parent="Root/TopRight/Monologue"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(426, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_font_sizes/font_size = 24
+text = "monologue"
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Portrait" type="PanelContainer" parent="Root/TopRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="View" type="SubViewportContainer" parent="Root/TopRight/Portrait"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+stretch_shrink = 3
+
+[node name="SubViewport" type="SubViewport" parent="Root/TopRight/Portrait/View"]
+handle_input_locally = false
+size = Vector2i(42, 42)
+render_target_update_mode = 4
+
+[node name="PortraitCam" type="Camera3D" parent="Root/TopRight/Portrait/View/SubViewport"]
+unique_name_in_owner = true
+cull_mask = 524288
+environment = SubResource("Env_portrait")
+near = 0.5
+fov = 28.0
+
+[node name="Deck" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -166.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Count" type="PanelContainer" parent="Root/Deck"]
+unique_name_in_owner = true
+z_index = 20
+layout_mode = 0
+offset_left = 72.0
+offset_top = -14.0
+offset_right = 110.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Root/Deck/Count"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.976, 0.925, 1)
+theme_override_font_sizes/font_size = 20
+text = "2"
+horizontal_alignment = 1
+
+[node name="Bubble" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+z_index = 30
+layout_mode = 0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/Bubble"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="BubbleName" type="Label" parent="Root/Bubble/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.239, 0.722, 0.651, 1)
+theme_override_font_sizes/font_size = 26
+text = "Item"
+
+[node name="BubbleDesc" type="Label" parent="Root/Bubble/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_font_sizes/font_size = 20
+text = "Description"
+autowrap_mode = 3

@@ -37,6 +37,26 @@ const CHAPTER_TITLES := {
 	16: "Act III\nRainstorm on the Unfamiliar Path",
 	12: "Standing Together at the Bai'ah",
 }
+## HUD clock card + arrival monologue per ITEM: [time, weekday, date, objective, monologue].
+## DRAFT schedule and lines — author to rewrite.
+const STORY_BEATS := {
+	1: ["09:15", "Sun", "3 Oct", "Check in at the Mahallah Office", "So this is it. Everyone here seems to know where they're going."],
+	2: ["09:40", "Sun", "3 Oct", "Collect your room key", "Just the key now. Then I can breathe."],
+	3: ["11:00", "Sun", "3 Oct", "Settle into Room 304", "Room 304. Someone's bag is already on the other bed."],
+	4: ["13:05", "Sun", "3 Oct", "Find your way to SHAS Mosque", "A sea of white. I hope I don't lose Haris in this crowd."],
+	5: ["18:50", "Sun", "3 Oct", "Grab dinner at the Mahallah Cafe", "The cafe smells amazing. Where do I even sit?"],
+	6: ["14:30", "Mon", "4 Oct", "Attend the orientation briefing", "Two hours of briefing. Better find a seat with a view."],
+	13: ["12:50", "Tue", "5 Oct", "Queue at the bank counter", "This queue hasn't moved in ten minutes."],
+	14: ["18:40", "Tue", "5 Oct", "Head to the mosque for Maghrib", "Was that a meow?"],
+	7: ["07:00", "Wed", "6 Oct", "Join the morning session at the Sports Complex", "Too early for this. Way too early."],
+	8: ["21:00", "Wed", "6 Oct", "Join the mahallah gathering at the musolla", "Everyone's gathering. Should I join in?"],
+	9: ["21:20", "Wed", "6 Oct", "Join the mahallah gathering at the musolla", ""],
+	10: ["21:45", "Wed", "6 Oct", "Join the mahallah gathering at the musolla", ""],
+	11: ["23:00", "Wed", "6 Oct", "Wind down in Room 304", "Long day. Haris is already half asleep."],
+	15: ["10:20", "Thu", "7 Oct", "Find your Kulliyyah", "That student looks as lost as I was on Sunday."],
+	16: ["17:45", "Thu", "7 Oct", "Get Haris back through the rain", "The sky just opened up. Haris doesn't look good."],
+	12: ["09:00", "Sat", "9 Oct", "Take your place at the Bai'ah", "One week. It already feels like longer."],
+}
 @onready var chapter_transition: ChapterTransition = preload("res://scenes/ui/chapter_transition.tscn").instantiate()
 var ambience := Ambience.new()
 
@@ -86,6 +106,10 @@ var session_timeline: Array = [
 @onready var world_environment: WorldEnvironment   = $"../WorldEnvironment"
 @onready var directional_light: DirectionalLight3D = $"../DirectionalLight3D"
 @onready var success: AudioStreamPlayer = $"../Sounds/success"
+@onready var hud: GameHUD = $"../GameHUD"
+
+## Title of the chapter the current item belongs to, for the HUD.
+var _chapter_name := ""
 
 ## ==========================================
 ## LIFECYCLE
@@ -94,6 +118,7 @@ var session_timeline: Array = [
 func _ready() -> void:
 	add_child(chapter_transition)
 	add_child(ambience)
+	hud.player = player
 	results_ui.visible = false
 	results_ui.restart_requested.connect(_on_restart_requested)
 
@@ -257,8 +282,18 @@ func _load_scenario(step: int) -> void:
 	_process_environmental_updates()
 	ambience.set_room(target_scene_path, ITEM_MOODS.get(item_id, ""))
 
+	_update_hud(item_id, chapter_title)
 	if chapter_title != "":
 		chapter_transition.reveal()
+
+func _update_hud(item_id: int, chapter_title: String) -> void:
+	if chapter_title != "":
+		_chapter_name = chapter_title.replace("\n", ": ")
+	var beat: Array = STORY_BEATS.get(item_id, ["", "", "", "", ""])
+	hud.set_status(beat[0], beat[1], beat[2], _chapter_name, beat[3])
+	if beat[4] != "":
+		# After the chapter card fades so the first line isn't typed behind it.
+		get_tree().create_timer(1.2 if chapter_title != "" else 0.4).timeout.connect(hud.say.bind(beat[4]))
 
 ## ==========================================
 ## 3. ASSESS PHASE — triggered by ActiveWaypoint Area3D
@@ -380,6 +415,7 @@ func _on_assessment_completed() -> void:
 	results_ui.display_profile(TraitProfile.archetype(scores), TraitProfile.summary(scores, choices))
 
 	answer_ui.visible  = false
+	hud.visible = false
 	results_ui.visible = true
 
 ## ==========================================
@@ -391,6 +427,7 @@ func _on_restart_requested() -> void:
 
 	results_ui.visible = false
 	answer_ui.visible  = false
+	hud.visible = true
 
 	InventoryManager.clear()
 	TelemetryTracker.reset()
