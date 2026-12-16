@@ -136,7 +136,8 @@ pivot_offset = Vector2(75, 105)
 theme = ExtResource("2_gubc5")
 texture = ExtResource("7_18nlu")
 
-[node name="Label" type="Label" parent="CardDrawpile" unique_id=604342322]
+[node name="Label" type="Label" parent="CardDrawpile" unique_id=604342322]
+theme_override_colors/font_color = Color(1, 0.9765, 0.9255, 1)
 layout_mode = 0
 offset_left = 28.0
 offset_top = 27.0

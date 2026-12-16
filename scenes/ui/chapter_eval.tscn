@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/chapter_eval.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://bxy4ikbifr7mf" path="res://game_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="sb_panel"]
+bg_color = Color(1, 0.9765, 0.9255, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.851, 0.7569, 0.549, 1)
+
+[node name="ChapterEval" type="CanvasLayer"]
+layer = 18
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16, 0.13, 0.06, 0.8)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 36
+
+[node name="Box" type="VBoxContainer" parent="Root/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 36
+text = "Looking back"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Root/Center/Panel/Margin/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
+theme_override_font_sizes/font_size = 22
+text = "There are no right answers. Pick what feels true for you."
+horizontal_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+layout_mode = 2
+alignment = 1
+
+[node name="Continue" type="Button" parent="Root/Center/Panel/Margin/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Continue"

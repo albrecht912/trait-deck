@@ -5,7 +5,7 @@
 
 [sub_resource type="Environment" id="Env_portrait"]
 background_mode = 1
-background_color = Color(0.796, 0.925, 0.886, 1)
+background_color = Color(0.9333, 0.8627, 0.7098, 1)
 ambient_light_source = 2
 ambient_light_color = Color(1, 0.96, 0.9, 1)
 ambient_light_energy = 0.6
@@ -42,7 +42,7 @@ theme_override_constants/separation = 6
 [node name="Time" type="Label" parent="Root/ClockCard/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_font_sizes/font_size = 76
 text = "17:30"
 
@@ -60,14 +60,14 @@ mouse_filter = 2
 [node name="Day" type="Label" parent="Root/ClockCard/VBox/DateRow/DayPill"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.976, 0.925, 1)
+theme_override_colors/font_color = Color(1, 0.9765, 0.9255, 1)
 theme_override_font_sizes/font_size = 22
 text = "Sun"
 
 [node name="Date" type="Label" parent="Root/ClockCard/VBox/DateRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_font_sizes/font_size = 32
 text = "3 Oct"
 
@@ -75,13 +75,13 @@ text = "3 Oct"
 custom_minimum_size = Vector2(0, 3)
 layout_mode = 2
 mouse_filter = 2
-color = Color(0.659, 0.592, 0.498, 0.35)
+color = Color(0.7216, 0.5961, 0.3176, 0.35)
 
 [node name="Chapter" type="Label" parent="Root/ClockCard/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(336, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_font_sizes/font_size = 28
 text = "Chapter"
 autowrap_mode = 3
@@ -94,7 +94,7 @@ theme_override_constants/separation = 10
 [node name="Diamond" type="Label" parent="Root/ClockCard/VBox/ObjRow"]
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.239, 0.722, 0.651, 1)
+theme_override_colors/font_color = Color(0.7216, 0.5961, 0.3176, 1)
 theme_override_font_sizes/font_size = 22
 text = "◆"
 
@@ -102,7 +102,7 @@ text = "◆"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.522, 0.451, 0.38, 1)
+theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
 theme_override_font_sizes/font_size = 24
 text = "Objective"
 autowrap_mode = 3
@@ -133,7 +133,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(426, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_font_sizes/font_size = 24
 text = "monologue"
 autowrap_mode = 3
@@ -194,7 +194,7 @@ mouse_filter = 2
 
 [node name="Label" type="Label" parent="Root/Deck/Count"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.976, 0.925, 1)
+theme_override_colors/font_color = Color(1, 0.9765, 0.9255, 1)
 theme_override_font_sizes/font_size = 20
 text = "2"
 horizontal_alignment = 1
@@ -214,7 +214,7 @@ theme_override_constants/separation = 6
 [node name="BubbleName" type="Label" parent="Root/Bubble/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.239, 0.722, 0.651, 1)
+theme_override_colors/font_color = Color(0.7216, 0.5961, 0.3176, 1)
 theme_override_font_sizes/font_size = 26
 text = "Item"
 
@@ -222,7 +222,7 @@ text = "Item"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.42, 0.353, 0.282, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_font_sizes/font_size = 20
 text = "Description"
 autowrap_mode = 3

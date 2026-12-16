@@ -4,7 +4,6 @@
 [ext_resource type="Shader" uid="uid://dkgtklshkoxd8" path="res://shaders/fake_3d.gdshader" id="1_kwf6q"]
 [ext_resource type="Texture2D" path="res://assets/ui/card_dialogue.svg" id="2_6f23y"]
 [ext_resource type="Script" uid="uid://cafe3s4ykde4x" path="res://scenes/ui/question_card.gd" id="3_hy6qy"]
-[ext_resource type="Texture2D" uid="uid://dgnwha6s4hu2x" path="res://assets/QCardShadow.svg" id="4_1eu0x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hy6qy"]
 shader = ExtResource("1_kwf6q")
@@ -62,13 +61,14 @@ offset_top = -0.00017929077
 offset_bottom = -0.00018310547
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 clip_text = true
 
 [node name="QNumberTopLeft" type="Label" parent="CardBackground" unique_id=447101143]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.059974562
@@ -80,11 +80,12 @@ offset_top = 1.9973822
 offset_right = -11.989807
 offset_bottom = 7.997383
 scale = Vector2(0.46662664, 1.0452741)
-theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="QNumberBottomRight" type="Label" parent="CardBackground" unique_id=1726827887]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.833668
@@ -97,12 +98,13 @@ offset_right = 34.486603
 offset_bottom = 18.979996
 rotation = 3.1415927
 scale = Vector2(-0.46011078, 1.0230271)
-theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Shadow" type="TextureRect" parent="." unique_id=1185116132]
 show_behind_parent = true
+modulate = Color(0.1608, 0.1294, 0.05882, 0.35)
 material = SubResource("ShaderMaterial_wj1xp")
 layout_mode = 1
 anchors_preset = -1
@@ -111,5 +113,5 @@ anchor_right = 0.375
 anchor_bottom = 1.052387
 offset_right = 250.0
 offset_bottom = -0.0012817383
-texture = ExtResource("4_1eu0x")
+texture = ExtResource("2_6f23y")
 metadata/_edit_use_anchors_ = true

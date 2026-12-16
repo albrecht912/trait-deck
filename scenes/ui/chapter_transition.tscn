@@ -14,7 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
-color = Color(0, 0, 0, 1)
+color = Color(0.1608, 0.1294, 0.05882, 1)
 
 [node name="Title" type="Label" parent="Black"]
 layout_mode = 1
@@ -23,7 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(1, 0.953, 0.863, 1)
+theme_override_colors/font_color = Color(1, 0.9765, 0.9255, 1)
 theme_override_font_sizes/font_size = 56
 text = "Chapter"
 horizontal_alignment = 1

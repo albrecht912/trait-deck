@@ -104,6 +104,66 @@ func create_schema_tables():
 		);
 	""")
 
+	# 8. PARTICIPANT: consent record + demographics, one row per person.
+	db.query("""
+		CREATE TABLE IF NOT EXISTS PARTICIPANT (
+			participant_id INTEGER PRIMARY KEY AUTOINCREMENT,
+			participant_code TEXT NOT NULL UNIQUE,
+			consent_version TEXT NOT NULL,
+			consent_time TEXT DEFAULT (datetime('now', 'localtime')),
+			age INTEGER,
+			gender TEXT,
+			kulliyyah TEXT,
+			year_of_study TEXT,
+			nationality TEXT
+		);
+	""")
+
+	# 9. CONTACT: kept apart from PARTICIPANT so scores can be exported without personal data.
+	db.query("""
+		CREATE TABLE IF NOT EXISTS CONTACT (
+			participant_id INTEGER PRIMARY KEY,
+			email TEXT,
+			phone TEXT,
+			FOREIGN KEY (participant_id) REFERENCES PARTICIPANT(participant_id)
+		);
+	""")
+
+## ==========================================
+## PARTICIPANT
+## ==========================================
+
+# Set by the onboarding flow; -1 when main_scene is run directly from the editor.
+var participant_id: int = -1
+var participant_code: String = ""
+## True when the title screen's dev skip was used; sessions are then named "DEV" for filtering out.
+var dev_session := false
+
+const CODE_CHARS := "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no 0/O/1/I, easy to read out
+
+## Writes consent, demographics and contact in one transaction. Returns the new participant_id.
+func create_participant(consent_version: String, demo: Dictionary, email: String, phone: String) -> int:
+	var code := ""
+	while true:
+		code = "TD-"
+		for i in 6:
+			code += CODE_CHARS[randi() % CODE_CHARS.length()]
+		db.query_with_bindings("SELECT 1 FROM PARTICIPANT WHERE participant_code = ?;", [code])
+		if db.query_result.is_empty():
+			break
+	db.query("BEGIN;")
+	db.query_with_bindings(
+		"INSERT INTO PARTICIPANT (participant_code, consent_version, age, gender, kulliyyah, year_of_study, nationality) VALUES (?, ?, ?, ?, ?, ?, ?);",
+		[code, consent_version, demo.get("age"), demo.get("gender"), demo.get("kulliyyah"),
+		 demo.get("year_of_study"), demo.get("nationality")])
+	var id: int = db.get_last_insert_rowid()
+	db.query_with_bindings("INSERT INTO CONTACT (participant_id, email, phone) VALUES (?, ?, ?);",
+		[id, email if email != "" else null, phone if phone != "" else null])
+	db.query("COMMIT;")
+	participant_id = id
+	participant_code = code
+	return id
+
 ## ==========================================
 ## MIGRATION + SEED
 ## ==========================================
@@ -113,6 +173,10 @@ func migrate():
 	if int(db.query_result[0]["user_version"]) < 1:
 		db.query("ALTER TABLE CARD_OPTION ADD COLUMN requires_item TEXT;")
 		db.query("PRAGMA user_version = 1;")
+	db.query("PRAGMA user_version;")
+	if int(db.query_result[0]["user_version"]) < 2:
+		db.query("ALTER TABLE SESSION ADD COLUMN participant_id INTEGER REFERENCES PARTICIPANT(participant_id);")
+		db.query("PRAGMA user_version = 2;")
 
 # Primary-key columns per seeded table, in load order.
 const SEED_PKS: Dictionary = {

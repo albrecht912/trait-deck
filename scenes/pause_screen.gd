@@ -15,8 +15,8 @@ extends CanvasLayer
 ## NODE REFERENCES
 ## ==========================================
 
-@onready var resume_button: Button = $ResumeButton
-@onready var quit_button: Button   = $QuitButton
+@onready var resume_button: Button = %ResumeButton
+@onready var quit_button: Button   = %QuitButton
 @onready var click: AudioStreamPlayer = $Sounds/click
 
 ## ==========================================

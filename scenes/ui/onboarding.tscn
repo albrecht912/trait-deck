@@ -1,0 +1,269 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/onboarding.gd" id="1_script"]
+
+[ext_resource type="Theme" uid="uid://bxy4ikbifr7mf" path="res://game_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="sb_panel"]
+bg_color = Color(1, 0.9765, 0.9255, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.851, 0.7569, 0.549, 1)
+
+[node name="Onboarding" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.9765, 0.9255, 1)
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(1100, 860)
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 36
+
+[node name="Box" type="VBoxContainer" parent="Root/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Step" type="Label" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Step 1 of 5"
+theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 42
+text = "About This Study"
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Center/Panel/Margin/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Body" type="RichTextLabel" parent="Root/Center/Panel/Margin/Box/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 26
+bbcode_enabled = true
+fit_content = true
+text = "..."
+
+[node name="ConsentForm" type="VBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ConsentCheck" type="CheckBox" parent="Root/Center/Panel/Margin/Box/ConsentForm"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_focus_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "I have read the information above and agree to take part."
+
+[node name="DemoForm" type="GridContainer" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="AgeLabel" type="Label" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "Age"
+
+[node name="Age" type="LineEdit" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+placeholder_text = "e.g. 19"
+max_length = 2
+
+[node name="GenderLabel" type="Label" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "Gender"
+
+[node name="Gender" type="OptionButton" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+
+[node name="KulliyyahLabel" type="Label" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "Kulliyyah"
+
+[node name="Kulliyyah" type="OptionButton" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+fit_to_longest_item = false
+
+[node name="YearLabel" type="Label" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "Year of study"
+
+[node name="Year" type="OptionButton" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+
+[node name="NationalityLabel" type="Label" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "Nationality"
+
+[node name="Nationality" type="OptionButton" parent="Root/Center/Panel/Margin/Box/DemoForm"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+
+[node name="ContactForm" type="GridContainer" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="EmailLabel" type="Label" parent="Root/Center/Panel/Margin/Box/ContactForm"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "Email"
+
+[node name="Email" type="LineEdit" parent="Root/Center/Panel/Margin/Box/ContactForm"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+placeholder_text = "name@example.com"
+
+[node name="PhoneLabel" type="Label" parent="Root/Center/Panel/Margin/Box/ContactForm"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "Phone"
+
+[node name="Phone" type="LineEdit" parent="Root/Center/Panel/Margin/Box/ContactForm"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+placeholder_text = "e.g. 012-345 6789"
+
+[node name="Spacer" type="Control" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Error" type="Label" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = ""
+theme_override_colors/font_color = Color(0.1608, 0.1294, 0.05882, 1)
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Back" type="Button" parent="Root/Center/Panel/Margin/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Back"
+
+[node name="Decline" type="Button" parent="Root/Center/Panel/Margin/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "I Do Not Agree"
+
+[node name="Next" type="Button" parent="Root/Center/Panel/Margin/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Next"

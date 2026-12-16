@@ -1,99 +1,82 @@
 class_name TitleScreen
 extends Control
 
-## ==========================================
-## TitleScreen.gd
-## Attached to the root Control node of TitleScreen.tscn.
-## Handles player name entry, database session creation, and scene transition.
-## ==========================================
+## Title menu: a "press any key" screen, then a side menu with a sliding highlight bar.
+## Begin leads into the onboarding flow (study info, consent, demographics, contact).
 
-## ==========================================
-## CONSTANTS
-## ==========================================
-
+const ONBOARDING_PATH: String = "res://scenes/ui/onboarding.tscn"
 const MAIN_SCENE_PATH: String = "res://scenes/main_scene.tscn"
+const LOGO_MENU_Y := 110.0
 
-## ==========================================
-## NODE REFERENCES
-## ==========================================
-
-@onready var start_button: Button   = $StartButton
-@onready var quit_button: Button    = $QuitButton
-@onready var name_field: LineEdit   = $LineEdit
+@onready var start_button: Button = $Menu/Items/StartButton
+@onready var quit_button: Button = $Menu/Items/QuitButton
+## Debug builds only (editor runs, debug exports): skips consent/demographics, session saved as "DEV".
+@onready var dev_button: Button = $Menu/Items/DevButton
 @onready var click: AudioStreamPlayer = $Sounds/click
+@onready var _logo: TextureRect = $TitleLogo
+@onready var _band: Control = $PressBand
+@onready var _menu: Control = $Menu
+@onready var _items: Control = $Menu/Items
+@onready var _highlight: Control = $Menu/Highlight
+@onready var _marker: Control = $Menu/Marker
 
-## ==========================================
-## RUNTIME-CREATED NODES
-## ==========================================
-
-# Procedurally instantiated warning dialog — no scene dependency needed.
-var _warning_dialog: AcceptDialog
-
-## ==========================================
-## LIFECYCLE
-## ==========================================
+var menu_open := false
+var _blink: Tween
 
 func _ready() -> void:
-	# --- Wire button signals safely (Prevents double-connection errors) ---
-	if not start_button.pressed.is_connected(_on_start_button_pressed):
-		start_button.pressed.connect(_on_start_button_pressed)
-		
-	if not quit_button.pressed.is_connected(_on_quit_button_pressed):
-		quit_button.pressed.connect(_on_quit_button_pressed)
+	start_button.pressed.connect(_on_start_button_pressed)
+	quit_button.pressed.connect(_on_quit_button_pressed)
+	dev_button.visible = OS.is_debug_build()
+	dev_button.pressed.connect(_on_dev_button_pressed)
+	$Menu/Rail.size.y = 230.0 + (108.0 if dev_button.visible else 0.0)
+	for b: Button in [start_button, quit_button, dev_button]:
+		b.focus_entered.connect(_move_highlight.bind(b))
+		b.mouse_entered.connect(b.grab_focus)
+	_blink = create_tween().set_loops()
+	_blink.tween_property($PressBand/PressLabel, "modulate:a", 0.35, 0.9)
+	_blink.tween_property($PressBand/PressLabel, "modulate:a", 1.0, 0.9)
 
-	# --- Wire Enter key inside the LineEdit to the same validation flow ---
-	if not name_field.text_submitted.is_connected(_on_name_field_text_submitted):
-		name_field.text_submitted.connect(_on_name_field_text_submitted)
+func _input(event: InputEvent) -> void:
+	if menu_open or not event.is_pressed() or event.is_echo():
+		return
+	if event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:
+		get_viewport().set_input_as_handled()
+		open_menu()
 
-	# --- Build the warning modal at runtime ---
-	_warning_dialog = AcceptDialog.new()
-	_warning_dialog.title       = "Name Required"
-	_warning_dialog.dialog_text = "Please enter your name before starting the evaluation phase!"
-	add_child(_warning_dialog)
+func open_menu() -> void:
+	if menu_open:
+		return
+	menu_open = true
+	click.play()
+	_blink.kill()
+	_menu.modulate.a = 0.0
+	_menu.show()
+	var t := create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	t.tween_property(_band, "modulate:a", 0.0, 0.25)
+	t.tween_property(_logo, "position:y", LOGO_MENU_Y, 0.45)
+	t.tween_property(_menu, "modulate:a", 1.0, 0.4).set_delay(0.15)
+	start_button.grab_focus()
+	await t.finished
+	_band.hide()
 
-	# Focus the name field so the player can type immediately.
-	name_field.grab_focus()
-
-## ==========================================
-## BUTTON HANDLERS
-## ==========================================
+func _move_highlight(b: Button) -> void:
+	# Wait a frame on first focus so the container has laid the buttons out.
+	if b.size.y == 0.0:
+		await get_tree().process_frame
+	var y := _items.position.y + b.position.y + (b.size.y - _highlight.size.y) / 2.0
+	var t := create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	t.tween_property(_highlight, "position:y", y, 0.18)
+	t.tween_property(_marker, "position:y", y + (_highlight.size.y - _marker.size.y) / 2.0, 0.18)
 
 func _on_start_button_pressed() -> void:
-	# Strip leading/trailing whitespace before validation.
-	var player_name: String = name_field.text.strip_edges()
 	click.play()
+	get_tree().change_scene_to_file(ONBOARDING_PATH)
 
-	# --- Case A: Empty name — show warning and abort ---
-	if player_name.is_empty():
-		_warning_dialog.popup_centered()
-		return
-
-	# --- Case B: Valid name — persist to DB, then transition ---
-	# SessionManager will query the latest SESSION row on startup to retrieve the name.
-	_save_session_to_database(player_name)
+func _on_dev_button_pressed() -> void:
+	click.play()
+	DatabaseManager.dev_session = true
 	get_tree().change_scene_to_file(MAIN_SCENE_PATH)
 
 func _on_quit_button_pressed() -> void:
 	click.play()
 	get_tree().quit()
-
-## ==========================================
-## DATABASE WRITE
-## ==========================================
-
-## Inserts a new session row with the validated player name.
-## SessionManager will later update this row with the active session data.
-func _save_session_to_database(player_name: String) -> void:
-	# Escape single quotes in the name to prevent SQL injection.
-	var safe_name: String = player_name.replace("'", "''")
-
-	var sql: String = "INSERT INTO SESSION (student_name) VALUES ('%s');" % safe_name
-	DatabaseManager.db.query(sql)
-
-	print("[TraitDeck] TitleScreen: Session created for player '%s'." % player_name)
-
-
-## Called when the player presses Enter inside the LineEdit.
-## Delegates directly to the same validation flow as the Start button.
-func _on_name_field_text_submitted(_new_text: String) -> void:
-	_on_start_button_pressed()

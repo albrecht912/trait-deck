@@ -56,8 +56,8 @@ func _ready() -> void:
 	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_prompt.add_theme_font_size_override("font_size", 28)
-	_prompt.add_theme_color_override("font_color", Color(1, 0.953, 0.863))
-	_prompt.add_theme_color_override("font_outline_color", Color(0.29, 0.231, 0.2))
+	_prompt.add_theme_color_override("font_color", Palette.CREAM)
+	_prompt.add_theme_color_override("font_outline_color", Palette.COCOA)
 	_prompt.add_theme_constant_override("outline_size", 10)
 	_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_prompt.hide()

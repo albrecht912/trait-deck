@@ -109,6 +109,10 @@ var session_timeline: Array = [
 
 ## Title of the chapter the current item belongs to, for the HUD.
 var _chapter_name := ""
+## Act being played (a CHAPTER_TITLES entry starting "Act"); reflected on when the next act starts or the game ends.
+var _act_title := ""
+## Weight of each end-of-act reflection answer against in-game Negative Emotionality evidence (DRAFT).
+const CHAPTER_EVAL_WEIGHT := 1.0
 
 ## ==========================================
 ## LIFECYCLE
@@ -121,19 +125,11 @@ func _ready() -> void:
 	results_ui.visible = false
 	results_ui.restart_requested.connect(_on_restart_requested)
 
-	# --- Resolve the active player name from the database ---
-	# TitleScreen inserts a SESSION row before changing scenes.
-	# We query the most recent row here to retrieve that name.
-	var name_sql: String = "SELECT student_name FROM SESSION ORDER BY session_id DESC LIMIT 1;"
-	DatabaseManager.db.query(name_sql)
-
-	if DatabaseManager.db.query_result.size() > 0:
-		var latest_row: Dictionary = DatabaseManager.db.query_result[0]
-		current_student_name = str(latest_row.get("student_name", ""))
-		print("[TraitDeck] SessionManager: Successfully synced session data for student: ", current_student_name)
+	# Onboarding sets the participant; running main_scene straight from the editor falls back to Guest.
+	if DatabaseManager.dev_session:
+		current_student_name = "DEV"
 	else:
-		push_error("[TraitDeck] SessionManager: No active session row found in the database!")
-		current_student_name = "Guest"
+		current_student_name = DatabaseManager.participant_code if DatabaseManager.participant_id != -1 else "Guest"
 
 	_start_new_playthrough(current_student_name)
 
@@ -147,8 +143,9 @@ func _ready() -> void:
 ## ==========================================
 
 func _start_new_playthrough(student_name: String) -> void:
-	var sql: String = "INSERT INTO SESSION (student_name, current_scene) VALUES ('%s', 1);" % student_name.replace("'", "''")
-	DatabaseManager.db.query(sql)
+	DatabaseManager.db.query_with_bindings(
+		"INSERT INTO SESSION (student_name, current_scene, participant_id) VALUES (?, 1, ?);",
+		[student_name, DatabaseManager.participant_id if DatabaseManager.participant_id != -1 else null])
 	active_session_id = DatabaseManager.db.get_last_insert_rowid()
 	DatabaseManager.active_session_id = active_session_id
 	print("[TraitDeck] Session started. active_session_id = %d" % active_session_id)
@@ -165,6 +162,7 @@ func _load_scenario(step: int) -> void:
 	if step >= session_timeline.size():
 		push_warning("[TraitDeck] No room mapped for step=%d. Triggering completion." % step)
 		success.play()
+		await _reflect_on_act()
 		_on_assessment_completed()
 		return
 
@@ -182,6 +180,9 @@ func _load_scenario(step: int) -> void:
 
 	# --- Step C: Chapter transition — fade to black over the old room before swapping ---
 	var chapter_title: String = CHAPTER_TITLES.get(item_id, "")
+	if chapter_title.begins_with("Act"):
+		await _reflect_on_act()
+		_act_title = chapter_title
 	if chapter_title != "":
 		await chapter_transition.cover(chapter_title)
 
@@ -384,6 +385,14 @@ func _save_response(played_card_id: int) -> void:
 			InventoryManager.consume(r["req"])
 
 	_process_environmental_updates()
+
+## End-of-act reflection (post-chapter evaluation) for the act that just finished.
+func _reflect_on_act() -> void:
+	if _act_title == "":
+		return
+	var finished := _act_title
+	_act_title = ""
+	await ChapterEval.open(get_tree(), finished, CHAPTER_EVAL_WEIGHT)
 
 ## ==========================================
 ## 6. ASSESSMENT COMPLETION

@@ -65,7 +65,7 @@ offset_top = -0.00017929077
 offset_bottom = -0.00018310547
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 horizontal_alignment = 1
 autowrap_mode = 2
 clip_text = true
@@ -79,7 +79,7 @@ anchor_right = 0.172999
 anchor_bottom = 0.12382202
 offset_top = -5.4359436e-05
 offset_bottom = -5.340576e-05
-theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -95,12 +95,12 @@ offset_top = 16.998886
 offset_right = 16.907516
 offset_bottom = 16.976212
 rotation = 3.1415927
-theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Shadow" type="TextureRect" parent="." unique_id=878228372]
-modulate = Color(0, 0, 0, 1)
+modulate = Color(0.1608, 0.1294, 0.05882, 1)
 self_modulate = Color(1, 1, 1, 0.7254902)
 show_behind_parent = true
 material = SubResource("ShaderMaterial_qeblu")

@@ -5,140 +5,204 @@
 [ext_resource type="Texture2D" uid="uid://ciu20vhrfhott" path="res://assets/TitleLogo.png" id="3_vislc"]
 [ext_resource type="AudioStream" uid="uid://d32vj4ku1hpq5" path="res://sounds/click.mp3" id="4_5p13c"]
 
-[node name="ResultsUI" type="Control" unique_id=1399925077]
+[sub_resource type="AtlasTexture" id="logo_crop"]
+atlas = ExtResource("3_vislc")
+region = Rect2(190, 380, 1570, 300)
+
+[sub_resource type="StyleBoxFlat" id="sb_scores"]
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.9765, 0.9294, 0.8235, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="ResultsUI" type="Control"]
+z_index = 10
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("1_iugs1")
 script = ExtResource("2_wkr8k")
 
-[node name="TitleLogo" type="TextureRect" parent="." unique_id=1685643432]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -230.0
-offset_top = 10.0
-offset_right = 230.0
-offset_bottom = 260.0
-grow_horizontal = 2
-mouse_filter = 2
-texture = ExtResource("3_vislc")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1447423462]
-show_behind_parent = true
-layout_mode = 1
-offset_right = 1920.0
-offset_bottom = 1080.0
-mouse_filter = 2
-color = Color(0.123934574, 0.15554163, 0.34317455, 1)
-
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=6793263]
+[node name="BackgroundColor" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.9765, 0.9255, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MainLayout" type="VBoxContainer" parent="CenterContainer" unique_id=140861708]
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(1100, 0)
 layout_mode = 2
-theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="CenterContainer/MainLayout" unique_id=830896877]
+[node name="Margin" type="MarginContainer" parent="CenterContainer/Panel"]
 layout_mode = 2
-text = "Assesment Completed"
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 44
+
+[node name="MainLayout" type="VBoxContainer" parent="CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLogo" type="TextureRect" parent="CenterContainer/Panel/Margin/MainLayout"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("logo_crop")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/Margin/MainLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
+theme_override_font_sizes/font_size = 26
+text = "Assessment Complete"
 horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
-[node name="Spacer2" type="Control" parent="CenterContainer/MainLayout" unique_id=269942181]
-custom_minimum_size = Vector2(0, 10)
+[node name="Archetype" type="Label" parent="CenterContainer/Panel/Margin/MainLayout"]
+unique_name_in_owner = true
 layout_mode = 2
-
-[node name="ScoresGrid" type="GridContainer" parent="CenterContainer/MainLayout" unique_id=299485720]
-layout_mode = 2
-columns = 2
-
-[node name="E_Title" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=1799827320]
-layout_mode = 2
-text = "Extraversion:"
-
-[node name="E_Value" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=1322859623]
-layout_mode = 2
-text = "0.00 / 5.00"
-
-[node name="N_Title" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=1908433522]
-layout_mode = 2
-text = "Negative Emotionality:"
-
-[node name="N_Value" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=1822270398]
-layout_mode = 2
-text = "0.00 / 5.00"
-
-[node name="A_Title" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=621416653]
-layout_mode = 2
-text = "Agreeableness:"
-
-[node name="A_Value" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=70024336]
-layout_mode = 2
-text = "0.00 / 5.00"
-
-[node name="C_Title" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=1011912601]
-layout_mode = 2
-text = "Conscientiousness"
-
-[node name="C_Value" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=1191593853]
-layout_mode = 2
-text = "0.00 / 5.00"
-
-[node name="O_Title" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=488658108]
-layout_mode = 2
-text = "Open-Mindedness"
-
-[node name="O_Value" type="Label" parent="CenterContainer/MainLayout/ScoresGrid" unique_id=1748787156]
-layout_mode = 2
-text = "0.00 / 5.00"
-
-[node name="Archetype" type="Label" parent="CenterContainer/MainLayout" unique_id=830000001]
-layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 46
 text = "The Steady Newcomer"
 horizontal_alignment = 1
 
-[node name="Summary" type="Label" parent="CenterContainer/MainLayout" unique_id=830000002]
+[node name="Summary" type="Label" parent="CenterContainer/Panel/Margin/MainLayout"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(900, 0)
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "..."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Spacer" type="Control" parent="CenterContainer/MainLayout" unique_id=594594076]
-custom_minimum_size = Vector2(0, 10)
+[node name="Scores" type="PanelContainer" parent="CenterContainer/Panel/Margin/MainLayout"]
 layout_mode = 2
+theme_override_styles/panel = SubResource("sb_scores")
 
-[node name="RestartButton" type="Button" parent="CenterContainer/MainLayout" unique_id=979649679]
+[node name="ScoresGrid" type="GridContainer" parent="CenterContainer/Panel/Margin/MainLayout/Scores"]
 layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="E_Title" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
+theme_override_font_sizes/font_size = 26
+text = "Extraversion"
+
+[node name="E_Value" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "0.00 / 5.0"
+horizontal_alignment = 2
+
+[node name="N_Title" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
+theme_override_font_sizes/font_size = 26
+text = "Negative Emotionality"
+
+[node name="N_Value" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "0.00 / 5.0"
+horizontal_alignment = 2
+
+[node name="A_Title" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
+theme_override_font_sizes/font_size = 26
+text = "Agreeableness"
+
+[node name="A_Value" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "0.00 / 5.0"
+horizontal_alignment = 2
+
+[node name="C_Title" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
+theme_override_font_sizes/font_size = 26
+text = "Conscientiousness"
+
+[node name="C_Value" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "0.00 / 5.0"
+horizontal_alignment = 2
+
+[node name="O_Title" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
+theme_override_font_sizes/font_size = 26
+text = "Open-Mindedness"
+
+[node name="O_Value" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "0.00 / 5.0"
+horizontal_alignment = 2
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Panel/Margin/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="CenterContainer/Panel/Margin/MainLayout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
 text = "Restart"
 
-[node name="ReturnButton" type="Button" parent="CenterContainer/MainLayout" unique_id=1080790580]
+[node name="ReturnButton" type="Button" parent="CenterContainer/Panel/Margin/MainLayout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 68)
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 text = "Return to Title"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/MainLayout" unique_id=1253296301]
+[node name="QuitButton" type="Button" parent="CenterContainer/Panel/Margin/MainLayout/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 68)
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 text = "Quit"
 
-[node name="Sounds" type="Node" parent="." unique_id=1239587653]
+[node name="Sounds" type="Node" parent="."]
 
-[node name="click" type="AudioStreamPlayer" parent="Sounds" unique_id=1678324181]
+[node name="click" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("4_5p13c")
 volume_db = -10.0
-pitch_scale = 0.79
-
-[connection signal="pressed" from="CenterContainer/MainLayout/ReturnButton" to="." method="_on_return_button_pressed"]
-[connection signal="pressed" from="CenterContainer/MainLayout/QuitButton" to="." method="_on_quit_button_pressed"]

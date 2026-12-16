@@ -5,10 +5,10 @@ class_name GameHUD
 ## pixelated live portrait of the player (top-right), and the held-item deck
 ## (bottom-right) that fans upward on hover with a name/description bubble.
 
-const INK := Color("6B5A48")
-const CREAM := Color("FFF9EC")
-const TEAL := Color("3DB8A6")
-const SHADOW := Color(0.25, 0.18, 0.1, 0.2)
+const INK := Palette.COCOA
+const CREAM := Palette.CREAM
+const ACCENT := Palette.COCOA  ## day pill and item-count badge
+const SHADOW := Color(Palette.ESPRESSO, 0.2)
 const CARD_TEX := preload("res://assets/ui/card_inventory.svg")
 const CARD_SIZE := Vector2(96, 134)
 const TYPE_CPS := 45.0      ## monologue characters revealed per second
@@ -66,12 +66,12 @@ static func _box(color: Color, radius: int, margin: Vector2, shadow := true) -> 
 
 func _ready() -> void:
 	_clock_card.add_theme_stylebox_override("panel", _box(CREAM, 30, Vector2(28, 20)))
-	%DayPill.add_theme_stylebox_override("panel", _box(TEAL, 20, Vector2(14, 2), false))
+	%DayPill.add_theme_stylebox_override("panel", _box(ACCENT, 20, Vector2(14, 2), false))
 	_mono.add_theme_stylebox_override("panel", _box(CREAM, 34, Vector2(24, 20)))
 	var frame := _box(CREAM, 32, Vector2(10, 10))
 	%Portrait.add_theme_stylebox_override("panel", frame)
 	_bubble.add_theme_stylebox_override("panel", _box(CREAM, 26, Vector2(20, 16)))
-	_count.add_theme_stylebox_override("panel", _box(TEAL, 19, Vector2(6, 2), false))
+	_count.add_theme_stylebox_override("panel", _box(ACCENT, 19, Vector2(6, 2), false))
 	# Speech tails: the monologue points right at the portrait, the item bubble right at its card.
 	for tail: Polygon2D in [_mono_tail, _bubble_tail]:
 		tail.polygon = PackedVector2Array([Vector2(-2, -14), Vector2(22, 0), Vector2(-2, 14)])

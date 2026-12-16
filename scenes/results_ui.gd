@@ -2,18 +2,19 @@ extends Control
 
 signal restart_requested
 
-@onready var e_value: Label = $CenterContainer/MainLayout/ScoresGrid/E_Value
-@onready var n_value: Label = $CenterContainer/MainLayout/ScoresGrid/N_Value
-@onready var a_value: Label = $CenterContainer/MainLayout/ScoresGrid/A_Value
-@onready var c_value: Label = $CenterContainer/MainLayout/ScoresGrid/C_Value
-@onready var o_value: Label = $CenterContainer/MainLayout/ScoresGrid/O_Value
+@onready var e_value: Label = %E_Value
+@onready var n_value: Label = %N_Value
+@onready var a_value: Label = %A_Value
+@onready var c_value: Label = %C_Value
+@onready var o_value: Label = %O_Value
 
-@onready var archetype_label: Label = $CenterContainer/MainLayout/Archetype
-@onready var summary_label: Label = $CenterContainer/MainLayout/Summary
+@onready var archetype_label: Label = %Archetype
+@onready var summary_label: Label = %Summary
 
-@onready var restart_button: Button = $CenterContainer/MainLayout/RestartButton
+@onready var restart_button: Button = %RestartButton
 # 1. Grab a clean reference to the ReturnButton node path
-@onready var return_button: Button = $CenterContainer/MainLayout/ReturnButton
+@onready var return_button: Button = %ReturnButton
+@onready var quit_button: Button = %QuitButton
 @onready var click: AudioStreamPlayer = $Sounds/click
 
 func _ready() -> void:
@@ -24,6 +25,8 @@ func _ready() -> void:
 	# 2. Wire up the Return to Title scene transition safely
 	if not return_button.pressed.is_connected(_on_return_button_pressed):
 		return_button.pressed.connect(_on_return_button_pressed)
+
+	quit_button.pressed.connect(_on_quit_button_pressed)
 
 func display_scores(e: float, n: float, a: float, c: float, o: float) -> void:
 	e_value.text = "%.2f / 5.0" % e
