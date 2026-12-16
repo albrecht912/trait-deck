@@ -31,112 +31,112 @@
       "item_id": 1,
       "domain_id": 1,
       "item_number": 1,
-      "context_text": "You see a group of students talking to each other during registration. How would you interact with them?",
+      "context_text": "Registration day. Everyone in the Mahallah queue seems to have arrived with someone, except you. Nobody from your school came to IIUM. Just ahead, a group of freshmen are laughing about getting lost on the way in.",
       "is_reverse": 0
     },
     {
       "item_id": 2,
       "domain_id": 1,
       "item_number": 16,
-      "context_text": "The Facilitator called you for your turn during registration. He tries to engage in small talk with you.",
+      "context_text": "Your turn at the counter. The facilitator slides over your key (Room 304) and smiles. \"Alone ah? Where are you from? Long drive to Gombak?\"",
       "is_reverse": 1
     },
     {
       "item_id": 3,
       "domain_id": 1,
       "item_number": 11,
-      "context_text": "Your roommates are talking late at night about the official schedules starting tomorrow. One said, \"I can’t wait for the opening ceremony tomorrow!\"",
+      "context_text": "Room 304. Your roommate Haris grins from inside a tangled bedsheet. \"You came alone too? Same, bro!\" You catch him tucking a small medical pouch into his wardrobe. \"So, excited for Ta'aruf Week?\"",
       "is_reverse": 1
     },
     {
       "item_id": 4,
       "domain_id": 1,
       "item_number": 41,
-      "context_text": "A facilitator walks down the crowded queue, holding up a massive stack of orientation brochures, and asks: \"Could someone with some energy please help me hand these out to the rest of the queue?\"",
+      "context_text": "Monday. A sea of white climbs the steps of SHAS Mosque. Halfway up, Haris grips the rail to catch his breath. \"Stairs on an empty stomach, bro.\" In the queue, a facilitator lifts a huge stack of brochures: \"Anyone with energy wanna help?\"",
       "is_reverse": 0
     },
     {
       "item_id": 5,
       "domain_id": 1,
       "item_number": 31,
-      "context_text": "You look around your Mahallah Cafe holding your food, looking for a place to sit. The only open spot is next to a group of laughing seniors.",
+      "context_text": "After a weekend of instant noodles, Haris drags you to the Mahallah Cafe. He swallows a white tablet (\"Vitamin C, bro\") and goes to order. Tray in hand, you scan the room. The only free seats are beside a table of loud, laughing seniors.",
       "is_reverse": 1
     },
     {
       "item_id": 6,
       "domain_id": 1,
       "item_number": 6,
-      "context_text": "You return from the washroom to find someone has taken your seat, despite your belongings being there. What do you do?",
+      "context_text": "Between forums, you step out to the washroom. When you return, a stranger is sitting in your seat, right next to your bag and notebook. Two seats down, Haris gives you a confused shrug.",
       "is_reverse": 0
     },
     {
       "item_id": 7,
       "domain_id": 1,
       "item_number": 26,
-      "context_text": "Early morning at the sports complex, facilitators blast upbeat music and asks everyone to follow along to their aerobics routine.",
+      "context_text": "Tuesday, 7 a.m. Facilitators blast music across the Sports Complex and launch into aerobics. Haris films from the side for the group chat. \"Doctor's orders, no jumping before breakfast,\" he jokes. The beat drops.",
       "is_reverse": 1
     },
     {
       "item_id": 8,
       "domain_id": 1,
       "item_number": 46,
-      "context_text": "Your facilitator splits everyone into small usrah circles. The microphone is finally passed to you for your introduction.",
+      "context_text": "Usrah circles at the Mahallah Musolla. The microphone travels around the ring, one nervous introduction at a time. Haris gives you a thumbs-up as it lands in your hands. Twelve faces turn toward you.",
       "is_reverse": 0
     },
     {
       "item_id": 9,
       "domain_id": 1,
       "item_number": 36,
-      "context_text": "Your team is completely stuck on ideas for your group chant. You have a concept that could help out your group.",
+      "context_text": "Each usrah has ten minutes to invent a group chant. Five minutes in, your circle is stuck in awkward silence. A catchy idea has been sitting in your head the whole time.",
       "is_reverse": 1
     },
     {
       "item_id": 10,
       "domain_id": 1,
       "item_number": 51,
-      "context_text": "Your facilitator is asking for every group to elect a leader. Do you let others take the charge or will you lead?",
+      "context_text": "Your usrah somehow pulls off the chant. Now the facilitator wants each group to pick a leader for the week. Silence. Haris whispers, \"Don't look at me. I'm saving my energy.\"",
       "is_reverse": 1
     },
     {
       "item_id": 11,
       "domain_id": 1,
       "item_number": 21,
-      "context_text": "Your roommates are arguing whether to put your shoes and slippers inside or outside the room. What do you do?",
+      "context_text": "Past midnight in Room 304. Your other two roommates are arguing loudly over whether shoes stay inside or outside the door. Haris quietly slides a nearly empty pill strip into his drawer and groans, \"Guys... please.\"",
       "is_reverse": 0
     },
     {
       "item_id": 12,
       "domain_id": 1,
       "item_number": 56,
-      "context_text": "A final montage is played after the Bai’ah Ceremony. It is a compilation of everyone’s activities and events that happened throughout the week.",
+      "context_text": "Friday, the Bai'ah Ceremony. Haris stands beside you in full baju Melayu, tapping the medicine in his pocket. As the pledge ends, the screens play a montage of the week, and for a second you spot the two of you in the RHB queue.",
       "is_reverse": 0
     },
     {
       "item_id": 13,
       "domain_id": 1,
       "item_number": 0,
-      "context_text": "In the packed SHAS Mosque Foyer queue for RHB card activation, a student barges in right in front of you and a pale, dizzy Haris. What do you do?",
+      "context_text": "Twenty-five minutes in the sweltering RHB card queue. Haris is pale and sweating against a pillar. You finally reach the front, and then a student shoves in ahead of you, knocking Haris back a step. Haris is too dizzy to argue.",
       "is_reverse": 0
     },
     {
       "item_id": 14,
       "domain_id": 2,
       "item_number": 0,
-      "context_text": "After the Murabbi Session, a tiny, shivering stray kitten mews beneath a stone bench by the mosque walkway. Maghrib is close and Haris looks exhausted.",
+      "context_text": "After the Murabbi session, a weak mewing comes from beneath a stone bench. A tiny kitten, ribs showing, paws at an empty wrapper. Maghrib is close, and Haris sinks onto the bench, exhausted.",
       "is_reverse": 0
     },
     {
       "item_id": 15,
       "domain_id": 1,
       "item_number": 0,
-      "context_text": "Ten minutes before the Insan Madani session, a freshman in the Kulliyyah courtyard stares at their phone map, close to tears — they're at the wrong block.",
+      "context_text": "Wednesday, 8:50 a.m. Haris hurries off to the washroom, looking dizzy. Alone in the Kulliyyah courtyard, you spot a freshman staring at a phone map, close to tears. Wrong block, ten minutes to go.",
       "is_reverse": 0
     },
     {
       "item_id": 16,
       "domain_id": 4,
       "item_number": 0,
-      "context_text": "The ambulance is on its way. How are you feeling right now?",
+      "context_text": "Help is on the way. Rain hammers the empty corridor as you kneel beside Haris on the wet tiles, his empty pill strip in your hand. Right now, you feel...",
       "is_reverse": 1
     }
   ],
@@ -145,574 +145,574 @@
       "card_id": 1,
       "item_id": 1,
       "likert_value": 1,
-      "dialogue_text": "I'll quietly stay far away from them and focus on my own things.",
+      "dialogue_text": "Put in your earbuds and study the noticeboard until the queue moves.",
       "requires_item": null
     },
     {
       "card_id": 2,
       "item_id": 1,
       "likert_value": 2,
-      "dialogue_text": "I'll sit near the group, but keep to myself unless one of them speaks to me.",
+      "dialogue_text": "Edge a little closer, but only speak if one of them talks to you first.",
       "requires_item": null
     },
     {
       "card_id": 3,
       "item_id": 1,
       "likert_value": 3,
-      "dialogue_text": "I'd sit nearby and listen to their conversation, waiting for a natural moment to offer a comment.",
+      "dialogue_text": "Listen in, and laugh along when one of them looks your way.",
       "requires_item": null
     },
     {
       "card_id": 4,
       "item_id": 1,
       "likert_value": 4,
-      "dialogue_text": "I would walk up, introduce myself quickly, and ask if I could join their discussion.",
+      "dialogue_text": "\"Same here, I took three wrong turns!\" Introduce yourself and join in.",
       "requires_item": null
     },
     {
       "card_id": 5,
       "item_id": 1,
       "likert_value": 5,
-      "dialogue_text": "I will join in, introduce myself loudly, and be very friendly and outspoken.",
+      "dialogue_text": "Walk right into the circle, swap names with everyone and suggest lunch together after.",
       "requires_item": null
     },
     {
       "card_id": 6,
       "item_id": 2,
       "likert_value": 1,
-      "dialogue_text": "Engages enthusiastically, tells a lot about your life and journey, and asks multiple follow-up questions.",
+      "dialogue_text": "Tell him all about your hometown and the drive, then ask what Ta'aruf Week is really like.",
       "requires_item": null
     },
     {
       "card_id": 7,
       "item_id": 2,
       "likert_value": 2,
-      "dialogue_text": "Answers, shares one piece of light personal information, and asks a simple return question.",
+      "dialogue_text": "\"Quite far, about four hours.\" Then ask, \"Are you a senior here?\"",
       "requires_item": null
     },
     {
       "card_id": 8,
       "item_id": 2,
       "likert_value": 3,
-      "dialogue_text": "Answers politely with a neutral, short response.",
+      "dialogue_text": "\"Yes, from up north. Thank you, brother.\"",
       "requires_item": null
     },
     {
       "card_id": 9,
       "item_id": 2,
       "likert_value": 4,
-      "dialogue_text": "Gives a brief, one-word answer and immediately returns focus to the registration process.",
+      "dialogue_text": "\"Ya.\" Take the key and look down at your form.",
       "requires_item": null
     },
     {
       "card_id": 10,
       "item_id": 2,
       "likert_value": 5,
-      "dialogue_text": "Just a simple nod and agree.",
+      "dialogue_text": "Just nod, take the key and go.",
       "requires_item": null
     },
     {
       "card_id": 11,
       "item_id": 3,
       "likert_value": 1,
-      "dialogue_text": "Absolutely! I've been looking forward to starting university life for months!",
+      "dialogue_text": "\"Honestly? I've been counting down for months!\"",
       "requires_item": null
     },
     {
       "card_id": 12,
       "item_id": 3,
       "likert_value": 2,
-      "dialogue_text": "Yeah, it sounds pretty exciting. Can't wait to see the campus crowd.",
+      "dialogue_text": "\"Yeah, a bit. Should be cool to see the whole campus.\"",
       "requires_item": null
     },
     {
       "card_id": 13,
       "item_id": 3,
       "likert_value": 3,
-      "dialogue_text": "It's fine, probably just another standard assembly.",
+      "dialogue_text": "\"It's okay. Probably just lots of briefings.\"",
       "requires_item": null
     },
     {
       "card_id": 14,
       "item_id": 3,
       "likert_value": 4,
-      "dialogue_text": "Not really. It's probably just going to be hours of formal speeches.",
+      "dialogue_text": "\"Not really. It's a week of standing in lines.\"",
       "requires_item": null
     },
     {
       "card_id": 15,
       "item_id": 3,
       "likert_value": 5,
-      "dialogue_text": "Honestly, I feel completely indifferent about it. I just want this week to be over.",
+      "dialogue_text": "\"I just want to get through it, honestly.\"",
       "requires_item": null
     },
     {
       "card_id": 16,
       "item_id": 4,
       "likert_value": 1,
-      "dialogue_text": "Pretends not to hear the question, focusing entirely on a phone/the ground.",
+      "dialogue_text": "Look down at your phone and pretend you didn't hear.",
       "requires_item": null
     },
     {
       "card_id": 17,
       "item_id": 4,
       "likert_value": 2,
-      "dialogue_text": "Shakes head subtly and avoids eye contact, hoping someone else volunteers.",
+      "dialogue_text": "Shake your head slightly and hope someone else volunteers.",
       "requires_item": null
     },
     {
       "card_id": 18,
       "item_id": 4,
       "likert_value": 3,
-      "dialogue_text": "Looks around to see if anyone else is stepping up, but doesn't move.",
+      "dialogue_text": "Glance around to see if anyone steps up, but stay put.",
       "requires_item": null
     },
     {
       "card_id": 19,
       "item_id": 4,
       "likert_value": 4,
-      "dialogue_text": "Politely offers to help the facilitator distribute the brochures for the small area nearby.",
+      "dialogue_text": "\"I can help!\" Take a small pile and cover the rows nearby.",
       "requires_item": null
     },
     {
       "card_id": 20,
       "item_id": 4,
       "likert_value": 5,
-      "dialogue_text": "Immediately calls out, takes the entire stack, and walks up and down the queue energetically handing them out.",
+      "dialogue_text": "Grab the whole stack and work the entire queue, row by row.",
       "requires_item": null
     },
     {
       "card_id": 21,
       "item_id": 5,
       "likert_value": 1,
-      "dialogue_text": "Hey guys! I couldn’t help but be interested in what you’re laughing about. May I join you?",
+      "dialogue_text": "\"Hey, what's so funny? Mind if we join you?\"",
       "requires_item": null
     },
     {
       "card_id": 22,
       "item_id": 5,
       "likert_value": 2,
-      "dialogue_text": "Hello, is this seat taken? Thanks. (Sits down and offers a polite smile)",
+      "dialogue_text": "\"Is this seat free? Thanks.\" Sit down with a polite smile.",
       "requires_item": null
     },
     {
       "card_id": 23,
       "item_id": 5,
       "likert_value": 3,
-      "dialogue_text": "(Sits down quietly without making eye contact, focusing on your meal)",
+      "dialogue_text": "Sit down quietly and focus on your food until Haris gets back.",
       "requires_item": null
     },
     {
       "card_id": 24,
       "item_id": 5,
       "likert_value": 4,
-      "dialogue_text": "(Hesitates, feels awkward, and looks for an emptier table at the far corner instead)",
+      "dialogue_text": "Hesitate, then hunt for an empty table in the far corner.",
       "requires_item": null
     },
     {
       "card_id": 25,
       "item_id": 5,
       "likert_value": 5,
-      "dialogue_text": "(Completely avoids the crowded hall and decides to eat back in your dorm room alone)",
+      "dialogue_text": "Text Haris \"eating in the room\" and slip out of the cafe.",
       "requires_item": null
     },
     {
       "card_id": 26,
       "item_id": 6,
       "likert_value": 1,
-      "dialogue_text": "Quietly find another seat far away, assuming you must have been gone too long.",
+      "dialogue_text": "Find another seat far away. Maybe you were gone too long.",
       "requires_item": null
     },
     {
       "card_id": 27,
       "item_id": 6,
       "likert_value": 2,
-      "dialogue_text": "Wait near the seat, hoping the person notices your belongings and offers to move.",
+      "dialogue_text": "Stand near the seat and hope he notices your things.",
       "requires_item": null
     },
     {
       "card_id": 28,
       "item_id": 6,
       "likert_value": 3,
-      "dialogue_text": "Politely ask, \"Excuse me, I think this was my seat? No worries if you need it, but I left my book here.\"",
+      "dialogue_text": "\"Sorry, I think this was my seat? My book's there, but no worries if you need it.\"",
       "requires_item": null
     },
     {
       "card_id": 29,
       "item_id": 6,
       "likert_value": 4,
-      "dialogue_text": "Directly say, \"Pardon me, I was sitting here. Can I please have my seat back?\"",
+      "dialogue_text": "\"Excuse me, I was sitting here. Can I have my seat back, please?\"",
       "requires_item": null
     },
     {
       "card_id": 30,
       "item_id": 6,
       "likert_value": 5,
-      "dialogue_text": "Assertively state, \"You took my seat. My belongings are right here, please move now.\"",
+      "dialogue_text": "\"That's my seat. My bag's right there. Please move.\"",
       "requires_item": null
     },
     {
       "card_id": 31,
       "item_id": 7,
       "likert_value": 1,
-      "dialogue_text": "Go to the front row and move along with maximum energy.",
+      "dialogue_text": "Head to the front row and go all out.",
       "requires_item": null
     },
     {
       "card_id": 32,
       "item_id": 7,
       "likert_value": 2,
-      "dialogue_text": "Follow along with decent energy and a positive attitude.",
+      "dialogue_text": "Join in with good energy and keep up with the routine.",
       "requires_item": null
     },
     {
       "card_id": 33,
       "item_id": 7,
       "likert_value": 3,
-      "dialogue_text": "Performs basic movements at a neutral pace.",
+      "dialogue_text": "Do the basic moves at a steady pace.",
       "requires_item": null
     },
     {
       "card_id": 34,
       "item_id": 7,
       "likert_value": 4,
-      "dialogue_text": "Follow slowly, doing the bare minimum to participate.",
+      "dialogue_text": "Follow slowly, doing just enough to look like you're joining.",
       "requires_item": null
     },
     {
       "card_id": 35,
       "item_id": 7,
       "likert_value": 5,
-      "dialogue_text": "Stands still at the back, waiting for the routine to end.",
+      "dialogue_text": "Stand at the back and wait for the song to end.",
       "requires_item": null
     },
     {
       "card_id": 36,
       "item_id": 8,
       "likert_value": 1,
-      "dialogue_text": "Hi. Nice to meet everyone.",
+      "dialogue_text": "\"Hi. Nice to meet everyone.\"",
       "requires_item": null
     },
     {
       "card_id": 37,
       "item_id": 8,
       "likert_value": 2,
-      "dialogue_text": "Hello everyone. I'm here to study at IIUM. It's great to meet you all.",
+      "dialogue_text": "\"Hello, I'm from KICT. Nice to meet you all.\"",
       "requires_item": null
     },
     {
       "card_id": 38,
       "item_id": 8,
       "likert_value": 3,
-      "dialogue_text": "Hi. I'm looking forward to getting involved in campus life. I also enjoy a few hobbies. Glad to be here.",
+      "dialogue_text": "\"Hi! I'm in KICT, I have a few hobbies, and I'm looking forward to campus life.\"",
       "requires_item": null
     },
     {
       "card_id": 39,
       "item_id": 8,
       "likert_value": 4,
-      "dialogue_text": "Hey guys! I love meeting new people and I'm excited about starting this journey. Let's definitely connect outside of this usrah!",
+      "dialogue_text": "\"Hey everyone! I came here alone, so I'd love to make friends. Let's hang out after this!\"",
       "requires_item": null
     },
     {
       "card_id": 40,
       "item_id": 8,
       "likert_value": 5,
-      "dialogue_text": "What's up everyone! I'm generally pretty outgoing, so don't hesitate to say hi. I can't wait to get to know all of you! Who's next?",
+      "dialogue_text": "\"Assalamualaikum, everyone! I talk a lot, so come say hi anytime. I want to know all of you. Who's next?\"",
       "requires_item": null
     },
     {
       "card_id": 41,
       "item_id": 9,
       "likert_value": 1,
-      "dialogue_text": "Listen up everyone! I have the perfect cheer idea that will definitely win us the prize. Let’s do it!",
+      "dialogue_text": "\"Okay, listen up! I've got one that'll win this. Let's go!\"",
       "requires_item": null
     },
     {
       "card_id": 42,
       "item_id": 9,
       "likert_value": 2,
-      "dialogue_text": "I think my idea could work really well if we try doing it together.",
+      "dialogue_text": "\"I think my idea could really work. Can we try it together?\"",
       "requires_item": null
     },
     {
       "card_id": 43,
       "item_id": 9,
       "likert_value": 3,
-      "dialogue_text": "Here's an idea, it's okay if you guys want to use it or not.",
+      "dialogue_text": "\"Here's one idea. Up to you guys if you want it.\"",
       "requires_item": null
     },
     {
       "card_id": 44,
       "item_id": 9,
       "likert_value": 4,
-      "dialogue_text": "I have a small suggestion... but it's fine, if you guys don’t want it.",
+      "dialogue_text": "\"I have a small idea... but it's fine if you don't like it.\"",
       "requires_item": null
     },
     {
       "card_id": 45,
       "item_id": 9,
       "likert_value": 5,
-      "dialogue_text": "(Keeps the concept to yourself entirely, assuming the group will ignore your input anyway)",
+      "dialogue_text": "Keep it to yourself. They probably wouldn't go for it anyway.",
       "requires_item": null
     },
     {
       "card_id": 46,
       "item_id": 10,
       "likert_value": 1,
-      "dialogue_text": "Let me be the leader. I’m the best one here.",
+      "dialogue_text": "\"I'll lead. I know I can do this best.\"",
       "requires_item": null
     },
     {
       "card_id": 47,
       "item_id": 10,
       "likert_value": 2,
-      "dialogue_text": "I'll step up to lead, if there are no objections.",
+      "dialogue_text": "\"I'll step up, if nobody objects.\"",
       "requires_item": null
     },
     {
       "card_id": 48,
       "item_id": 10,
       "likert_value": 3,
-      "dialogue_text": "I'm okay with leading, but we should hold a vote.",
+      "dialogue_text": "\"I don't mind leading, but let's vote on it.\"",
       "requires_item": null
     },
     {
       "card_id": 49,
       "item_id": 10,
       "likert_value": 4,
-      "dialogue_text": "I don't mind, I'll follow whoever wants to step up and lead.",
+      "dialogue_text": "\"I'm fine with whoever wants to lead. I'll follow.\"",
       "requires_item": null
     },
     {
       "card_id": 50,
       "item_id": 10,
       "likert_value": 5,
-      "dialogue_text": "I’m not very good at leading. I’ll pass on this.",
+      "dialogue_text": "\"I'm not really a leader. I'll pass.\"",
       "requires_item": null
     },
     {
       "card_id": 51,
       "item_id": 11,
       "likert_value": 1,
-      "dialogue_text": "I suggest we put it to a group vote. I'm happy to go with whatever the majority decides.",
+      "dialogue_text": "\"Let's just vote. I'll go with whatever most people want.\"",
       "requires_item": null
     },
     {
       "card_id": 52,
       "item_id": 11,
       "likert_value": 2,
-      "dialogue_text": "I'll state my preference calmly, then step back and let the others discuss and decide.",
+      "dialogue_text": "Say what you prefer, calmly, then let them sort it out.",
       "requires_item": null
     },
     {
       "card_id": 53,
       "item_id": 11,
       "likert_value": 3,
-      "dialogue_text": "I intervene immediately and suggest a compromise that respects both sides.",
+      "dialogue_text": "\"Okay, compromise: slippers inside, outdoor shoes outside.\"",
       "requires_item": null
     },
     {
       "card_id": 54,
       "item_id": 11,
       "likert_value": 4,
-      "dialogue_text": "I clearly state what I think is the most logical solution and give reasons why it should be adopted.",
+      "dialogue_text": "\"Outside makes the most sense: mud, smell, our prayer space. Let's do that.\"",
       "requires_item": null
     },
     {
       "card_id": 55,
       "item_id": 11,
       "likert_value": 5,
-      "dialogue_text": "I settle the argument immediately by confidently stating the final rule: 'We're doing it this way, end of discussion.'",
+      "dialogue_text": "\"Shoes outside. Final answer. Lights off, everyone.\"",
       "requires_item": null
     },
     {
       "card_id": 56,
       "item_id": 12,
       "likert_value": 1,
-      "dialogue_text": "This is dragging on. When is this ever going to end?",
+      "dialogue_text": "\"This is dragging. When does it end?\"",
       "requires_item": null
     },
     {
       "card_id": 57,
       "item_id": 12,
       "likert_value": 2,
-      "dialogue_text": "I guess that was okay, but when can we leave?",
+      "dialogue_text": "\"It's okay, I guess. Can we leave soon?\"",
       "requires_item": null
     },
     {
       "card_id": 58,
       "item_id": 12,
       "likert_value": 3,
-      "dialogue_text": "A nice summary, definitely a decent way to end the week.",
+      "dialogue_text": "\"Nice recap. A decent way to end the week.\"",
       "requires_item": null
     },
     {
       "card_id": 59,
       "item_id": 12,
       "likert_value": 4,
-      "dialogue_text": "That was enjoyable! It was quite heartwarming.",
+      "dialogue_text": "\"That was actually really heartwarming.\"",
       "requires_item": null
     },
     {
       "card_id": 60,
       "item_id": 12,
       "likert_value": 5,
-      "dialogue_text": "That was fantastic! I’m so glad I came. (Claps enthusiastically)",
+      "dialogue_text": "Clap and cheer with the whole hall. \"Best week ever, bro!\"",
       "requires_item": null
     },
     {
       "card_id": 61,
       "item_id": 13,
       "likert_value": 1,
-      "dialogue_text": "Look down at your shoes and let him cut in silently, hoping the line still moves fast enough for Haris.",
+      "dialogue_text": "Look at your shoes and let him cut. The line should still move fast enough for Haris.",
       "requires_item": null
     },
     {
       "card_id": 62,
       "item_id": 13,
       "likert_value": 2,
-      "dialogue_text": "Sigh audibly and whisper to Haris that people have no manners, waiting to see if the booth staff notices.",
+      "dialogue_text": "Sigh loudly to Haris about people's manners and hope the staff notice.",
       "requires_item": null
     },
     {
       "card_id": 63,
       "item_id": 13,
       "likert_value": 3,
-      "dialogue_text": "Tap the student's shoulder gently: \"Excuse me bro, the end of the queue is back there—my friend isn't feeling too well.\"",
+      "dialogue_text": "Tap his shoulder: \"Excuse me bro, queue's back there. My friend isn't feeling well.\"",
       "requires_item": null
     },
     {
       "card_id": 64,
       "item_id": 13,
       "likert_value": 4,
-      "dialogue_text": "Step forward clearly: \"Hey, we've been waiting our turn for half an hour and my friend needs to sit down soon. Please queue at the back.\"",
+      "dialogue_text": "Step forward: \"We've waited half an hour and my friend needs to sit. Please go to the back.\"",
       "requires_item": null
     },
     {
       "card_id": 65,
       "item_id": 13,
       "likert_value": 5,
-      "dialogue_text": "Call him out loudly in front of the whole line and demand he step out of the queue immediately.",
+      "dialogue_text": "Call him out in front of the whole line and demand he leave the queue now.",
       "requires_item": null
     },
     {
       "card_id": 66,
       "item_id": 14,
       "likert_value": 1,
-      "dialogue_text": "Keep walking past without slowing down; campus cats fend for themselves and you don't want to be late.",
+      "dialogue_text": "Keep walking. Campus cats fend for themselves, and you can't be late.",
       "requires_item": null
     },
     {
       "card_id": 67,
       "item_id": 14,
       "likert_value": 2,
-      "dialogue_text": "Feel a pang of pity and pause for a second, but decide someone else with actual cat food will probably help it later.",
+      "dialogue_text": "Pause, feel sorry for it, then decide someone with cat food will help later.",
       "requires_item": null
     },
     {
       "card_id": 68,
       "item_id": 14,
       "likert_value": 3,
-      "dialogue_text": "Share a small piece of the bread/bun in your bag, leave it on a napkin, and hurry back to the Mahallah.",
+      "dialogue_text": "Leave a piece of your bun on a napkin and hurry back to the Mahallah.",
       "requires_item": null
     },
     {
       "card_id": 69,
       "item_id": 14,
       "likert_value": 4,
-      "dialogue_text": "Kneel down calmly, break up your snack and pour clean drinking water into a bottle cap for the kitten while asking Haris to sit on the bench and rest for five minutes.",
+      "dialogue_text": "Kneel, break up your snack and pour water into a bottle cap while Haris rests for five minutes.",
       "requires_item": null
     },
     {
       "card_id": 70,
       "item_id": 14,
       "likert_value": 5,
-      "dialogue_text": "Sprint to the nearest kiosk/convenience stall to buy proper wet food for the kitten and gently move it to a dry, sheltered corner before heading back.",
+      "dialogue_text": "Run to the kiosk for proper cat food, then move the kitten somewhere dry.",
       "requires_item": null
     },
     {
       "card_id": 71,
       "item_id": 14,
       "likert_value": 5,
-      "dialogue_text": "[Use Cat Food from Inventory] Open the pouch of cat treats and feed the kitten right here, while Haris catches his breath on the bench.",
+      "dialogue_text": "[Use Cat Treats] Feed the kitten right here while Haris catches his breath.",
       "requires_item": "cat_treats"
     },
     {
       "card_id": 72,
       "item_id": 15,
       "likert_value": 1,
-      "dialogue_text": "Avoid eye contact and slip into your lecture hall quickly; approaching a stranger alone makes your chest tighten.",
+      "dialogue_text": "Avoid eye contact and slip into your hall. Approaching a stranger alone makes your chest tight.",
       "requires_item": null
     },
     {
       "card_id": 73,
       "item_id": 15,
       "likert_value": 2,
-      "dialogue_text": "Hover nearby hoping a committee facilitator spots them so you don't have to speak up.",
+      "dialogue_text": "Hover nearby and hope a facilitator spots them first.",
       "requires_item": null
     },
     {
       "card_id": 74,
       "item_id": 15,
       "likert_value": 3,
-      "dialogue_text": "Wait until the student looks your way, then point them toward the main directory signboard with brief directions.",
+      "dialogue_text": "Wait until they look your way, then point toward the directory board.",
       "requires_item": null
     },
     {
       "card_id": 75,
       "item_id": 15,
       "likert_value": 4,
-      "dialogue_text": "Walk over gently, ask which Kulliyyah they're looking for, and pull up the campus map together to show them the exact shortcut.",
+      "dialogue_text": "Walk over: \"Which Kulliyyah are you looking for?\" Then find the shortcut together.",
       "requires_item": null
     },
     {
       "card_id": 76,
       "item_id": 15,
       "likert_value": 5,
-      "dialogue_text": "Reassure them warmly, text Haris to save your seat, and personally walk the student halfway to the neighboring Kulliyyah corridor so they don't get lost again.",
+      "dialogue_text": "Text Haris to save your seat, and walk them halfway to the right block yourself.",
       "requires_item": null
     },
     {
       "card_id": 77,
       "item_id": 16,
       "likert_value": 1,
-      "dialogue_text": "My heart won't stop pounding; I feel sick with dread.",
+      "dialogue_text": "My heart won't stop pounding. I feel sick with dread.",
       "requires_item": null
     },
     {
       "card_id": 78,
       "item_id": 16,
       "likert_value": 2,
-      "dialogue_text": "[DRAFT] My heart is racing and my hands are shaking, but I'm trying hard not to fall apart.",
+      "dialogue_text": "My hands won't stop shaking. I'm barely holding it together.",
       "requires_item": null
     },
     {
       "card_id": 79,
       "item_id": 16,
       "likert_value": 3,
-      "dialogue_text": "[DRAFT] I'm shaken, but I'm holding on and keeping an eye on Haris.",
+      "dialogue_text": "I'm shaken, but I'm holding on and watching his breathing.",
       "requires_item": null
     },
     {
       "card_id": 80,
       "item_id": 16,
       "likert_value": 4,
-      "dialogue_text": "[DRAFT] I'm still rattled, but steady enough to keep Haris calm and focused.",
+      "dialogue_text": "Rattled, but steady enough to keep talking to him.",
       "requires_item": null
     },
     {
       "card_id": 81,
       "item_id": 16,
       "likert_value": 5,
-      "dialogue_text": "Terrified, but I had to keep a level head for Haris.",
+      "dialogue_text": "Terrified, but Haris needs me to keep a level head, so I will.",
       "requires_item": null
     },
     {
       "card_id": 82,
       "item_id": 15,
       "likert_value": 5,
-      "dialogue_text": "[Use Campus Map Leaflet] Unfold the campus directory leaflet and trace the exact route to their Kulliyyah block together.",
+      "dialogue_text": "[Use Campus Map] Unfold your leaflet and trace the exact route with them.",
       "requires_item": "campus_map"
     }
   ],
