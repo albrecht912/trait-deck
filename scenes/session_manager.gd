@@ -22,41 +22,6 @@ var current_item_id: int   = 1
 var current_step: int      = 0
 const QTE_SCENE: PackedScene = preload("res://scenes/ui/qte_ui.tscn")
 
-## Chapter title shown on a black fade when this ITEM's room loads (DRAFT titles from the storyline doc).
-## Items not listed continue the current chapter without a transition.
-const CHAPTER_TITLES := {
-	1: "Act I\nArrival in Solitude",
-	3: "Room 304",
-	4: "Act II\nSea of White at SHAS Mosque",
-	5: "First Dinner at the Mahallah Cafe",
-	13: "The Queue Cutter",
-	14: "The Starving Kitten",
-	7: "Morning at the Sports Complex",
-	8: "My Mahallah, My Second Home",
-	15: "The Lost Student",
-	16: "Act III\nRainstorm on the Unfamiliar Path",
-	12: "Standing Together at the Bai'ah",
-}
-## HUD clock card + arrival monologue per ITEM: [time, weekday, date, objective, monologue].
-## DRAFT schedule and lines — author to rewrite.
-const STORY_BEATS := {
-	1: ["09:15", "Sun", "3 Oct", "Check in at the Mahallah Office", "So this is it. Everyone here seems to know where they're going."],
-	2: ["09:40", "Sun", "3 Oct", "Collect your room key", "Just the key now. Then I can breathe."],
-	3: ["11:00", "Sun", "3 Oct", "Settle into Room 304", "Room 304. Someone's bag is already on the other bed."],
-	4: ["13:05", "Sun", "3 Oct", "Find your way to SHAS Mosque", "A sea of white. I hope I don't lose Haris in this crowd."],
-	5: ["18:50", "Sun", "3 Oct", "Grab dinner at the Mahallah Cafe", "The cafe smells amazing. Where do I even sit?"],
-	6: ["14:30", "Mon", "4 Oct", "Attend the orientation briefing", "Two hours of briefing. Better find a seat with a view."],
-	13: ["12:50", "Tue", "5 Oct", "Queue at the bank counter", "This queue hasn't moved in ten minutes."],
-	14: ["18:40", "Tue", "5 Oct", "Head to the mosque for Maghrib", "Was that a meow?"],
-	7: ["07:00", "Wed", "6 Oct", "Join the morning session at the Sports Complex", "Too early for this. Way too early."],
-	8: ["21:00", "Wed", "6 Oct", "Join the mahallah gathering at the musolla", "Everyone's gathering. Should I join in?"],
-	9: ["21:20", "Wed", "6 Oct", "Join the mahallah gathering at the musolla", ""],
-	10: ["21:45", "Wed", "6 Oct", "Join the mahallah gathering at the musolla", ""],
-	11: ["23:00", "Wed", "6 Oct", "Wind down in Room 304", "Long day. Haris is already half asleep."],
-	15: ["10:20", "Thu", "7 Oct", "Find your Kulliyyah", "That student looks as lost as I was on Sunday."],
-	16: ["17:45", "Thu", "7 Oct", "Get Haris back through the rain", "The sky just opened up. Haris doesn't look good."],
-	12: ["09:00", "Sat", "9 Oct", "Take your place at the Bai'ah", "One week. It already feels like longer."],
-}
 @onready var chapter_transition: ChapterTransition = preload("res://scenes/ui/chapter_transition.tscn").instantiate()
 var ambience := Ambience.new()
 
@@ -69,27 +34,10 @@ var _current_question_text: String = ""
 var _current_card_rows: Array      = []
 
 ## ==========================================
-## PROGRESSION TIMELINE MAP
+## PROGRESSION — the whole flow lives in scenes/story.gd
 ## ==========================================
 
-var session_timeline: Array = [
-	[1, "res://scenes/mo_office.tscn"],
-	[2, "res://scenes/mo_office.tscn"],
-	[3, "res://scenes/mahallah_room.tscn"],
-	[4, "res://scenes/icc_outside.tscn"],
-	[5, "res://scenes/cafe.tscn"],
-	[6, "res://scenes/icc_inside.tscn"],
-	[13, "res://scenes/shas_foyer.tscn"],
-	[14, "res://scenes/mosque_walkway.tscn"],
-	[7, "res://scenes/sports_centre.tscn"],
-	[8, "res://scenes/musolla.tscn"],
-	[9, "res://scenes/musolla.tscn"],
-	[10, "res://scenes/musolla.tscn"],
-	[11, "res://scenes/mahallah_room.tscn"],
-	[15, "res://scenes/kulliyyah_courtyard.tscn"],
-	[16, "res://scenes/rain_corridor.tscn", "rain_collapse"],  # optional 3rd entry: QTEUI sequence played before the cards
-	[12, "res://scenes/icc_inside.tscn"],
-]
+var steps: Array[Dictionary] = Story.STEPS
 
 ## ==========================================
 ## NODE REFERENCES
@@ -109,7 +57,7 @@ var session_timeline: Array = [
 
 ## Title of the chapter the current item belongs to, for the HUD.
 var _chapter_name := ""
-## Act being played (a CHAPTER_TITLES entry starting "Act"); reflected on when the next act starts or the game ends.
+## Act being played (a Story step "title" starting "Act"); reflected on when the next act starts or the game ends.
 var _act_title := ""
 ## Weight of each end-of-act reflection answer against in-game Negative Emotionality evidence (DRAFT).
 const CHAPTER_EVAL_WEIGHT := 1.0
@@ -159,17 +107,18 @@ func _start_new_playthrough(student_name: String) -> void:
 
 func _load_scenario(step: int) -> void:
 	# --- Guard: assessment complete ---
-	if step >= session_timeline.size():
-		push_warning("[TraitDeck] No room mapped for step=%d. Triggering completion." % step)
+	if step >= steps.size():
+		print("[TraitDeck] Story finished at step=%d." % step)
 		success.play()
 		await _reflect_on_act()
 		_on_assessment_completed()
 		return
 
 	# --- Step A: Resolve scene path ---
-	var item_id: int = session_timeline[step][0]
+	var story: Dictionary = steps[step]
+	var item_id: int = story.get("item", 0)
 	current_item_id = item_id
-	var target_scene_path: String = session_timeline[step][1]
+	var target_scene_path: String = story["room"]
 
 	# --- Step B: Lock player input and freeze movement immediately ---
 	# Prevents the player from moving during the transition frame.
@@ -179,7 +128,7 @@ func _load_scenario(step: int) -> void:
 		player.velocity = Vector3.ZERO
 
 	# --- Step C: Chapter transition — fade to black over the old room before swapping ---
-	var chapter_title: String = CHAPTER_TITLES.get(item_id, "")
+	var chapter_title: String = story.get("title", "")
 	if chapter_title.begins_with("Act"):
 		await _reflect_on_act()
 		_act_title = chapter_title
@@ -252,14 +201,33 @@ func _load_scenario(step: int) -> void:
 
 	# --- Step J: Pre-fetch and cache question data for this item ---
 	# Fetched after the physics settle so DB work doesn't block the frame deferral.
+	# Cutscene-only steps (item 0) have no cards.
+	_current_question_text = ""
+	_current_card_rows = []
+	if item_id != 0:
+		_fetch_cards(item_id)
+
+	# --- Step K: lighting, HUD and the chapter card come off ---
+	_process_environmental_updates()
+	ambience.set_room(target_scene_path, story.get("mood", ""))
+	_update_hud(story, chapter_title)
+	if chapter_title != "":
+		await chapter_transition.reveal()
+	await _cutscene(_lines(story, "intro"))
+	_say_arrival(story)
+
+	# --- Step L: EXPLORE PHASE — hide UI, unlock player movement ---
+	answer_ui.visible = false
+	if player:
+		player.input_enabled = true
+	TelemetryTracker.begin_room(new_room, player)
+
+func _fetch_cards(item_id: int) -> void:
 	var item_sql: String = "SELECT item_id, context_text FROM ITEM WHERE item_id = %d;" % item_id
 	DatabaseManager.db.query(item_sql)
 
 	if DatabaseManager.db.query_result.is_empty():
-		push_warning("[TraitDeck] No ITEM found for item_id=%d." % item_id)
-		if chapter_title != "":
-			chapter_transition.reveal()
-		_on_assessment_completed()
+		push_error("[TraitDeck] No ITEM found for item_id=%d (check data/seed.json)." % item_id)
 		return
 
 	_current_question_text = DatabaseManager.db.query_result[0]["context_text"]
@@ -273,30 +241,37 @@ func _load_scenario(step: int) -> void:
 	DatabaseManager.db.query(cards_sql)
 	_current_card_rows = DatabaseManager.db.query_result.filter(
 		func(r): return r["requires_item"] == null or InventoryManager.has(r["requires_item"]))
+	_current_card_rows.shuffle()  # the doc lists the anxious option last; shuffle so order can't cue it
 	print("[TraitDeck] Cached %d card options for item_id=%d." % [_current_card_rows.size(), item_id])
 
-	# --- Step K: EXPLORE PHASE — hide UI, unlock player movement ---
-	answer_ui.visible = false
-	if player:
-		player.input_enabled = true
-	TelemetryTracker.begin_room(new_room, player)
+## Plays cutscene lines with the HUD tucked away (the letterbox bars would cut across it).
+func _cutscene(lines: Array) -> void:
+	if lines.is_empty():
+		return
+	hud.visible = false
+	await CutsceneUI.play(get_tree(), lines)
+	hud.visible = true
 
-	# --- Step L: Update global lighting ---
-	_process_environmental_updates()
-	ambience.set_room(target_scene_path, ITEM_MOODS.get(item_id, ""))
+## The step's cutscene lines that apply to the current bag ("has:<item>" / "not:<item>").
+func _lines(story: Dictionary, key: String) -> Array:
+	return story.get(key, []).filter(func(l: Array) -> bool:
+		if l.size() < 3:
+			return true
+		var cond: String = l[2]
+		var held := InventoryManager.has(cond.get_slice(":", 1))
+		return held if cond.begins_with("has:") else not held)
 
-	_update_hud(item_id, chapter_title)
-	if chapter_title != "":
-		chapter_transition.reveal()
-
-func _update_hud(item_id: int, chapter_title: String) -> void:
+func _update_hud(story: Dictionary, chapter_title: String) -> void:
 	if chapter_title != "":
 		_chapter_name = chapter_title.replace("\n", ": ")
-	var beat: Array = STORY_BEATS.get(item_id, ["", "", "", "", ""])
+	var beat: Array = story.get("beat", ["", "", "", "", ""])
 	hud.set_status(beat[0], beat[1], beat[2], _chapter_name, beat[3])
-	if beat[4] != "":
-		# After the chapter card fades so the first line isn't typed behind it.
-		get_tree().create_timer(1.2 if chapter_title != "" else 0.4).timeout.connect(hud.say.bind(beat[4]))
+
+## The arrival monologue, once the chapter card and intro cutscene are gone.
+func _say_arrival(story: Dictionary) -> void:
+	var line: String = story.get("beat", ["", "", "", "", ""])[4]
+	if line != "":
+		get_tree().create_timer(0.4).timeout.connect(hud.say.bind(line))
 
 ## ==========================================
 ## 3. ASSESS PHASE — triggered by ActiveWaypoint Area3D
@@ -316,13 +291,23 @@ func _on_player_reached_waypoint() -> void:
 	if player:
 		player.velocity = Vector3.ZERO
 
+	var story: Dictionary = steps[current_step]
+	await _cutscene(_lines(story, "pre"))
+
 	# --- Crisis QTEs (e.g. Haris's collapse) run before the reflection cards ---
-	var entry: Array = session_timeline[current_step]
-	if entry.size() > 2:
+	if story.has("qte"):
 		var qte: QTEUI = QTE_SCENE.instantiate()
 		add_child(qte)
-		await qte.run_sequence(entry[2])
+		await qte.run_sequence(story["qte"])
 		qte.queue_free()
+		await _cutscene(_lines(story, "after_qte"))
+
+	# Cutscene-only step: no cards, straight on.
+	if current_item_id == 0:
+		await _cutscene(_lines(story, "post"))
+		current_step += 1
+		_load_scenario(current_step)
+		return
 
 	# --- Show the AnswerUI ---
 	answer_ui.visible = true
@@ -330,7 +315,8 @@ func _on_player_reached_waypoint() -> void:
 	# --- Slide the QuestionCard in with cached question data ---
 	if question_card:
 		var haris: String = TraitProfile.haris_line(current_item_id, _scores())
-		question_card.slide_in_from_right(_current_question_text + ("\n\n" + haris if haris != "" else ""), current_step + 1)
+		var number := steps.slice(0, current_step + 1).filter(func(st): return st.get("item", 0) != 0).size()
+		question_card.slide_in_from_right(_current_question_text + ("\n\n" + haris if haris != "" else ""), number)
 
 	# --- Populate the card hand with cached answer options ---
 	hand.populate_hand_with_choices(_current_card_rows)
@@ -340,7 +326,7 @@ func _on_player_reached_waypoint() -> void:
 ## ==========================================
 
 func _on_card_answer_submitted(card: CardUI) -> void:
-	print("[TraitDeck] Card submitted → card_db_id=%d | item_id=%d | likert_value=%d"
+	print("[TraitDeck] Card submitted → card_db_id=%d | item_id=%d | slot=%d"
 		% [card.card_db_id, current_item_id, card.likert_value])
 
 	_save_response(card.card_db_id)
@@ -351,6 +337,8 @@ func _advance_to_next_scenario() -> void:
 	if question_card:
 		question_card.slide_out_to_left()
 		await question_card.slide_out_finished
+	answer_ui.visible = false
+	await _cutscene(_lines(steps[current_step], "post"))
 
 	current_step += 1
 	_load_scenario(current_step)
@@ -373,12 +361,14 @@ func _save_response(played_card_id: int) -> void:
 
 	# --- Telemetry (query_result is overwritten by each query, so copy it) ---
 	var db = DatabaseManager.db
-	var meta := {"card_id": played_card_id, "item_id": current_item_id}
+	# "shown" = card ids in the order dealt, for checking order effects later.
+	var meta := {"card_id": played_card_id, "item_id": current_item_id,
+		"shown": _current_card_rows.map(func(r): return int(r["card_id"]))}
 	db.query_with_bindings("SELECT d.name AS name, e.value AS value FROM CARD_EFFECT e JOIN DOMAIN d ON e.domain_id = d.domain_id WHERE e.card_id = ?;", [played_card_id])
 	var effects: Array = db.query_result.duplicate()
 	for e in effects:
 		DatabaseManager.log_event(e["name"], "card_choice", float(e["value"]), 1.0, meta)
-	db.query_with_bindings("SELECT d.name AS name, i.is_reverse AS is_reverse, c.likert_value AS likert, c.requires_item AS req FROM CARD_OPTION c JOIN ITEM i ON c.item_id = i.item_id JOIN DOMAIN d ON i.domain_id = d.domain_id WHERE c.card_id = ?;", [played_card_id])
+	db.query_with_bindings("SELECT d.name AS name, i.is_reverse AS is_reverse, c.likert_value AS likert, c.requires_item AS req, c.grants_item AS grants FROM CARD_OPTION c JOIN ITEM i ON c.item_id = i.item_id JOIN DOMAIN d ON i.domain_id = d.domain_id WHERE c.card_id = ?;", [played_card_id])
 	if not db.query_result.is_empty():
 		var r: Dictionary = db.query_result[0]
 		if effects.is_empty():
@@ -386,6 +376,8 @@ func _save_response(played_card_id: int) -> void:
 			DatabaseManager.log_event(r["name"], "card_choice", float(6 - likert if int(r["is_reverse"]) == 1 else likert), 1.0, meta)
 		if r["req"] != null:
 			InventoryManager.consume(r["req"])
+		if r["grants"] != null:
+			InventoryManager.add(r["grants"])
 
 	_process_environmental_updates()
 
@@ -402,7 +394,7 @@ func _reflect_on_act() -> void:
 ## ==========================================
 
 func _on_assessment_completed() -> void:
-	print("[TraitDeck] *** Assessment complete! All %d items answered. ***" % session_timeline.size())
+	print("[TraitDeck] *** Assessment complete! All %d story steps played. ***" % steps.size())
 
 	TelemetryTracker.finish()
 
@@ -417,11 +409,11 @@ func _on_assessment_completed() -> void:
 
 	results_ui.display_scores(extraversion, neuroticism, agreeableness, conscientiousness, openness)
 
-	# item_id -> likert of the card chosen this session, for story-moment lines.
-	var choices := {}
-	DatabaseManager.db.query_with_bindings("SELECT c.item_id AS item_id, c.likert_value AS likert FROM PLAYER_RESPONSE pr JOIN CARD_OPTION c ON pr.card_id = c.card_id WHERE pr.session_id = ?;", [active_session_id])
+	# Cards chosen this session, for story-moment lines.
+	var choices: Array[int] = []
+	DatabaseManager.db.query_with_bindings("SELECT card_id FROM PLAYER_RESPONSE WHERE session_id = ?;", [active_session_id])
 	for row in DatabaseManager.db.query_result:
-		choices[int(row["item_id"])] = int(row["likert"])
+		choices.append(int(row["card_id"]))
 	var scores := _scores()
 	results_ui.display_profile(TraitProfile.archetype(scores), TraitProfile.summary(scores, choices))
 
@@ -458,10 +450,8 @@ func _get_domain_average(domain_name: String) -> float:
 ## 9. GLOBAL LIGHTING — Extraversion-driven
 ## ==========================================
 
-## Story moods override the trait-driven lighting for key beats (doc: Act I cool morning,
-## first dinner golden hour, Thursday storm, sunlit Bai'ah). Keyed by ITEM id.
-const ITEM_MOODS := {1: "act1", 2: "act1", 3: "act1", 8: "act1", 9: "act1", 10: "act1",
-	5: "golden", 16: "storm", 12: "bright"}
+## Story moods ("mood" in scenes/story.gd) override the trait-driven lighting for key beats
+## (doc: Act I cool morning, first dinner golden hour, Thursday storm, sunlit Bai'ah).
 const MOOD_LIGHT := {
 	"act1":   [Color(0.62, 0.72, 0.9), 0.7],
 	"golden": [Color(1.0, 0.8, 0.55), 1.1],
@@ -483,7 +473,7 @@ func _set_indoor_backdrop(indoor: bool) -> void:
 		env.background_color = Palette.ESPRESSO
 
 func _process_environmental_updates() -> void:
-	var mood: String = ITEM_MOODS.get(current_item_id, "")
+	var mood: String = steps[current_step].get("mood", "") if current_step < steps.size() else ""
 	if world_environment and world_environment.environment:
 		world_environment.environment.fog_enabled = mood == "storm"
 		world_environment.environment.fog_density = 0.04

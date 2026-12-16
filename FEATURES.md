@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: 4 committed, waiting for your review.** Next up: Phase 5 (cutscenes, needs your event list)
+**Current phase: 5 built (not committed), waiting for your review.** Next up: Phase 6 (voice narration)
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -21,7 +21,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 | 2 | Post-chapter evaluation (#3) + title menu | ✅ | `7ea55bb` | 🟡 DRAFT questions, weight, version/credit text |
 | 3 | UI/UX cleanup (#2) + monochrome #FFF9EC theme | ✅ | `7ea55bb` | 🟡 Check it by eye |
 | 4 | Animal Crossing-style interiors (#8) | ✅ | see log | 🟡 Check the camera feel by hand; which rooms count as indoor |
-| 5 | Scripted cutscenes (#4) | ⬜ | | Needs your list of cutscene events |
+| 5 | New storyline + competing-values cards (3–4 cards, multi-trait) + cutscenes (#4) | ✅ | | 🟡 Story text, card order, dropped rooms (see below) |
 | 6 | Voice narration: line-ID playback + placeholder TTS (#5) | ⬜ | | You supply real audio later |
 | Later | Story, level design, reactive lighting, BFPT questionnaire (L1–L4) | ⬜ | | After the game is finished |
 
@@ -32,8 +32,10 @@ Things already built where the final say is yours. Tick them off here (or tell m
 **Text (you're writing the story; these will change)**
 - [ ] Onboarding pages: study info, consent, "Before You Begin" (`PAGES` in `scenes/ui/onboarding.gd`). Placeholders: `[RESEARCHER: duration]`, `[RESEARCHER: name and email]`, `[RESEARCHER: confirm age requirement]`. Wording should match your ethics approval
 - [ ] Reflection questions and their 1 / 5 labels (`QUESTIONS` in `scenes/ui/chapter_eval.gd`)
-- [ ] Chapter titles (`CHAPTER_TITLES` in `scenes/session_manager.gd`)
-- [ ] HUD clock, objective and monologue lines (`STORY_BEATS` in `scenes/session_manager.gd`)
+- [ ] The whole flow now lives in `scenes/story.gd` (`STEPS`): room, choice, act title, mood, HUD clock/objective/monologue, and the cutscene lines (`intro`, `pre`, `after_qte`, `post`). The cutscene lines are drafted from your Google Doc. Please read them through
+- [ ] Choice situation text (`context_text` in `data/seed.json` ITEM 101–117). I wrote these short versions from the doc's scene descriptions
+- [ ] HUD dates now run Fri 18 Sep – Fri 25 Sep 2026 (from the doc)
+- [ ] Results moments are now tied to specific cards (`MOMENTS` in `trait_profile.gd`, keyed by card id)
 - [ ] Item descriptions in the Pick Up popup (`DESCRIPTIONS` in `inventory_manager.gd`)
 - [ ] Title screen version label (`ver 0.1.0`) and credit line
 - [ ] Results archetype names and summaries (`trait_profile.gd`)
@@ -41,10 +43,16 @@ Things already built where the final say is yours. Tick them off here (or tell m
 **Weights and scoring (to be updated later)**
 - [ ] `CHAPTER_EVAL_WEIGHT` (1.0) in `scenes/session_manager.gd`: how much each reflection answer counts against in-game evidence
 - [ ] Multi-domain card weights and QTE timing (see the deferred-items list)
+- [ ] Card trait values in `data/seed.json` `CARD_EFFECT` come straight from the doc's per-card trait tags. Each tagged trait counts with weight 1
 
 **Decisions**
 - [ ] Demographic fields and options match your ethics form (`GENDERS`, `KULLIYYAHS`, `YEARS`, `NATIONALITIES` in `onboarding.gd`)
 - [ ] Contact details: currently at least one of email/phone is required
+- [x] Card order: shuffled for every choice (your call). The corner number is now the card's place in the hand, and each card_choice log records the order shown (`shown` in `metadata_json`)
+- [ ] Cutscenes are dialogue with letterbox bars over the room, not animated character scenes
+- [ ] Sports centre room is no longer used (the new story has no scene there); icc_outside is now only the Act II stairs cutscene
+- [ ] Doc says "cat_food" for the kitten card; the game uses the existing `cat_treats` pickup
+- [ ] The safety-briefing card "write down the hotline" gives you an OSEM Hotline Note, which changes the Thursday rain cutscene
 
 **Check by hand / by eye**
 - [ ] Camera tweaks for the interiors (you'll do these later)
@@ -54,6 +62,8 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Movement feel: speed 5, reach 1.6 m for E
 - [ ] The new theme on every screen
 - [ ] Reflection screen appears at the act boundaries in a full playthrough
+- [ ] Play the new story start to finish (an automated run reaches the results screen; a human pass is still needed)
+- [ ] Long card texts shrink to fit the card face; check they stay readable
 
 **Assets**
 - [ ] Ambience and SFX are placeholders
@@ -66,7 +76,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 | 1 | Pre-game flow: study info, privacy, no secondary use, consent, "be yourself" note, controls | 🟡 | Committed `7ea55bb`. Tested (24 checks). No tutorial on *what* to do; "Before You Begin" lists the controls only. Text is DRAFT |
 | 2 | UI/UX cleanup | 🟡 | Committed `7ea55bb`. One monochrome palette from #FFF9EC (`scenes/ui/palette.gd`) and one shared theme (`game_theme.tres`). Restyled every screen; pause is now an overlay with a controls line; results is one panel ("Assesment" typo and dead Quit button fixed). Not recoloured: the 3D world, the logo, the item icons |
 | 3 | Post-chapter evaluation (feelings → neuroticism) | 🟡 | Committed `7ea55bb`. Tested. After each Act: 3 questions, 1–5, logged as Negative Emotionality `chapter_eval` events. Questions and weight are yours to set |
-| 4 | Scripted cutscenes | ⬜ | Phase 5. Needs your list of events that should be cutscenes |
+| 4 | Scripted cutscenes | ✅ | Phase 5. Dialogue cutscenes from the doc, in `scenes/story.gd` |
 | 5 | Voice narration and acting | ⬜ | Phase 6. Line-ID playback plus placeholder TTS; you provide real audio later |
 | 6 | Demographic questions, stored | 🟡 | Committed `7ea55bb`. Age, gender, kulliyyah, year, nationality → `PARTICIPANT` table. Check the field list |
 | 7 | Email/phone for post-assessment contact | ✅ | Committed `7ea55bb`. Separate `CONTACT` table. No data export tool yet |

@@ -10,11 +10,9 @@ func check(name: String, ok: bool) -> void:
 
 func _initialize() -> void:
 	await process_frame  # autoload names resolve only after the first frame
-	var sm = load("res://scenes/session_manager.gd").new()
-	var items: Array = sm.session_timeline.map(func(e): return e[0])
-	check("every chapter title maps to a timeline item", sm.CHAPTER_TITLES.keys().all(func(id): return items.has(id)))
-	check("first step opens a chapter", sm.CHAPTER_TITLES.has(items[0]))
-	sm.free()
+	var steps: Array = load("res://scenes/story.gd").STEPS
+	check("first step opens Act I", steps[0].get("title", "").begins_with("Act I"))
+	check("three acts", steps.filter(func(st): return st.get("title", "").begins_with("Act")).size() == 3)
 
 	var ct = load("res://scenes/ui/chapter_transition.tscn").instantiate()
 	root.add_child(ct)

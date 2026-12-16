@@ -10,9 +10,7 @@ func check(name: String, ok: bool) -> void:
 
 func _initialize() -> void:
 	await process_frame  # autoload names resolve only after the first frame
-	var sm = load("res://scenes/session_manager.gd").new()
-	var rooms: Array = sm.session_timeline.map(func(e): return e[1].get_file().get_basename())
-	sm.free()
+	var rooms: Array = load("res://scenes/story.gd").STEPS.map(func(st): return st["room"].get_file().get_basename())
 	check("every timeline room has ambience", rooms.all(func(r): return Ambience.ROOMS.has(r)))
 	for path in ["res://sounds/sfx/footstep.wav", "res://sounds/sfx/pickup.wav"]:
 		check("loads " + path, load(path) is AudioStream)

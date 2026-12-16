@@ -23,11 +23,11 @@ func _initialize() -> void:
 	s["Extraversion"] = 1.2
 	check("low trait can dominate", tp.dominant(s) == "Extraversion:low")
 
-	var text: String = tp.summary(s, {14: 5, 13: 3, 15: 1})
-	check("summary has high moment", text.contains("starving kitten"))
-	check("summary has low moment", text.contains("lost freshman to someone else"))
-	check("neutral choice adds no moment", not text.contains("queue"))
-	check("haris line by dominant", tp.haris_line(3, s).contains("listen tonight"))
-	check("no haris line -> empty", tp.haris_line(1, s) == "")
+	var text: String = tp.summary(s, [1121, 1143, 1012])
+	check("summary has kitten moment", text.contains("starving kitten"))
+	check("summary has freshman moment", text.contains("lost freshman to someone else"))
+	check("card without a moment adds none", not text.contains("queue"))
+	check("haris line by dominant", tp.haris_line(103, s).contains("listen tonight"))
+	check("no haris line -> empty", tp.haris_line(101, s) == "")
 
 	quit(1 if failed else 0)

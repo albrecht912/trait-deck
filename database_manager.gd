@@ -177,6 +177,11 @@ func migrate():
 	if int(db.query_result[0]["user_version"]) < 2:
 		db.query("ALTER TABLE SESSION ADD COLUMN participant_id INTEGER REFERENCES PARTICIPANT(participant_id);")
 		db.query("PRAGMA user_version = 2;")
+	db.query("PRAGMA user_version;")
+	if int(db.query_result[0]["user_version"]) < 3:
+		# Cards that put something in the bag when played (e.g. the OSEM hotline note).
+		db.query("ALTER TABLE CARD_OPTION ADD COLUMN grants_item TEXT;")
+		db.query("PRAGMA user_version = 3;")
 
 # Primary-key columns per seeded table, in load order.
 const SEED_PKS: Dictionary = {

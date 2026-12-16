@@ -21,6 +21,7 @@ const ROOMS := {
 	"musolla": {"chatter": -14.0},
 	"kulliyyah_courtyard": {"wind": -14.0, "birds": -12.0, "chatter": -16.0},
 	"rain_corridor": {"rain": -4.0, "wind": -10.0},
+	"iium_clinic": {"chatter": -18.0},
 }
 ## The "storm" lighting mood overrides the room's layers.
 const STORM := {"rain": -4.0, "wind": -10.0}

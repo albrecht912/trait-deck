@@ -50,30 +50,40 @@ const TRAIT_SENTENCES := {
 	},
 }
 
-## Specific story moments, keyed by ITEM id; "high" if the chosen card's likert >= 4, "low" if <= 2.
+## Specific story moments, keyed by the CARD_OPTION card_id the player chose (data/seed.json).
 const MOMENTS := {
-	13: {"high": "You spoke up for Haris in the RHB queue.", "low": "You let the queue-cutter pass, keeping the peace."},
-	14: {"high": "You knelt for a starving kitten while Maghrib drew near.", "low": "You hurried past the kitten under the bench."},
-	15: {"high": "You walked a lost freshman to the right Kulliyyah.", "low": "You left the lost freshman to someone else."},
+	1101: "You spoke up for Haris in the RHB queue.",
+	1102: "You held the line against the queue cutter.",
+	1103: "You put Haris first and let the queue cutter go.",
+	1104: "You stayed quiet as the queue cutter pushed past.",
+	1111: "You wrote down the hotline that mattered on Thursday.",
+	1121: "You shared your bun with a starving kitten while Maghrib drew near.",
+	1122: "You ran for cat food, even at the risk of missing Maghrib.",
+	1123: "You hurried past the kitten to make Maghrib.",
+	1124: "The cat treats you picked up days earlier fed a starving kitten.",
+	1141: "You walked a lost freshman toward the right Kulliyyah.",
+	1142: "You pointed a lost freshman the right way.",
+	1143: "You left the lost freshman to someone else.",
+	1144: "The map you picked up at CELPAD got a lost freshman there in time.",
 }
 
 ## Haris's flavour lines per ITEM id, chosen by the player's dominant trait.
 const HARIS_LINES := {
-	3: {
+	103: {
 		"Extraversion:high": "Haris grins: \"You're getting used to the noise around here, bro.\"",
 		"Extraversion:low": "Haris nudges you: \"It's okay to just listen tonight. I'll do the talking.\"",
 		"Negative Emotionality:high": "Haris whispers: \"Nervous about tomorrow? Me too, honestly.\"",
 	},
-	13: {
+	110: {
 		"Agreeableness:high": "Haris mutters, pale: \"Don't start a fight for me, okay?\"",
 		"Extraversion:high": "Haris leans on the pillar: \"You've got this, bro. I'll just... sit for a sec.\"",
 		"Conscientiousness:high": "Haris checks the queue number you noted earlier: \"At least someone's organised.\"",
 	},
-	14: {
+	112: {
 		"Agreeableness:high": "Haris smiles weakly: \"Of course you'd stop. Go on, I'll rest here.\"",
 		"Conscientiousness:high": "Haris glances at his watch: \"Five minutes, then we run for Maghrib.\"",
 	},
-	12: {
+	117: {
 		"Extraversion:high": "Haris laughs: \"Look at you, front row. Who are you and what did you do with my roommate?\"",
 		"Negative Emotionality:low": "Haris taps his pocket: \"Took my meds. Thanks for keeping your head on Thursday.\"",
 		"Negative Emotionality:high": "Haris squeezes your shoulder: \"We made it. Both of us.\"",
@@ -97,12 +107,12 @@ static func dominant(scores: Dictionary) -> String:
 static func archetype(scores: Dictionary) -> String:
 	return ARCHETYPES.get(dominant(scores), BALANCED_TITLE)
 
-## choices: {item_id: likert of the chosen card}.
-static func summary(scores: Dictionary, choices: Dictionary) -> String:
+## choices: card_ids the player chose this session.
+static func summary(scores: Dictionary, choices: Array) -> String:
 	var parts: Array[String] = []
-	for item_id in MOMENTS:
-		if choices.has(item_id) and choices[item_id] != 3:
-			parts.append(MOMENTS[item_id]["high" if choices[item_id] >= 4 else "low"])
+	for card_id in MOMENTS:
+		if choices.has(card_id):
+			parts.append(MOMENTS[card_id])
 	for d in DOMAINS:
 		parts.append(TRAIT_SENTENCES[d][band(scores.get(d, 3.0))])
 	return " ".join(parts)

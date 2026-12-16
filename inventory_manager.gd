@@ -15,6 +15,7 @@ const ITEMS := {
 	"ors_packets": "ORS Packets",
 	"lapel_pin": "Ta'aruf Lapel Pin",
 	"club_handbook": "Club Handbook",
+	"osem_hotline_note": "OSEM Hotline Note",
 }
 
 ## One-line flavour text shown in the Pick Up / Leave It popup (DRAFT — author to rewrite).
@@ -33,6 +34,7 @@ const DESCRIPTIONS := {
 	"ors_packets": "Oral rehydration salt packets, left on the clinic waiting-room water station.",
 	"lapel_pin": "A commemorative Ta'aruf lapel pin, left on an empty registration desk.",
 	"club_handbook": "A student society handbook, left at the exhibition entrance.",
+	"osem_hotline_note": "The OSEM and IIUM Clinic emergency numbers, written inside your notebook cover.",
 }
 
 signal item_added(id: String)
