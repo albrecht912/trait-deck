@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://cdwedbh2kcl72"]
 
-[ext_resource type="PackedScene" path="res://assets/rooms/mo_office.glb" id="1_okm2r"]
+[ext_resource type="PackedScene" uid="uid://bqe1jcd2e6j1u" path="res://assets/rooms/mo_office.glb" id="1_okm2r"]
 [ext_resource type="Script" uid="uid://crv4q6nbih7yi" path="res://scenes/mahallah_room.gd" id="1_vync6"]
-[ext_resource type="PackedScene" path="res://assets/props/table.glb" id="2_vi2ji"]
+[ext_resource type="PackedScene" uid="uid://b4lps83vsrrnw" path="res://assets/props/table.glb" id="2_vi2ji"]
 [ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="4_0c86e"]
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="98_opt"]
 [ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="99_coll"]
-[ext_resource type="Script" path="res://scenes/floor_snap.gd" id="snap_fs"]
-[ext_resource type="PackedScene" path="res://assets/characters/crowd_cluster.glb" id="crowd_cc"]
-[ext_resource type="PackedScene" path="res://assets/characters/facilitator_m.glb" id="chr_fm"]
+[ext_resource type="PackedScene" uid="uid://bj7femcvqgql6" path="res://assets/characters/facilitator_m.glb" id="chr_fm"]
+[ext_resource type="PackedScene" uid="uid://dul3dm07b78ma" path="res://assets/characters/crowd_cluster.glb" id="crowd_cc"]
+[ext_resource type="Script" uid="uid://bgjr60w2ku03n" path="res://scenes/floor_snap.gd" id="snap_fs"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vi2ji"]
 vertices = PackedVector3Array(-9.529666, 0.5, -9.65, -9.529666, 0.5, 0.35000038, -9.279666, 0.5, -2.8999996, -8.529666, 0.5, -3.6499996, -0.52966595, 0.5, -3.6499996, -0.27966595, 0.5, -9.4, 1.720334, 0.5, -8.4, 0.97033405, 0.5, -8.15, 1.220334, 0.5, -2.6499996, 9.220334, 0.5, -2.6499996, 9.220334, 0.5, -8.65, 8.720334, 0.5, -9.15, 1.720334, 0.5, -9.15, 0.97033405, 0.5, -2.1499996, -0.27966595, 0.5, 9.6, 9.470334, 0.5, 9.6, -0.52966595, 0.5, -2.1499996, -7.279666, 0.5, -2.3999996, -7.779666, 0.5, -1.6499996, -7.779666, 0.5, 1.6000004, -9.529666, 0.5, 9.6, -9.529666, 0.5, 1.8500004)
@@ -56,9 +56,11 @@ item_id = "highlighter_pen"
 [node name="Crowd" type="Marker3D" parent="." unique_id=810000001 groups=["crowd"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7929392, 0.8966589, -0.7694855)
 
+[node name="CrowdVisual" parent="Crowd" unique_id=1269150753 instance=ExtResource("crowd_cc")]
+script = ExtResource("snap_fs")
+
 [node name="NoticeBoard" parent="." unique_id=810000002 instance=ExtResource("98_opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.20477223, 2)
-kind = "poi"
 interact_id = "mahallah_noticeboard"
 line = "Ta'aruf Week flyer and the Mahallah room layout map are pinned here."
 
@@ -69,12 +71,7 @@ interact_id = "international_student"
 line = "Excuse me... do you know where registration for Block C is?"
 character = "international_student"
 
-
-[node name="CrowdVisual" parent="Crowd" instance=ExtResource("crowd_cc")]
-script = ExtResource("snap_fs")
-
-
-[node name="Facilitator" parent="." instance=ExtResource("chr_fm")]
+[node name="Facilitator" parent="." unique_id=715044493 instance=ExtResource("chr_fm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.1, -1.25)
 script = ExtResource("snap_fs")
 
