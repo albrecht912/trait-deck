@@ -102,7 +102,6 @@ var session_timeline: Array = [
 @onready var question_card: QuestionCard      = $"../AnswerUI/QuestionCard"
 @onready var hand: Hand                       = $"../AnswerUI/Hand"
 @onready var results_ui: Control              = $"../ResultsUI"
-@onready var mouse_click_detector: Node       = $"../MouseClickDetector"
 @onready var world_environment: WorldEnvironment   = $"../WorldEnvironment"
 @onready var directional_light: DirectionalLight3D = $"../DirectionalLight3D"
 @onready var success: AudioStreamPlayer = $"../Sounds/success"
@@ -175,9 +174,9 @@ func _load_scenario(step: int) -> void:
 	var target_scene_path: String = session_timeline[step][1]
 
 	# --- Step B: Lock player input and freeze movement immediately ---
-	# Prevents the player from clicking during the transition frame.
-	if mouse_click_detector:
-		mouse_click_detector.input_enabled = false
+	# Prevents the player from moving during the transition frame.
+	if player:
+		player.input_enabled = false
 	if player:
 		player.velocity = Vector3.ZERO
 
@@ -274,8 +273,8 @@ func _load_scenario(step: int) -> void:
 
 	# --- Step K: EXPLORE PHASE — hide UI, unlock player movement ---
 	answer_ui.visible = false
-	if mouse_click_detector:
-		mouse_click_detector.input_enabled = true
+	if player:
+		player.input_enabled = true
 	TelemetryTracker.begin_room(new_room, player)
 
 	# --- Step L: Update global lighting ---
@@ -306,8 +305,8 @@ func _on_player_reached_waypoint() -> void:
 	TelemetryTracker.end_room()
 
 	# --- Lock player movement ---
-	if mouse_click_detector:
-		mouse_click_detector.input_enabled = false
+	if player:
+		player.input_enabled = false
 
 	# Stop any residual navigation momentum.
 	if player:

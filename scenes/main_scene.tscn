@@ -11,7 +11,6 @@
 [ext_resource type="Shader" uid="uid://dkgtklshkoxd8" path="res://shaders/fake_3d.gdshader" id="6_c16ls"]
 [ext_resource type="Shader" path="res://shaders/cozy_sky.gdshader" id="20_sky"]
 [ext_resource type="Texture2D" uid="uid://bxov87g2wlbba" path="res://assets/CardFront.svg" id="7_18nlu"]
-[ext_resource type="Script" uid="uid://bupa3tmga3i1a" path="res://scenes/mouse_click_detector.gd" id="7_e1cbu"]
 [ext_resource type="Texture2D" uid="uid://bmwmwo01wdehg" path="res://assets/CardShadow.svg" id="8_18nlu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="21_hud"]
 [ext_resource type="AudioStream" uid="uid://bfbcn25skrbll" path="res://sounds/swipe.wav" id="13_4w45t"]
@@ -126,9 +125,6 @@ visible = false
 
 [node name="SessionManager" type="Node" parent="." unique_id=799919880]
 script = ExtResource("4_pu3yx")
-
-[node name="MouseClickDetector" type="Node" parent="." unique_id=1924637389]
-script = ExtResource("7_e1cbu")
 
 [node name="CardDrawpile" type="TextureRect" parent="." unique_id=1410437921]
 material = SubResource("ShaderMaterial_6wevv")

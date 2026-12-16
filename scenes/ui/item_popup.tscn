@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/item_popup.gd" id="1_popup"]
+[ext_resource type="Theme" uid="uid://bxy4ikbifr7mf" path="res://game_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="sb_panel"]
+bg_color = Color(1, 0.953, 0.863, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.71, 0.541, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_btn"]
+bg_color = Color(1, 0.71, 0.541, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_h"]
+bg_color = Color(1, 0.78, 0.64, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="ItemPopup" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_popup")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.07, 0.12, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 32
+
+[node name="Box" type="VBoxContainer" parent="Root/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+text = "Item"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_font_sizes/font_size = 26
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PickUp" type="Button" parent="Root/Center/Panel/Margin/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_focus_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("sb_btn")
+theme_override_styles/hover = SubResource("sb_btn_h")
+theme_override_styles/pressed = SubResource("sb_btn_h")
+theme_override_styles/focus = SubResource("sb_btn_h")
+text = "Pick Up"
+
+[node name="LeaveIt" type="Button" parent="Root/Center/Panel/Margin/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_colors/font_focus_color = Color(0.29, 0.231, 0.2, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("sb_btn")
+theme_override_styles/hover = SubResource("sb_btn_h")
+theme_override_styles/pressed = SubResource("sb_btn_h")
+theme_override_styles/focus = SubResource("sb_btn_h")
+text = "Leave It"

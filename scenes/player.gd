@@ -3,9 +3,8 @@ extends CharacterBody3D
 
 ## ==========================================
 ## Player.gd
-## Point-and-click CharacterBody3D controller.
-## Receives a 3D world-space target from MouseClickDetector and navigates
-## to it along the room's pre-baked NavigationRegion3D navmesh.
+## WASD CharacterBody3D controller, camera-relative and clamped to the room's
+## baked navmesh. E interacts with the nearest node in group "interactable".
 ## ==========================================
 
 ## ==========================================
@@ -15,11 +14,14 @@ extends CharacterBody3D
 ## Movement speed in metres per second.
 @export var speed: float = 5.0
 
-## ==========================================
-## NODE REFERENCES
-## ==========================================
+## Set to false by SessionManager (and popups) so the player can't move or interact.
+var input_enabled := true
 
-@onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
+## How quickly velocity eases toward the input direction.
+const ACCEL := 12.0
+
+## Horizontal reach for interacting, in metres.
+const INTERACT_RANGE := 1.6
 
 ## Idle/walk clips on the protagonist model (see CharacterAnimator).
 var _anim: AnimationPlayer
@@ -32,89 +34,131 @@ const STEP_M := 0.7
 var _step_dist := 0.0
 var _step_sfx := AudioStreamPlayer.new()
 
+var _focus: Node
+var _toast_left := 0.0
+var _toast_text := ""
+var _prompt := Label.new()
+
 ## ==========================================
 ## LIFECYCLE
 ## ==========================================
 
 func _ready() -> void:
-	# NavigationAgent3D requires one deferred frame after the scene tree is
-	# ready before its path queries are valid.
-	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	_anim = CharacterAnimator.attach(self)
 	_step_sfx.stream = load("res://sounds/sfx/footstep.wav")
 	_step_sfx.volume_db = -10.0
 	add_child(_step_sfx)
+	var layer := CanvasLayer.new()
+	layer.layer = 5
+	_prompt.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_prompt.offset_top = -110.0
+	_prompt.offset_bottom = -110.0
+	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_prompt.add_theme_font_size_override("font_size", 28)
+	_prompt.add_theme_color_override("font_color", Color(1, 0.953, 0.863))
+	_prompt.add_theme_color_override("font_outline_color", Color(0.29, 0.231, 0.2))
+	_prompt.add_theme_constant_override("outline_size", 10)
+	_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_prompt.hide()
+	layer.add_child(_prompt)
+	add_child(layer)
 
 ## ==========================================
 ## PUBLIC API
 ## ==========================================
 
-## Called by MouseClickDetector when the player left-clicks a navigable surface.
-## Feeds the 3D world-space hit point into the navigation agent as the new goal.
-func set_movement_target(target_point: Vector3) -> void:
-	nav_agent.target_position = target_point
-
 ## Instantly relocates the player to a world-space position without any
 ## movement lag or residual velocity artifacts.
 ## Called by SessionManager after each room loads to snap the player to SpawnPoint.
 func teleport_to_position(target_global_pos: Vector3) -> void:
-	# 1. Override position cleanly.
+	# Override position cleanly.
 	global_position = target_global_pos
 
-	# 2. Halt all momentum so the player doesn't slide on arrival, and face the camera again.
+	# Halt all momentum so the player doesn't slide on arrival, and face the camera again.
 	velocity = Vector3.ZERO
 	rotation.y = 0.0
 	CharacterAnimator.set_walking(_anim, false)
 
-	# 3. Flush the navigation agent's waypoint cache so it doesn't try to
-	#    resume a stale path from the previous room.
-	if has_node("NavigationAgent3D"):
-		$NavigationAgent3D.target_position = target_global_pos
+## Shows a short message in the prompt label (e.g. "Picked up X").
+func show_toast(text: String) -> void:
+	_toast_text = text
+	_toast_left = 1.5
 
 ## ==========================================
 ## PHYSICS LOOP
 ## ==========================================
 
 func _physics_process(delta: float) -> void:
-	# Nothing to do if the agent has already reached its destination.
-	if nav_agent.is_navigation_finished():
-		velocity = Vector3.ZERO
-		move_and_slide()
-		CharacterAnimator.set_walking(_anim, false)
-		return
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward") if input_enabled else Vector2.ZERO
+	var dir := Vector3.ZERO
+	var cam := get_viewport().get_camera_3d()
+	if cam != null:
+		var right := Vector3(cam.global_basis.x.x, 0.0, cam.global_basis.x.z).normalized()
+		var fwd := Vector3(-cam.global_basis.z.x, 0.0, -cam.global_basis.z.z).normalized()
+		dir = right * input.x - fwd * input.y
+	velocity = velocity.lerp(dir * speed, clampf(ACCEL * delta, 0.0, 1.0))
 
-	# Retrieve the next waypoint along the baked navmesh path.
-	var next_waypoint: Vector3 = nav_agent.get_next_path_position()
+	var old_pos := global_position
+	var candidate := old_pos + velocity * delta
+	var map := get_world_3d().navigation_map
+	# Skip while input is locked (room swaps): the map then briefly holds the old room or nothing,
+	# and an empty map returns the origin, which dropped the ICC player behind the seats.
+	if input_enabled and NavigationServer3D.map_get_closest_point_owner(map, candidate).is_valid():
+		# shortcut: closest-point clamping can snap between closely overlapping floors; upgrade to real colliders when the rooms get them.
+		candidate = NavigationServer3D.map_get_closest_point(map, candidate)
+	global_position = Vector3(candidate.x, old_pos.y, candidate.z)
 
-	# Compute a flat horizontal direction vector toward the waypoint.
-	var direction: Vector3 = (next_waypoint - global_position)
-	direction.y = 0.0          # Ignore vertical component — floor-plane movement only.
-	direction = direction.normalized()
-
-	# Apply speed and let move_and_slide() handle collision response.
-	velocity.x = direction.x * speed
-	velocity.z = direction.z * speed
-	velocity.y = 0.0           # No gravity — navmesh keeps the agent on the floor.
+	# Horizontal velocity actually achieved; sliding along an edge keeps only what moved.
+	var moved := (global_position - old_pos) / delta
+	moved.y = 0.0
+	velocity = moved
 
 	# Face the walking direction (the model faces +Z) and play the walk cycle.
-	if direction.length_squared() > 0.0:
-		rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z), clampf(TURN_SPEED * delta, 0.0, 1.0))
-	CharacterAnimator.set_walking(_anim, direction.length_squared() > 0.0)
+	var walking := moved.length() > 0.1
+	if walking:
+		rotation.y = lerp_angle(rotation.y, atan2(moved.x, moved.z), clampf(TURN_SPEED * delta, 0.0, 1.0))
+	CharacterAnimator.set_walking(_anim, walking)
 
-	move_and_slide()
-
-	_step_dist += Vector2(velocity.x, velocity.z).length() * delta
+	_step_dist += moved.length() * delta
 	if _step_dist >= STEP_M:
 		_step_dist = 0.0
 		_step_sfx.pitch_scale = randf_range(0.9, 1.1)  # vary each step so it doesn't sound looped
 		_step_sfx.play()
 
+	_update_focus()
+	_toast_left -= delta
+	if _toast_left > 0.0:
+		_prompt.text = _toast_text
+	elif _focus != null:
+		_prompt.text = "[E] " + _focus.interact_label()
+	_prompt.visible = _toast_left > 0.0 or _focus != null
+
 ## ==========================================
-## AVOIDANCE CALLBACK (optional)
+## INTERACTION
 ## ==========================================
 
-## Called by NavigationAgent3D when RVO avoidance computes a safe velocity.
-## Only fires if nav_agent.avoidance_enabled = true.
-func _on_velocity_computed(safe_velocity: Vector3) -> void:
-	velocity = safe_velocity
-	move_and_slide()
+func _update_focus() -> void:
+	if _focus != null and not is_instance_valid(_focus):
+		_focus = null
+	var best: Node = null
+	if input_enabled:
+		var best_d := INTERACT_RANGE
+		for n: Node3D in get_tree().get_nodes_in_group("interactable"):
+			var off := n.global_position - global_position
+			var d := Vector2(off.x, off.z).length()
+			if d <= best_d and n.can_interact():
+				best_d = d
+				best = n
+	if best == _focus:
+		return
+	if is_instance_valid(_focus):
+		_focus.set_focused(false)
+	_focus = best
+	if _focus != null:
+		_focus.set_focused(true)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if input_enabled and is_instance_valid(_focus) and event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		_focus.interact(self)

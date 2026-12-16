@@ -1,6 +1,6 @@
 extends Area3D
 
-## Room-tidying task: walking onto the messy object tweens it to its tidy spot.
+## Room-tidying task: press E near the messy object to tween it to its tidy spot.
 ## TelemetryTracker scores done/total tidy tasks as Conscientiousness when the room ends.
 
 @export var task_id: String
@@ -15,6 +15,7 @@ var _visual: Node3D
 func _ready() -> void:
 	assert(task_id != "", "TidyTask needs a task_id")
 	add_to_group("tidy_task")
+	add_to_group("interactable")
 	var path := VISUAL_PATH % task_id
 	if ResourceLoader.exists(path):
 		$MeshInstance3D.hide()
@@ -24,12 +25,17 @@ func _ready() -> void:
 	if TelemetryTracker.tidied.has(task_id):
 		_snap_tidy()
 		return
-	body_entered.connect(_on_body_entered)
 
-func _on_body_entered(body: Node3D) -> void:
-	if not (body is CharacterBody3D and body.name == "Player"):
-		return
-	body_entered.disconnect(_on_body_entered)
+func can_interact() -> bool:
+	return not TelemetryTracker.tidied.has(task_id)
+
+func interact_label() -> String:
+	return "Tidy up"
+
+func set_focused(_on: bool) -> void:
+	pass
+
+func interact(_player) -> void:
 	TelemetryTracker.tidied[task_id] = true
 	print("[TraitDeck] Tidied ", task_id)
 	_show_tidy(true)
