@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: 3 done and committed.** Next up: Phase 4 (bigger interior rooms)
+**Current phase: 4 committed, waiting for your review.** Next up: Phase 5 (cutscenes, needs your event list)
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -20,7 +20,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 | 1 | Pre-game flow: info, consent, demographics, contact (#1, #6, #7) | ✅ | `7ea55bb` | 🟡 DRAFT text, researcher details, field list |
 | 2 | Post-chapter evaluation (#3) + title menu | ✅ | `7ea55bb` | 🟡 DRAFT questions, weight, version/credit text |
 | 3 | UI/UX cleanup (#2) + monochrome #FFF9EC theme | ✅ | `7ea55bb` | 🟡 Check it by eye |
-| 4 | Bigger interior rooms (#8) | ⬜ | | Before cutscenes, so camera moves and character marks are set in the final room sizes |
+| 4 | Animal Crossing-style interiors (#8) | ✅ | see log | 🟡 Check the camera feel by hand; which rooms count as indoor |
 | 5 | Scripted cutscenes (#4) | ⬜ | | Needs your list of cutscene events |
 | 6 | Voice narration: line-ID playback + placeholder TTS (#5) | ⬜ | | You supply real audio later |
 | Later | Story, level design, reactive lighting, BFPT questionnaire (L1–L4) | ⬜ | | After the game is finished |
@@ -47,6 +47,10 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Contact details: currently at least one of email/phone is required
 
 **Check by hand / by eye**
+- [ ] Camera tweaks for the interiors (you'll do these later)
+- [ ] Indoor camera feel: tilt 52°, FOV 32°, distance 14–30 m (`interior_*` on the Camera3D in `main_scene.tscn`)
+- [ ] Which rooms count as indoor. Cafe and shas_foyer are open-air in the art, so they keep the outdoor camera
+- [ ] mahallah_room: a few tidy-task clutter pieces sit just past the front floor edge
 - [ ] Movement feel: speed 5, reach 1.6 m for E
 - [ ] The new theme on every screen
 - [ ] Reflection screen appears at the act boundaries in a full playthrough
@@ -66,7 +70,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 | 5 | Voice narration and acting | ⬜ | Phase 6. Line-ID playback plus placeholder TTS; you provide real audio later |
 | 6 | Demographic questions, stored | 🟡 | Committed `7ea55bb`. Age, gender, kulliyyah, year, nationality → `PARTICIPANT` table. Check the field list |
 | 7 | Email/phone for post-assessment contact | ✅ | Committed `7ea55bb`. Separate `CONTACT` table. No data export tool yet |
-| 8 | Bigger interior rooms so the player doesn't feel tiny and rooms aren't cramped | ⬜ | Phase 4. Scale up interiors, then re-bake navmeshes and re-place waypoints, collectibles, NPCs, tidy tasks and crowd markers. Camera distance may need tuning. Overlaps with L2 |
+| 8 | Interior rooms like Animal Crossing: small-looking objects, camera never sees outside the room | 🟡 | Phase 4. Indoor rooms (`camera_mode = "Interior"`): mahallah_room, mo_office, musolla, iium_clinic, icc_inside. High, narrow camera (32° FOV, 52° tilt) that follows the player, pulled back to fit the room width so walls stay in frame and objects look small; dark backdrop instead of sky; everything outside the walls hidden; wall nearest the camera cut away. Rooms were not resized, so navmeshes and placements are unchanged. Outdoor rooms keep the old camera. Tested (`test_interior.gd`, 7 checks) |
 
 ## Extra requests
 
@@ -81,6 +85,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 |---|---------|--------|-------|
 | L1 | Extend story | ⬜ | You're writing it now |
 | L2 | Fix level design | ⬜ | |
+| L5 | Missing collision on some environment objects | ⬜ | You found props/walls you can walk through. Movement is clamped to the navmesh only (`player.gd` shortcut), so anything not cut out of the navmesh has no collision. Fix by adding colliders or re-baking navmeshes around the objects |
 | L3 | Reactive lighting | ⬜ | |
 | L4 | Hidden standard BFPT questionnaire on start menu | ⬜ | After the game is finished |
 

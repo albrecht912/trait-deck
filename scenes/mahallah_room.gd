@@ -24,8 +24,63 @@ class_name BaseRoom
 ## Euler rotation in degrees the Camera3D should adopt when this room loads.
 @export var custom_camera_rotation: Vector3 = Vector3(-15.0, 0.0, 0.0)
 
+## Floor footprint of an "Interior" room (world space); the camera keeps its view inside it.
+var room_bounds := AABB()
+## Height of the tallest wall above the floor; the camera keeps the back wall's top out of frame.
+var wall_height := 0.0
+
 func _ready() -> void:
 	WindSway.apply(self)  # trees and bushes in the room glb sway in the wind
+	if camera_mode == "Interior":
+		_make_interior()
+
+## Animal Crossing-style room: nothing outside the walls is drawn (the camera sees a dark
+## backdrop there) and the wall nearest the camera is cut away. Collision is untouched.
+func _make_interior() -> void:
+	var meshes: Array[Node] = find_children("*", "MeshInstance3D", true, false)
+	var best := 0.0
+	for m: MeshInstance3D in meshes:
+		if String(m.name).to_lower().begins_with("floor"):
+			var a: AABB = m.global_transform * m.get_aabb()
+			if a.size.x * a.size.z > best:
+				best = a.size.x * a.size.z
+				room_bounds = a
+	if best == 0.0:
+		push_warning("[TraitDeck] Interior room '%s' has no Floor mesh." % name)
+		return
+	var keep := room_bounds.grow(0.8)
+	for m: MeshInstance3D in meshes:
+		var a: AABB = m.global_transform * m.get_aabb()
+		var c := a.get_center()
+		# Outside the floor (hedges, skyline) or far bigger than it (grass): not part of the room.
+		if c.x < keep.position.x or c.x > keep.end.x or c.z < keep.position.z or c.z > keep.end.z \
+				or a.size.x > keep.size.x or a.size.z > keep.size.z:
+			m.visible = false
+		elif "wall" in String(m.name).to_lower():
+			wall_height = maxf(wall_height, a.end.y - room_bounds.position.y)
+			_cut_front(m, room_bounds.end.z - 1.0)
+
+## Drops the triangles of a wall mesh that lie past z_cut (the camera side).
+static func _cut_front(m: MeshInstance3D, z_cut: float) -> void:
+	var src := m.mesh
+	var out := ArrayMesh.new()
+	for s in src.get_surface_count():
+		var arr := src.surface_get_arrays(s)
+		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+		if idx.is_empty():
+			idx = PackedInt32Array(range(v.size()))
+		var kept := PackedInt32Array()
+		for t in range(0, idx.size(), 3):
+			var c: Vector3 = m.global_transform * ((v[idx[t]] + v[idx[t + 1]] + v[idx[t + 2]]) / 3.0)
+			if c.z < z_cut:
+				kept.append_array([idx[t], idx[t + 1], idx[t + 2]])
+		if kept.is_empty():
+			continue
+		arr[Mesh.ARRAY_INDEX] = kept
+		out.add_surface_from_arrays(src.surface_get_primitive_type(s), arr)
+		out.surface_set_material(out.get_surface_count() - 1, src.surface_get_material(s))
+	m.mesh = out
 
 ## ==========================================
 ## ACTIVE WAYPOINT TRIGGER

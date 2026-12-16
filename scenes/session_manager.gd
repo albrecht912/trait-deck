@@ -233,8 +233,11 @@ func _load_scenario(step: int) -> void:
 	camera_3d.setup_camera_for_room(
 		new_room.camera_mode,
 		new_room.custom_camera_position,
-		new_room.custom_camera_rotation
+		new_room.custom_camera_rotation,
+		new_room.room_bounds,
+		new_room.wall_height
 	)
+	_set_indoor_backdrop(new_room.camera_mode == "Interior")
 
 	# --- Step H: Await two physics frames so the PhysicsServer fully updates
 	# the world matrix and clears any lingering collision overlap flags from
@@ -471,6 +474,13 @@ func _scores() -> Dictionary:
 	for d in TraitProfile.DOMAINS:
 		s[d] = _get_domain_average(d)
 	return s
+
+## Indoor rooms show a dark backdrop instead of the sky beyond their walls.
+func _set_indoor_backdrop(indoor: bool) -> void:
+	if world_environment and world_environment.environment:
+		var env := world_environment.environment
+		env.background_mode = Environment.BG_COLOR if indoor else Environment.BG_SKY
+		env.background_color = Palette.ESPRESSO
 
 func _process_environmental_updates() -> void:
 	var mood: String = ITEM_MOODS.get(current_item_id, "")
