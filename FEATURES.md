@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: 5 built (not committed), waiting for your review.** Next up: Phase 6 (voice narration)
+**Current phase: 5 committed, waiting for your review.** Next up: Phase 6 (voice narration)
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -21,7 +21,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 | 2 | Post-chapter evaluation (#3) + title menu | ✅ | `7ea55bb` | 🟡 DRAFT questions, weight, version/credit text |
 | 3 | UI/UX cleanup (#2) + monochrome #FFF9EC theme | ✅ | `7ea55bb` | 🟡 Check it by eye |
 | 4 | Animal Crossing-style interiors (#8) | ✅ | see log | 🟡 Check the camera feel by hand; which rooms count as indoor |
-| 5 | New storyline + competing-values cards (3–4 cards, multi-trait) + cutscenes (#4) | ✅ | | 🟡 Story text, card order, dropped rooms (see below) |
+| 5 | New storyline + competing-values cards (3–4 cards, multi-trait) + cutscenes (#4) | ✅ | `6a48121` | 🟡 Story text, card order, dropped rooms (see below) |
 | 6 | Voice narration: line-ID playback + placeholder TTS (#5) | ⬜ | | You supply real audio later |
 | Later | Story, level design, reactive lighting, BFPT questionnaire (L1–L4) | ⬜ | | After the game is finished |
 
