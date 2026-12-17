@@ -32,6 +32,14 @@ func _ready() -> void:
 		DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_ENDED, func(_id): _next.call_deferred())
 		DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_CANCELED, func(_id): pass)
 
+## The OS speech engine calls these after Godot frees this node unless they're removed: that
+## crashed the game on exit (signal 11).
+func _exit_tree() -> void:
+	if _tts_ok():
+		DisplayServer.tts_stop()
+		DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_ENDED, Callable())
+		DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_CANCELED, Callable())
+
 ## "" / "YOU" / "HARIS" -> "narrator" / "you" / "haris".
 static func speaker_key(speaker: String) -> String:
 	return "narrator" if speaker == "" else speaker.to_lower().replace(" ", "_")
