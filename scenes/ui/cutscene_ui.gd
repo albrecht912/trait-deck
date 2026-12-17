@@ -5,7 +5,7 @@ extends CanvasLayer
 ## CutsceneUI.gd
 ## Scripted story beats: letterbox bars fade in, then each line is typed into a
 ## dialogue box. E / Space / Enter / click finishes the line, then advances.
-## Usage: await CutsceneUI.play(get_tree(), [["HARIS", "Hi!"], ["", "Narration."]])
+## Usage: set _lines, add to the tree, await finished, then queue_free() (see SessionManager._cutscene).
 ## ==========================================
 
 signal finished
@@ -22,16 +22,6 @@ var _box := PanelContainer.new()
 var _speaker := Label.new()
 var _text := RichTextLabel.new()
 var _hint := Label.new()
-
-## Plays the lines and returns when the last one is dismissed. No lines: returns at once.
-static func play(tree: SceneTree, lines: Array) -> void:
-	if lines.is_empty():
-		return
-	var ui := CutsceneUI.new()
-	ui._lines = lines
-	tree.root.add_child(ui)
-	await ui.finished
-	ui.queue_free()
 
 func _ready() -> void:
 	layer = 50

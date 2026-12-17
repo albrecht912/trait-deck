@@ -146,16 +146,8 @@ func _load_scenario(step: int) -> void:
 		old_child.queue_free()
 
 	# --- Step D: Load and instance new room ---
-	var packed: PackedScene = load(target_scene_path) as PackedScene
-	if packed == null:
-		push_error("[TraitDeck] Failed to load scene: %s" % target_scene_path)
-		return
-
-	var new_room: Node = packed.instantiate()
-
-	if not (new_room is BaseRoom):
-		push_error("[TraitDeck] Scene root is not a BaseRoom: %s" % target_scene_path)
-		new_room.queue_free()
+	var new_room: Node = _instance_room(target_scene_path)
+	if new_room == null:
 		return
 
 	current_room_slot.add_child(new_room)
@@ -248,13 +240,38 @@ func _fetch_cards(item_id: int) -> void:
 	_current_card_rows.shuffle()  # the doc lists the anxious option last; shuffle so order can't cue it
 	print("[TraitDeck] Cached %d card options for item_id=%d." % [_current_card_rows.size(), item_id])
 
+## Loads a room outside _load_scenario(): that coroutine is often still waiting (on a cutscene)
+## when the player quits, and a PackedScene or script-typed local held in it crashes Godot on
+## exit. Keep its locals to plain data and built-in node types for the same reason.
+func _instance_room(path: String) -> Node:
+	var packed := load(path) as PackedScene
+	if packed == null:
+		push_error("[TraitDeck] Failed to load scene: %s" % path)
+		return null
+	var room := packed.instantiate()
+	if not (room is BaseRoom):
+		push_error("[TraitDeck] Scene root is not a BaseRoom: %s" % path)
+		room.free()
+		return null
+	return room
+
 ## Plays cutscene lines with the HUD tucked away (the letterbox bars would cut across it).
-func _cutscene(lines: Array) -> void:
+func _cutscene(lines: Array) -> Signal:
+	# Returns the signal for the caller to await instead of awaiting it here (the old static
+	# CutsceneUI.play did): a coroutine still waiting at quit that holds a script-typed local such
+	# as `ui` crashes Godot on exit. See also _instance_room().
 	if lines.is_empty():
-		return
+		return get_tree().process_frame
 	hud.visible = false
 	lighting.set_cutscene(true)
-	await CutsceneUI.play(get_tree(), lines)
+	var ui := CutsceneUI.new()
+	ui._lines = lines
+	ui.finished.connect(_end_cutscene.bind(ui), CONNECT_ONE_SHOT)
+	get_tree().root.add_child(ui)
+	return ui.finished
+
+func _end_cutscene(ui: CutsceneUI) -> void:
+	ui.queue_free()
 	lighting.set_cutscene(false)
 	hud.visible = true
 
