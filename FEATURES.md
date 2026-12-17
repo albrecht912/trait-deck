@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: L3 built (not committed), waiting for your review.** Next up: L2 level design (after your reference photos)
+**Current phase: L6 anti-aliasing + L7 settings menu committed, waiting for your review.** Next up: L2 level design (after your reference photos)
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -66,6 +66,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Reactive lighting (L3): check the feel. Older rooms' own fixed suns now hand their direction to the reactive sun and switch off, so every room reacts the same way
 - [ ] Rooms brighten as you explore (L3). This rewards exploring, which Open-Mindedness measures (exploration ratio), so it could nudge that score. Set `EXPLORE_START` to 1.0 in `scenes/reactive_lighting.gd` to switch it off for the study
 - [ ] Interactables light up when you're near (L3), which makes hidden collectibles easier to spot. Same concern; set the 0.6 glow strength in `_process()` of `scenes/reactive_lighting.gd` to 0 to switch it off
+- [ ] Settings menu (L7): check the layout and the defaults. Brightness runs 0.5–1.5; post-processing only switches glow, since fog and colour grading carry story moods and the lighting formulas
 - [ ] After rearranging a room in L2, re-run `tools/bake_navmeshes.gd` and widen `walk_bounds` in the Inspector if the walkable area grows
 - [ ] Movement feel: speed 5, reach 1.6 m for E
 - [ ] The new theme on every screen
@@ -108,6 +109,9 @@ Things already built where the final say is yours. Tick them off here (or tell m
 | L5 | Missing collision on some environment objects | ✅ | Props, NPCs, crowds and decor are now carved out of each room's walkable area by `tools/bake_navmeshes.gd` (re-run it after moving anything; don't use the editor's Bake button). Each room's `walk_bounds` keeps the player inside. `tests/test_collision.gd` checks every room |
 | L3 | Reactive lighting | ✅ | `scenes/reactive_lighting.gd`: all five traits tint the light live (eases after each card), story moments (cutscene dim, QTE heartbeat and relief, storm lightning), lamps glow as you approach, interactables light up, rooms brighten as you explore. Formulas in [SCORING.md](SCORING.md) §4 |
 | L4 | Hidden standard BFPT questionnaire on start menu | ⬜ | After the game is finished |
+| L6 | Anti-aliasing (smooth jagged edges) | ✅ | `project.godot` → Rendering → Anti Aliasing: MSAA 3D 4× smooths object edges, SMAA cleans up the rest (thin legs, texture edges). Drop MSAA to 2× if a low-end lab PC struggles |
+| L7 | Settings menu (title + pause) | ✅ | `settings.gd` (autoload, saved to `user://settings.cfg`) + `scenes/ui/settings_menu.gd`. Audio: master, dialogue & narration (Voice bus, also scales the speech fallback), ambient sounds (Ambience bus). Display: window mode, resolution (windowed only), anti-aliasing, post-processing (glow), brightness. Pause screen now sits above cutscenes so it can be clicked mid-cutscene, and narration pauses with it. `tests/test_settings.gd` |
+| — | Crash on quit mid-cutscene | ✅ | Quitting (Quit Game or closing the window) while a cutscene was on screen crashed Godot on exit. Cause: the story coroutine left waiting held a loaded room scene and a script-typed cutscene variable, which Godot can't free safely at shutdown. `_cutscene()` now returns the signal to await, and rooms load in `_instance_room()`. Quitting during cutscenes, the QTE, reflections, popups, pause and settings all exit cleanly |
 
 ## Already in the game
 

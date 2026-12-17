@@ -6,7 +6,7 @@
 
 [node name="pause_screen" type="CanvasLayer"]
 process_mode = 2
-layer = 10
+layer = 100
 script = ExtResource("2_o31j6")
 
 [node name="Root" type="Control" parent="."]
@@ -62,6 +62,13 @@ custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Settings"
 
 [node name="QuitButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
 unique_name_in_owner = true

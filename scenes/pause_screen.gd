@@ -16,6 +16,7 @@ extends CanvasLayer
 ## ==========================================
 
 @onready var resume_button: Button = %ResumeButton
+@onready var settings_button: Button = %SettingsButton
 @onready var quit_button: Button   = %QuitButton
 @onready var click: AudioStreamPlayer = $Sounds/click
 
@@ -26,11 +27,13 @@ extends CanvasLayer
 func _ready() -> void:
 	# Pause the engine the moment this overlay appears.
 	get_tree().paused = true
+	Voice.set_paused(true)
 
 	# --- Wire button signals with double-connection guards ---
 	if not resume_button.pressed.is_connected(_on_resume_button_pressed):
 		resume_button.pressed.connect(_on_resume_button_pressed)
 
+	settings_button.pressed.connect(_on_settings_button_pressed)
 	if not quit_button.pressed.is_connected(_on_quit_button_pressed):
 		quit_button.pressed.connect(_on_quit_button_pressed)
 
@@ -58,7 +61,14 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_resume_button_pressed() -> void:
 	click.play()
 	get_tree().paused = false
+	Voice.set_paused(false)
 	queue_free()
+
+## Opens the settings overlay on top; Esc or Back returns here.
+func _on_settings_button_pressed() -> void:
+	click.play()
+	await SettingsMenu.open(self)
+	settings_button.grab_focus()
 
 ## Exits the application immediately.
 func _on_quit_button_pressed() -> void:

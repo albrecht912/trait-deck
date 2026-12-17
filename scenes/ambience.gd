@@ -37,6 +37,7 @@ func _ready() -> void:
 		var p := AudioStreamPlayer.new()
 		p.stream = stream
 		p.volume_db = SILENT_DB
+		p.bus = &"Ambience"
 		add_child(p)
 		p.play()
 		players[layer] = p

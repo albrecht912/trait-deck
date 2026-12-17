@@ -9,6 +9,7 @@ const MAIN_SCENE_PATH: String = "res://scenes/main_scene.tscn"
 const LOGO_MENU_Y := 110.0
 
 @onready var start_button: Button = $Menu/Items/StartButton
+@onready var settings_button: Button = $Menu/Items/SettingsButton
 @onready var quit_button: Button = $Menu/Items/QuitButton
 ## Debug builds only (editor runs, debug exports): skips consent/demographics, session saved as "DEV".
 @onready var dev_button: Button = $Menu/Items/DevButton
@@ -25,11 +26,12 @@ var _blink: Tween
 
 func _ready() -> void:
 	start_button.pressed.connect(_on_start_button_pressed)
+	settings_button.pressed.connect(_on_settings_button_pressed)
 	quit_button.pressed.connect(_on_quit_button_pressed)
 	dev_button.visible = OS.is_debug_build()
 	dev_button.pressed.connect(_on_dev_button_pressed)
-	$Menu/Rail.size.y = 230.0 + (108.0 if dev_button.visible else 0.0)
-	for b: Button in [start_button, quit_button, dev_button]:
+	$Menu/Rail.size.y = 338.0 + (108.0 if dev_button.visible else 0.0)
+	for b: Button in [start_button, settings_button, quit_button, dev_button]:
 		b.focus_entered.connect(_move_highlight.bind(b))
 		b.mouse_entered.connect(b.grab_focus)
 	_blink = create_tween().set_loops()
@@ -76,6 +78,11 @@ func _on_dev_button_pressed() -> void:
 	click.play()
 	DatabaseManager.dev_session = true
 	get_tree().change_scene_to_file(MAIN_SCENE_PATH)
+
+func _on_settings_button_pressed() -> void:
+	click.play()
+	await SettingsMenu.open(self)
+	settings_button.grab_focus()
 
 func _on_quit_button_pressed() -> void:
 	click.play()

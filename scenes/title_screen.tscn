@@ -229,7 +229,7 @@ color = Color(0.3176, 0.2549, 0.1216, 1)
 layout_mode = 0
 offset_left = 179.0
 offset_right = 181.0
-offset_bottom = 230.0
+offset_bottom = 338.0
 mouse_filter = 2
 color = Color(0.7216, 0.5961, 0.3176, 0.7)
 
@@ -267,6 +267,24 @@ theme_override_styles/hover = SubResource("sb_empty")
 theme_override_styles/pressed = SubResource("sb_empty")
 theme_override_styles/focus = SubResource("sb_empty")
 text = "BEGIN GAME"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Menu/Items"]
+custom_minimum_size = Vector2(620, 84)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_focus_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/hover = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_empty")
+theme_override_styles/focus = SubResource("sb_empty")
+text = "SETTINGS"
 alignment = 0
 
 [node name="QuitButton" type="Button" parent="Menu/Items"]

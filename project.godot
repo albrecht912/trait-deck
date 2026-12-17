@@ -26,6 +26,7 @@ DampedOscillator="*uid://bkqabubjo4g5a"
 InventoryManager="*res://inventory_manager.gd"
 TelemetryTracker="*res://telemetry_tracker.gd"
 Voice="*res://voice.gd"
+Settings="*res://settings.gd"
 
 [display]
 
@@ -99,3 +100,5 @@ interact={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=2

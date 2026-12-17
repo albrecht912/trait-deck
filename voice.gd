@@ -25,6 +25,7 @@ var _tts_voices: PackedStringArray = []
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_player.bus = &"Voice"
 	add_child(_player)
 	_player.finished.connect(_next)
 	if _tts_ok():
@@ -76,6 +77,15 @@ func stop() -> void:
 	if _tts_ok():
 		DisplayServer.tts_stop()
 
+## Holds the current line while the game is paused, and carries on afterwards.
+func set_paused(on: bool) -> void:
+	_player.stream_paused = on
+	if _tts_ok():
+		if on:
+			DisplayServer.tts_pause()
+		else:
+			DisplayServer.tts_resume()
+
 func is_speaking() -> bool:
 	return _busy
 
@@ -93,7 +103,7 @@ func _next() -> void:
 	elif _tts_ok() and not _tts_voices.is_empty():
 		var key := speaker_key(line[0])
 		var voice: String = _tts_voices[abs(key.hash()) % _tts_voices.size()] if key != "narrator" else _tts_voices[0]
-		DisplayServer.tts_speak(line[1], voice, int(volume * 100), TTS_PITCH.get(key, 1.0), TTS_RATE)
+		DisplayServer.tts_speak(line[1], voice, int(volume * Settings.voice_gain() * 100), TTS_PITCH.get(key, 1.0), TTS_RATE)
 		_busy = true
 	else:
 		_next()  # nothing can voice it (e.g. headless): skip
