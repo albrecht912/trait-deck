@@ -15,12 +15,17 @@ run/main_scene="uid://cg6v2h1lajcdm"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="uid://bm7q5bo5veh7q"
 
+[audio]
+
+general/text_to_speech=true
+
 [autoload]
 
 DatabaseManager="*uid://fjwhnb67d1j2"
 DampedOscillator="*uid://bkqabubjo4g5a"
 InventoryManager="*res://inventory_manager.gd"
 TelemetryTracker="*res://telemetry_tracker.gd"
+Voice="*res://voice.gd"
 
 [display]
 
@@ -82,6 +87,10 @@ interact={
 
 2d_physics/layer_1="card_target_selector"
 2d_physics/layer_2="card_drop_area"
+
+[navigation]
+
+3d/default_cell_size=0.1
 
 [physics]
 

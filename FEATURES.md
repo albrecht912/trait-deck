@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: 5 committed, waiting for your review.** Next up: Phase 6 (voice narration)
+**Current phase: 6 + L5 built (not committed), waiting for your review.** Next up: L2 level design (after your reference photos)
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -22,7 +22,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 | 3 | UI/UX cleanup (#2) + monochrome #FFF9EC theme | ✅ | `7ea55bb` | 🟡 Check it by eye |
 | 4 | Animal Crossing-style interiors (#8) | ✅ | see log | 🟡 Check the camera feel by hand; which rooms count as indoor |
 | 5 | New storyline + competing-values cards (3–4 cards, multi-trait) + cutscenes (#4) | ✅ | `6a48121` | 🟡 Story text, card order, dropped rooms (see below) |
-| 6 | Voice narration: line-ID playback + placeholder TTS (#5) | ⬜ | | You supply real audio later |
+| 6 | Voice narration: line-ID playback + placeholder TTS (#5) | ✅ | | 🟡 Record real audio; check the TTS placeholder voices |
 | Later | Story, level design, reactive lighting, BFPT questionnaire (L1–L4) | ⬜ | | After the game is finished |
 
 ## Waiting on you
@@ -59,6 +59,9 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Indoor camera feel: tilt 52°, FOV 32°, distance 14–30 m (`interior_*` on the Camera3D in `main_scene.tscn`)
 - [ ] Which rooms count as indoor. Cafe and shas_foyer are open-air in the art, so they keep the outdoor camera
 - [ ] mahallah_room: a few tidy-task clutter pieces sit just past the front floor edge
+- [ ] Collision feel (L5): the player keeps 0.3 m from props (`NAV_AGENT_RADIUS` in `scenes/mahallah_room.gd`), so the big chibi head can overlap a furniture edge. 0.5 m matched the body capsule but closed the gaps between beds and wardrobes
+- [ ] icc_inside (L2): its walkable area is a hand-drawn 0.4 m lane along the balcony aisle, so it isn't re-baked (`bake_navmesh = false`). The crowd stands in that lane and the collectible is past it, so the crowd still can't block you. Needs a wider aisle or a moved crowd
+- [ ] After rearranging a room in L2, re-run `tools/bake_navmeshes.gd` and widen `walk_bounds` in the Inspector if the walkable area grows
 - [ ] Movement feel: speed 5, reach 1.6 m for E
 - [ ] The new theme on every screen
 - [ ] Reflection screen appears at the act boundaries in a full playthrough
@@ -67,7 +70,9 @@ Things already built where the final say is yours. Tick them off here (or tell m
 
 **Assets**
 - [ ] Ambience and SFX are placeholders
-- [ ] Voice lines (Phase 6)
+- [ ] Voice recordings: every spoken line is listed in `sounds/voice/lines.csv` (re-export with `tools/export_voice_lines.gd`). Save each as `sounds/voice/<id>.ogg`; see `sounds/voice/README.md`. Until then the OS text-to-speech reads them
+- [ ] What gets voiced: cutscene lines, the arrival monologue, and the choice situation + Haris line (narrator). Card options are not read aloud
+- [ ] Placeholder TTS voices/pitch per speaker (`TTS_PITCH` in `voice.gd`), and whether voice should be on in study sessions (`Voice.enabled`; there is no in-game toggle yet)
 
 ## Primary
 
@@ -77,7 +82,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 | 2 | UI/UX cleanup | 🟡 | Committed `7ea55bb`. One monochrome palette from #FFF9EC (`scenes/ui/palette.gd`) and one shared theme (`game_theme.tres`). Restyled every screen; pause is now an overlay with a controls line; results is one panel ("Assesment" typo and dead Quit button fixed). Not recoloured: the 3D world, the logo, the item icons |
 | 3 | Post-chapter evaluation (feelings → neuroticism) | 🟡 | Committed `7ea55bb`. Tested. After each Act: 3 questions, 1–5, logged as Negative Emotionality `chapter_eval` events. Questions and weight are yours to set |
 | 4 | Scripted cutscenes | ✅ | Phase 5. Dialogue cutscenes from the doc, in `scenes/story.gd` |
-| 5 | Voice narration and acting | ⬜ | Phase 6. Line-ID playback plus placeholder TTS; you provide real audio later |
+| 5 | Voice narration and acting | ✅ | Phase 6. `voice.gd` autoload: plays `sounds/voice/<id>` recordings, else OS text-to-speech |
 | 6 | Demographic questions, stored | 🟡 | Committed `7ea55bb`. Age, gender, kulliyyah, year, nationality → `PARTICIPANT` table. Check the field list |
 | 7 | Email/phone for post-assessment contact | ✅ | Committed `7ea55bb`. Separate `CONTACT` table. No data export tool yet |
 | 8 | Interior rooms like Animal Crossing: small-looking objects, camera never sees outside the room | 🟡 | Phase 4. Indoor rooms (`camera_mode = "Interior"`): mahallah_room, mo_office, musolla, iium_clinic, icc_inside. High, narrow camera (32° FOV, 52° tilt) that follows the player, pulled back to fit the room width so walls stay in frame and objects look small; dark backdrop instead of sky; everything outside the walls hidden; wall nearest the camera cut away. Rooms were not resized, so navmeshes and placements are unchanged. Outdoor rooms keep the old camera. Tested (`test_interior.gd`, 7 checks) |
@@ -95,7 +100,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 |---|---------|--------|-------|
 | L1 | Extend story | ⬜ | You're writing it now |
 | L2 | Fix level design | ⬜ | |
-| L5 | Missing collision on some environment objects | ⬜ | You found props/walls you can walk through. Movement is clamped to the navmesh only (`player.gd` shortcut), so anything not cut out of the navmesh has no collision. Fix by adding colliders or re-baking navmeshes around the objects |
+| L5 | Missing collision on some environment objects | ✅ | Props, NPCs, crowds and decor are now carved out of each room's walkable area by `tools/bake_navmeshes.gd` (re-run it after moving anything; don't use the editor's Bake button). Each room's `walk_bounds` keeps the player inside. `tests/test_collision.gd` checks every room |
 | L3 | Reactive lighting | ⬜ | |
 | L4 | Hidden standard BFPT questionnaire on start menu | ⬜ | After the game is finished |
 

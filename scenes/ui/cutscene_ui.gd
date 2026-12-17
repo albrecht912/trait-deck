@@ -110,6 +110,7 @@ func advance() -> void:
 	_index += 1
 	if _index >= _lines.size():
 		_index = -1
+		Voice.stop()
 		var t := create_tween().set_parallel()
 		for n: CanvasItem in [_top, _bottom, _box]:
 			t.tween_property(n, "modulate:a", 0.0, 0.3)
@@ -125,3 +126,4 @@ func advance() -> void:
 	_text.visible_ratio = 0.0
 	_typing = create_tween()
 	_typing.tween_property(_text, "visible_ratio", 1.0, line[1].length() / CHARS_PER_SEC)
+	Voice.speak(who, line[1])  # pressing on cuts the line short

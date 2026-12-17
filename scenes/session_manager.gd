@@ -271,7 +271,9 @@ func _update_hud(story: Dictionary, chapter_title: String) -> void:
 func _say_arrival(story: Dictionary) -> void:
 	var line: String = story.get("beat", ["", "", "", "", ""])[4]
 	if line != "":
-		get_tree().create_timer(0.4).timeout.connect(hud.say.bind(line))
+		get_tree().create_timer(0.4).timeout.connect(func():
+			hud.say(line)
+			Voice.speak("YOU", line))
 
 ## ==========================================
 ## 3. ASSESS PHASE — triggered by ActiveWaypoint Area3D
@@ -317,6 +319,8 @@ func _on_player_reached_waypoint() -> void:
 		var haris: String = TraitProfile.haris_line(current_item_id, _scores())
 		var number := steps.slice(0, current_step + 1).filter(func(st): return st.get("item", 0) != 0).size()
 		question_card.slide_in_from_right(_current_question_text + ("\n\n" + haris if haris != "" else ""), number)
+		Voice.speak("", _current_question_text)
+		Voice.queue("", haris)
 
 	# --- Populate the card hand with cached answer options ---
 	hand.populate_hand_with_choices(_current_card_rows)
@@ -326,6 +330,7 @@ func _on_player_reached_waypoint() -> void:
 ## ==========================================
 
 func _on_card_answer_submitted(card: CardUI) -> void:
+	Voice.stop()
 	print("[TraitDeck] Card submitted → card_db_id=%d | item_id=%d | slot=%d"
 		% [card.card_db_id, current_item_id, card.likert_value])
 
