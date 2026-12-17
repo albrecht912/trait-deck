@@ -33,6 +33,8 @@ var current_student_name: String = ""
 ## and consumed in _on_player_reached_waypoint().
 var _current_question_text: String = ""
 var _current_card_rows: Array      = []
+## card_id of the card just played, for the NPC's reply (Story.RESPONSES).
+var _played_card_id: int = 0
 
 ## ==========================================
 ## PROGRESSION — the whole flow lives in scenes/story.gd
@@ -270,6 +272,20 @@ func _cutscene(lines: Array) -> Signal:
 	get_tree().root.add_child(ui)
 	return ui.finished
 
+## One speech bubble over the NPC node named `speaker` in the current room. Returns the signal to
+## await (not a coroutine, for the same exit-crash reason as _cutscene).
+func _npc_say(speaker: String, text: String) -> Signal:
+	var npc := current_room_slot.find_child(speaker, true, false) as Node3D
+	if npc == null:
+		push_warning("[TraitDeck] No NPC named '%s' in this room for the reply: %s" % [speaker, text])
+		return get_tree().process_frame
+	var bubble := SpeechBubble.new()
+	bubble.target = npc
+	bubble.text = text
+	bubble.finished.connect(bubble.queue_free, CONNECT_ONE_SHOT)
+	get_tree().root.add_child(bubble)
+	return bubble.finished
+
 func _end_cutscene(ui: CutsceneUI) -> void:
 	ui.queue_free()
 	lighting.set_cutscene(false)
@@ -359,6 +375,7 @@ func _on_card_answer_submitted(card: CardUI) -> void:
 	print("[TraitDeck] Card submitted → card_db_id=%d | item_id=%d | slot=%d"
 		% [card.card_db_id, current_item_id, card.likert_value])
 
+	_played_card_id = card.card_db_id
 	_save_response(card.card_db_id)
 	_advance_to_next_scenario()
 
@@ -368,6 +385,8 @@ func _advance_to_next_scenario() -> void:
 		question_card.slide_out_to_left()
 		await question_card.slide_out_finished
 	answer_ui.visible = false
+	for line: Array in _lines({"reply": Story.RESPONSES.get(_played_card_id, [])}, "reply"):
+		await _npc_say(line[0], line[1])
 	await _cutscene(_lines(steps[current_step], "post"))
 
 	current_step += 1

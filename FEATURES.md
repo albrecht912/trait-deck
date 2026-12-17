@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: L6 anti-aliasing + L7 settings menu committed, waiting for your review.** Next up: L2 level design (after your reference photos)
+**Current phase: L6 anti-aliasing + L7 settings menu committed, waiting for your review. Your ambience and footstep recordings are in, and the L8 NPC reply bubbles framework is built (all uncommitted).** Next up: L2 level design (after your reference photos)
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -66,6 +66,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Reactive lighting (L3): check the feel. Older rooms' own fixed suns now hand their direction to the reactive sun and switch off, so every room reacts the same way
 - [ ] Rooms brighten as you explore (L3). This rewards exploring, which Open-Mindedness measures (exploration ratio), so it could nudge that score. Set `EXPLORE_START` to 1.0 in `scenes/reactive_lighting.gd` to switch it off for the study
 - [ ] Interactables light up when you're near (L3), which makes hidden collectibles easier to spot. Same concern; set the 0.6 glow strength in `_process()` of `scenes/reactive_lighting.gd` to 0 to switch it off
+- [ ] NPC card replies (L8): write the replies in `RESPONSES` in `scenes/story.gd` (empty for now; the format and an example for Act I scene 1, card c "shared icebreaker" = card 1013, are in the comment above it). Card ids are item id × 10 + option (a=1 … d=4). Speakers must be NPC nodes already in that room, e.g. `Crowd`, `Facilitator`, `InternationalStudent` in the MO office; `Haris` only exists in the Mahallah room so far; a character missing from a room needs a node added there first (the test flags it)
 - [ ] Settings menu (L7): check the layout and the defaults. Brightness runs 0.5–1.5; post-processing only switches glow, since fog and colour grading carry story moods and the lighting formulas
 - [ ] After rearranging a room in L2, re-run `tools/bake_navmeshes.gd` and widen `walk_bounds` in the Inspector if the walkable area grows
 - [ ] Movement feel: speed 5, reach 1.6 m for E
@@ -75,10 +76,27 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Long card texts shrink to fit the card face; check they stay readable
 
 **Assets**
-- [ ] Ambience and SFX are placeholders
+- [ ] Ambience replaced with your recordings (`sounds/ambience/wind.mp3`, `rain.mp3`, `birds.mp3`, `chatter.mp3`; the old `.wav` placeholders are gone). Listen in each room and check the mix: the per-room volumes in `ROOMS` in `scenes/ambience.gd` were tuned for the placeholders, so a layer may now be too loud or too quiet. To swap one again, save over the `.mp3` with the same name; it loops automatically
+
+  | Ambience (`sounds/ambience/`) | Where it plays |
+  |---|---|
+  | `wind.mp3` | ICC outside, mosque walkway, sports centre, Kulliyyah courtyard, rain corridor, every storm scene |
+  | `rain.mp3` | Rain corridor and storm scenes (Act III) |
+  | `birds.mp3` | Mahallah room (quietly, through the window), ICC outside, mosque walkway, sports centre, Kulliyyah courtyard |
+  | `chatter.mp3` | MO office, cafe (loudest), ICC inside, SHAS foyer, musolla, sports centre, Kulliyyah courtyard, clinic |
+- [ ] Sound effects other than footsteps are still placeholders. To replace one, save the new file over the old one with the same name
+- [ ] Footsteps: your `generic footsteps.mp3` is now `sounds/sfx/footstep.wav` (trimmed to 0.3 s and boosted 24 dB, since the recording peaked at -30 dB). It plays every 1.8 m (`STEP_M` in `scenes/player.gd`) with a slight random pitch per step; overall volume is `_step_sfx.volume_db` (-16 dB) in the same file
+
+  | Sound effect | Used for |
+  |---|---|
+  | `sounds/sfx/pickup.wav` | Picking up an item |
+  | `sounds/click.mp3` | Button clicks in menus |
+  | `sounds/fizz.mp3` | Card effect |
+  | `sounds/success.wav` | Completing a step |
+  | `sounds/swipe.wav`, `sounds/swoosh.wav` | Moving cards in the hand |
 - [ ] Voice recordings: every spoken line is listed in `sounds/voice/lines.csv` (re-export with `tools/export_voice_lines.gd`). Save each as `sounds/voice/<id>.ogg`; see `sounds/voice/README.md`. Until then the OS text-to-speech reads them
 - [ ] What gets voiced: cutscene lines, the arrival monologue, and the choice situation + Haris line (narrator). Card options are not read aloud
-- [ ] Placeholder TTS voices/pitch per speaker (`TTS_PITCH` in `voice.gd`), and whether voice should be on in study sessions (`Voice.enabled`; there is no in-game toggle yet)
+- [ ] Placeholder TTS voices/pitch per speaker (`TTS_PITCH` in `voice.gd`), and whether voice should be on in study sessions (`Voice.enabled`; players can turn it down or off with the Dialogue & narration slider in Settings)
 
 ## Primary
 
@@ -112,6 +130,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 | L6 | Anti-aliasing (smooth jagged edges) | ✅ | `project.godot` → Rendering → Anti Aliasing: MSAA 3D 4× smooths object edges, SMAA cleans up the rest (thin legs, texture edges). Drop MSAA to 2× if a low-end lab PC struggles |
 | L7 | Settings menu (title + pause) | ✅ | `settings.gd` (autoload, saved to `user://settings.cfg`) + `scenes/ui/settings_menu.gd`. Audio: master, dialogue & narration (Voice bus, also scales the speech fallback), ambient sounds (Ambience bus). Display: window mode, resolution (windowed only), anti-aliasing, post-processing (glow), brightness. Pause screen now sits above cutscenes so it can be clicked mid-cutscene, and narration pauses with it. `tests/test_settings.gd` |
 | — | Crash on quit mid-cutscene | ✅ | Quitting (Quit Game or closing the window) while a cutscene was on screen crashed Godot on exit. Cause: the story coroutine left waiting held a loaded room scene and a script-typed cutscene variable, which Godot can't free safely at shutdown. `_cutscene()` now returns the signal to await, and rooms load in `_instance_room()`. Quitting during cutscenes, the QTE, reflections, popups, pause and settings all exit cleanly |
+| L8 | NPC replies to played cards (speech bubbles) | 🟡 | Framework done, replies not written. `Story.RESPONSES` in `scenes/story.gd` maps a card_id to lines `[speaker, text]`; speaker is the NPC's node name in that room. After the card slides away, each line shows in a bubble above that NPC (`scenes/ui/speech_bubble.gd`: no voice, closes after reading time or on E / Space / click), then the step's "post" cutscene plays. `tests/test_speech_bubble.gd` also checks every reply points at a real card and an NPC that exists in its room |
 
 ## Already in the game
 

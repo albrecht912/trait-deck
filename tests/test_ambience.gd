@@ -17,7 +17,7 @@ func _initialize() -> void:
 
 	var amb := Ambience.new()
 	root.add_child(amb)
-	check("layers loop", amb.players.values().all(func(p): return p.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD))
+	check("layers loop", amb.players.values().all(func(p): return p.stream is AudioStreamMP3 and p.stream.loop))
 	check("storm overrides the room", amb.targets_for("res://scenes/cafe.tscn", "storm") == Ambience.STORM)
 	amb.set_room("res://scenes/cafe.tscn", "")
 	await create_timer(Ambience.FADE_SEC + 0.3).timeout

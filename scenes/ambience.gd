@@ -2,7 +2,7 @@ extends Node
 class_name Ambience
 
 ## Looping background layers that crossfade per room. Volumes are in dB; missing layers fade out.
-## Replace sounds/ambience/<layer>.wav with real recordings of the same name to upgrade them.
+## Replace sounds/ambience/<layer>.mp3 with real recordings of the same name to upgrade them.
 
 const LAYERS := ["wind", "rain", "birds", "chatter"]
 const SILENT_DB := -60.0
@@ -30,10 +30,8 @@ var players := {}
 
 func _ready() -> void:
 	for layer in LAYERS:
-		var stream: AudioStream = load("res://sounds/ambience/%s.wav" % layer)
-		if stream is AudioStreamWAV:
-			stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			stream.loop_end = int(stream.get_length() * stream.mix_rate)
+		var stream: AudioStreamMP3 = load("res://sounds/ambience/%s.mp3" % layer)
+		stream.loop = true
 		var p := AudioStreamPlayer.new()
 		p.stream = stream
 		p.volume_db = SILENT_DB

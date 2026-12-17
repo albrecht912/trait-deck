@@ -22,6 +22,17 @@ class_name Story
 ## A third entry makes the line conditional on the bag: "has:<item>" or "not:<item>".
 ## ==========================================
 
+## NPC replies to a played card, shown as speech bubbles over the speaker (no voice), after the
+## card slides away and before the step's "post" cutscene. Keyed by card_id in data/seed.json
+## (item id * 10 + option: a=1, b=2, c=3, d=4). Each line is [speaker, text], where speaker is the
+## node name of the NPC in the current room (e.g. "Facilitator", "Crowd", "InternationalStudent");
+## an optional third entry "has:<item>" / "not:<item>" works as in cutscenes. Lines play in order.
+## Example (Act I, scene 1, card c "shared icebreaker"):
+##   1013: [["Crowd", "Ha! The roundabout got us too. I'm Amir, this is Daniel and Hakim."]],
+## TODO: write the replies (see FEATURES.md, "NPC card replies").
+const RESPONSES := {
+}
+
 const STEPS: Array[Dictionary] = [
 	# ---------------- ACT I: SETUP ----------------
 	{

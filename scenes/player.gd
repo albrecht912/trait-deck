@@ -30,7 +30,7 @@ var _anim: AnimationPlayer
 const TURN_SPEED := 12.0
 
 ## Metres walked between footstep sounds.
-const STEP_M := 0.7
+const STEP_M := 1.8  # slower than the leg cycle on purpose: matching it (1.25) sounded hurried
 var _step_dist := 0.0
 var _step_sfx := AudioStreamPlayer.new()
 
@@ -46,7 +46,7 @@ var _prompt := Label.new()
 func _ready() -> void:
 	_anim = CharacterAnimator.attach(self)
 	_step_sfx.stream = load("res://sounds/sfx/footstep.wav")
-	_step_sfx.volume_db = -10.0
+	_step_sfx.volume_db = -16.0
 	add_child(_step_sfx)
 	var layer := CanvasLayer.new()
 	layer.layer = 5
