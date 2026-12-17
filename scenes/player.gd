@@ -105,7 +105,8 @@ func _physics_process(delta: float) -> void:
 	# Skip while input is locked (room swaps): the map then briefly holds the old room or nothing,
 	# and an empty map returns the origin, which dropped the ICC player behind the seats.
 	if input_enabled and NavigationServer3D.map_get_closest_point_owner(map, candidate).is_valid():
-		# shortcut: closest-point clamping can snap between closely overlapping floors; upgrade to real colliders when the rooms get them.
+		# shortcut: closest-point clamping can snap between closely overlapping floors; upgrade to real colliders if rooms get multiple levels.
+		# Props block because tools/bake_navmeshes.gd carves them out of each room's navmesh.
 		candidate = NavigationServer3D.map_get_closest_point(map, candidate)
 	global_position = Vector3(candidate.x, old_pos.y, candidate.z)
 

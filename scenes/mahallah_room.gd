@@ -24,6 +24,18 @@ class_name BaseRoom
 ## Euler rotation in degrees the Camera3D should adopt when this room loads.
 @export var custom_camera_rotation: Vector3 = Vector3(-15.0, 0.0, 0.0)
 
+## Navmesh baking: keep the player this far from props. Chibi bodies are narrower than their
+## heads, and 0.5 closes the gaps between beds and wardrobes. Cells must be fine enough to
+## represent it (radius rounds up to whole cells); project.godot's map cell size matches.
+const NAV_AGENT_RADIUS := 0.3
+const NAV_CELL_SIZE := 0.1
+
+## Walkable area for tools/bake_navmeshes.gd (x/z only). The room models include ground far
+## outside the walls; without this the bake lets the player walk out of the room.
+@export var walk_bounds := AABB()
+## false = the walkable area was drawn by hand (icc_inside's balcony aisle); tools/bake_navmeshes.gd leaves it alone.
+@export var bake_navmesh := true
+
 ## Floor footprint of an "Interior" room (world space); the camera keeps its view inside it.
 var room_bounds := AABB()
 ## Height of the tallest wall above the floor; the camera keeps the back wall's top out of frame.
@@ -33,6 +45,53 @@ func _ready() -> void:
 	WindSway.apply(self)  # trees and bushes in the room glb sway in the wind
 	if camera_mode == "Interior":
 		_make_interior()
+
+## The player is clamped to the navmesh (player.gd), so anything not carved out of it can be
+## walked through. Bakes from the whole room (props, NPCs, crowds, decor), not just the room
+## model under NavigationRegion3D; waypoints and pickups are left out so they never block.
+## Run offline by tools/bake_navmeshes.gd (runtime baking reads meshes back from the GPU).
+func bake_walkable_area() -> NavigationMesh:
+	var region := get_node_or_null("NavigationRegion3D") as NavigationRegion3D
+	if region == null or region.navigation_mesh == null:
+		return null
+	var nav: NavigationMesh = region.navigation_mesh.duplicate()
+	nav.cell_size = NAV_CELL_SIZE
+	nav.agent_radius = NAV_AGENT_RADIUS
+	nav.geometry_source_geometry_mode = NavigationMesh.SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN
+	nav.geometry_source_group_name = &"nav_bake"
+	if walk_bounds.has_volume():
+		nav.filter_baking_aabb = AABB(Vector3(walk_bounds.position.x, -50.0, walk_bounds.position.z),
+			Vector3(walk_bounds.size.x, 100.0, walk_bounds.size.z))
+	for child in get_children():
+		if child.name != &"ActiveWaypoint" and not child.is_in_group("collectible"):
+			child.add_to_group(&"nav_bake")
+	var source := NavigationMeshSourceGeometryData3D.new()
+	NavigationServer3D.parse_source_geometry_data(nav, source, self)
+	NavigationServer3D.bake_from_source_geometry_data(nav, source)
+	_keep_floor_level(nav)
+	region.navigation_mesh = nav
+	return nav
+
+## The bake also makes walkable patches on bed/table/roof tops. The player never changes
+## height, so the clamp could snap onto one and walk over the furniture: keep only the
+## polygons at the spawn point's floor level.
+func _keep_floor_level(nav: NavigationMesh) -> void:
+	var verts := nav.get_vertices()
+	var spawn := get_node_or_null("SpawnPoint") as Node3D
+	if verts.is_empty() or spawn == null:
+		return
+	var floor_y := verts[0].y
+	for v in verts:
+		if absf(v.y - spawn.global_position.y) < absf(floor_y - spawn.global_position.y):
+			floor_y = v.y
+	var keep: Array[PackedInt32Array] = []
+	for i in nav.get_polygon_count():
+		var poly := nav.get_polygon(i)
+		if Array(poly).all(func(vi: int) -> bool: return absf(verts[vi].y - floor_y) <= nav.agent_max_climb + 0.01):
+			keep.append(poly)
+	nav.clear_polygons()
+	for poly in keep:
+		nav.add_polygon(poly)
 
 ## Animal Crossing-style room: nothing outside the walls is drawn (the camera sees a dark
 ## backdrop there) and the wall nearest the camera is cut away. Collision is untouched.

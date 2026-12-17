@@ -6,13 +6,16 @@
 [ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="99_coll"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_6lrwl"]
-vertices = PackedVector3Array(-9.08767, 0.5, 0.10000038, -1.0876703, 0.5, 0.10000038, -1.0876703, 0.5, -0.8999996, 0.16232967, 0.5, -1.1499996, 0.16232967, 0.5, -9.15, -9.08767, 0.5, -9.15, 1.1623297, 0.5, -0.8999996, 1.1623297, 0.5, 0.10000038, 9.16233, 0.5, 0.10000038, 9.16233, 0.5, -9.15, -0.8376703, 0.5, 1.1000004, -9.08767, 0.5, 9.6, 0.16232967, 0.5, 9.6, 0.16232967, 0.5, 1.1000004, 0.9123297, 0.5, 1.1000004, 9.16233, 0.5, 9.6)
-polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(3, 2, 4), PackedInt32Array(4, 2, 5), PackedInt32Array(5, 2, 0), PackedInt32Array(8, 7, 6), PackedInt32Array(3, 4, 6), PackedInt32Array(6, 4, 9), PackedInt32Array(6, 9, 8), PackedInt32Array(1, 10, 0), PackedInt32Array(0, 10, 11), PackedInt32Array(11, 10, 12), PackedInt32Array(10, 13, 12), PackedInt32Array(7, 8, 14), PackedInt32Array(14, 8, 15), PackedInt32Array(14, 15, 12), PackedInt32Array(12, 13, 14)]
+cell_size = 0.1
+agent_radius = 0.3
+vertices = PackedVector3Array(-0.6899996, 0.5, -0.9499998, 0.010000229, 0.5, -0.9499998, 0.010000229, 0.5, -9.349999, -9.29, 0.5, 0.05000019, -0.89000034, 0.5, 0.05000019, -0.89000034, 0.5, -0.74999905, -9.29, 0.5, -9.349999, 0.60999966, 0.5, -0.9499998, 0.90999985, 0.5, -0.6499996, 0.90999985, 0.5, 0.05000019, 9.41, 0.5, 0.05000019, 9.41, 0.5, -9.349999, -0.28999996, 5.5, -0.24999905, -0.28999996, 5.5, 0.25000095, 0.21000004, 5.5, 0.25000095, 0.21000004, 5.5, -0.24999905, -0.18999958, 1.25, -0.14999962, -0.18999958, 1.25, 0.15000057, 0.10999966, 1.25, 0.15000057, 0.10999966, 1.25, -0.14999962, -0.89000034, 0.5, 0.75000095, -0.6899996, 0.5, 0.95000076, -9.29, 0.5, 9.85, 0.010000229, 0.5, 9.85, 0.010000229, 0.5, 0.95000076, 0.90999985, 0.5, 0.6500006, 0.60999966, 0.5, 0.95000076, 9.41, 0.5, 9.85)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(5, 4, 3), PackedInt32Array(0, 5, 2), PackedInt32Array(2, 5, 6), PackedInt32Array(6, 5, 3), PackedInt32Array(2, 7, 1), PackedInt32Array(10, 9, 8), PackedInt32Array(7, 2, 8), PackedInt32Array(8, 2, 11), PackedInt32Array(8, 11, 10), PackedInt32Array(3, 4, 20), PackedInt32Array(20, 21, 3), PackedInt32Array(3, 21, 22), PackedInt32Array(22, 21, 23), PackedInt32Array(21, 24, 23), PackedInt32Array(25, 9, 10), PackedInt32Array(25, 10, 26), PackedInt32Array(26, 10, 27), PackedInt32Array(26, 27, 23), PackedInt32Array(23, 24, 26)]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xv0se"]
 
 [node name="musolla" type="Node3D" unique_id=1374724535]
 script = ExtResource("1_6lrwl")
+walk_bounds = AABB(-9.59, -5, -9.65, 19.25, 20, 19.75)
 camera_mode = "Interior"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=79794177]

@@ -7,13 +7,16 @@
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="opt"]
 
 [sub_resource type="NavigationMesh" id="nav"]
-vertices = PackedVector3Array(6.5, 0, 3.5, -6.5, 0, 3.5, -6.5, 0, -6.0, 6.5, 0, -6.0)
-polygons = [PackedInt32Array(0, 1, 2, 3)]
+cell_size = 0.1
+agent_radius = 0.3
+vertices = PackedVector3Array(2.9000006, 0.5, -5, 2.9000006, 0.5, -5.8, -6.7, 0.5, -6.2, 3.1000004, 0.5, -4.8, -6.7, 0.5, 3.6999998, 6.7, 0.5, 3.6999998, 3.6999998, 0.5, -6.1, 6.7, 0.5, -6.2, 4.1000004, 0.5, -5.8, 4.2, 0.5, -5.2, 3.9000006, 0.5, -4.8)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(3, 5, 0), PackedInt32Array(0, 5, 2), PackedInt32Array(2, 5, 4), PackedInt32Array(6, 1, 2), PackedInt32Array(6, 2, 7), PackedInt32Array(8, 6, 7), PackedInt32Array(9, 8, 7), PackedInt32Array(9, 7, 10), PackedInt32Array(10, 7, 5), PackedInt32Array(3, 10, 5)]
 
 [sub_resource type="BoxShape3D" id="wp_shape"]
 
 [node name="IiumClinic" type="Node3D"]
 script = ExtResource("room_gd")
+walk_bounds = AABB(-7, -5, -6.5, 14, 20, 10.5)
 camera_mode = "Interior"
 
 [node name="SpawnPoint" type="Marker3D" parent="."]
