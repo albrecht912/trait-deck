@@ -24,6 +24,7 @@ const QTE_SCENE: PackedScene = preload("res://scenes/ui/qte_ui.tscn")
 
 @onready var chapter_transition: ChapterTransition = preload("res://scenes/ui/chapter_transition.tscn").instantiate()
 var ambience := Ambience.new()
+var lighting := ReactiveLighting.new()
 
 ## Active player name — resolved from the database on _ready().
 var current_student_name: String = ""
@@ -69,6 +70,8 @@ const CHAPTER_EVAL_WEIGHT := 1.0
 func _ready() -> void:
 	add_child(chapter_transition)
 	add_child(ambience)
+	add_child(lighting)
+	lighting.setup(directional_light, world_environment.environment)
 	hud.player = player
 	results_ui.visible = false
 	results_ui.restart_requested.connect(_on_restart_requested)
@@ -208,6 +211,7 @@ func _load_scenario(step: int) -> void:
 		_fetch_cards(item_id)
 
 	# --- Step K: lighting, HUD and the chapter card come off ---
+	lighting.begin_room(new_room, player)
 	_process_environmental_updates()
 	ambience.set_room(target_scene_path, story.get("mood", ""))
 	_update_hud(story, chapter_title)
@@ -249,7 +253,9 @@ func _cutscene(lines: Array) -> void:
 	if lines.is_empty():
 		return
 	hud.visible = false
+	lighting.set_cutscene(true)
 	await CutsceneUI.play(get_tree(), lines)
+	lighting.set_cutscene(false)
 	hud.visible = true
 
 ## The step's cutscene lines that apply to the current bag ("has:<item>" / "not:<item>").
@@ -300,7 +306,9 @@ func _on_player_reached_waypoint() -> void:
 	if story.has("qte"):
 		var qte: QTEUI = QTE_SCENE.instantiate()
 		add_child(qte)
+		lighting.set_crisis(true)
 		await qte.run_sequence(story["qte"])
+		lighting.set_crisis(false)  # warm relief as he comes round
 		qte.queue_free()
 		await _cutscene(_lines(story, "after_qte"))
 
@@ -452,17 +460,8 @@ func _get_domain_average(domain_name: String) -> float:
 	return DatabaseManager.get_domain_score(domain_name)
 
 ## ==========================================
-## 9. GLOBAL LIGHTING — Extraversion-driven
+## 9. GLOBAL LIGHTING — scenes/reactive_lighting.gd (traits, story moments, the player)
 ## ==========================================
-
-## Story moods ("mood" in scenes/story.gd) override the trait-driven lighting for key beats
-## (doc: Act I cool morning, first dinner golden hour, Thursday storm, sunlit Bai'ah).
-const MOOD_LIGHT := {
-	"act1":   [Color(0.62, 0.72, 0.9), 0.7],
-	"golden": [Color(1.0, 0.8, 0.55), 1.1],
-	"storm":  [Color(0.35, 0.42, 0.55), 0.35],
-	"bright": [Color(1.0, 0.93, 0.78), 1.6],
-}
 
 func _scores() -> Dictionary:
 	var s := {}
@@ -486,18 +485,4 @@ func _process_environmental_updates() -> void:
 		if sky and sky.sky_material is ShaderMaterial:
 			(sky.sky_material as ShaderMaterial).set_shader_parameter("overcast", 1.0 if mood == "storm" else 0.0)
 	WindSway.set_strength(3.0 if mood == "storm" else 1.0)  # monsoon gusts bend the trees harder
-	if not directional_light:
-		return
-
-	if mood != "":
-		directional_light.light_color = MOOD_LIGHT[mood][0]
-		directional_light.light_energy = MOOD_LIGHT[mood][1]
-	else:
-		# Act II: Extraversion warms the hue, Negative Emotionality dims it.
-		var e_blend: float = clampf((_get_domain_average("Extraversion") - 1.0) / 4.0, 0.0, 1.0)
-		var n_blend: float = clampf((_get_domain_average("Negative Emotionality") - 1.0) / 4.0, 0.0, 1.0)
-		directional_light.light_color = Color(0.6, 0.75, 1.0).lerp(Color(1.0, 0.85, 0.6), e_blend)
-		directional_light.light_energy = lerp(0.5, 1.5, e_blend) * lerp(1.1, 0.75, n_blend)
-
-	print("[TraitDeck] Lighting → mood=%s | color=%s | energy=%.2f"
-		% [mood if mood != "" else "traits", directional_light.light_color, directional_light.light_energy])
+	lighting.set_scores(_scores(), mood)

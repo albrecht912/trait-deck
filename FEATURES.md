@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: 6 + L5 committed, waiting for your review.** Next up: L2 level design (after your reference photos)
+**Current phase: L3 built (not committed), waiting for your review.** Next up: L2 level design (after your reference photos)
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -41,6 +41,8 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Results archetype names and summaries (`trait_profile.gd`)
 
 **Weights and scoring (to be updated later)**
+- Every scoring formula, its weight and where to change it: see [SCORING.md](SCORING.md)
+- [ ] Agreeableness and Open-Mindedness card values are almost all 4–5, so neither can come out low from cards (SCORING.md §6)
 - [ ] `CHAPTER_EVAL_WEIGHT` (1.0) in `scenes/session_manager.gd`: how much each reflection answer counts against in-game evidence
 - [ ] Multi-domain card weights and QTE timing (see the deferred-items list)
 - [ ] Card trait values in `data/seed.json` `CARD_EFFECT` come straight from the doc's per-card trait tags. Each tagged trait counts with weight 1
@@ -61,6 +63,9 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] mahallah_room: a few tidy-task clutter pieces sit just past the front floor edge
 - [ ] Collision feel (L5): the player keeps 0.3 m from props (`NAV_AGENT_RADIUS` in `scenes/mahallah_room.gd`), so the big chibi head can overlap a furniture edge. 0.5 m matched the body capsule but closed the gaps between beds and wardrobes
 - [ ] icc_inside (L2): its walkable area is a hand-drawn 0.4 m lane along the balcony aisle, so it isn't re-baked (`bake_navmesh = false`). The crowd stands in that lane and the collectible is past it, so the crowd still can't block you. Needs a wider aisle or a moved crowd
+- [ ] Reactive lighting (L3): check the feel. Older rooms' own fixed suns now hand their direction to the reactive sun and switch off, so every room reacts the same way
+- [ ] Rooms brighten as you explore (L3). This rewards exploring, which Open-Mindedness measures (exploration ratio), so it could nudge that score. Set `EXPLORE_START` to 1.0 in `scenes/reactive_lighting.gd` to switch it off for the study
+- [ ] Interactables light up when you're near (L3), which makes hidden collectibles easier to spot. Same concern; set the 0.6 glow strength in `_process()` of `scenes/reactive_lighting.gd` to 0 to switch it off
 - [ ] After rearranging a room in L2, re-run `tools/bake_navmeshes.gd` and widen `walk_bounds` in the Inspector if the walkable area grows
 - [ ] Movement feel: speed 5, reach 1.6 m for E
 - [ ] The new theme on every screen
@@ -101,7 +106,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 | L1 | Extend story | ⬜ | You're writing it now |
 | L2 | Fix level design | ⬜ | |
 | L5 | Missing collision on some environment objects | ✅ | Props, NPCs, crowds and decor are now carved out of each room's walkable area by `tools/bake_navmeshes.gd` (re-run it after moving anything; don't use the editor's Bake button). Each room's `walk_bounds` keeps the player inside. `tests/test_collision.gd` checks every room |
-| L3 | Reactive lighting | ⬜ | |
+| L3 | Reactive lighting | ✅ | `scenes/reactive_lighting.gd`: all five traits tint the light live (eases after each card), story moments (cutscene dim, QTE heartbeat and relief, storm lightning), lamps glow as you approach, interactables light up, rooms brighten as you explore. Formulas in [SCORING.md](SCORING.md) §4 |
 | L4 | Hidden standard BFPT questionnaire on start menu | ⬜ | After the game is finished |
 
 ## Already in the game
