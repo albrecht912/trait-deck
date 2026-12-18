@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: L2 level design built from your reference photos (uncommitted), waiting for your review: 4 new rooms, 8 remodelled, story and doc locations updated (see **Locations**). L9 and story update `9a90c31` also waiting for review.** Next up: your L2 review and the "stairs" text, then L10–L11
+**Current phase: L2 level design built from your reference photos (`0441df5`, branch `l2/level-design`), waiting for your review: 4 new rooms, 8 remodelled, story and doc locations updated (see **Locations**). L9 and story update `9a90c31` also waiting for review.** Next up: your L2 review, then L10–L11
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -52,7 +52,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Contact details: currently at least one of email/phone is required
 - [x] Card order: shuffled for every choice (your call). The corner number is now the card's place in the hand, and each card_choice log records the order shown (`shown` in `metadata_json`)
 - [ ] Cutscenes are dialogue with letterbox bars over the room, not animated character scenes
-- [ ] Sports centre room is no longer used (the new story has no scene there); icc_outside is now only the Act II stairs cutscene
+- [ ] Sports centre room is no longer used (the new story has no scene there); icc_outside is no longer used either (Act II opens on `left_side_mosque`)
 - [ ] Doc says "cat_food" for the kitten card; the game uses the existing `cat_treats` pickup
 - [ ] The safety-briefing card "write down the hotline" gives you an OSEM Hotline Note, which changes the Thursday rain cutscene
 
@@ -77,7 +77,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Settings menu (L7): check the layout and the defaults. Brightness runs 0.5–1.5; post-processing only switches glow, since fog and colour grading carry story moods and the lighting formulas
 - [ ] After rearranging a room in L2, re-run `tools/bake_navmeshes.gd` and widen `walk_bounds` in the Inspector if the walkable area grows
 - [ ] **L2 rooms (2026-12-18): walk through each one.** Renders in `docs/l2_review/`. Built from your photos: left side of SHAS (plaza, planters, stained-glass entrance), SHAS prayer hall (red carpet, white pillars and arches, mihrab, minbar, mezzanines), Kulliyyah hall (wooden floor, acoustic panels, projector, blue chairs), courtyard behind SHAS (club stall tents), plus remodels of the MO office lobby, cafe food court, musolla, SHAS foyer, shaded walkway, Kulliyyah courtyard (ECONS/CELPAD), back corridor (red-post zinc walkway ending at the ECONS pipe tunnel) and clinic
-- [ ] **Stairs text for Act II-1.** The new location (left side of SHAS) has no staircase, but `scenes/story.gd` still says "Climb the steps to SHAS Mosque", "Halfway up, Haris ... grips the brass handrail" and "stairs just hit different", and the doc's prose still describes the stairs (Act II summary, "Symptom #1 (The Mosque Stairs)", Act II-1). Only the doc's `Location:` lines and the epilogue's "hallway" → "courtyard" were changed
+- [x] **Stairs text for Act II-1.** Rewritten in the doc by you on 2026-12-18; `scenes/story.gd` and the Card C text in `data/seed.json` now match (plaza walk, Haris leans on a shade tree, "heat just hits different"). The doc's other stair mentions (Act II summary, "Symptom #1 (The Mosque Stairs)", "foot of the SHAS Mosque stairs" in the epilogue) were not in the rewrite and are unchanged. The kept line "knuckles are white on the rail" has no rail in the plaza
 - [ ] SHAS domes are teal in the new rooms (as in your photos), not the terracotta of the old art brief. The prayer-hall exhibition board's line still says "copper domes" (`scenes/shas_prayer_hall.tscn`)
 - [ ] Nodes moved to fit the new layouts: rain corridor spawn, waypoint, flashlight, noticeboard and the collapse pair (now inside the covered path); Kulliyyah umbrella (by a walkway pillar); MO office noticeboard POI (on the cork boards by the wall); musolla charger student (at the wall outlet)
 - [ ] Musolla gained six fluorescent wall fittings (not in the photos) so the "lamps glow as you walk up" lighting still has lamps there
@@ -173,7 +173,7 @@ Every place the story visits, in play order. Updated 2026-12-18 from your locati
 | 14 | IIUM (Sejahtera) Clinic waiting room (consultation door, dispenser counter, treatment bed) | Act III-2 | `iium_clinic` (remodel from photos) | Doctor, Haris on the bed, ORS packets |
 | 15 | Courtyard behind SHAS Mosque with club stall tents (was the SHAS foyer → CELPAD → IRK hallway walk) | Act III-4 (epilogue) | `behind_masjid_courtyard` (new, replaces `shas_foyer`) | Haris waiting at the far end |
 
-**Story text still says "stairs" for #6.** The game (`scenes/story.gd`, Act II opening: objective "Climb the steps to SHAS Mosque", Haris gripping the brass handrail, "stairs just hit different") and the doc's prose (Act II summary, "Symptom #1 (The Mosque Stairs)", Act II-1 opening, "foot of the SHAS Mosque stairs" in the epilogue) still describe the staircase. Only the doc's `Location:` lines were changed. The plaza has no stairs, so that text needs your rewrite.
+**Act II-1 now crosses the plaza** (rewritten 2026-12-18). The doc's Act II summary, "Symptom #1 (The Mosque Stairs)" and the epilogue's "foot of the SHAS Mosque stairs" still mention stairs.
 
 ## Already in the game
 

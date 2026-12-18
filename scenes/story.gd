@@ -213,12 +213,12 @@ const STEPS: Array[Dictionary] = [
 	{
 		"room": "res://scenes/left_side_mosque.tscn", "item": 0,
 		"title": "Act II\nSea of White at SHAS Mosque",
-		"beat": ["08:20", "Mon", "21 Sep", "Climb the steps to SHAS Mosque", "Thousands of people. All in white."],
+		"beat": ["08:20", "Mon", "21 Sep", "Cross the plaza to SHAS Mosque", "Thousands of people. All in white."],
 		"post": [
-			["", "Climbing the wide stone stairs before the 08:30 STADD briefing, the sheer scale of the crowd makes your shoulders tense. Halfway up, Haris abruptly stops and grips the brass handrail, his chest heaving."],
+			["", "Walking across the outdoor plaza toward SHAS Mosque before the 08:30 STADD briefing, the sheer scale of the crowd makes your shoulders tense. Halfway across the courtyard, Haris abruptly stops and leans his shoulder heavily against one of the shade trees, his chest heaving."],
 			["YOU", "Haris? You okay?"],
 			["", "Haris forces a breath and waves his hand, though his knuckles are white on the rail."],
-			["HARIS", "Yeah—yeah, stairs just hit different on an empty stomach, bro. Come on, before STADD locks the back doors."],
+			["HARIS", "Yeah—yeah, heat just hits different on an empty stomach, bro. Come on, before STADD locks the back doors."],
 		],
 	},
 	{
@@ -227,7 +227,7 @@ const STEPS: Array[Dictionary] = [
 		"cast": {"Haris": ["haris", Vector3(1.0, 0, 0.4)]},
 		"pre": [
 			["", "Inside the massive prayer hall, you find a spot near the pillars, surrounded by rows of white-clad freshmen."],
-			["", "Before the Deputy Rector's Welcoming Session, a harried facilitator walks down the crowded aisle carrying a towering stack of orientation brochures."],
+			["", "Before the Deputy Rector's Welcoming Session (09:30), a harried facilitator walks down the crowded aisle carrying a towering stack of orientation brochures."],
 			["FACILITATOR", "Anyone with some energy wanna help hand these out to the rows behind?"],
 		],
 		"offers": [

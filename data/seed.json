@@ -392,7 +392,7 @@
    "card_id": 1083,
    "item_id": 108,
    "likert_value": 3,
-   "dialogue_text": "Stay seated beside Haris in case he still needs water or a breather after the stairs.",
+   "dialogue_text": "Stay seated beside Haris in case he still needs water or a breather after walking across the plaza.",
    "requires_item": null,
    "grants_item": null
   },
