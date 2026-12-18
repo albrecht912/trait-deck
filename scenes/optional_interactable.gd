@@ -31,7 +31,7 @@ func _ready() -> void:
 	assert(interact_id != "", "OptionalInteractable needs an interact_id")
 	add_to_group("optional_" + kind)
 	add_to_group("interactable")
-	$MeshInstance3D.visible = kind == "npc"
+	$MeshInstance3D.visible = kind == "npc" and not find_child("Seat*", false, false)  # a table of seated students needs no capsule
 	var path := "res://assets/characters/%s.glb" % character
 	if character != "" and ResourceLoader.exists(path):
 		$MeshInstance3D.hide()

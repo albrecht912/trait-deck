@@ -515,26 +515,28 @@ def m_mo_office(C, O):
 
 def m_cafe(C, O):
     """Mahallah cafe food court: white tiles with sage bands, white pillars with maroon inlays and
-    maroon fretwork arches, slatted timber canopies with paper lanterns, slatted planter islands,
-    fibreglass tables with round stools, food stalls along the back, Pak Cik's drink stall, a snack kiosk cart."""
+    maroon fretwork arches, slatted timber canopies with paper lanterns, slatted planters,
+    fibreglass tables with round stools, food stalls along the back, Pak Cik's island drink stall
+    in the middle, a snack kiosk cart by the left wall."""
     floor_tiles(C, -10, 10, -10, 10, 0.0, "tile", "grout", step=0.6)
     for k, gz in enumerate((-4.4, 0.6, 5.6)):
         box(f"Band{k}", (20, 0.5, 0.012), (0, -gz, 0.0), "sage", C, bevel=0, chunk=False)
     cols_x, cols_z = (-7.5, -2.5, 2.5, 7.5), (-6.8, -1.6, 3.6)
     for i, gx in enumerate(cols_x):
         for j, gz in enumerate(cols_z):
-            if (gx, gz) == (2.5, -1.6):
-                continue  # keep the space round Pak Cik's stall open
+            if (abs(gx), gz) == (2.5, -1.6):
+                continue  # Pak Cik's island drink stall stands between these two
             if gz == cols_z[-1] and abs(gx) < 5:
                 continue  # front row: only the outer pillars, so the camera isn't boxed in
             cafe_pillar(C, f"Pillar{i}{j}", *g(gx, gz))
     for j, gz in enumerate(cols_z[:-1]):
         y = g(0, gz)[1]
         for i in range(3):
+            if (j, i) == (1, 1):
+                continue  # no pillars left to carry the arch over the drink stall
             fret_arch(C, f"Arch{j}{i}", cols_x[i] + 0.35, cols_x[i + 1] - 0.35, y, 3.3)
-    for k, (gx, gz, w, d) in enumerate([(0.0, -4.2, 7.0, 3.2), (0.0, 1.0, 5.0, 2.6)]):  # timber canopies + lanterns
+    for k, (gx, gz, w, d) in enumerate([(0.0, -4.2, 7.0, 3.2), (0.0, 1.0, 5.0, 2.6)]):  # open timber slats (no board, so the camera sees under) + lanterns
         x, y = g(gx, gz)
-        box(f"Canopy{k}", (w, d, 0.12), (x, y, 4.6), "oak", C, bevel=0.03)
         for i in range(int(w / 0.3)):
             box(f"CanopySlat{k}{i}", (0.06, d, 0.08), (x - w / 2 + 0.15 + i * 0.3, y, 4.52), "walnut", C, bevel=0, chunk=False)
         for i in range(4):
@@ -542,10 +544,13 @@ def m_cafe(C, O):
                 px, py = x - w / 2 + w / 8 + i * w / 4, y - d / 4 + jj * d / 2
                 cyl(f"LanternCord{k}{i}{jj}", 0.01, 0.9, (px, py, 3.7), "ink", C, bevel=0, verts=4)
                 ball(f"PaperLantern{k}{i}{jj}", 0.22, (px, py, 3.55), "warmwhite", C, u=12, v=8)
-    slat_planter(C, "Island", *g(-0.6, -4.6), 4.6, 1.0)
-    slat_planter(C, "IslandSide", *g(-3.3, -3.6), 1.0, 2.4)
-    for k, (gx, gz, top) in enumerate([(-5.6, -3.2, "gold"), (-5.6, -0.6, "rose"), (-8.2, -4.8, "leaf"),
-                                       (5.4, 2.0, "gold"), (8.0, 0.4, "rose"), (-3.8, 3.4, "teal")]):
+    slat_planter(C, "Island", *g(0.0, -4.9), 5.0, 1.0)
+    for side, gx in (("L", -7.5), ("R", 7.5)):  # hedges between the back pillars on each side
+        slat_planter(C, "Planter" + side, *g(gx, -4.2), 1.0, 3.0)
+    # the last three: the dining-freshmen table, the corner table (Act I-4 cards A/B), one more full table
+    for k, (gx, gz, top) in enumerate([(-5.6, -3.2, "gold"), (-5.6, -0.6, "rose"), (5.4, 2.0, "gold"),
+                                       (8.0, 0.4, "rose"), (-3.8, 3.4, "teal"), (-4.95, 1.45, "peach"),
+                                       (-4.85, 5.5, "leaf"), (5.65, 4.4, "teal")]):
         fiber_table(C, f"Table{k}", *g(gx, gz), top=top)
     x, y = g(5.6, 6.4)  # blue plastic chairs + grey table in the front corner
     box("PlasticTable", (1.4, 0.8, 0.72), (x, y, 0), "stone", C, bevel=0.03)
@@ -555,25 +560,30 @@ def m_cafe(C, O):
     # food stalls along the back wall, Pak Cik's drink stall, snack kiosk cart (cat treats)
     for k, (gx, accent) in enumerate([(-6.5, "rose"), (-1.5, "gold"), (3.5, "peach")]):
         stall(C, f"Stall{k}", *g(gx, -8.6), w=4.2, accent=accent)
-    x, y = g(3.6, -3.6)
-    box("DrinkStall", (2.4, 0.8, 1.05), (x, y, 0), "oak", C, bevel=0.04)
-    box("DrinkStallTop", (2.5, 0.9, 0.06), (x, y, 1.05), "warmwhite", C, bevel=0.02)
+    # Pak Cik's island drink stall: U of counters, open at the back for him to step in
+    for k, (gx, gz, w, d) in enumerate([(-0.15, -1.5, 5.0, 0.7), (-2.3, -2.8, 0.7, 1.9), (2.0, -2.8, 0.7, 1.9),
+                                         (-1.45, -3.4, 1.0, 0.7), (1.15, -3.4, 1.0, 0.7)]):
+        x, y = g(gx, gz)
+        box(f"DrinkStall{k}", (w, d, 1.05), (x, y, 0), "oak", C, bevel=0.04)
+        box(f"DrinkStallTop{k}", (w + 0.1, d + 0.1, 0.06), (x, y, 1.05), "warmwhite", C, bevel=0.02)
+    x, y = g(-0.15, -1.5)
     for i, c in enumerate(("peach", "rose", "gold")):
-        cyl(f"DrinkJug{i}", 0.17, 0.5, (x - 0.7 + i * 0.7, y + 0.1, 1.11), "glass", C, bevel=0.04, verts=12)
-        cyl(f"DrinkJugFill{i}", 0.14, 0.3, (x - 0.7 + i * 0.7, y + 0.1, 1.13), c, C, bevel=0.03, verts=12)
-    box("DrinkSign", (2.6, 0.2, 0.5), (x, y + 0.45, 2.3), "walnut", C, bevel=0.03)
+        cyl(f"DrinkJug{i}", 0.17, 0.5, (x - 0.9 + i * 0.9, y, 1.11), "glass", C, bevel=0.04, verts=12)
+        cyl(f"DrinkJugFill{i}", 0.14, 0.3, (x - 0.9 + i * 0.9, y, 1.13), c, C, bevel=0.03, verts=12)
+    box("DrinkSign", (5.2, 0.2, 0.5), (x, y - 0.25, 2.3), "walnut", C, bevel=0.03)
     for s in (-1, 1):
-        box(f"DrinkPost{s}", (0.12, 0.12, 2.3), (x + s * 1.2, y + 0.45, 0), "oak", C, bevel=0.02)
-    x, y = g(-5.8, 1.9)
-    box("KioskCart", (1.6, 0.8, 1.0), (x, y, 0.15), "stone", C, bevel=0.04)
+        box(f"DrinkPost{s}", (0.12, 0.12, 2.3), (x + s * 2.45, y - 0.25, 0), "oak", C, bevel=0.02)
+    # snack kiosk cart against the left wall, turned to face into the cafe (+x)
+    x, y = g(-7.3, 0.3)
+    box("KioskCart", (0.8, 1.6, 1.0), (x, y, 0.15), "stone", C, bevel=0.04)
     for s in (-1, 1):
-        cyl(f"KioskWheel{s}", 0.14, 0.1, (x + s * 0.6, y - 0.4, 0.14), "ink", C, bevel=0.02, rot=(90, 0, 0), verts=12)
-    box("KioskShelf", (1.5, 0.5, 0.8), (x, y + 0.1, 1.15), "glass", C, bevel=0.02)
+        cyl(f"KioskWheel{s}", 0.14, 0.1, (x + 0.4, y + s * 0.6, 0.14), "ink", C, bevel=0.02, rot=(0, 90, 0), verts=12)
+    box("KioskShelf", (0.5, 1.5, 0.8), (x - 0.1, y, 1.15), "glass", C, bevel=0.02)
     for i in range(4):
-        box(f"Snack{i}", (0.25, 0.2, 0.25), (x - 0.5 + i * 0.33, y + 0.1, 1.2), ("rose", "gold", "teal", "peach")[i], C, bevel=0.02, chunk=False)
-    hip_roof(C, "KioskCanopy", x, y, 2.4, 1.8, 1.2, 0.6, m="sage", over=0.3, top=0.05)
+        box(f"Snack{i}", (0.2, 0.25, 0.25), (x - 0.1, y - 0.5 + i * 0.33, 1.2), ("rose", "gold", "teal", "peach")[i], C, bevel=0.02, chunk=False)
+    hip_roof(C, "KioskCanopy", x, y, 2.4, 1.2, 1.8, 0.6, m="sage", over=0.3, top=0.05)
     for sx in (-1, 1):
-        cyl(f"KioskPole{sx}", 0.03, 2.3, (x + sx * 0.8, y + 0.4, 0.15), "ink", C, bevel=0, verts=6)
+        cyl(f"KioskPole{sx}", 0.03, 2.3, (x - 0.4, y + sx * 0.8, 0.15), "ink", C, bevel=0, verts=6)
     # side walls with clerestory windows (no roof: the cafe keeps the outdoor camera and sunlight)
     for s, n in ((-1, "L"), (1, "R")):
         box(f"Wall{n}", (0.4, 20.4, 3.2), (s * 10.2, 0, 0), "warmwhite", C, bevel=0.05)

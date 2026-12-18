@@ -19,6 +19,7 @@ static func attach(model: Node3D) -> AnimationPlayer:
 		return null
 	var idle := _clip(IDLE_LENGTH)
 	var walk := _clip(WALK_LENGTH)
+	var hips := {}  # sit clip: hip pivot -> legs swung straight forward
 	var it := [0.0, 1.2, 2.4, 3.6, 4.8]
 	var wt := [0.0, 0.125, 0.25, 0.375, 0.5]  # contact, passing, contact, passing, contact
 	for hp: Node3D in heads:
@@ -50,6 +51,8 @@ static func attach(model: Node3D) -> AnimationPlayer:
 			var back := rest + Vector3(amp if left else -amp, 0, 0)
 			_track(walk, model, limb, "rotation", wt, [fwd, rest, back, rest, fwd])
 			_track(idle, model, limb, "rotation", [0.0, IDLE_LENGTH], [rest, rest])
+			if limb.name.begins_with("Hip"):
+				hips[limb] = rest - Vector3(PI / 2 if left else -PI / 2, 0, 0)
 	for ear: Node3D in model.find_children("EarPivot*", "Node3D", true, false):
 		var e := ear.rotation
 		var at := 3.0 if ear.name.begins_with("EarPivotL") else 1.5
@@ -61,8 +64,14 @@ static func attach(model: Node3D) -> AnimationPlayer:
 		for i in 9:
 			keys.append(t + Vector3(0, 0, deg_to_rad(18) * (1 if i % 2 else -1) * (0 if i in [0, 8] else 1)))
 		_track(idle, model, tail, "rotation", [0.0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.2, 4.8], keys)
+	var sit: Animation = idle.duplicate(true)  # idle breathing, legs forward onto a stool
+	for limb: Node3D in hips:
+		var i := sit.find_track(NodePath(str(model.get_path_to(limb)) + ":rotation"), Animation.TYPE_VALUE)
+		for k in sit.track_get_key_count(i):
+			sit.track_set_key_value(i, k, hips[limb])
 	var lib := AnimationLibrary.new()
 	lib.add_animation(&"idle", idle)
+	lib.add_animation(&"sit", sit)
 	lib.add_animation(&"walk", walk)
 	var player := AnimationPlayer.new()
 	player.name = "CharacterAnimation"
@@ -90,3 +99,8 @@ static func _track(anim: Animation, model: Node3D, node: Node3D, prop: String, t
 	anim.track_set_interpolation_type(i, Animation.INTERPOLATION_CUBIC)
 	for k in times.size():
 		anim.track_insert_key(i, times[k], values[k])
+
+## Sitting pose (legs forward). The caller lifts the model onto the seat; set_walking leaves it.
+static func sit(player: AnimationPlayer) -> void:
+	if player:
+		player.play(&"sit", BLEND)

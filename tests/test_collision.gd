@@ -45,14 +45,19 @@ func _initialize() -> void:
 			var route := NavigationServer3D.map_get_path(map, start, goal, true)
 			return not route.is_empty() and route[route.size() - 1].distance_to(goal) < 0.3
 		var wp: Vector3 = room.get_node("ActiveWaypoint").global_position
+		# Someone ringed in by others or behind a counter leaves a walkable island under them:
+		# reaching any side of them within talking range counts.
+		var beside := func(at: Vector3) -> bool:
+			return [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK].any(func(d: Vector3) -> bool:
+				return reach.call(at + d * 1.3, 0.3))
 		var wp_ok: bool = reach.call(wp, 1.0)
-		if rooms[path]:  # a group stands there: reach any side of it within talking range
-			wp_ok = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK].any(func(d: Vector3) -> bool:
-				return reach.call(wp + d * 1.3, 0.3))
+		if rooms[path]:  # a group stands there
+			wp_ok = beside.call(wp)
 		check(tag + ": waypoint reachable", wp_ok)
 		var unreachable: Array = []
 		for n: Node3D in get_nodes_in_group("interactable"):
-			if room.is_ancestor_of(n) and not reach.call(n.global_position, INTERACT_RANGE):
+			if room.is_ancestor_of(n) and not reach.call(n.global_position, INTERACT_RANGE) \
+					and not beside.call(n.global_position):
 				unreachable.append(n.name)
 		check(tag + ": interactables reachable " + str(unreachable), unreachable.is_empty())
 

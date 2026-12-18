@@ -22,6 +22,9 @@ class_name Story
 ##   hide   room nodes to hide for this step
 ##   queue  "auto" steps: line ahead of the player that is served and leaves before the cards:
 ##          {"models": [character, ...], "front": first place, "exit": where they walk off to}
+##   moves  after a card, characters walk paths: {card_id: [phase, ...]}; a phase is a list of
+##          walks that run at once: [who ("Player" or a room/cast node), [points], "sit", yaw]
+##          or [who, [points], "leave"] (despawns; the player hides until the next room)
 ##   view   camera area (AABB) instead of the whole room, for a closer, fixed-area shot
 ##   intro  cutscene when the room loads, before the player can move
 ##   offers Yes/No prompts to use a held item:
@@ -105,6 +108,11 @@ const RESPONSES := {
 	1175: [["Haris", "Not planning on dying soon."]],
 }
 
+## Act I-4 cafe: the cafe's south entrance path, and you and Haris taking the corner table's two free stools.
+const CAFE_EXIT := [Vector3(-0.2, 0, 3.3), Vector3(-1.7, 0, 5.5), Vector3(-2.6, 0, 7.2), Vector3(-2.6, 0, 11.8)]
+const CAFE_TAKE_SEATS := [["Player", [Vector3(-2.0, 0, 6.7), Vector3(-4.35, 0, 6.7), Vector3(-4.35, 0, 6.1)], "sit", 180.0],
+	["Haris", [Vector3(-2.9, 0, 7.2), Vector3(-5.35, 0, 7.2), Vector3(-5.35, 0, 6.1)], "sit", 180.0]]
+
 const STEPS: Array[Dictionary] = [
 	# ---------------- ACT I: SETUP ----------------
 	{
@@ -173,6 +181,18 @@ const STEPS: Array[Dictionary] = [
 		"room": "res://scenes/cafe.tscn", "item": 105,
 		"title": "First Dinner at the Mahallah Cafe", "mood": "golden",
 		"beat": ["19:30", "Fri", "18 Sep", "Meet Haris at the drink stall", ""],
+		"spawn": [Vector3(-2.6, 0.1, 8.8), 180.0],
+		"talk": "Haris",
+		"cast": {"Haris": ["haris", Vector3.ZERO]},
+		"moves": {
+			1051: [CAFE_TAKE_SEATS],
+			1052: [[["DinerB1", [Vector3(-3.6, 0, 4.9), Vector3(-3.0, 0, 7.4), Vector3(-2.5, 0, 11.5)], "leave"],
+					["DinerB2", [Vector3(-6.1, 0, 4.9), Vector3(-6.1, 0, 7.2), Vector3(-2.9, 0, 9.0), Vector3(-2.5, 0, 11.5)], "leave"]],
+				CAFE_TAKE_SEATS],
+			1053: [[["Player", CAFE_EXIT, "leave"],
+					["Haris", [Vector3(0.4, 0, 3.1), Vector3(-1.2, 0, 5.6), Vector3(-2.0, 0, 7.4), Vector3(-2.0, 0, 11.8)], "leave"]]],
+			1054: [[["Player", CAFE_EXIT, "leave"]]],
+		},
 		"intro": [
 			["", "After Maghrib, Haris invites you down to the Mahallah Cafe for your first proper dinner on campus. You're already carrying a warm plate of nasi goreng; Haris is ordering at the drink stall."],
 		],

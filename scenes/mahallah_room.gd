@@ -36,6 +36,9 @@ const NAV_CELL_SIZE := 0.1
 ## false = the walkable area was drawn by hand (icc_inside's balcony aisle); tools/bake_navmeshes.gd leaves it alone.
 @export var bake_navmesh := true
 
+## Open-air "Interior" room (cafe): keep the sky and the ground around the floor.
+@export var outdoor := false
+
 ## Floor footprint of an "Interior" room (world space); the camera keeps its view inside it.
 var room_bounds := AABB()
 ## Height of the tallest wall above the floor; the camera keeps the back wall's top out of frame.
@@ -113,7 +116,7 @@ func _make_interior() -> void:
 		var c := a.get_center()
 		# Outside the floor (hedges, skyline) or far bigger than it (grass): not part of the room.
 		if c.x < keep.position.x or c.x > keep.end.x or c.z < keep.position.z or c.z > keep.end.z \
-				or a.size.x > keep.size.x or a.size.z > keep.size.z:
+				or (not outdoor and (a.size.x > keep.size.x or a.size.z > keep.size.z)):
 			m.visible = false
 		elif "wall" in String(m.name).to_lower():
 			wall_height = maxf(wall_height, a.end.y - room_bounds.position.y)

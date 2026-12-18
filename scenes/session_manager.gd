@@ -43,6 +43,7 @@ const TALK_TARGET := preload("res://scenes/talk_target.gd")
 const QUEUE_GAP := Vector3(0, 0, 0.75)  # one place in a story "queue"
 const QUEUE_SERVE_SECS := 1.6
 const QUEUE_WALK_SPEED := 1.3
+const SEAT_LIFT := 0.17  # feet above the floor when sitting on a cafe stool
 
 ## ==========================================
 ## PROGRESSION — the whole flow lives in scenes/story.gd
@@ -191,6 +192,8 @@ func _load_scenario(step: int) -> void:
 		var spawn_at: Vector3 = new_room.to_global(spawn[0]) if spawn else spawn_node.global_position
 		if player and player.has_method("teleport_to_position"):
 			player.teleport_to_position(spawn_at)
+			player.visible = true  # a story "moves" walk may have hidden or seated the player
+			player.set_physics_process(true)
 			if spawn.size() > 1:
 				player.rotation.y = deg_to_rad(spawn[1])
 			print("[TraitDeck] Player snapped to: %s" % spawn_at)
@@ -206,7 +209,7 @@ func _load_scenario(step: int) -> void:
 		new_room.wall_height,
 		story.has("view")
 	)
-	_set_indoor_backdrop(new_room.camera_mode == "Interior")
+	_set_indoor_backdrop(new_room.camera_mode == "Interior" and not new_room.outdoor)
 
 	# --- Step H: Await two physics frames so the PhysicsServer fully updates
 	# the world matrix and clears any lingering collision overlap flags from
@@ -394,7 +397,7 @@ func _spawn_cast(room: Node, cast: Dictionary) -> void:
 		actor.rotation.y = deg_to_rad(cast[who][2]) if cast[who].size() > 2 else 0.0
 		room.add_child(actor)
 		FloorSnap.snap(actor, actor)
-		CharacterAnimator.attach(actor)
+		actor.set_meta("anim", CharacterAnimator.attach(actor))
 
 ## Story "queue" (see Story): students lined up ahead of the player at the counter. Each is served
 ## in turn, then walks to the exit and despawns while the line, player included, shuffles up.
@@ -432,6 +435,49 @@ func _queue_walk(n: Node3D, to: Vector3) -> Tween:
 		CharacterAnimator.set_walking(anim, false)
 		n.rotation.y = PI)
 	return t
+
+## Story "moves" (see Story): after the card, characters walk paths in phases; everyone in a
+## phase walks at once. A walk ends "sit" (onto a stool, facing yaw) or "leave" (despawns; the
+## player just hides until the next room loads).
+func _play_moves(room: Node3D, phases: Array) -> void:
+	if phases.is_empty():
+		return
+	player.set_physics_process(false)  # back on when the next room loads
+	player.set_meta("anim", player._anim)
+	for phase: Array in phases:
+		var left := [phase.size()]
+		for w: Array in phase:
+			_walk_path(room, w, left)
+		while left[0] > 0:
+			await get_tree().process_frame
+
+func _walk_path(room: Node3D, w: Array, left: Array) -> void:
+	var n: Node3D = player if w[0] == "Player" else room.find_child(w[0], true, false)
+	var anim: AnimationPlayer = n.get_meta("anim")
+	if n.get_meta("seated", false):
+		n.global_position.y -= SEAT_LIFT
+		n.set_meta("seated", false)
+	CharacterAnimator.set_walking(anim, true)
+	var at := n.global_position
+	var t := create_tween()
+	for p: Vector3 in w[1]:
+		var to := room.to_global(p)
+		to.y = at.y
+		var off := to - at
+		t.tween_callback(func() -> void: n.rotation.y = atan2(off.x, off.z))
+		t.tween_property(n, "global_position", to, off.length() / QUEUE_WALK_SPEED)
+		at = to
+	await t.finished
+	if w[2] == "sit":
+		n.global_position.y += SEAT_LIFT
+		n.rotation.y = deg_to_rad(w[3])
+		CharacterAnimator.sit(anim)
+	elif n == player:
+		CharacterAnimator.set_walking(anim, false)
+		n.visible = false
+	else:
+		n.queue_free()
+	left[0] -= 1
 
 ## Story "place" (see Story): moves room nodes for this step and shows them (props hidden until needed).
 func _place_nodes(room: Node, place: Dictionary) -> void:
@@ -551,6 +597,7 @@ func _advance_to_next_scenario() -> void:
 	for line: Array in _lines({"reply": Story.RESPONSES.get(_played_card_id, [])}, "reply"):
 		await _npc_say(line[0], line[1])
 	await _run_gate(steps[current_step], "card")
+	await _play_moves(current_room_slot.get_child(0), steps[current_step].get("moves", {}).get(_played_card_id, []))
 	await _cutscene(_lines(steps[current_step], "post"))
 
 	current_step += 1
