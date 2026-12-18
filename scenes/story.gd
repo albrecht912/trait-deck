@@ -217,7 +217,7 @@ const STEPS: Array[Dictionary] = [
 		"post": [
 			["", "Walking across the outdoor plaza toward SHAS Mosque before the 08:30 STADD briefing, the sheer scale of the crowd makes your shoulders tense. Halfway across the courtyard, Haris abruptly stops and leans his shoulder heavily against one of the shade trees, his chest heaving."],
 			["YOU", "Haris? You okay?"],
-			["", "Haris forces a breath and waves his hand, though his knuckles are white on the rail."],
+			["", "Haris forces a breath and waves his hand, though his knuckles are white against the bark."],
 			["HARIS", "Yeah—yeah, heat just hits different on an empty stomach, bro. Come on, before STADD locks the back doors."],
 		],
 	},
