@@ -442,7 +442,9 @@ func _on_player_reached_waypoint() -> void:
 		Voice.queue("", haris)
 
 	# --- Populate the card hand with cached answer options ---
-	hand.populate_hand_with_choices(_current_card_rows)
+	# L9: cards that need a held item fly out of the bag; its inventory card hides until the choice is made.
+	var bag_items: Array = _current_card_rows.map(func(r): return r["requires_item"]).filter(func(i): return i != null)
+	hand.populate_hand_with_choices(_current_card_rows, hud.lend_items(bag_items))
 
 ## ==========================================
 ## 4. ANSWER SUBMISSION HANDLER
@@ -454,6 +456,7 @@ func _on_card_answer_submitted(card: CardUI) -> void:
 		% [card.card_db_id, current_item_id, card.likert_value])
 
 	_played_card_id = card.card_db_id
+	hud.lend_items([])  # unplayed bag cards go back in the bag
 	_save_response(card.card_db_id)
 	_advance_to_next_scenario()
 

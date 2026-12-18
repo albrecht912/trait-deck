@@ -42,6 +42,8 @@ var player: Node3D:
 
 var _cards: Array[Control] = []
 var _ids: Array[String] = []
+## Items whose card is out in the answer hand (L9); hidden from the deck until it comes back.
+var _lent: Array = []
 var _expanded := false
 var _hovered := -1
 var _mono_tween: Tween
@@ -140,9 +142,11 @@ func _follow_player() -> void:
 	_portrait_cam.look_at(head, Vector3.UP)
 
 func _rebuild_deck() -> void:
-	if _ids == InventoryManager.items:
+	var shown: Array[String] = []
+	shown.assign(InventoryManager.items.filter(func(id): return not _lent.has(id)))
+	if _ids == shown:
 		return
-	_ids = InventoryManager.items.duplicate()
+	_ids = shown
 	for c in _cards:
 		c.queue_free()
 	_cards.clear()
@@ -174,6 +178,18 @@ func _make_card(id: String) -> Control:
 	_deck.add_child(card)
 	_deck.move_child(_count, -1)
 	return card
+
+## Takes these items' cards out of the deck (they're flying to the answer hand) and returns where
+## each one was on screen: {item_id: global centre}. Call with [] to put everything back.
+func lend_items(ids: Array) -> Dictionary:
+	var from := {}
+	for id in ids:
+		var i := _ids.find(id)
+		from[id] = _cards[i].get_global_rect().get_center() if i >= 0 and _deck.visible \
+			else _deck.global_position + CARD_SIZE * 0.5
+	_lent = ids.duplicate()
+	_rebuild_deck()
+	return from
 
 ## Collapsed: a tidy stack. Expanded: an arc rising toward the portrait, top of the stack lowest.
 func _layout(animate: bool) -> void:

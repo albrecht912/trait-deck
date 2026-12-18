@@ -55,12 +55,15 @@ func interact(player) -> void:
 		player.input_enabled = false
 		var yes: bool = await ItemPopup.choice(get_tree(), title, prompt, choice_yes, choice_no)
 		player.input_enabled = true
-		answered = yes_line if yes else no_line
-		TelemetryTracker.poi_choices[interact_id] = answered
-		DatabaseManager.log_effects(yes_effects if yes else no_effects, "poi_choice",
-			{"id": interact_id, "choice": choice_yes if yes else choice_no})
+		var shown := yes_line if yes else no_line
+		# Declining to hand over an item isn't final: the prompt opens again on the next E.
+		if yes or requires_item == "":
+			TelemetryTracker.poi_choices[interact_id] = shown
+			DatabaseManager.log_effects(yes_effects if yes else no_effects, "poi_choice",
+				{"id": interact_id, "choice": choice_yes if yes else choice_no})
 		if yes and consume_item:
 			InventoryManager.consume(requires_item)
+		answered = shown
 	$Label3D.text = answered if answered != "" else line
 	$Label3D.visible = true
 	await get_tree().create_timer(4.0).timeout

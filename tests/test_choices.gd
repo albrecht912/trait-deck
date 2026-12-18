@@ -66,6 +66,14 @@ func _initialize() -> void:
 	var popup := _by_script("res://scenes/ui/item_popup.gd")
 	check("with the item: prompt opens with the choice labels", popup != null and popup._pick.text == "Write" and popup._leave.text == "Leave")
 	check("player frozen while choosing", not fake.input_enabled)
+	popup.choose(false)
+	await process_frame
+	check("leave it: item kept, nothing logged or locked", inv.has("highlighter_pen") and not tt.poi_choices.has("test_board")
+		and dm.get_domain_score("Conscientiousness") == 3.0)
+	board.interact(fake)
+	await process_frame
+	popup = _by_script("res://scenes/ui/item_popup.gd")
+	check("coming back opens the prompt again", popup != null)
 	popup.choose(true)
 	await process_frame
 	check("yes: line shown, item used up, effect logged", board.get_node("Label3D").text == "Written." and not inv.has("highlighter_pen")
