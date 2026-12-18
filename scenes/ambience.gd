@@ -22,6 +22,10 @@ const ROOMS := {
 	"kulliyyah_courtyard": {"wind": -14.0, "birds": -12.0, "chatter": -16.0},
 	"rain_corridor": {"rain": -4.0, "wind": -10.0},
 	"iium_clinic": {"chatter": -18.0},
+	"left_side_mosque": {"wind": -14.0, "birds": -10.0, "chatter": -14.0},
+	"shas_prayer_hall": {"chatter": -10.0},
+	"kulliyyah_hall": {"chatter": -12.0},
+	"behind_masjid_courtyard": {"birds": -12.0, "chatter": -10.0, "wind": -16.0},
 }
 ## The "storm" lighting mood overrides the room's layers.
 const STORM := {"rain": -4.0, "wind": -10.0}

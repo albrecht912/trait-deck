@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/mahallah_room.gd" id="room_gd"]
+[ext_resource type="PackedScene" path="res://assets/rooms/left_side_mosque.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://assets/arrow.glb" id="arrow"]
+[ext_resource type="Script" path="res://scenes/floor_snap.gd" id="snap_fs"]
+[ext_resource type="PackedScene" path="res://assets/characters/crowd_cluster.glb" id="crowd_cc"]
+
+[sub_resource type="NavigationMesh" id="nav"]
+cell_size = 0.1
+agent_radius = 0.3
+vertices = PackedVector3Array(-2.6, 0.5, -3.6, -2.4, 0.5, -3.3999999, -2.1, 0.5, -3.7, -2.1999998, 0.5, -4.2, -1.7999997, 0.5, -6.2, -6.1, 0.5, -5.6, -5.9, 0.5, -5.4, -6.7, 0.5, -6.2, -6.7, 0.5, -5.6, -5.9, 0.5, -3.7, -4.6, 0.5, -3.3999999, -4.3999996, 0.5, -3.6, -1.7999997, 0.5, -4.3999996, -1.5999999, 0.5, -4.3999996, 1.4000006, 0.5, -4.2, 1.8000002, 0.5, -4.3999996, 1.8000002, 0.5, -6.2, -1.4000001, 0.5, -4, 1.4000006, 0.5, -4, 2.1000004, 0.5, -3.7, 2.4000006, 0.5, -3.3999999, 2.6000004, 0.5, -3.6, 2.1999998, 0.5, -4.2, 5.9000006, 0.5, -5.4, 6.1000004, 0.5, -5.6, 6.7, 0.5, -5.6, 6.7, 0.5, -6.2, 4.4000006, 0.5, -3.6, 4.6000004, 0.5, -3.3999999, 5.9000006, 0.5, -3.7, -6.7, 1, -5, -6.7, 1, -4, -6.5, 1, -4, -6.5, 1, -5, 6.5, 1, -5, 6.5, 1, -4, 6.7, 1, -4, 6.7, 1, -5, 1.6000004, 0.5, -3.6, 1.6000004, 0.5, -1, 2.3000002, 0.5, -1, 2.5, 0.5, -1.5, -1.5999999, 0.5, -3.6, -2.4, 0.5, -1.5999999, 0.7000003, 0.5, -0.4000001, 1.3000002, 0.5, -0.5, -2.6999998, 0.5, -1.4000001, 0.5, 0.5, -0.099999905, -6.1, 0.5, -3.3999999, -4.6, 0.5, -1.5999999, -5.6, 0.5, 0.4000001, -5.4, 0.5, 0.7000003, -4.3, 0.5, -1.4000001, -6.7, 0.5, -3.3999999, -6.7, 0.5, 0.4000001, 2.8000002, 0.5, -0.5, 3.1999998, 0.5, -0.5, 3.6999998, 0.5, 0.5999999, 5.4000006, 0.5, 0.7000003, 5.6000004, 0.5, 0.4000001, 3.6000004, 0.5, -0.19999981, 4.4000006, 0.5, -1.4000001, 4.6000004, 0.5, -1.5999999, 6.7, 0.5, 0.4000001, 6.7, 0.5, -3.3999999, 6.1000004, 0.5, -3.3999999, -4, 1, -3, -3.8999999, 1.25, -2.7, -3.3, 1.25, -2.8999999, -3, 1, -3, -3.1, 1.25, -2.2999997, -3, 1, -2, -3.7, 1.25, -2.1, -4, 1, -2, 3, 1, -3, 3.1000004, 1.25, -2.7, 3.6999998, 1.25, -2.8999999, 4, 1, -3, 3.9000006, 1.25, -2.2999997, 4, 1, -2, 3.3000002, 1.25, -2.1, 3, 1, -2, -3.6, 6, -2.2999997, -3.2, 6, -2.2999997, -3.2, 6, -2.7, -3.7, 6, -2.6, 3.4000006, 6, -2.2999997, 3.8000002, 6, -2.2999997, 3.8000002, 6, -2.7, 3.3000002, 6, -2.6, -4.1, 0.5, 3.1999998, -4.5, 0.5, 3.4000006, -4.5, 0.5, 3.6999998, 1, 0.5, 3.6999998, 0.5999999, 0.5, 1.6000004, 0.7000003, 0.5, 0.9000001, 0.4000001, 0.5, 0.7000003, -5.4, 0.5, 2.1999998, -4.6, 0.5, 2.6000004, -4.1, 0.5, 2.8000002, 1, 0.5, 2.1000004, 1.9000006, 0.5, 0.5, 1.9000006, 0.5, 0.7000003, 2.1000004, 0.5, 0.7000003, 2.1000004, 0.5, 0.5, 4.9000006, 0.5, 3.1999998, 4.5, 0.5, 3.4000006, 4.5, 0.5, 3.6999998, 3.3000002, 0.5, 1, 3.1999998, 0.5, 1.8000002, 4.3, 0.5, 2.6000004, 5.4000006, 0.5, 2.4000006, 6.7, 0.5, 3.6999998, 6.7, 0.5, 2.6000004, 5.6000004, 0.5, 2.6000004, 4.9000006, 0.5, 2.8000002, -6.1, 1.25, 1.6999998, -6.7, 1, 2, -6, 1, 2, -6, 1, 1, -6.7, 1, 1, -6.1, 1.25, 1.3000002, 6, 1, 2, 6.7, 1, 2, 6.1000004, 1.25, 1.6999998, 6.1000004, 1.25, 1.3000002, 6.7, 1, 1, 6, 1, 1, -6.6, 6, 1.6999998, -6.2, 6, 1.6999998, -6.2, 6, 1.3000002, -6.7, 6, 1.4000001, 6.3, 6, 1.4000001, 6.4000006, 6, 1.6999998, 6.7, 6, 1.6999998, 6.7, 6, 1.3000002, 4.1000004, 0.5, 3.1999998, 2.8000002, 0.5, 2.1000004, -4.8999996, 0.5, 3.1999998, -4.8999996, 0.5, 2.8000002, -5.6, 0.5, 2.6000004, -6.7, 0.5, 3.6999998, -6.7, 0.5, 2.6000004)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(6, 5, 4), PackedInt32Array(8, 7, 5), PackedInt32Array(5, 7, 4), PackedInt32Array(11, 10, 9), PackedInt32Array(4, 12, 3), PackedInt32Array(0, 11, 3), PackedInt32Array(3, 11, 9), PackedInt32Array(3, 9, 6), PackedInt32Array(3, 6, 4), PackedInt32Array(13, 12, 4), PackedInt32Array(15, 14, 16), PackedInt32Array(16, 14, 17), PackedInt32Array(16, 17, 13), PackedInt32Array(16, 13, 4), PackedInt32Array(17, 14, 18), PackedInt32Array(20, 19, 21), PackedInt32Array(21, 19, 22), PackedInt32Array(16, 24, 23), PackedInt32Array(25, 24, 26), PackedInt32Array(26, 24, 16), PackedInt32Array(29, 28, 27), PackedInt32Array(22, 15, 16), PackedInt32Array(21, 22, 27), PackedInt32Array(27, 22, 29), PackedInt32Array(29, 22, 23), PackedInt32Array(23, 22, 16), PackedInt32Array(19, 20, 38), PackedInt32Array(38, 20, 41), PackedInt32Array(38, 41, 40), PackedInt32Array(38, 40, 39), PackedInt32Array(2, 42, 1), PackedInt32Array(1, 42, 43), PackedInt32Array(17, 43, 42), PackedInt32Array(39, 45, 44), PackedInt32Array(44, 47, 43), PackedInt32Array(43, 47, 46), PackedInt32Array(38, 39, 18), PackedInt32Array(18, 39, 44), PackedInt32Array(18, 44, 17), PackedInt32Array(17, 44, 43), PackedInt32Array(9, 10, 48), PackedInt32Array(48, 10, 49), PackedInt32Array(49, 52, 50), PackedInt32Array(50, 52, 51), PackedInt32Array(48, 49, 53), PackedInt32Array(53, 49, 50), PackedInt32Array(53, 50, 54), PackedInt32Array(55, 40, 56), PackedInt32Array(56, 40, 41), PackedInt32Array(58, 57, 59), PackedInt32Array(59, 57, 60), PackedInt32Array(56, 41, 60), PackedInt32Array(60, 41, 61), PackedInt32Array(65, 64, 62), PackedInt32Array(62, 64, 60), PackedInt32Array(60, 64, 59), PackedInt32Array(59, 64, 63), PackedInt32Array(29, 65, 28), PackedInt32Array(28, 65, 62), PackedInt32Array(60, 61, 62), PackedInt32Array(91, 90, 92), PackedInt32Array(92, 90, 93), PackedInt32Array(95, 94, 96), PackedInt32Array(98, 97, 99), PackedInt32Array(99, 97, 51), PackedInt32Array(99, 51, 52), PackedInt32Array(99, 52, 46), PackedInt32Array(94, 100, 93), PackedInt32Array(46, 47, 96), PackedInt32Array(94, 93, 96), PackedInt32Array(96, 93, 46), PackedInt32Array(46, 93, 99), PackedInt32Array(99, 93, 90), PackedInt32Array(104, 103, 101), PackedInt32Array(101, 103, 102), PackedInt32Array(107, 106, 105), PackedInt32Array(108, 57, 109), PackedInt32Array(109, 57, 110), PackedInt32Array(110, 57, 111), PackedInt32Array(111, 57, 58), PackedInt32Array(105, 114, 107), PackedInt32Array(107, 114, 113), PackedInt32Array(107, 113, 112), PackedInt32Array(111, 114, 115), PackedInt32Array(115, 114, 105), PackedInt32Array(111, 115, 110), PackedInt32Array(136, 106, 107), PackedInt32Array(109, 110, 137), PackedInt32Array(137, 110, 136), PackedInt32Array(136, 107, 137), PackedInt32Array(137, 107, 100), PackedInt32Array(100, 107, 93), PackedInt32Array(138, 91, 92), PackedInt32Array(140, 97, 139), PackedInt32Array(139, 97, 98), PackedInt32Array(138, 92, 140), PackedInt32Array(140, 92, 142), PackedInt32Array(142, 92, 141), PackedInt32Array(140, 139, 138)]
+
+[sub_resource type="BoxShape3D" id="wp_shape"]
+
+[node name="LeftSideMosque" type="Node3D"]
+script = ExtResource("room_gd")
+walk_bounds = AABB(-7, -5, -6.5, 14, 20, 10.5)
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0, 3.5)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("nav")
+
+[node name="VisualMap" parent="NavigationRegion3D" instance=ExtResource("visual")]
+
+[node name="ActiveWaypoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.5, -5.0)
+
+[node name="Area3D" type="Area3D" parent="ActiveWaypoint"]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ActiveWaypoint/Area3D"]
+shape = SubResource("wp_shape")
+
+[node name="arrow" parent="ActiveWaypoint" instance=ExtResource("arrow")]
+transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 0.722363, 0)
+
+[node name="Crowd" type="Marker3D" parent="." groups=["crowd"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, 0.6)
+
+[node name="CrowdVisual" parent="Crowd" instance=ExtResource("crowd_cc")]
+script = ExtResource("snap_fs")
+
+[connection signal="body_entered" from="ActiveWaypoint/Area3D" to="." method="_on_area_3d_body_entered"]

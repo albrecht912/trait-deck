@@ -1,14 +1,20 @@
-"""Generate scenes/<room>.tscn for the five new rooms from new_rooms_spec.py.
-Run with plain Python from the project root:  python -I art/src/gen_new_room_scenes.py
-Re-running overwrites those five .tscn files (they are generated; edit the spec instead).
+"""Generate scenes/<room>.tscn for every room in a room spec file.
+Run with plain Python from the project root, naming the spec:
+    python -I art/src/gen_new_room_scenes.py art/src/l2_rooms_spec.py [room ...]
+It overwrites the .tscn of each room in that spec (or only the rooms named). The five rooms in
+new_rooms_spec.py have been hand-edited since they were generated (walk_bounds, story nodes,
+re-baked navmeshes), so don't regenerate those: edit their .tscn instead.
 """
-import os
+import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.normpath(os.path.join(HERE, "..", ".."))
+if len(sys.argv) < 2:
+    sys.exit(__doc__)
 spec = {}
-exec(open(os.path.join(HERE, "new_rooms_spec.py"), encoding="utf-8").read(), spec)
+exec(open(sys.argv[1], encoding="utf-8").read(), spec)
 FLOOR, WALK, ROOMS = spec["FLOOR"], spec["WALK"], spec["ROOMS"]
+ONLY = set(sys.argv[2:])
 
 def v3(p): return f"{p[0]}, {p[1]}, {p[2]}"
 def xf(p, basis="1, 0, 0, 0, 1, 0, 0, 0, 1"): return f"transform = Transform3D({basis}, {v3(p)})"
@@ -34,7 +40,12 @@ def scene(name, r):
     res("PackedScene", "res://assets/arrow.glb", "arrow")
     res("Script", "res://scenes/floor_snap.gd", "snap_fs")
 
-    nodes.append(f'[node name="{r["title"]}" type="Node3D"]\nscript = ExtResource("room_gd")')
+    root = f'[node name="{r["title"]}" type="Node3D"]\nscript = ExtResource("room_gd")'
+    if r.get("camera_mode"):
+        root += f'\ncamera_mode = "{r["camera_mode"]}"'
+    if r.get("walk_bounds"):
+        root += f'\nwalk_bounds = {r["walk_bounds"]}'
+    nodes.append(root)
     nodes.append(f'[node name="SpawnPoint" type="Marker3D" parent="."]\n{xf(r["spawn"])}')
     nodes.append('[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]\nnavigation_mesh = SubResource("nav")')
     nodes.append('[node name="VisualMap" parent="NavigationRegion3D" instance=ExtResource("visual")]')
@@ -75,7 +86,7 @@ def scene(name, r):
                      'amount = 1800\nlifetime = 0.9\npreprocess = 1.0\nvisibility_aabb = AABB(-11, -11, -8, 22, 12, 16)\n'
                      'process_material = SubResource("rain_pm")\ndraw_pass_1 = SubResource("rain_mesh")')
 
-    subs = [f'[sub_resource type="NavigationMesh" id="nav"]\n{navmesh(WALK)}', '[sub_resource type="BoxShape3D" id="wp_shape"]']
+    subs = [f'[sub_resource type="NavigationMesh" id="nav"]\n{navmesh(r.get("walk", WALK))}', '[sub_resource type="BoxShape3D" id="wp_shape"]']
     if r.get("rain"):
         subs += ['[sub_resource type="ParticleProcessMaterial" id="rain_pm"]\nemission_shape = 3\nemission_box_extents = Vector3(10, 0.5, 7)\n'
                  'direction = Vector3(0.08, -1, 0)\nspread = 2.0\ninitial_velocity_min = 13.0\ninitial_velocity_max = 16.0\ngravity = Vector3(0, -9.8, 0)',
@@ -86,6 +97,8 @@ def scene(name, r):
     return "[gd_scene format=3]\n\n" + "\n".join(ext) + "\n\n" + "\n\n".join(subs) + "\n\n" + "\n\n".join(nodes) + "\n\n" + conn + "\n"
 
 for name, r in ROOMS.items():
+    if ONLY and name not in ONLY:
+        continue
     path = os.path.join(PROJECT, "scenes", name + ".tscn")
     open(path, "w", encoding="utf-8", newline="\n").write(scene(name, r))
     print("wrote", os.path.relpath(path, PROJECT))

@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: L9 item-to-hand animation built and the POI "Leave It" retry fixed (uncommitted), waiting for your review. Story update `9a90c31` also waiting for review.** Next up: L2 level design (after your reference photos; locations are listed under **Locations** below), then L10–L11
+**Current phase: L2 level design built from your reference photos (uncommitted), waiting for your review: 4 new rooms, 8 remodelled, story and doc locations updated (see **Locations**). L9 and story update `9a90c31` also waiting for review.** Next up: your L2 review and the "stairs" text, then L10–L11
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -76,6 +76,13 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Kept from before although the doc doesn't mention them: the MO office international student, cafe pakcik drink stall, prayer hall exhibition board, foyer facilitator and prayer-times board, walkway sign and kitten, Kulliyyah directory, clinic queue screen. Say if any should go
 - [ ] Settings menu (L7): check the layout and the defaults. Brightness runs 0.5–1.5; post-processing only switches glow, since fog and colour grading carry story moods and the lighting formulas
 - [ ] After rearranging a room in L2, re-run `tools/bake_navmeshes.gd` and widen `walk_bounds` in the Inspector if the walkable area grows
+- [ ] **L2 rooms (2026-12-18): walk through each one.** Renders in `docs/l2_review/`. Built from your photos: left side of SHAS (plaza, planters, stained-glass entrance), SHAS prayer hall (red carpet, white pillars and arches, mihrab, minbar, mezzanines), Kulliyyah hall (wooden floor, acoustic panels, projector, blue chairs), courtyard behind SHAS (club stall tents), plus remodels of the MO office lobby, cafe food court, musolla, SHAS foyer, shaded walkway, Kulliyyah courtyard (ECONS/CELPAD), back corridor (red-post zinc walkway ending at the ECONS pipe tunnel) and clinic
+- [ ] **Stairs text for Act II-1.** The new location (left side of SHAS) has no staircase, but `scenes/story.gd` still says "Climb the steps to SHAS Mosque", "Halfway up, Haris ... grips the brass handrail" and "stairs just hit different", and the doc's prose still describes the stairs (Act II summary, "Symptom #1 (The Mosque Stairs)", Act II-1). Only the doc's `Location:` lines and the epilogue's "hallway" → "courtyard" were changed
+- [ ] SHAS domes are teal in the new rooms (as in your photos), not the terracotta of the old art brief. The prayer-hall exhibition board's line still says "copper domes" (`scenes/shas_prayer_hall.tscn`)
+- [ ] Nodes moved to fit the new layouts: rain corridor spawn, waypoint, flashlight, noticeboard and the collapse pair (now inside the covered path); Kulliyyah umbrella (by a walkway pillar); MO office noticeboard POI (on the cork boards by the wall); musolla charger student (at the wall outlet)
+- [ ] Musolla gained six fluorescent wall fittings (not in the photos) so the "lamps glow as you walk up" lighting still has lamps there
+- [ ] `icc_inside` and `icc_outside` are no longer used by the story (like `sports_centre`). CELPAD exam halls (#4) still uses the musolla, since there were no photos
+- [ ] The collapsed student in the rain corridor still reads mostly as a tudung on the ground (lying pose)
 - [ ] Movement feel: speed 5, reach 1.6 m for E
 - [ ] The new theme on every screen
 - [ ] Reflection screen appears at the act boundaries in a full playthrough
@@ -88,10 +95,11 @@ Things already built where the final say is yours. Tick them off here (or tell m
 
   | Ambience (`sounds/ambience/`) | Where it plays |
   |---|---|
-  | `wind.mp3` | ICC outside, mosque walkway, sports centre, Kulliyyah courtyard, rain corridor, every storm scene |
+  | `wind.mp3` | Left side of SHAS, mosque walkway, Kulliyyah courtyard, rain corridor, courtyard behind SHAS (quietly), every storm scene |
   | `rain.mp3` | Rain corridor and storm scenes (Act III) |
-  | `birds.mp3` | Mahallah room (quietly, through the window), ICC outside, mosque walkway, sports centre, Kulliyyah courtyard |
-  | `chatter.mp3` | MO office, cafe (loudest), ICC inside, SHAS foyer, musolla, sports centre, Kulliyyah courtyard, clinic |
+  | `birds.mp3` | Mahallah room (quietly, through the window), left side of SHAS, mosque walkway, Kulliyyah courtyard, courtyard behind SHAS |
+  | `chatter.mp3` | MO office, cafe (loudest), SHAS prayer hall, Kulliyyah hall, SHAS foyer, musolla, Kulliyyah courtyard, left side of SHAS, courtyard behind SHAS, clinic |
+  | (new rooms' levels) | Set by me in `ROOMS` in `scenes/ambience.gd`; listen and adjust |
 - [ ] Sound effects other than footsteps are still placeholders. To replace one, save the new file over the old one with the same name
 - [ ] Footsteps: your `generic footsteps.mp3` is now `sounds/sfx/footstep.wav` (trimmed to 0.3 s and boosted 24 dB, since the recording peaked at -30 dB). It plays every 1.8 m (`STEP_M` in `scenes/player.gd`) with a slight random pitch per step; overall volume is `_step_sfx.volume_db` (-16 dB) in the same file
 
@@ -131,7 +139,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
 | L1 | Extend story | 🟡 | Updated to the doc's section 4 (2026-12-18): cards, lines, NPC replies, POIs, item uses. Animations from the doc's notes are L11 |
-| L2 | Fix level design | ⬜ | |
+| L2 | Fix level design | 🟡 | Built 2026-12-18 from your reference photos, in the Cozy Campus style (`art/src/batch.blend`). New rooms: `left_side_mosque`, `shas_prayer_hall`, `kulliyyah_hall`, `behind_masjid_courtyard` (`art/src/build_l2_rooms.py`, scenes from `art/src/l2_rooms_spec.py`). Remodelled: `mo_office`, `cafe`, `musolla`, `shas_foyer`, `mosque_walkway`, `kulliyyah_courtyard`, `rain_corridor`, `iium_clinic` (`art/src/build_l2_remodels.py`); each keeps its footprint and floor height. Story steps now use the new rooms; every walkable area re-baked; all test suites pass. In-engine renders: `docs/l2_review/`. See **Waiting on you** |
 | L5 | Missing collision on some environment objects | ✅ | Props, NPCs, crowds and decor are now carved out of each room's walkable area by `tools/bake_navmeshes.gd` (re-run it after moving anything; don't use the editor's Bake button). Each room's `walk_bounds` keeps the player inside. `tests/test_collision.gd` checks every room |
 | L3 | Reactive lighting | ✅ | `scenes/reactive_lighting.gd`: all five traits tint the light live (eases after each card), story moments (cutscene dim, QTE heartbeat and relief, storm lightning), lamps glow as you approach, interactables light up, rooms brighten as you explore. Formulas in [SCORING.md](SCORING.md) §4 |
 | L4 | Hidden standard BFPT questionnaire on start menu | ⬜ | After the game is finished |
@@ -143,27 +151,29 @@ Things already built where the final say is yours. Tick them off here (or tell m
 | L10 | Big crowd as one model | ⬜ | One aggregate crowd mesh (many students in a single model, to save space) for big scenes: the Bai'ah in the prayer hall, the "sea of white" on the SHAS steps, the Act II prayer hall rows. `crowd_cluster.glb` is a small group today |
 | L11 | Story animations from the doc's notes | ⬜ | Not started, as asked. From the doc: freshmen walk into the queue and the queue shuffles forward; facilitator slides the key; Haris's bedsheet tangle then sitting on his bed; sit/fade on the Room 304 bed; nodding/typing at the laptop; Haris's walk-up at the cafe and the four ending walks; plate of nasi goreng in hand; charger student's plug loop and happy wave; usrah mic pass, head turns, nods and claps; brochure pick-up/hand-out; stranger stepping aside or scooting over; player walking off to the back row; queue cutter retreating; player pulling Haris back half a step; walking away from the kitten or kneeling by the dish; Haris's tremor idle; walking off with the lost freshman; Haris following beside you in the rain; umbrella canopy; ambulance light sweep (no medics); black-and-white fade and moving to Haris's bed at the clinic; close-up camera at the Bai'ah |
 
-## Locations (for L2 reference photos)
+## Locations (L2, from your reference photos)
 
-Every place the story visits, in play order, with the room scene that stands in for it today. ★ = the doc names a place that has no scene of its own yet, so another room is used.
+Every place the story visits, in play order. Updated 2026-12-18 from your location changes; the story doc's `Location:` lines were updated to match. Reference photos: `G:\Pictures\traitdeck reference\`. ★ = no reference photos yet. "Room" is the scene the story uses once L2 is done.
 
-| # | Location | Scenes in the story | Game room today | What's in it |
+| # | Location | Scenes in the story | Room | What's in it |
 |---|---|---|---|---|
-| 1 | Mahallah registration office (queue, shade tent, counter) | Act I-1 | `mo_office` | Queue of freshmen, facilitator's counter, noticeboard, highlighter on a side desk |
-| 2 | Mahallah Room 304, Block C third floor (two beds, desks, wardrobes, louvred window) + pantry corridor outside | Act I-2, I-3 | `mahallah_room` | Haris, tidy-up spots, compartment whiteboard, desk drawer (adapter), pantry cabinet (wet wipes), bed |
-| 3 | Mahallah Cafe (drink stall, string lights, food stalls, convenience kiosk / Ihsan Mart, two-seater corner, outdoor stone bench under walkway trees) | Act I-4 | `cafe` | Dining freshmen, drink stall, kiosk snack shelf (cat food) |
-| 4 | ★ CELPAD exam halls | Act I-5 (mentioned) | `musolla` | Empty CELPAD table (campus map) |
-| 5 | Mahallah Musolla + courtyard (usrah circles, wall outlet) | Act I-5 | `musolla` | Usrah circle, charger student at the outlet |
-| 6 | SHAS Mosque grand stone staircase (brass handrail, crowds in white) | Act II-1 opening | `icc_outside` | Haris stopping on the stairs |
-| 7 | SHAS Mosque Main Prayer Hall (pillars, aisles, rows of freshmen) | Act II-1, III-3 (Bai'ah) | `icc_inside` | Your spot by a pillar, brochure aisle, the taken seat |
-| 8 | ★ Safety briefing hall | Act II-3 | `icc_inside` | Presenter's slides |
-| 9 | ★ Main Auditorium / Kulliyyah hall (fluorescent lights, tiered seats) | Act II-4 | `icc_inside` | Seated with Haris |
-| 10 | SHAS Mosque foyer (registration line between pillars, refreshment / water dispenser table) | Act II-2 | `shas_foyer` | Queue, queue cutter, electrolyte sachet by the dispenser |
-| 11 | Shaded mosque walkway (bushes, railing, bench) | Act II-3 | `mosque_walkway` | Kitten under the railing, plastic dish by the bench |
-| 12 | Kulliyyah courtyard (signpost, fountain, covered walkway pillars, bridge, stairs to IRK level 2 with blue signs) | Act II-5 | `kulliyyah_courtyard` | Lost freshman, umbrella by a pillar |
-| 13 | Back-corridor rain path, Kulliyyah / hostel shortcut (zinc awning, locked office doors, wall noticeboard, maintenance box) | Act III-1 | `rain_corridor` | Collapse spot, noticeboard (hotline), flashlight & whistle |
-| 14 | IIUM Clinic waiting room (consultation door, dispenser counter, treatment bed) | Act III-2 | `iium_clinic` | Doctor, Haris on the bed, ORS packets |
-| 15 | ★ SHAS foyer → CELPAD → IRK hallway (one long walk) | Act III-4 (epilogue) | `shas_foyer` | Haris waiting at the far end |
+| 1 | Mahallah registration office (queue, shade tent, counter) | Act I-1 | `mo_office` (remodel from photos) | Queue of freshmen, facilitator's counter, noticeboard, highlighter on a side desk |
+| 2 | Mahallah Room 304, Block C third floor (kept as is) | Act I-2, I-3 | `mahallah_room` (unchanged) | Haris, tidy-up spots, compartment whiteboard, desk drawer (adapter), pantry cabinet (wet wipes), bed |
+| 3 | Mahallah Cafe (drink stall, string lights, food stalls, convenience kiosk, outdoor stone bench under walkway trees) | Act I-4 | `cafe` (remodel from photos) | Dining freshmen, drink stall, kiosk snack shelf (cat food) |
+| 4 | ★ CELPAD exam halls | Act I-5 (mentioned) | `musolla` (stand-in, no photos) | Empty CELPAD table (campus map) |
+| 5 | Mahallah Musolla + courtyard (usrah circles, wall outlet) | Act I-5 | `musolla` (remodel from photos) | Usrah circle, charger student at the outlet |
+| 6 | Left side of SHAS Mosque: open paved plaza, planters, slender trees, lamp posts (was the grand stone staircase) | Act II-1 opening | `left_side_mosque` (new) | Haris stopping to catch his breath |
+| 7 | SHAS Mosque Main Prayer Hall (red carpet rows, white pillars and arches, mezzanine) | Act II-1, III-3 (Bai'ah) | `shas_prayer_hall` (new, replaces `icc_inside`) | Your spot by a pillar, brochure aisle, the taken seat, exhibition board |
+| 8 | Kulliyyah hall (was the safety briefing hall) | Act II-3 | `kulliyyah_hall` (new, replaces `icc_inside`) | Presenter's slides |
+| 9 | Kulliyyah hall (was the Main Auditorium): flat wooden floor, beige acoustic panels, projector screen, rows of blue chairs | Act II-4 | `kulliyyah_hall` (new) | Seated with Haris |
+| 10 | SHAS Mosque foyer (registration line between pillars, refreshment / water dispenser table) | Act II-2 | `shas_foyer` (remodel from photos) | Queue, queue cutter, electrolyte sachet by the dispenser |
+| 11 | Shaded mosque walkway (bushes, railing, bench) | Act II-3 | `mosque_walkway` (remodel from photos) | Kitten under the railing, plastic dish by the bench |
+| 12 | Kulliyyah courtyard (ECONS or CELPAD): octagonal planters, gazebo, arcade, lawns | Act II-5 | `kulliyyah_courtyard` (remodel from photos) | Lost freshman, umbrella by a pillar |
+| 13 | Back-corridor rain path (can be the ECONS tunnel): red-post zinc walkway, concrete pipe tunnel, hedges on stone banks | Act III-1 | `rain_corridor` (remodel from photos) | Collapse spot, noticeboard (hotline), flashlight & whistle |
+| 14 | IIUM (Sejahtera) Clinic waiting room (consultation door, dispenser counter, treatment bed) | Act III-2 | `iium_clinic` (remodel from photos) | Doctor, Haris on the bed, ORS packets |
+| 15 | Courtyard behind SHAS Mosque with club stall tents (was the SHAS foyer → CELPAD → IRK hallway walk) | Act III-4 (epilogue) | `behind_masjid_courtyard` (new, replaces `shas_foyer`) | Haris waiting at the far end |
+
+**Story text still says "stairs" for #6.** The game (`scenes/story.gd`, Act II opening: objective "Climb the steps to SHAS Mosque", Haris gripping the brass handrail, "stairs just hit different") and the doc's prose (Act II summary, "Symptom #1 (The Mosque Stairs)", Act II-1 opening, "foot of the SHAS Mosque stairs" in the epilogue) still describe the staircase. Only the doc's `Location:` lines were changed. The plaza has no stairs, so that text needs your rewrite.
 
 ## Already in the game
 

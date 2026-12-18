@@ -139,6 +139,9 @@ static func _cut_front(m: MeshInstance3D, z_cut: float) -> void:
 		arr[Mesh.ARRAY_INDEX] = kept
 		out.add_surface_from_arrays(src.surface_get_primitive_type(s), arr)
 		out.surface_set_material(out.get_surface_count() - 1, src.surface_get_material(s))
+	if out.get_surface_count() == 0:
+		m.visible = false  # the whole wall was on the camera side (rooms that model the front wall separately)
+		return
 	m.mesh = out
 
 ## ==========================================

@@ -51,7 +51,7 @@
         "anchor": "world origin, floor top y=0",
         "scale": "1u=1m, transforms applied",
         "max_tris": 40000,
-        "actual_tris": 21384
+        "actual_tris": 18228
       },
       "visual_locks": [
         "pal_* palette",
@@ -63,17 +63,17 @@
         "kind": "authored",
         "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
         "creator": "Claude Code for project owner",
-        "created_at": "2026-11-18",
+        "created_at": "2026-12-18",
         "license": "project-owned",
         "attribution": "",
-        "prompt_or_source_record": "art/src/build_rooms.py + build_new_rooms.py (layout: new_rooms_spec.py) -> art/src/batch.blend"
+        "prompt_or_source_record": "art/src/build_l2_remodels.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
       },
       "verification": {
         "native_scale_reviewed": true,
         "in_engine_reviewed": true,
         "technical_checks_passed": true,
         "approved_by": "",
-        "review_captures": "docs/batch_review/"
+        "review_captures": "docs/l2_review/"
       },
       "used_in": "scenes/mo_office.tscn",
       "note": "replaces assets/mo_office.glb"
@@ -88,8 +88,8 @@
         "format": "glb",
         "anchor": "world origin, floor top y=0",
         "scale": "1u=1m, transforms applied",
-        "max_tris": 40000,
-        "actual_tris": 28672
+        "max_tris": 70000,
+        "actual_tris": 64568
       },
       "visual_locks": [
         "pal_* palette",
@@ -101,17 +101,17 @@
         "kind": "authored",
         "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
         "creator": "Claude Code for project owner",
-        "created_at": "2026-11-18",
+        "created_at": "2026-12-18",
         "license": "project-owned",
         "attribution": "",
-        "prompt_or_source_record": "art/src/build_rooms.py + build_new_rooms.py (layout: new_rooms_spec.py) -> art/src/batch.blend"
+        "prompt_or_source_record": "art/src/build_l2_remodels.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
       },
       "verification": {
         "native_scale_reviewed": true,
         "in_engine_reviewed": true,
         "technical_checks_passed": true,
         "approved_by": "",
-        "review_captures": "docs/batch_review/"
+        "review_captures": "docs/l2_review/"
       },
       "used_in": "scenes/cafe.tscn",
       "note": "replaces assets/cafe.glb"
@@ -203,7 +203,7 @@
         "anchor": "world origin, floor top y=0",
         "scale": "1u=1m, transforms applied",
         "max_tris": 40000,
-        "actual_tris": 21400
+        "actual_tris": 17252
       },
       "visual_locks": [
         "pal_* palette",
@@ -215,17 +215,17 @@
         "kind": "authored",
         "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
         "creator": "Claude Code for project owner",
-        "created_at": "2026-11-18",
+        "created_at": "2026-12-18",
         "license": "project-owned",
         "attribution": "",
-        "prompt_or_source_record": "art/src/build_rooms.py + build_new_rooms.py (layout: new_rooms_spec.py) -> art/src/batch.blend"
+        "prompt_or_source_record": "art/src/build_l2_remodels.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
       },
       "verification": {
         "native_scale_reviewed": true,
         "in_engine_reviewed": true,
         "technical_checks_passed": true,
         "approved_by": "",
-        "review_captures": "docs/batch_review/"
+        "review_captures": "docs/l2_review/"
       },
       "used_in": "scenes/musolla.tscn",
       "note": "replaces assets/musolla.glb"
@@ -279,7 +279,7 @@
         "anchor": "world origin, floor top y=0",
         "scale": "1u=1m, transforms applied",
         "max_tris": 40000,
-        "actual_tris": 32568
+        "actual_tris": 44632
       },
       "visual_locks": [
         "pal_* palette",
@@ -291,17 +291,17 @@
         "kind": "authored",
         "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
         "creator": "Claude Code for project owner",
-        "created_at": "2026-11-18",
+        "created_at": "2026-12-18",
         "license": "project-owned",
         "attribution": "",
-        "prompt_or_source_record": "art/src/build_rooms.py + build_new_rooms.py (layout: new_rooms_spec.py) -> art/src/batch.blend"
+        "prompt_or_source_record": "art/src/build_l2_remodels.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
       },
       "verification": {
         "native_scale_reviewed": true,
         "in_engine_reviewed": true,
         "technical_checks_passed": true,
         "approved_by": "",
-        "review_captures": "docs/batch_review/"
+        "review_captures": "docs/l2_review/"
       },
       "used_in": "scenes/shas_foyer.tscn (new)",
       "note": "RHB/ASNB/NotebookLM booths (plain + Label3D, no logos), queue stanchions"
@@ -317,7 +317,7 @@
         "anchor": "world origin, floor top y=0",
         "scale": "1u=1m, transforms applied",
         "max_tris": 40000,
-        "actual_tris": 23692
+        "actual_tris": 41728
       },
       "visual_locks": [
         "pal_* palette",
@@ -329,17 +329,17 @@
         "kind": "authored",
         "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
         "creator": "Claude Code for project owner",
-        "created_at": "2026-11-18",
+        "created_at": "2026-12-18",
         "license": "project-owned",
         "attribution": "",
-        "prompt_or_source_record": "art/src/build_rooms.py + build_new_rooms.py (layout: new_rooms_spec.py) -> art/src/batch.blend"
+        "prompt_or_source_record": "art/src/build_l2_remodels.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
       },
       "verification": {
         "native_scale_reviewed": true,
         "in_engine_reviewed": true,
         "technical_checks_passed": true,
         "approved_by": "",
-        "review_captures": "docs/batch_review/"
+        "review_captures": "docs/l2_review/"
       },
       "used_in": "scenes/mosque_walkway.tscn (new)",
       "note": "covered stone walkway, stone bench, kitten spot"
@@ -354,8 +354,8 @@
         "format": "glb",
         "anchor": "world origin, floor top y=0",
         "scale": "1u=1m, transforms applied",
-        "max_tris": 40000,
-        "actual_tris": 31744
+        "max_tris": 60000,
+        "actual_tris": 54444
       },
       "visual_locks": [
         "pal_* palette",
@@ -367,17 +367,17 @@
         "kind": "authored",
         "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
         "creator": "Claude Code for project owner",
-        "created_at": "2026-11-18",
+        "created_at": "2026-12-18",
         "license": "project-owned",
         "attribution": "",
-        "prompt_or_source_record": "art/src/build_rooms.py + build_new_rooms.py (layout: new_rooms_spec.py) -> art/src/batch.blend"
+        "prompt_or_source_record": "art/src/build_l2_remodels.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
       },
       "verification": {
         "native_scale_reviewed": true,
         "in_engine_reviewed": true,
         "technical_checks_passed": true,
         "approved_by": "",
-        "review_captures": "docs/batch_review/"
+        "review_captures": "docs/l2_review/"
       },
       "used_in": "scenes/kulliyyah_courtyard.tscn (new)",
       "note": "faculty corridors, directory board, lost freshman spot"
@@ -393,7 +393,7 @@
         "anchor": "world origin, floor top y=0",
         "scale": "1u=1m, transforms applied",
         "max_tris": 40000,
-        "actual_tris": 21440
+        "actual_tris": 30880
       },
       "visual_locks": [
         "pal_* palette",
@@ -405,17 +405,17 @@
         "kind": "authored",
         "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
         "creator": "Claude Code for project owner",
-        "created_at": "2026-11-18",
+        "created_at": "2026-12-18",
         "license": "project-owned",
         "attribution": "",
-        "prompt_or_source_record": "art/src/build_rooms.py + build_new_rooms.py (layout: new_rooms_spec.py) -> art/src/batch.blend"
+        "prompt_or_source_record": "art/src/build_l2_remodels.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
       },
       "verification": {
         "native_scale_reviewed": true,
         "in_engine_reviewed": true,
         "technical_checks_passed": true,
         "approved_by": "",
-        "review_captures": "docs/batch_review/"
+        "review_captures": "docs/l2_review/"
       },
       "used_in": "scenes/rain_corridor.tscn (new)",
       "note": "old admin wing, overhang, rain sluice; must read under storm mood"
@@ -431,7 +431,7 @@
         "anchor": "world origin, floor top y=0",
         "scale": "1u=1m, transforms applied",
         "max_tris": 40000,
-        "actual_tris": 25584
+        "actual_tris": 21892
       },
       "visual_locks": [
         "pal_* palette",
@@ -443,17 +443,17 @@
         "kind": "authored",
         "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
         "creator": "Claude Code for project owner",
-        "created_at": "2026-11-18",
+        "created_at": "2026-12-18",
         "license": "project-owned",
         "attribution": "",
-        "prompt_or_source_record": "art/src/build_rooms.py + build_new_rooms.py (layout: new_rooms_spec.py) -> art/src/batch.blend"
+        "prompt_or_source_record": "art/src/build_l2_remodels.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
       },
       "verification": {
         "native_scale_reviewed": true,
         "in_engine_reviewed": true,
         "technical_checks_passed": true,
         "approved_by": "",
-        "review_captures": "docs/batch_review/"
+        "review_captures": "docs/l2_review/"
       },
       "used_in": "scenes/iium_clinic.tscn (new)",
       "note": "built with scenes/iium_clinic.tscn but NOT in session_timeline (no story beat uses it yet)"
@@ -2783,6 +2783,148 @@
         "technical_checks_passed": true,
         "approved_by": "",
         "tests": "tests/test_idle.gd"
+      }
+    },
+    {
+      "id": "left_side_mosque",
+      "kind": "room",
+      "role": "Act II-1 opening (was the SHAS grand staircase)",
+      "path": "assets/rooms/left_side_mosque.glb",
+      "status": "built-awaiting-in-game-review",
+      "technical": {
+        "format": "glb",
+        "anchor": "world origin, floor top y=0",
+        "scale": "1u=1m, transforms applied",
+        "actual_tris": 52984,
+        "max_tris": 60000
+      },
+      "visual_locks": [
+        "pal_* palette",
+        "bevel/weighted-normal edges",
+        "chunky inflated proportions"
+      ],
+      "used_in": "scenes/left_side_mosque.tscn",
+      "source": {
+        "kind": "authored",
+        "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
+        "creator": "Claude Code for project owner",
+        "created_at": "2026-12-18",
+        "license": "project-owned",
+        "attribution": "",
+        "prompt_or_source_record": "art/src/build_l2_rooms.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "",
+        "review_captures": "docs/l2_review/"
+      }
+    },
+    {
+      "id": "shas_prayer_hall",
+      "kind": "room",
+      "role": "Act II-1 and the Bai'ah (replaces icc_inside)",
+      "path": "assets/rooms/shas_prayer_hall.glb",
+      "status": "built-awaiting-in-game-review",
+      "technical": {
+        "format": "glb",
+        "anchor": "world origin, floor top y=0",
+        "scale": "1u=1m, transforms applied",
+        "actual_tris": 36916
+      },
+      "visual_locks": [
+        "pal_* palette",
+        "bevel/weighted-normal edges",
+        "chunky inflated proportions"
+      ],
+      "used_in": "scenes/shas_prayer_hall.tscn",
+      "source": {
+        "kind": "authored",
+        "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
+        "creator": "Claude Code for project owner",
+        "created_at": "2026-12-18",
+        "license": "project-owned",
+        "attribution": "",
+        "prompt_or_source_record": "art/src/build_l2_rooms.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "",
+        "review_captures": "docs/l2_review/"
+      }
+    },
+    {
+      "id": "kulliyyah_hall",
+      "kind": "room",
+      "role": "Act II-3 safety briefing and Act II-4 briefings (replaces icc_inside)",
+      "path": "assets/rooms/kulliyyah_hall.glb",
+      "status": "built-awaiting-in-game-review",
+      "technical": {
+        "format": "glb",
+        "anchor": "world origin, floor top y=0",
+        "scale": "1u=1m, transforms applied",
+        "actual_tris": 40972
+      },
+      "visual_locks": [
+        "pal_* palette",
+        "bevel/weighted-normal edges",
+        "chunky inflated proportions"
+      ],
+      "used_in": "scenes/kulliyyah_hall.tscn",
+      "source": {
+        "kind": "authored",
+        "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
+        "creator": "Claude Code for project owner",
+        "created_at": "2026-12-18",
+        "license": "project-owned",
+        "attribution": "",
+        "prompt_or_source_record": "art/src/build_l2_rooms.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "",
+        "review_captures": "docs/l2_review/"
+      }
+    },
+    {
+      "id": "behind_masjid_courtyard",
+      "kind": "room",
+      "role": "Act III-4 epilogue (was the foyer -> CELPAD -> IRK hallway walk)",
+      "path": "assets/rooms/behind_masjid_courtyard.glb",
+      "status": "built-awaiting-in-game-review",
+      "technical": {
+        "format": "glb",
+        "anchor": "world origin, floor top y=0",
+        "scale": "1u=1m, transforms applied",
+        "actual_tris": 63100,
+        "max_tris": 70000
+      },
+      "visual_locks": [
+        "pal_* palette",
+        "bevel/weighted-normal edges",
+        "chunky inflated proportions"
+      ],
+      "used_in": "scenes/behind_masjid_courtyard.tscn",
+      "source": {
+        "kind": "authored",
+        "url_or_tool": "Blender 5.2.2 via Blender MCP (Claude)",
+        "creator": "Claude Code for project owner",
+        "created_at": "2026-12-18",
+        "license": "project-owned",
+        "attribution": "",
+        "prompt_or_source_record": "art/src/build_l2_rooms.py -> art/src/batch.blend; references: G:/Pictures/traitdeck reference"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "",
+        "review_captures": "docs/l2_review/"
       }
     }
   ]

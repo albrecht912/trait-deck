@@ -211,7 +211,7 @@ const STEPS: Array[Dictionary] = [
 
 	# ---------------- ACT II: CONFRONTATION ----------------
 	{
-		"room": "res://scenes/icc_outside.tscn", "item": 0,
+		"room": "res://scenes/left_side_mosque.tscn", "item": 0,
 		"title": "Act II\nSea of White at SHAS Mosque",
 		"beat": ["08:20", "Mon", "21 Sep", "Climb the steps to SHAS Mosque", "Thousands of people. All in white."],
 		"post": [
@@ -222,7 +222,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/icc_inside.tscn", "item": 108,
+		"room": "res://scenes/shas_prayer_hall.tscn", "item": 108,
 		"beat": ["09:20", "Mon", "21 Sep", "Find a spot in the Main Prayer Hall", ""],
 		"cast": {"Haris": ["haris", Vector3(1.0, 0, 0.4)]},
 		"pre": [
@@ -242,7 +242,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/icc_inside.tscn", "item": 109,
+		"room": "res://scenes/shas_prayer_hall.tscn", "item": 109,
 		"beat": ["12:00", "Mon", "21 Sep", "Get back to your spot", "Was gone for one minute."],
 		"cast": {"Haris": ["haris", Vector3(1.8, 0, 0.4)], "Stranger": ["crowd_student_c", Vector3(0.8, 0, 0.2)]},
 		"pre": [
@@ -271,7 +271,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/icc_inside.tscn", "item": 111,
+		"room": "res://scenes/kulliyyah_hall.tscn", "item": 111,
 		"title": "The Starving Kitten",
 		"beat": ["14:30", "Mon", "21 Sep", "Attend the afternoon safety briefing", ""],
 		"pre": [
@@ -295,7 +295,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/icc_inside.tscn", "item": 113, "auto": true,
+		"room": "res://scenes/kulliyyah_hall.tscn", "item": 113, "auto": true,
 		"title": "Marathon Briefings & Silent Tremors",
 		"beat": ["15:30", "Tue", "22 Sep", "Sit through the marathon briefings", "Nine hours of briefings."],
 		"cast": {"Haris": ["haris", Vector3(1.0, 0, 0.4)]},
@@ -362,7 +362,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/icc_inside.tscn", "item": 117, "auto": true,
+		"room": "res://scenes/shas_prayer_hall.tscn", "item": 117, "auto": true,
 		"title": "Standing Together at the Bai'ah", "mood": "bright",
 		"beat": ["09:00", "Fri", "25 Sep", "Recite the Bai'ah pledge", ""],
 		"cast": {"Haris": ["haris", Vector3(1.0, 0, 0.4)]},
@@ -372,12 +372,12 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/shas_foyer.tscn", "item": 0,
+		"room": "res://scenes/behind_masjid_courtyard.tscn", "item": 0,
 		"title": "Beyond Ta'aruf Week", "mood": "bright",
 		"beat": ["16:00", "Fri", "25 Sep", "Find Haris", ""],
 		"cast": {"Haris": ["haris", Vector3(0, 0, -0.9)]},
 		"intro": [
-			["", "Warm late-afternoon gold fills the hallway. The week's rush has finally settled into a peaceful hum."],
+			["", "Warm late-afternoon gold fills the courtyard. The week's rush has finally settled into a peaceful hum."],
 		],
 		"post": [
 			["", "When you reach Haris, he turns around with his hands in his pockets and an easy grin."],
