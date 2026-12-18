@@ -17,8 +17,8 @@ func flat(a: Vector3, b: Vector3) -> float:
 func _initialize() -> void:
 	await process_frame
 	var rooms := {}
-	for st in load("res://scenes/story.gd").STEPS:
-		rooms[st["room"]] = true
+	for st in load("res://scenes/story.gd").STEPS:  # true: a "talk" step, the waypoint marks an NPC to talk to
+		rooms[st["room"]] = rooms.get(st["room"], false) or st.has("talk")
 	var map := root.get_world_3d().navigation_map
 	for path: String in rooms:
 		var tag := path.get_file().get_basename()
@@ -45,7 +45,11 @@ func _initialize() -> void:
 			var route := NavigationServer3D.map_get_path(map, start, goal, true)
 			return not route.is_empty() and route[route.size() - 1].distance_to(goal) < 0.3
 		var wp: Vector3 = room.get_node("ActiveWaypoint").global_position
-		check(tag + ": waypoint reachable", reach.call(wp, 1.0))
+		var wp_ok: bool = reach.call(wp, 1.0)
+		if rooms[path]:  # a group stands there: reach any side of it within talking range
+			wp_ok = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK].any(func(d: Vector3) -> bool:
+				return reach.call(wp + d * 1.3, 0.3))
+		check(tag + ": waypoint reachable", wp_ok)
 		var unreachable: Array = []
 		for n: Node3D in get_nodes_in_group("interactable"):
 			if room.is_ancestor_of(n) and not reach.call(n.global_position, INTERACT_RANGE):

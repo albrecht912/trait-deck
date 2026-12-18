@@ -25,6 +25,8 @@ extends Area3D
 ## Use up requires_item when the player picks choice_yes.
 @export var consume_item := false
 
+var _said := 0
+
 func _ready() -> void:
 	assert(interact_id != "", "OptionalInteractable needs an interact_id")
 	add_to_group("optional_" + kind)
@@ -37,7 +39,13 @@ func _ready() -> void:
 		add_child(model)
 		FloorSnap.snap(self, model)
 		CharacterAnimator.attach(model)
-	$Label3D.text = line
+	$Label3D.text = line.get_slice("|", 0)
+
+## "line" may hold several lines split by "|" (filler chatter): each Talk shows the next one.
+func _next_line() -> String:
+	var lines := line.split("|")
+	_said += 1
+	return lines[(_said - 1) % lines.size()]
 
 func can_interact() -> bool:
 	return true
@@ -64,7 +72,7 @@ func interact(player) -> void:
 		if yes and consume_item:
 			InventoryManager.consume(requires_item)
 		answered = shown
-	$Label3D.text = answered if answered != "" else line
+	$Label3D.text = answered if answered != "" else _next_line()
 	$Label3D.visible = true
 	await get_tree().create_timer(4.0).timeout
 	$Label3D.visible = false

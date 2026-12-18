@@ -39,6 +39,11 @@ var _played_card_id: int = 0
 ## (free while a story "gate" lets the player look for something) can't start it twice.
 var _assessing := false
 
+const TALK_TARGET := preload("res://scenes/talk_target.gd")
+const QUEUE_GAP := Vector3(0, 0, 0.75)  # one place in a story "queue"
+const QUEUE_SERVE_SECS := 1.6
+const QUEUE_WALK_SPEED := 1.3
+
 ## ==========================================
 ## PROGRESSION — the whole flow lives in scenes/story.gd
 ## ==========================================
@@ -161,6 +166,12 @@ func _load_scenario(step: int) -> void:
 	_assessing = false
 	_spawn_cast(new_room, story.get("cast", {}))
 	_place_nodes(new_room, story.get("place", {}))
+	for who: String in story.get("hide", []):
+		(new_room.find_child(who, true, false) as Node3D).visible = false
+	if story.has("talk"):
+		var talk: Node3D = TALK_TARGET.new()
+		new_room.find_child(story["talk"], true, false).add_child(talk)
+		talk.talked.connect(_on_player_reached_waypoint)
 
 	# --- Step E: Disable the ActiveWaypoint Area3D BEFORE teleporting ---
 	# This prevents the physics server from firing body_entered while the player
@@ -204,7 +215,7 @@ func _load_scenario(step: int) -> void:
 	await get_tree().process_frame
 
 	# --- Step I: Re-enable the waypoint Area3D now that the player is anchored ---
-	if waypoint_area:
+	if waypoint_area and not story.has("talk"):  # "talk" steps start on E, not on arrival
 		waypoint_area.monitoring = true
 		print("[TraitDeck] ActiveWaypoint monitoring re-enabled.")
 
@@ -233,6 +244,8 @@ func _load_scenario(step: int) -> void:
 	if story.get("auto", false):  # scripted scene: no walk, straight to the waypoint beat
 		if waypoint_node:
 			waypoint_node.visible = false  # no destination to point at
+		if story.has("queue"):
+			await _play_queue(new_room, story["queue"])
 		_on_player_reached_waypoint()
 	elif player:
 		player.input_enabled = true
@@ -382,6 +395,43 @@ func _spawn_cast(room: Node, cast: Dictionary) -> void:
 		room.add_child(actor)
 		FloorSnap.snap(actor, actor)
 		CharacterAnimator.attach(actor)
+
+## Story "queue" (see Story): students lined up ahead of the player at the counter. Each is served
+## in turn, then walks to the exit and despawns while the line, player included, shuffles up.
+func _play_queue(room: Node3D, q: Dictionary) -> void:
+	var front: Vector3 = room.to_global(q["front"])
+	var line: Array[Node3D] = []
+	for i in q["models"].size():
+		var s := (load("res://assets/characters/%s.glb" % q["models"][i]) as PackedScene).instantiate() as Node3D
+		room.add_child(s)
+		s.global_position = front + QUEUE_GAP * i
+		s.rotation.y = PI  # facing the counter (-Z)
+		s.set_meta("anim", CharacterAnimator.attach(s))
+		line.append(s)
+	player.set_physics_process(false)  # walked by the tweens below; input is off in "auto" steps
+	player.set_meta("anim", player._anim)
+	line.append(player)
+	while line.size() > 1:
+		await get_tree().create_timer(QUEUE_SERVE_SECS).timeout
+		var served: Node3D = line.pop_front()
+		_queue_walk(served, room.to_global(q["exit"])).finished.connect(served.queue_free)
+		var shuffle: Tween
+		for k in line.size():
+			shuffle = _queue_walk(line[k], front + QUEUE_GAP * k)
+		await shuffle.finished
+	player.set_physics_process(true)
+
+func _queue_walk(n: Node3D, to: Vector3) -> Tween:
+	var anim: AnimationPlayer = n.get_meta("anim")
+	var off := Vector3(to.x - n.global_position.x, 0.0, to.z - n.global_position.z)
+	n.rotation.y = atan2(off.x, off.z)
+	CharacterAnimator.set_walking(anim, true)
+	var t := create_tween()
+	t.tween_property(n, "global_position", Vector3(to.x, n.global_position.y, to.z), off.length() / QUEUE_WALK_SPEED)
+	t.tween_callback(func() -> void:
+		CharacterAnimator.set_walking(anim, false)
+		n.rotation.y = PI)
+	return t
 
 ## Story "place" (see Story): moves room nodes for this step and shows them (props hidden until needed).
 func _place_nodes(room: Node, place: Dictionary) -> void:

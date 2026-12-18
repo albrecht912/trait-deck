@@ -18,6 +18,10 @@ class_name Story
 ##          Reply speakers (RESPONSES) must be a room node or in the step's cast.
 ##   place  room nodes to move (and show) for this step: {"NodeName": [position, optional yaw]}
 ##   spawn  player start instead of the SpawnPoint: [position, optional yaw in degrees]
+##   talk   room node to press E on ("Talk") to start the cards; walking into the waypoint doesn't
+##   hide   room nodes to hide for this step
+##   queue  "auto" steps: line ahead of the player that is served and leaves before the cards:
+##          {"models": [character, ...], "front": first place, "exit": where they walk off to}
 ##   view   camera area (AABB) instead of the whole room, for a closer, fixed-area shot
 ##   intro  cutscene when the room loads, before the player can move
 ##   offers Yes/No prompts to use a held item:
@@ -104,7 +108,7 @@ const RESPONSES := {
 const STEPS: Array[Dictionary] = [
 	# ---------------- ACT I: SETUP ----------------
 	{
-		"room": "res://scenes/mo_office.tscn", "item": 101,
+		"room": "res://scenes/mo_office.tscn", "item": 101, "talk": "Crowd",
 		"title": "Act I\nArrival in Solitude", "mood": "act1",
 		"beat": ["09:00", "Fri", "18 Sep", "Register at the Mahallah Office", "Nobody from my school came here. Just me."],
 		"intro": [
@@ -115,11 +119,17 @@ const STEPS: Array[Dictionary] = [
 			["", "Just ahead in line, a group of three freshmen are laughing about taking the wrong turn at the Gombak roundabout. One of them glances back toward the queue."],
 		],
 		"post": [
-			["", "The freshmen finish laughing and walk forward into the registration line. The queue shuffles on slowly, past the shade tent and the stacked boxes of lanyards, until you finally step up to the counter."],
+			["", "The freshmen finish laughing and walk forward into the registration line. You join the queue behind them."],
 		],
 	},
 	{
-		"room": "res://scenes/mo_office.tscn", "item": 102, "mood": "act1",
+		"room": "res://scenes/mo_office.tscn", "item": 102, "mood": "act1", "auto": true,
+		# the freshmen are served one by one and leave by the exit doors; the player shuffles up to the counter
+		"view": AABB(Vector3(-8.3, -5, -3.0), Vector3(13.2, 20, 8.65)),
+		"spawn": [Vector3(-2.15, 0.1, 3.9), 180.0],
+		"hide": ["Crowd"],
+		"queue": {"models": ["crowd_student_a", "crowd_student_b", "crowd_student_c", "crowd_student_a", "crowd_student_b"],
+			"front": Vector3(-2.15, 0.1, 0.15), "exit": Vector3(9.3, 0.1, 4.5)},
 		"beat": ["09:40", "Fri", "18 Sep", "Collect your room key", ""],
 		"pre": [
 			["", "The senior Ta'aruf facilitator in a crisp vest checks your slip and slides a brass key across the table."],

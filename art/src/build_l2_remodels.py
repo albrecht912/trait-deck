@@ -9,7 +9,7 @@ import bpy, math, os
 SRC = r"G:/IIUM Docs/Year 3/Sem 2/FYP 1/trait-deck/art/src"
 exec(open(os.path.join(SRC, "build_l2_rooms.py")).read())
 
-PAL.update({"slate": "6F86A6", "granite": "C49A8A", "maroon": "8E3B3B", "khaki": "C8B98A", "lime": "8FD14F"})
+PAL.update({"slate": "6F86A6", "granite": "C49A8A", "maroon": "8E3B3B", "khaki": "C8B98A", "lime": "8FD14F", "red": "D93A3A"})
 FLOOR_TOP = {"mo_office": 0.1, "cafe": 0.1, "musolla": 0.1}
 
 def arch_y(C, name, x, cy, z0, span, rise, thick=0.25, depth=0.4, m="cream", n=9, pointed=False):
@@ -491,9 +491,15 @@ def m_mo_office(C, O):
         box(f"ExitDoor{k}", (0.12, 1.8, 2.5), (*g(9.93, gz), 0), "glass", C, bevel=0.03)
         box(f"ExitFrame{k}", (0.14, 1.9, 0.15), (*g(9.93, gz), 2.5), "maroon", C, bevel=0.02)
         box(f"ExitSign{k}", (0.08, 0.6, 0.2), (*g(9.9, gz), 2.8), "leaf", C, bevel=0.02)
-    x, y = g(8.3, 2.6)
-    cyl("FanStand", 0.06, 1.3, (x, y, 0), "ink", C, bevel=0, verts=8)
-    cyl("FanHead", 0.32, 0.12, (x, y + 0.05, 1.3), "ink", C, bevel=0.03, rot=(90, 0, 0), verts=16)
+    # fire extinguisher against the right wall, with its wall sign
+    x, y = g(9.7, 2.2)
+    cyl("ExtinguisherBody", 0.11, 0.55, (x, y, 0), "red", C, bevel=0.04, verts=14)
+    cyl("ExtinguisherNeck", 0.04, 0.07, (x, y, 0.55), "ink", C, bevel=0.01, verts=10)
+    box("ExtinguisherHandle", (0.05, 0.16, 0.03), (x, y - 0.03, 0.62), "ink", C, bevel=0.01, chunk=False)
+    cyl("ExtinguisherHose", 0.018, 0.42, (x - 0.08, y - 0.04, 0.2), "ink", C, bevel=0, verts=6, rot=(0, -10, 0))
+    box("ExtinguisherLabel", (0.005, 0.12, 0.16), (x - 0.11, y, 0.2), "warmwhite", C, bevel=0, chunk=False)
+    box("ExtinguisherSign", (0.03, 0.3, 0.4), (9.96, y, 1.3), "red", C, bevel=0.01, chunk=False)
+    box("ExtinguisherSignMark", (0.01, 0.12, 0.22), (9.94, y, 1.39), "warmwhite", C, bevel=0, chunk=False)
     # pillars, pedestal basin, parcel trolley, bins
     for k, (gx, gz) in enumerate([(-5.5, -6.5), (5.5, -6.5)]):
         box(f"Pillar{k}", (0.8, 0.8, 4.5), (*g(gx, gz), 0), "warmwhite", C, bevel=0.05)
@@ -504,6 +510,7 @@ def m_mo_office(C, O):
     box("TrolleyBed", (0.8, 1.2, 0.08), (x, y, 0.15), "stone", C, bevel=0.02)
     box("TrolleyHandle", (0.8, 0.05, 0.9), (x, y + 0.6, 0.15), "ink", C, bevel=0.02)
     box("Parcel", (0.5, 0.5, 0.35), (x, y, 0.23), "oak", C, bevel=0.03)
+    box("Parcel-colonly", (0.5, 0.5, 0.35), (x, y, 0.23), "oak", C, bevel=0)  # the highlighter pen rests on it
     cyl("Bin", 0.22, 0.6, (*g(-8.9, -0.4), 0), "denim", C, bevel=0.04, verts=10)
 
 def m_cafe(C, O):
