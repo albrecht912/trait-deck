@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: L2 level design built from your reference photos (`0441df5`, branch `l2/level-design`), waiting for your review: 4 new rooms, 8 remodelled, story and doc locations updated (see **Locations**). L9 and story update `9a90c31` also waiting for review.** Next up: your L2 review, then L10–L11
+**Current phase: the post-crisis reflection (Act III, item 115) is now black-screen multiple choice (uncommitted), waiting for your review. L9 `d64ba2f` and the story update `9a90c31` also waiting for review.** Next up: L2 level design (after your reference photos; locations are listed under **Locations** below), then L10–L11
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -60,13 +60,15 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Camera tweaks for the interiors (you'll do these later)
 - [ ] Indoor camera feel: tilt 52°, FOV 32°, distance 14–30 m (`interior_*` on the Camera3D in `main_scene.tscn`)
 - [ ] Which rooms count as indoor. Cafe and shas_foyer are open-air in the art, so they keep the outdoor camera
-- [ ] mahallah_room: a few tidy-task clutter pieces sit just past the front floor edge
+- [ ] mahallah_room: a few tidy-task clutter pieces sit just past the front floor edge (may be gone: the tidy items moved into your compartment on 2026-12-18)
+- [ ] **Room 304 layout (Act I-2 and I-3), 2026-12-18.** Following your annotated plan, on top of your furniture moves: adapter on the top-left desk, wet wipes on the left desk; books on the floor, stationery, luggage and backpack (on your bed) all in your compartment and tidying onto your desk or beside your bed; new whiteboard model on the right wall; arrow on your bed. Scene 3 is now scripted (`"auto"`): you and Haris stand at your desk with his new laptop model, and the camera frames only your compartment (story keys `view`, `spawn`, `place`). Desks now have a collision top so pickups rest on them. The desk lamp and mugs that floated where the old desks were moved onto the new desks. The bed objective text moved to Scene 2; Scene 3's is "Watch the online briefings with Haris". Not checked by playing through; on a wide screen the Scene 3 shot shows a little more than your red box
 - [ ] Collision feel (L5): the player keeps 0.3 m from props (`NAV_AGENT_RADIUS` in `scenes/mahallah_room.gd`), so the big chibi head can overlap a furniture edge. 0.5 m matched the body capsule but closed the gaps between beds and wardrobes
 - [ ] icc_inside (L2): its walkable area is a hand-drawn 0.4 m lane along the balcony aisle, so it isn't re-baked (`bake_navmesh = false`). The crowd stands in that lane and the collectible is past it, so the crowd still can't block you. Needs a wider aisle or a moved crowd
 - [ ] Reactive lighting (L3): check the feel. Older rooms' own fixed suns now hand their direction to the reactive sun and switch off, so every room reacts the same way
 - [ ] Rooms brighten as you explore (L3). This rewards exploring, which Open-Mindedness measures (exploration ratio), so it could nudge that score. Set `EXPLORE_START` to 1.0 in `scenes/reactive_lighting.gd` to switch it off for the study
 - [ ] Interactables light up when you're near (L3), which makes hidden collectibles easier to spot. Same concern; set the 0.6 glow strength in `_process()` of `scenes/reactive_lighting.gd` to 0 to switch it off
 - [ ] Story update (L1, from the doc's section 4): read through `scenes/story.gd` and the cards in `data/seed.json`. Choices 5, 10–16 and the post-crisis reflection have new card text and trait values; choices 13 and 16 gained a bag card (electrolyte sachet, ORS packets). Every reply in the doc is now an NPC speech bubble (`RESPONSES`); narration-only outcomes (e.g. "polite nods around the circle") play as a short cutscene for that card only
+- [ ] Post-crisis reflection ("what hit you hardest?", item 115): answered over a black screen as four coloured multiple-choice tiles (Kahoot style: red ▲, blue ◆, yellow ●, green ■) instead of cards. The rain keeps playing underneath. Turn it on for any step with `"quiz": true` in `scenes/story.gd`; the screen is `scenes/ui/quiz_ui.gd`. Tiles follow the shuffled card order, so the colour doesn't give the answer away
 - [ ] Item-to-hand animation (L9): check the timing and the sparkle. Two bag cards fly one after another, so a hand with both adds about 3 s before you can play
 - [ ] Item prompts at a POI (3-pin adapter, highlighter whiteboard): "Leave It" no longer counts as an answer. You keep the item, nothing is scored, and pressing E again reopens the prompt. Only handing the item over is final. The cafe freshmen prompt (no item needed) still counts either answer, once
 - [ ] Items now sit where the doc puts them: 3-pin adapter → Room 304 desk; electrolyte sachet → SHAS foyer; plastic dish → mosque walkway; umbrella → Kulliyyah courtyard; flashlight & whistle → rain corridor; ORS packets → clinic. Removed (not in the doc): dextrose tablets/lozenges, pocket notebook, Ta'aruf lapel pin, club handbook. Every remaining collectible is used by a card, a POI or an offer (see SCORING.md J/K)
@@ -158,7 +160,7 @@ Every place the story visits, in play order. Updated 2026-12-18 from your locati
 | # | Location | Scenes in the story | Room | What's in it |
 |---|---|---|---|---|
 | 1 | Mahallah registration office (queue, shade tent, counter) | Act I-1 | `mo_office` (remodel from photos) | Queue of freshmen, facilitator's counter, noticeboard, highlighter on a side desk |
-| 2 | Mahallah Room 304, Block C third floor (kept as is) | Act I-2, I-3 | `mahallah_room` (unchanged) | Haris, tidy-up spots, compartment whiteboard, desk drawer (adapter), pantry cabinet (wet wipes), bed |
+| 2 | Mahallah Room 304, Block C third floor (kept as is) | Act I-2, I-3 | `mahallah_room` (re-laid out 2026-12-18 from your annotated plan) | Haris, tidy-up spots, compartment whiteboard, desk drawer (adapter), pantry cabinet (wet wipes), bed |
 | 3 | Mahallah Cafe (drink stall, string lights, food stalls, convenience kiosk, outdoor stone bench under walkway trees) | Act I-4 | `cafe` (remodel from photos) | Dining freshmen, drink stall, kiosk snack shelf (cat food) |
 | 4 | ★ CELPAD exam halls | Act I-5 (mentioned) | `musolla` (stand-in, no photos) | Empty CELPAD table (campus map) |
 | 5 | Mahallah Musolla + courtyard (usrah circles, wall outlet) | Act I-5 | `musolla` (remodel from photos) | Usrah circle, charger student at the outlet |

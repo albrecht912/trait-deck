@@ -59,6 +59,7 @@ var steps: Array[Dictionary] = Story.STEPS
 @onready var world_environment: WorldEnvironment   = $"../WorldEnvironment"
 @onready var directional_light: DirectionalLight3D = $"../DirectionalLight3D"
 @onready var success: AudioStreamPlayer = $"../Sounds/success"
+const QUIZ_SCRIPT := preload("res://scenes/ui/quiz_ui.gd")
 @onready var hud: GameHUD = $"../GameHUD"
 
 ## Title of the chapter the current item belongs to, for the HUD.
@@ -430,6 +431,17 @@ func _on_player_reached_waypoint() -> void:
 		_load_scenario(current_step)
 		return
 
+	# Quiz steps (the post-crisis reflection) ask over a black screen as multiple choice, not cards.
+	if story.get("quiz"):
+		var quiz := CanvasLayer.new()
+		quiz.set_script(QUIZ_SCRIPT)
+		quiz.name = "QuizUI"
+		add_child(quiz)
+		quiz.setup(_current_question_text, _current_card_rows)
+		quiz.picked.connect(_submit_answer)
+		Voice.speak("", _current_question_text)
+		return
+
 	# --- Show the AnswerUI ---
 	answer_ui.visible = true
 
@@ -451,18 +463,19 @@ func _on_player_reached_waypoint() -> void:
 ## ==========================================
 
 func _on_card_answer_submitted(card: CardUI) -> void:
-	Voice.stop()
-	print("[TraitDeck] Card submitted → card_db_id=%d | item_id=%d | slot=%d"
-		% [card.card_db_id, current_item_id, card.likert_value])
+	_submit_answer(card.card_db_id)
 
-	_played_card_id = card.card_db_id
+func _submit_answer(card_id: int) -> void:
+	Voice.stop()
+	print("[TraitDeck] Answer submitted → card_db_id=%d | item_id=%d" % [card_id, current_item_id])
+	_played_card_id = card_id
 	hud.lend_items([])  # unplayed bag cards go back in the bag
-	_save_response(card.card_db_id)
+	_save_response(card_id)
 	_advance_to_next_scenario()
 
 ## Async advance: slide the QuestionCard out, then load the next scenario.
 func _advance_to_next_scenario() -> void:
-	if question_card:
+	if question_card and not steps[current_step].get("quiz"):
 		question_card.slide_out_to_left()
 		await question_card.slide_out_finished
 	answer_ui.visible = false

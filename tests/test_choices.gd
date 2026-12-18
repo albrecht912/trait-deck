@@ -161,6 +161,22 @@ func _initialize() -> void:
 	check("cast: keeps the room's own Haris", r.get_node("Haris").position == before and r.find_children("Haris*", "", false, false).size() == 1)
 	r.free()
 
+	# Quiz: the post-crisis reflection is black-screen multiple choice, not cards.
+	var steps: Array = load("res://scenes/story.gd").STEPS
+	check("quiz: the reflection step (115) uses it", steps.filter(func(st): return st.get("quiz")).map(func(st): return st["item"]) == [115])
+	var quiz := CanvasLayer.new()
+	quiz.set_script(load("res://scenes/ui/quiz_ui.gd"))
+	root.add_child(quiz)
+	quiz.setup("What hit you hardest?", [{"card_id": 1151, "dialogue_text": "A"}, {"card_id": 1152, "dialogue_text": "B"},
+		{"card_id": 1153, "dialogue_text": "C"}, {"card_id": 1154, "dialogue_text": "D"}])
+	var got := [0]
+	quiz.picked.connect(func(id): got[0] = id)
+	var tiles := quiz.find_children("Answer*", "Button", true, false)
+	check("quiz: four answer tiles", tiles.size() == 4 and tiles[2].text.ends_with("C"))
+	tiles[1].pressed.emit()
+	await process_frame
+	check("quiz: picking a tile sends its card and closes", got[0] == 1152 and not is_instance_valid(quiz))
+
 	inv.clear()
 	tt.reset()
 	quit(1 if failed else 0)

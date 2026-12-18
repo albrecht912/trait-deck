@@ -26,6 +26,7 @@ class_name Story
 ##          {"at": "qte" | "card", "cards" (optional), "need": item to pick up |
 ##           "poi": interact_id to press E on, "skip_if": item that skips it, "objective", "lines"}
 ##   after_qte  cutscene right after the QTE (and its gate), before the cards
+##   quiz       true: answer as black-screen multiple choice (scenes/ui/quiz_ui.gd) instead of cards
 ##   post   cutscene after the card is played (after its offers, replies and gate)
 ##
 ## Cutscene lines: [speaker, text] — speaker "" is narration, "YOU" is the player.
@@ -323,7 +324,7 @@ const STEPS: Array[Dictionary] = [
 	# ---------------- ACT III: RESOLUTION ----------------
 	{
 		"room": "res://scenes/rain_corridor.tscn", "item": 115,
-		"title": "Act III\nRainstorm on the Unfamiliar Path", "mood": "storm", "qte": "rain_collapse",
+		"title": "Act III\nRainstorm on the Unfamiliar Path", "mood": "storm", "qte": "rain_collapse", "quiz": true,
 		"beat": ["17:05", "Thu", "24 Sep", "Get Haris back through the rain", "He's barely said a word all day."],
 		"cast": {"Haris": ["haris", Vector3(1.0, 0, 0.5)]},
 		"intro": [
