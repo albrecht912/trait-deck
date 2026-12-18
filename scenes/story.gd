@@ -16,6 +16,9 @@ class_name Story
 ##   cast   extra characters: {"NodeName": [model in assets/characters, offset from the
 ##          waypoint, optional yaw in degrees]}; a name the room already has is skipped.
 ##          Reply speakers (RESPONSES) must be a room node or in the step's cast.
+##   place  room nodes to move (and show) for this step: {"NodeName": [position, optional yaw]}
+##   spawn  player start instead of the SpawnPoint: [position, optional yaw in degrees]
+##   view   camera area (AABB) instead of the whole room, for a closer, fixed-area shot
 ##   intro  cutscene when the room loads, before the player can move
 ##   offers Yes/No prompts to use a held item:
 ##          {"at": "intro" | "card", "cards": [card_id, ...] (at "card" only), "item",
@@ -126,7 +129,7 @@ const STEPS: Array[Dictionary] = [
 	{
 		"room": "res://scenes/mahallah_room.tscn", "item": 103,
 		"title": "Room 304 & The Hidden Pillbox", "mood": "act1",
-		"beat": ["13:00", "Fri", "18 Sep", "Meet your roommate", ""],
+		"beat": ["13:00", "Fri", "18 Sep", "Settle in, then rest on your bed before the 14:45 briefing", ""],
 		"intro": [
 			["", "You push open the heavy wooden door of Room 304, bracing yourself for an awkward nod from a stranger. Instead, a guy your age is tangled waist-deep in a navy-blue fitted bedsheet, losing the fight with his mattress."],
 			["", "He freezes, peeks out from behind the fabric, and bursts out laughing."],
@@ -143,9 +146,13 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/mahallah_room.tscn", "item": 104,
+		"room": "res://scenes/mahallah_room.tscn", "item": 104, "auto": true,
 		"title": "Surviving the Online Briefings", "mood": "act1",
-		"beat": ["13:30", "Fri", "18 Sep", "Settle in, then rest on your bed before the 14:45 briefing", ""],
+		"beat": ["14:45", "Fri", "18 Sep", "Watch the online briefings with Haris", ""],
+		# the player's compartment only: both at the player's desk, Haris's laptop between them
+		"view": AABB(Vector3(0.7, -5, 1.1), Vector3(4.3, 20, 2.9)),
+		"spawn": [Vector3(4.3, 0.1, 2.45), 180.0],
+		"place": {"Haris": [Vector3(3.2, 0.1, 2.45), 180.0], "Laptop": [Vector3(3.85, 0.88, 1.5)]},
 		"pre": [
 			["", "Your student Wi-Fi login hasn't activated yet, so Haris props his laptop right in the middle of the shared desk and you both watch the CELPAD and CCC broadcasts together."],
 			["", "On screen, slides flash past: English Proficiency Test. Arabic Proficiency Test. Fardhu Ain Test. Tomorrow already looks packed, and your chest tightens at the thought of an unfamiliar exam hall."],

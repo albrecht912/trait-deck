@@ -31,12 +31,13 @@ var _dist := 14.0
 
 ## Called by SessionManager immediately after a new room is loaded.
 ## Snaps the camera to the room's view so there's no visible slide-in.
-func setup_camera_for_room(mode: String, room_pos: Vector3, room_rot: Vector3, bounds := AABB(), wall_h := 3.0) -> void:
+## tight: frame just the bounds (a story step's "view"), allowing a closer camera than the room minimum.
+func setup_camera_for_room(mode: String, room_pos: Vector3, room_rot: Vector3, bounds := AABB(), wall_h := 3.0, tight := false) -> void:
 	active_mode = "Interior" if mode == "Interior" and bounds.has_volume() else "Static"
 	_bounds = bounds
 	_wall_h = wall_h if wall_h > 0.0 else 3.0
 	if active_mode == "Interior":
-		_dist = clampf((bounds.size.x / 2.0 + 2.0) / tan(_half_hfov()), interior_distance_min, interior_distance_max)
+		_dist = clampf((bounds.size.x / 2.0 + 2.0) / tan(_half_hfov()), 0.0 if tight else interior_distance_min, interior_distance_max)
 		fov = interior_fov
 		rotation_degrees = Vector3(-interior_pitch, 0.0, 0.0)
 		target_base_position = _interior_target()

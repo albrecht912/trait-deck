@@ -160,6 +160,7 @@ func _load_scenario(step: int) -> void:
 	print("[TraitDeck] Loaded room: %s" % target_scene_path)
 	_assessing = false
 	_spawn_cast(new_room, story.get("cast", {}))
+	_place_nodes(new_room, story.get("place", {}))
 
 	# --- Step E: Disable the ActiveWaypoint Area3D BEFORE teleporting ---
 	# This prevents the physics server from firing body_entered while the player
@@ -175,9 +176,13 @@ func _load_scenario(step: int) -> void:
 	# --- Step F: Teleport player to SpawnPoint and flush nav agent cache ---
 	var spawn_node: Node3D = new_room.find_child("SpawnPoint", true, false) as Node3D
 	if spawn_node:
+		var spawn: Array = story.get("spawn", [])
+		var spawn_at: Vector3 = new_room.to_global(spawn[0]) if spawn else spawn_node.global_position
 		if player and player.has_method("teleport_to_position"):
-			player.teleport_to_position(spawn_node.global_position)
-			print("[TraitDeck] Player snapped to SpawnPoint: %s" % spawn_node.global_position)
+			player.teleport_to_position(spawn_at)
+			if spawn.size() > 1:
+				player.rotation.y = deg_to_rad(spawn[1])
+			print("[TraitDeck] Player snapped to: %s" % spawn_at)
 	else:
 		push_warning("[TraitDeck] Room '%s' is missing a 'SpawnPoint' node!" % new_room.name)
 
@@ -186,8 +191,9 @@ func _load_scenario(step: int) -> void:
 		new_room.camera_mode,
 		new_room.custom_camera_position,
 		new_room.custom_camera_rotation,
-		new_room.room_bounds,
-		new_room.wall_height
+		story.get("view", new_room.room_bounds),
+		new_room.wall_height,
+		story.has("view")
 	)
 	_set_indoor_backdrop(new_room.camera_mode == "Interior")
 
@@ -225,6 +231,8 @@ func _load_scenario(step: int) -> void:
 	answer_ui.visible = false
 	TelemetryTracker.begin_room(new_room, player)
 	if story.get("auto", false):  # scripted scene: no walk, straight to the waypoint beat
+		if waypoint_node:
+			waypoint_node.visible = false  # no destination to point at
 		_on_player_reached_waypoint()
 	elif player:
 		player.input_enabled = true
@@ -374,6 +382,16 @@ func _spawn_cast(room: Node, cast: Dictionary) -> void:
 		room.add_child(actor)
 		FloorSnap.snap(actor, actor)
 		CharacterAnimator.attach(actor)
+
+## Story "place" (see Story): moves room nodes for this step and shows them (props hidden until needed).
+func _place_nodes(room: Node, place: Dictionary) -> void:
+	for who: String in place:
+		var node := room.find_child(who, true, false) as Node3D
+		assert(node != null, "place: room has no node " + who)
+		node.position = place[who][0]
+		if place[who].size() > 1:
+			node.rotation.y = deg_to_rad(place[who][1])
+		node.visible = true
 
 func _update_hud(story: Dictionary, chapter_title: String) -> void:
 	if chapter_title != "":

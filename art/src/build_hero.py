@@ -189,18 +189,23 @@ def build_room():
         box(f"Shoe{k}", (0.13, 0.25, 0.08), (1.3 + dx, 1.66, 0.46), c, C, bevel=0.035)
     box("PrayerMat", (0.55, 0.32, 0.12), (-1.3, 1.7, 0.1), "teal", C, bevel=0.05)
     box("PrayerMatBand", (0.57, 0.34, 0.03), (-1.3, 1.7, 0.16), "gold", C, bevel=0.012)
-    # desk clutter on the room's fixed desks (world positions from mahallah_room.tscn, desk top z = 0.88)
-    cyl("LampBase", 0.09, 0.04, (-0.46, 1.6, 0.88), "teal", C, bevel=0.015, verts=14)
-    cyl("LampStem", 0.018, 0.32, (-0.46, 1.6, 0.92), "warmwhite", C, bevel=0, verts=8, rot=(-12, 0, 0))
-    cyl("LampShade", 0.07, 0.14, (-0.46, 1.53, 1.18), "gold", C, bevel=0.015, r2=0.13, verts=14, rot=(160, 0, 0))
-    cyl("Mug", 0.055, 0.11, (3.45, -1.35, 0.88), "rose", C, bevel=0.015, verts=14)
-    cyl("PencilCup", 0.05, 0.13, (3.65, -1.6, 0.88), "lilac", C, bevel=0.015, verts=12)
+    # desk clutter on the desks placed in mahallah_room.tscn (desk top z = 0.88). Player desk (3.79, -1.48)
+    # keeps its middle free for the tidy books, Haris's laptop and the tidy stationery.
+    cyl("LampBase", 0.09, 0.04, (-3.45, 1.6, 0.88), "teal", C, bevel=0.015, verts=14)
+    cyl("LampStem", 0.018, 0.32, (-3.45, 1.6, 0.92), "warmwhite", C, bevel=0, verts=8, rot=(-12, 0, 0))
+    cyl("LampShade", 0.07, 0.14, (-3.45, 1.53, 1.18), "gold", C, bevel=0.015, r2=0.13, verts=14, rot=(160, 0, 0))
+    cyl("Mug", 0.055, 0.11, (2.05, 1.5, 0.88), "rose", C, bevel=0.015, verts=14)
+    cyl("PencilCup", 0.05, 0.13, (3.05, 1.55, 0.88), "lilac", C, bevel=0.015, verts=12)
     for k, (dx, c) in enumerate([(-0.015, "gold"), (0.02, "teal"), (0.0, "rose")]):
-        cyl(f"Pencil{k}", 0.009, 0.2, (3.65 + dx, -1.6 + dx, 0.92), c, C, bevel=0, verts=6, rot=(8 * (k - 1), 6, 0))
-    cyl("CactusPot", 0.06, 0.08, (4.15, -1.4, 0.88), "terracotta", C, bevel=0.015, r2=0.07, verts=12)
-    ball("Cactus", 0.06, (4.15, -1.4, 1.02), "leaf", C, scale=(1, 1, 1.3), u=10, v=8)
-    cyl("Mug2", 0.055, 0.11, (0.6, 0.55, 0.88), "denim", C, bevel=0.015, verts=14)
-    box("Notebook2", (0.2, 0.27, 0.025), (0.35, 0.8, 0.88), "peach", C, bevel=0.008, rot=(0, 0, 12))
+        cyl(f"Pencil{k}", 0.009, 0.2, (3.05 + dx, 1.55 + dx, 0.92), c, C, bevel=0, verts=6, rot=(8 * (k - 1), 6, 0))
+    cyl("CactusPot", 0.06, 0.08, (4.42, -1.25, 0.88), "terracotta", C, bevel=0.015, r2=0.07, verts=12)
+    ball("Cactus", 0.06, (4.42, -1.25, 1.02), "leaf", C, scale=(1, 1, 1.3), u=10, v=8)
+    cyl("Mug2", 0.055, 0.11, (-4.4, -1.3, 0.88), "denim", C, bevel=0.015, verts=14)
+    box("Notebook2", (0.2, 0.27, 0.025), (-4.1, -1.62, 0.88), "peach", C, bevel=0.008, rot=(0, 0, 12))
+    # compartment whiteboard on the right wall, beside the player's shelf
+    box("WhiteboardFrame", (0.04, 0.95, 0.62), (4.96, -2.6, 1.25), "teal", C, bevel=0.012)
+    box("WhiteboardFace", (0.02, 0.85, 0.52), (4.935, -2.6, 1.3), "warmwhite", C, bevel=0.004, chunk=False)
+    box("WhiteboardTray", (0.07, 0.4, 0.03), (4.92, -2.6, 1.22), "warmwhite", C, bevel=0.01)
     # round rug + floor cushions
     cyl("RugOuter", 1.0, 0.02, (0, -1.5, 0.1), "rose", C, bevel=0.008, verts=32)
     cyl("RugInner", 0.78, 0.025, (0, -1.5, 0.1), "warmwhite", C, bevel=0.008, verts=32)
@@ -270,6 +275,7 @@ def build_locker():
 def build_table():
     T = coll("EX_table")
     box("Top", (1.5, 0.7, 0.09), (0, 0, 0.69), "oak", T, bevel=0.03, seg=3)
+    box("Top-colonly", (1.5, 0.7, 0.09), (0, 0, 0.69), "oak", T, bevel=0)  # pickups on desks snap to the top
     for x in (-0.65, 0.65):
         for y in (-0.26, 0.26):
             cyl(f"Leg{x}{y}", 0.055, 0.69, (x, y, 0), "walnut", T, bevel=0.02, verts=12, r2=0.045)
@@ -278,6 +284,32 @@ def build_table():
     box("DrawerFace", (0.46, 0.03, 0.12), (0.4, -0.31, 0.565), "cream", T, bevel=0.012, seg=2)
     ball("DrawerKnob", 0.032, (0.4, -0.34, 0.625), "gold", T, u=10, v=6)
     return T
+
+def build_laptop():
+    """Haris's laptop, lid open toward -Y (Godot +Z)."""
+    L = coll("EX_laptop")
+    box("Base", (0.34, 0.24, 0.02), (0, 0, 0), "navy", L, bevel=0.008)
+    box("Keys", (0.28, 0.11, 0.004), (0, 0.03, 0.02), "ink", L, bevel=0.002, chunk=False)
+    lid = box("Lid", (0.34, 0.015, 0.23), (0, 0.115, 0.015), "navy", L, bevel=0.006, rot=(-15, 0, 0))
+    box("Screen", (0.3, 0.004, 0.19), (0, -0.009, 0.02), "glass", L, bevel=0, parent=lid, chunk=False)
+    return L
+
+def build_room304():
+    """Room 304 layout pass: room shell, desk and laptop only, so later character/collectible rebuilds stay."""
+    sc = bpy.data.scenes.get("hero") or bpy.data.scenes.new("hero")
+    bpy.context.window.scene = sc
+    bpy.data.orphans_purge(do_recursive=True)
+    room, outside = build_room()
+    for o in outside.all_objects:
+        room.objects.link(o)
+    out = {}
+    for rel, col in [("assets/rooms/mahallah_room.glb", room), ("assets/props/table.glb", build_table()),
+                     ("assets/props/laptop.glb", build_laptop())]:
+        export(col, rel); out[rel] = tris(col)
+    for o in list(outside.objects):
+        room.objects.unlink(o)
+    bpy.ops.wm.save_as_mainfile(filepath=PROJECT + "art/src/hero_room304.blend")
+    return out
 
 # ---------------------------------------------------------------- collectible + tidy task
 def build_wet_wipes():
