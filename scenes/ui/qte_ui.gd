@@ -14,7 +14,7 @@ const SEQUENCES := {
 			{"id": "catch_haris", "prompt": "Haris's knees buckle — catch him before he hits the tiles!", "action": "CATCH HIM", "window": 1.5},
 			{"id": "check_vitals", "prompt": "He's breathing, barely. Check his pulse and open his bag for his Medical Alert Card!", "action": "CHECK HIS BAG", "window": 3.0, "c": true},
 		],
-		"prep_items": ["umbrella", "electrolyte_sachet", "flashlight_whistle"],
+		"prep_items": ["umbrella", "flashlight_whistle"],  # electrolyte sachet left out: it is meant to be used up on Tuesday
 	},
 }
 

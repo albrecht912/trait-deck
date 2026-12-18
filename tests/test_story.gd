@@ -39,15 +39,37 @@ func _initialize() -> void:
 		return (c.get("requires_item") == null or bag.has(c["requires_item"])) \
 			and (c.get("grants_item") == null or bag.has(c["grants_item"]))))
 
+	var card_ids: Array = seed["CARD_OPTION"].map(func(c): return int(c["card_id"]))
 	var lines_ok := true
 	for st in steps:
 		for key in ["intro", "pre", "after_qte", "post"]:
 			for l in st.get(key, []):
-				lines_ok = lines_ok and (l.size() == 2 or (l.size() == 3 and (l[2].begins_with("has:") or l[2].begins_with("not:")) and bag.has(l[2].get_slice(":", 1))))
+				lines_ok = lines_ok and (l.size() == 2 or (l.size() == 3 and _cond_ok(l[2], bag, st, card_ids)))
+		for o in st.get("offers", []):
+			for l in o.get("yes_lines", []) + o.get("no_lines", []):
+				lines_ok = lines_ok and l.size() == 2
 	check("cutscene lines well formed", lines_ok)
+
+	# Offers and gates point at real items, cards of their own step, and POIs in their room.
+	var data_ok := true
+	for st in steps:
+		var room: Node = load(st["room"]).instantiate()
+		var own: Array = card_ids.filter(func(c): return c / 10 == st.get("item", -1))
+		for o in st.get("offers", []):
+			data_ok = data_ok and bag.has(o["item"]) and o["at"] in ["intro", "card"] \
+				and o.get("cards", []).all(func(c): return own.has(c))
+		var g: Dictionary = st.get("gate", {})
+		if not g.is_empty():
+			data_ok = data_ok and g["at"] in ["qte", "card"] and g.get("cards", []).all(func(c): return own.has(c)) \
+				and (g.get("need", "") == "" or (bag.has(g["need"]) and _has_pickup(room, g["need"]))) \
+				and (g.get("poi", "") == "" or room.find_children("*", "Area3D", true, false).any(func(n): return n.get("interact_id") == g["poi"])) \
+				and (g.get("skip_if", "") == "" or bag.has(g["skip_if"]))
+		for who in st.get("cast", {}):
+			data_ok = data_ok and ResourceLoader.exists("res://assets/characters/%s.glb" % st["cast"][who][0])
+		room.free()
+	check("offers, gates and cast point at real items, cards, POIs and models", data_ok)
 	check("cutscene-only steps have something to play", steps.all(func(st): return st.get("item", 0) != 0 or not st.get("post", []).is_empty()))
 
-	var card_ids: Array = seed["CARD_OPTION"].map(func(c): return int(c["card_id"]))
 	check("results moments point at real cards", tp.MOMENTS.keys().all(func(k): return card_ids.has(k)))
 	check("Haris lines point at played choices", tp.HARIS_LINES.keys().all(func(k): return used.has(k)))
 
@@ -69,3 +91,13 @@ func _initialize() -> void:
 	check("closes after the last line", done[0])
 
 	quit(1 if failed else 0)
+
+## "has:/not:<item>" names a bag item; "card:<id>,..." names cards dealt in that same step.
+func _cond_ok(cond: String, bag: Dictionary, st: Dictionary, card_ids: Array) -> bool:
+	var arg := cond.get_slice(":", 1)
+	if cond.begins_with("card:"):
+		return Array(arg.split(",")).all(func(c): return card_ids.has(int(c)) and int(c) / 10 == st.get("item", -1))
+	return (cond.begins_with("has:") or cond.begins_with("not:")) and bag.has(arg)
+
+func _has_pickup(room: Node, item: String) -> bool:
+	return room.find_children("*", "Area3D", true, false).any(func(n): return n.get("item_id") == item)

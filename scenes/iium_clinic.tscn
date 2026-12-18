@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/arrow.glb" id="arrow"]
 [ext_resource type="Script" path="res://scenes/floor_snap.gd" id="snap_fs"]
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="opt"]
+[ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="coll"]
 
 [sub_resource type="NavigationMesh" id="nav"]
 cell_size = 0.1
@@ -53,5 +54,9 @@ font_size = 72
 outline_size = 16
 modulate = Color(0.29, 0.231, 0.2, 1)
 outline_modulate = Color(1, 0.953, 0.863, 1)
+
+[node name="Collectible_ors_packets" parent="." instance=ExtResource("coll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -4.6)
+item_id = "ors_packets"
 
 [connection signal="body_entered" from="ActiveWaypoint/Area3D" to="." method="_on_area_3d_body_entered"]

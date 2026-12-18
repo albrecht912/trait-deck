@@ -41,8 +41,4 @@ shape = SubResource("BoxShape3D_x4yma")
 [node name="arrow" parent="ActiveWaypoint" unique_id=737539261 instance=ExtResource("3_55g5a")]
 transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 0.722363, 0)
 
-[node name="UnmarkedCollectible" parent="." unique_id=173091038 instance=ExtResource("99_coll")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.13, 0.64, 2.98)
-item_id = "plastic_dish"
-
 [connection signal="body_entered" from="ActiveWaypoint/Area3D" to="." method="_on_area_3d_body_entered"]

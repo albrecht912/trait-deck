@@ -35,6 +35,9 @@ var _current_question_text: String = ""
 var _current_card_rows: Array      = []
 ## card_id of the card just played, for the NPC's reply (Story.RESPONSES).
 var _played_card_id: int = 0
+## True from the waypoint until the next room loads, so walking back over the marker
+## (free while a story "gate" lets the player look for something) can't start it twice.
+var _assessing := false
 
 ## ==========================================
 ## PROGRESSION — the whole flow lives in scenes/story.gd
@@ -154,6 +157,8 @@ func _load_scenario(step: int) -> void:
 
 	current_room_slot.add_child(new_room)
 	print("[TraitDeck] Loaded room: %s" % target_scene_path)
+	_assessing = false
+	_spawn_cast(new_room, story.get("cast", {}))
 
 	# --- Step E: Disable the ActiveWaypoint Area3D BEFORE teleporting ---
 	# This prevents the physics server from firing body_entered while the player
@@ -212,13 +217,16 @@ func _load_scenario(step: int) -> void:
 	if chapter_title != "":
 		await chapter_transition.reveal()
 	await _cutscene(_lines(story, "intro"))
+	await _run_offers(story, "intro")
 	_say_arrival(story)
 
 	# --- Step L: EXPLORE PHASE — hide UI, unlock player movement ---
 	answer_ui.visible = false
-	if player:
-		player.input_enabled = true
 	TelemetryTracker.begin_room(new_room, player)
+	if story.get("auto", false):  # scripted scene: no walk, straight to the waypoint beat
+		_on_player_reached_waypoint()
+	elif player:
+		player.input_enabled = true
 
 func _fetch_cards(item_id: int) -> void:
 	var item_sql: String = "SELECT item_id, context_text FROM ITEM WHERE item_id = %d;" % item_id
@@ -291,14 +299,80 @@ func _end_cutscene(ui: CutsceneUI) -> void:
 	lighting.set_cutscene(false)
 	hud.visible = true
 
-## The step's cutscene lines that apply to the current bag ("has:<item>" / "not:<item>").
+## The step's cutscene lines that apply right now: "has:<item>" / "not:<item>" check the bag,
+## "card:<id>,<id>" the card just played.
 func _lines(story: Dictionary, key: String) -> Array:
 	return story.get(key, []).filter(func(l: Array) -> bool:
-		if l.size() < 3:
-			return true
-		var cond: String = l[2]
-		var held := InventoryManager.has(cond.get_slice(":", 1))
-		return held if cond.begins_with("has:") else not held)
+		return l.size() < 3 or _cond_ok(l[2]))
+
+func _cond_ok(cond: String) -> bool:
+	var arg := cond.get_slice(":", 1)
+	if cond.begins_with("card:"):
+		return Array(arg.split(",")).has(str(_played_card_id))
+	return InventoryManager.has(arg) == cond.begins_with("has:")
+
+## Story "offers" (see Story): a Yes/No prompt to use a held item, at "intro" (after the intro
+## cutscene) or "card" (after a matching card). Yes logs its effects and can use the item up.
+func _run_offers(story: Dictionary, at: String) -> void:
+	for offer: Dictionary in story.get("offers", []):
+		if offer["at"] != at or not InventoryManager.has(offer["item"]):
+			continue
+		if offer.has("cards") and not offer["cards"].has(_played_card_id):
+			continue
+		var yes: bool = await ItemPopup.choice(get_tree(), InventoryManager.ITEMS[offer["item"]], offer["ask"], offer["yes"], offer["no"])
+		DatabaseManager.log_effects(offer.get("effects", {}) if yes else {}, "item_offer",
+			{"item": offer["item"], "used": yes, "item_id": current_item_id})
+		if yes and offer.get("consume", false):
+			InventoryManager.consume(offer["item"])
+		await _cutscene(offer.get("yes_lines" if yes else "no_lines", []))
+
+## Story "gate" (see Story): before the story goes on, the player must find something in the
+## room: pick up gate["need"], or press E on the POI gate["poi"]. Skipped when gate["skip_if"]
+## (or "need") is already held, or the played card isn't in gate["cards"].
+func _run_gate(story: Dictionary, at: String) -> void:
+	var gate: Dictionary = story.get("gate", {})
+	if gate.get("at", "") != at:
+		return
+	if gate.has("cards") and not gate["cards"].has(_played_card_id):
+		return
+	var need: String = gate.get("need", "")
+	if InventoryManager.has(gate.get("skip_if", need)) and gate.get("skip_if", need) != "":
+		return
+	var poi: String = gate.get("poi", "")
+	var found := [false]
+	var on_poi := func(id: String): found[0] = found[0] or id == poi
+	if poi != "":
+		TelemetryTracker.poi_interacted.connect(on_poi)
+	await _cutscene(gate.get("lines", []))
+	var beat: Array = story.get("beat", ["", "", "", "", ""])
+	hud.set_status(beat[0], beat[1], beat[2], _chapter_name, gate["objective"])
+	player.input_enabled = true
+	while not (found[0] or (need != "" and InventoryManager.has(need))):
+		await get_tree().create_timer(0.2).timeout
+	if poi != "":
+		TelemetryTracker.poi_interacted.disconnect(on_poi)
+		await get_tree().create_timer(4.0).timeout  # let the board's text be read
+	player.input_enabled = false
+	player.velocity = Vector3.ZERO
+	hud.set_status(beat[0], beat[1], beat[2], _chapter_name, beat[3])
+
+## Story "cast" (see Story): extra characters for this step, placed relative to the waypoint.
+## Skips any name the room already has. Not carved out of the navmesh, so the player can walk
+## through them. shortcut: placed by offset only; give them real spots in L2 (level design).
+func _spawn_cast(room: Node, cast: Dictionary) -> void:
+	var waypoint := room.find_child("ActiveWaypoint", true, false) as Node3D
+	var origin: Vector3 = waypoint.position if waypoint else Vector3.ZERO
+	for who: String in cast:
+		if room.find_child(who, true, false):
+			continue
+		var model: String = cast[who][0]
+		var actor := (load("res://assets/characters/%s.glb" % model) as PackedScene).instantiate() as Node3D
+		actor.name = who
+		actor.position = origin + cast[who][1]
+		actor.rotation.y = deg_to_rad(cast[who][2]) if cast[who].size() > 2 else 0.0
+		room.add_child(actor)
+		FloorSnap.snap(actor, actor)
+		CharacterAnimator.attach(actor)
 
 func _update_hud(story: Dictionary, chapter_title: String) -> void:
 	if chapter_title != "":
@@ -320,6 +394,9 @@ func _say_arrival(story: Dictionary) -> void:
 ## ==========================================
 
 func _on_player_reached_waypoint() -> void:
+	if _assessing:
+		return
+	_assessing = true
 	print("[TraitDeck] Waypoint reached — entering assessment phase for item_id=%d." % current_item_id)
 
 	TelemetryTracker.end_room()
@@ -343,6 +420,7 @@ func _on_player_reached_waypoint() -> void:
 		await qte.run_sequence(story["qte"])
 		lighting.set_crisis(false)  # warm relief as he comes round
 		qte.queue_free()
+		await _run_gate(story, "qte")
 		await _cutscene(_lines(story, "after_qte"))
 
 	# Cutscene-only step: no cards, straight on.
@@ -385,8 +463,10 @@ func _advance_to_next_scenario() -> void:
 		question_card.slide_out_to_left()
 		await question_card.slide_out_finished
 	answer_ui.visible = false
+	await _run_offers(steps[current_step], "card")
 	for line: Array in _lines({"reply": Story.RESPONSES.get(_played_card_id, [])}, "reply"):
 		await _npc_say(line[0], line[1])
+	await _run_gate(steps[current_step], "card")
 	await _cutscene(_lines(steps[current_step], "post"))
 
 	current_step += 1

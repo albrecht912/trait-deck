@@ -1,6 +1,6 @@
 # TraitDeck — Feature Tracker
 
-Updated by Claude after each work session. Last update: 2026-12-16.
+Updated by Claude after each work session. Last update: 2026-12-18.
 
 **Legend**
 - ✅ Done: implemented, tested and committed, nothing left for you
@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: L6 anti-aliasing + L7 settings menu committed, waiting for your review. Your ambience and footstep recordings are in, and the L8 NPC reply bubbles framework is built (all uncommitted).** Next up: L2 level design (after your reference photos)
+**Current phase: story updated to the Google Doc's section 4 (cards, lines, NPC replies, POIs, item uses), uncommitted, waiting for your review.** Next up: L2 level design (after your reference photos; locations are listed under **Locations** below), then L9–L11
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
@@ -66,7 +66,12 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Reactive lighting (L3): check the feel. Older rooms' own fixed suns now hand their direction to the reactive sun and switch off, so every room reacts the same way
 - [ ] Rooms brighten as you explore (L3). This rewards exploring, which Open-Mindedness measures (exploration ratio), so it could nudge that score. Set `EXPLORE_START` to 1.0 in `scenes/reactive_lighting.gd` to switch it off for the study
 - [ ] Interactables light up when you're near (L3), which makes hidden collectibles easier to spot. Same concern; set the 0.6 glow strength in `_process()` of `scenes/reactive_lighting.gd` to 0 to switch it off
-- [ ] NPC card replies (L8): write the replies in `RESPONSES` in `scenes/story.gd` (empty for now; the format and an example for Act I scene 1, card c "shared icebreaker" = card 1013, are in the comment above it). Card ids are item id × 10 + option (a=1 … d=4). Speakers must be NPC nodes already in that room, e.g. `Crowd`, `Facilitator`, `InternationalStudent` in the MO office; `Haris` only exists in the Mahallah room so far; a character missing from a room needs a node added there first (the test flags it)
+- [ ] Story update (L1, from the doc's section 4): read through `scenes/story.gd` and the cards in `data/seed.json`. Choices 5, 10–16 and the post-crisis reflection have new card text and trait values; choices 13 and 16 gained a bag card (electrolyte sachet, ORS packets). Every reply in the doc is now an NPC speech bubble (`RESPONSES`); narration-only outcomes (e.g. "polite nods around the circle") play as a short cutscene for that card only
+- [ ] Items now sit where the doc puts them: 3-pin adapter → Room 304 desk; electrolyte sachet → SHAS foyer; plastic dish → mosque walkway; umbrella → Kulliyyah courtyard; flashlight & whistle → rain corridor; ORS packets → clinic. Removed (not in the doc): dextrose tablets/lozenges, pocket notebook, Ta'aruf lapel pin, club handbook. Every remaining collectible is used by a card, a POI or an offer (see SCORING.md J/K)
+- [ ] New item uses: Room 304 whiteboard (highlighter), musolla charger student (adapter), wet wipes offer after brochure card C, umbrella prompt at the start of the storm. Kitten feeding cards send you to find the plastic dish first if you don't have it; without the hotline note, after the QTE you search the corridor noticeboard for the number
+- [ ] Characters the doc needs but the rooms didn't have (Haris outside Room 304, the usrah circle, the stranger, the queue cutter, the doctor) are added per step by `cast` in `scenes/story.gd`, placed next to the objective marker. Placeholders: they stand still, the player can walk through them, and the doctor uses the male facilitator model. Proper spots come with L2
+- [ ] Act II scene 4 (tremors) and the Bai'ah now start straight away with no walk, as the doc says; the Act I scene 3 briefing starts when you reach the bed marker
+- [ ] Kept from before although the doc doesn't mention them: the MO office international student, cafe pakcik drink stall, prayer hall exhibition board, foyer facilitator and prayer-times board, walkway sign and kitten, Kulliyyah directory, clinic queue screen. Say if any should go
 - [ ] Settings menu (L7): check the layout and the defaults. Brightness runs 0.5–1.5; post-processing only switches glow, since fog and colour grading carry story moods and the lighting formulas
 - [ ] After rearranging a room in L2, re-run `tools/bake_navmeshes.gd` and widen `walk_bounds` in the Inspector if the walkable area grows
 - [ ] Movement feel: speed 5, reach 1.6 m for E
@@ -76,6 +81,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Long card texts shrink to fit the card face; check they stay readable
 
 **Assets**
+- [ ] Character models the new story needs: a doctor (the clinic uses the male facilitator for now), and the queue cutter / stranger / usrah circle (they reuse `crowd_student_*`)
 - [ ] Ambience replaced with your recordings (`sounds/ambience/wind.mp3`, `rain.mp3`, `birds.mp3`, `chatter.mp3`; the old `.wav` placeholders are gone). Listen in each room and check the mix: the per-room volumes in `ROOMS` in `scenes/ambience.gd` were tuned for the placeholders, so a layer may now be too loud or too quiet. To swap one again, save over the `.mp3` with the same name; it loops automatically
 
   | Ambience (`sounds/ambience/`) | Where it plays |
@@ -122,7 +128,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
-| L1 | Extend story | ⬜ | You're writing it now |
+| L1 | Extend story | 🟡 | Updated to the doc's section 4 (2026-12-18): cards, lines, NPC replies, POIs, item uses. Animations from the doc's notes are L11 |
 | L2 | Fix level design | ⬜ | |
 | L5 | Missing collision on some environment objects | ✅ | Props, NPCs, crowds and decor are now carved out of each room's walkable area by `tools/bake_navmeshes.gd` (re-run it after moving anything; don't use the editor's Bake button). Each room's `walk_bounds` keeps the player inside. `tests/test_collision.gd` checks every room |
 | L3 | Reactive lighting | ✅ | `scenes/reactive_lighting.gd`: all five traits tint the light live (eases after each card), story moments (cutscene dim, QTE heartbeat and relief, storm lightning), lamps glow as you approach, interactables light up, rooms brighten as you explore. Formulas in [SCORING.md](SCORING.md) §4 |
@@ -130,7 +136,32 @@ Things already built where the final say is yours. Tick them off here (or tell m
 | L6 | Anti-aliasing (smooth jagged edges) | ✅ | `project.godot` → Rendering → Anti Aliasing: MSAA 3D 4× smooths object edges, SMAA cleans up the rest (thin legs, texture edges). Drop MSAA to 2× if a low-end lab PC struggles |
 | L7 | Settings menu (title + pause) | ✅ | `settings.gd` (autoload, saved to `user://settings.cfg`) + `scenes/ui/settings_menu.gd`. Audio: master, dialogue & narration (Voice bus, also scales the speech fallback), ambient sounds (Ambience bus). Display: window mode, resolution (windowed only), anti-aliasing, post-processing (glow), brightness. Pause screen now sits above cutscenes so it can be clicked mid-cutscene, and narration pauses with it. `tests/test_settings.gd` |
 | — | Crash on quit mid-cutscene | ✅ | Quitting (Quit Game or closing the window) while a cutscene was on screen crashed Godot on exit. Cause: the story coroutine left waiting held a loaded room scene and a script-typed cutscene variable, which Godot can't free safely at shutdown. `_cutscene()` now returns the signal to await, and rooms load in `_instance_room()`. Quitting during cutscenes, the QTE, reflections, popups, pause and settings all exit cleanly |
-| L8 | NPC replies to played cards (speech bubbles) | 🟡 | Framework done, replies not written. `Story.RESPONSES` in `scenes/story.gd` maps a card_id to lines `[speaker, text]`; speaker is the NPC's node name in that room. After the card slides away, each line shows in a bubble above that NPC (`scenes/ui/speech_bubble.gd`: no voice, closes after reading time or on E / Space / click), then the step's "post" cutscene plays. `tests/test_speech_bubble.gd` also checks every reply points at a real card and an NPC that exists in its room |
+| L8 | NPC replies to played cards (speech bubbles) | 🟡 | Replies written from the doc in `Story.RESPONSES` (`scenes/story.gd`), keyed by card_id, `[speaker, text]` where speaker is the NPC's node name in the room or the step's `cast`. Shown in a bubble over that NPC (`scenes/ui/speech_bubble.gd`: no voice, closes after reading time or on E / Space / click), before the step's "post" cutscene. `tests/test_speech_bubble.gd` checks every reply points at a real card and a speaker that exists |
+| L9 | Usable item flies from the bag to the hand | ⬜ | When the player holds an item a choice can use (a bag card), lift it out of the inventory to the middle of the screen with a small pull-up and sparkle, then send it into the card hand as its card. Waiting until animations start |
+| L10 | Big crowd as one model | ⬜ | One aggregate crowd mesh (many students in a single model, to save space) for big scenes: the Bai'ah in the prayer hall, the "sea of white" on the SHAS steps, the Act II prayer hall rows. `crowd_cluster.glb` is a small group today |
+| L11 | Story animations from the doc's notes | ⬜ | Not started, as asked. From the doc: freshmen walk into the queue and the queue shuffles forward; facilitator slides the key; Haris's bedsheet tangle then sitting on his bed; sit/fade on the Room 304 bed; nodding/typing at the laptop; Haris's walk-up at the cafe and the four ending walks; plate of nasi goreng in hand; charger student's plug loop and happy wave; usrah mic pass, head turns, nods and claps; brochure pick-up/hand-out; stranger stepping aside or scooting over; player walking off to the back row; queue cutter retreating; player pulling Haris back half a step; walking away from the kitten or kneeling by the dish; Haris's tremor idle; walking off with the lost freshman; Haris following beside you in the rain; umbrella canopy; ambulance light sweep (no medics); black-and-white fade and moving to Haris's bed at the clinic; close-up camera at the Bai'ah |
+
+## Locations (for L2 reference photos)
+
+Every place the story visits, in play order, with the room scene that stands in for it today. ★ = the doc names a place that has no scene of its own yet, so another room is used.
+
+| # | Location | Scenes in the story | Game room today | What's in it |
+|---|---|---|---|---|
+| 1 | Mahallah registration office (queue, shade tent, counter) | Act I-1 | `mo_office` | Queue of freshmen, facilitator's counter, noticeboard, highlighter on a side desk |
+| 2 | Mahallah Room 304, Block C third floor (two beds, desks, wardrobes, louvred window) + pantry corridor outside | Act I-2, I-3 | `mahallah_room` | Haris, tidy-up spots, compartment whiteboard, desk drawer (adapter), pantry cabinet (wet wipes), bed |
+| 3 | Mahallah Cafe (drink stall, string lights, food stalls, convenience kiosk / Ihsan Mart, two-seater corner, outdoor stone bench under walkway trees) | Act I-4 | `cafe` | Dining freshmen, drink stall, kiosk snack shelf (cat food) |
+| 4 | ★ CELPAD exam halls | Act I-5 (mentioned) | `musolla` | Empty CELPAD table (campus map) |
+| 5 | Mahallah Musolla + courtyard (usrah circles, wall outlet) | Act I-5 | `musolla` | Usrah circle, charger student at the outlet |
+| 6 | SHAS Mosque grand stone staircase (brass handrail, crowds in white) | Act II-1 opening | `icc_outside` | Haris stopping on the stairs |
+| 7 | SHAS Mosque Main Prayer Hall (pillars, aisles, rows of freshmen) | Act II-1, III-3 (Bai'ah) | `icc_inside` | Your spot by a pillar, brochure aisle, the taken seat |
+| 8 | ★ Safety briefing hall | Act II-3 | `icc_inside` | Presenter's slides |
+| 9 | ★ Main Auditorium / Kulliyyah hall (fluorescent lights, tiered seats) | Act II-4 | `icc_inside` | Seated with Haris |
+| 10 | SHAS Mosque foyer (registration line between pillars, refreshment / water dispenser table) | Act II-2 | `shas_foyer` | Queue, queue cutter, electrolyte sachet by the dispenser |
+| 11 | Shaded mosque walkway (bushes, railing, bench) | Act II-3 | `mosque_walkway` | Kitten under the railing, plastic dish by the bench |
+| 12 | Kulliyyah courtyard (signpost, fountain, covered walkway pillars, bridge, stairs to IRK level 2 with blue signs) | Act II-5 | `kulliyyah_courtyard` | Lost freshman, umbrella by a pillar |
+| 13 | Back-corridor rain path, Kulliyyah / hostel shortcut (zinc awning, locked office doors, wall noticeboard, maintenance box) | Act III-1 | `rain_corridor` | Collapse spot, noticeboard (hotline), flashlight & whistle |
+| 14 | IIUM Clinic waiting room (consultation door, dispenser counter, treatment bed) | Act III-2 | `iium_clinic` | Doctor, Haris on the bed, ORS packets |
+| 15 | ★ SHAS foyer → CELPAD → IRK hallway (one long walk) | Act III-4 (epilogue) | `shas_foyer` | Haris waiting at the far end |
 
 ## Already in the game
 

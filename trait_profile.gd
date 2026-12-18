@@ -52,19 +52,21 @@ const TRAIT_SENTENCES := {
 
 ## Specific story moments, keyed by the CARD_OPTION card_id the player chose (data/seed.json).
 const MOMENTS := {
-	1101: "You spoke up for Haris in the RHB queue.",
+	1101: "You talked the queue cutter back into line without raising your voice.",
 	1102: "You held the line against the queue cutter.",
 	1103: "You put Haris first and let the queue cutter go.",
-	1104: "You stayed quiet as the queue cutter pushed past.",
-	1111: "You wrote down the hotline that mattered on Thursday.",
-	1121: "You shared your bun with a starving kitten while Maghrib drew near.",
-	1122: "You ran for cat food, even at the risk of missing Maghrib.",
-	1123: "You hurried past the kitten to make Maghrib.",
-	1124: "The cat treats you picked up days earlier fed a starving kitten.",
-	1141: "You walked a lost freshman toward the right Kulliyyah.",
+	1104: "You stayed quiet as the queue cutter pushed in.",
+	1111: "You saved the hotline that mattered on Thursday.",
+	1121: "You stopped to feed a starving kitten between sessions.",
+	1122: "You let the schedule wait to rescue a starving kitten.",
+	1123: "You hurried past the kitten to stay on time.",
+	1124: "The cat food you picked up days earlier fed a starving kitten.",
+	1135: "The electrolyte sachet you kept steadied Haris's shaking hands.",
+	1141: "You walked a lost freshman to the IRK briefing room.",
 	1142: "You pointed a lost freshman the right way.",
 	1143: "You left the lost freshman to someone else.",
 	1144: "The map you picked up at CELPAD got a lost freshman there in time.",
+	1175: "You slipped Haris an ORS packet during the Bai'ah, just in case.",
 }
 
 ## Haris's flavour lines per ITEM id, chosen by the player's dominant trait.
@@ -76,12 +78,12 @@ const HARIS_LINES := {
 	},
 	110: {
 		"Agreeableness:high": "Haris mutters, pale: \"Don't start a fight for me, okay?\"",
-		"Extraversion:high": "Haris leans on the pillar: \"You've got this, bro. I'll just... sit for a sec.\"",
+		"Extraversion:high": "Haris dabs his forehead: \"You've got this, bro. I'm just melting over here.\"",
 		"Conscientiousness:high": "Haris checks the queue number you noted earlier: \"At least someone's organised.\"",
 	},
 	112: {
 		"Agreeableness:high": "Haris smiles weakly: \"Of course you'd stop. Go on, I'll rest here.\"",
-		"Conscientiousness:high": "Haris glances at his watch: \"Five minutes, then we run for Maghrib.\"",
+		"Conscientiousness:high": "Haris glances at his watch: \"Five minutes, then we run for the next slot.\"",
 	},
 	117: {
 		"Extraversion:high": "Haris laughs: \"Look at you, front row. Who are you and what did you do with my roommate?\"",

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="99_coll"]
 [ext_resource type="PackedScene" uid="uid://bqhnswd1i2b7b" path="res://assets/characters/haris.glb" id="chr_haris"]
 [ext_resource type="Script" uid="uid://bgjr60w2ku03n" path="res://scenes/floor_snap.gd" id="snap_fs"]
+[ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="opt"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_o2kia"]
 cell_size = 0.1
@@ -113,5 +114,22 @@ tidy_position = Vector3(-1, 0.1, 1.2)
 [node name="Haris" parent="." unique_id=315699059 instance=ExtResource("chr_haris")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.1, -1.6)
 script = ExtResource("snap_fs")
+
+[node name="Collectible_adapter_plug" parent="." instance=ExtResource("99_coll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.1, 0.5)
+item_id = "adapter_plug"
+
+[node name="CompartmentWhiteboard" parent="." instance=ExtResource("opt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.2, -2.1)
+interact_id = "compartment_whiteboard"
+line = "A blank compartment board. If only I had a marker to write my name."
+title = "Compartment Whiteboard"
+prompt = "A small hanging marker board beside your desk partition."
+choice_yes = "Write Your Name"
+choice_no = "Leave It"
+yes_line = "You neatly label your compartment so everyone knows it's yours."
+no_line = "You leave the board blank for now."
+yes_effects = {"C": 4, "E": 3}
+requires_item = "highlighter_pen"
 
 [connection signal="body_entered" from="ActiveWaypoint/Area3D" to="." method="_on_area_3d_body_entered"]

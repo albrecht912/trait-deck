@@ -8,6 +8,23 @@ extends Area3D
 ## Optional model: res://assets/characters/<character>.glb replaces the placeholder capsule.
 @export var character: String
 
+@export_group("Choice")
+## Leave choice_yes empty for a plain look/talk. Otherwise E opens a two-button prompt
+## (title + prompt) once; the answer logs its trait effects and its line stays from then on.
+@export var title: String
+@export_multiline var prompt: String
+@export var choice_yes: String
+@export var choice_no: String
+@export_multiline var yes_line: String
+@export_multiline var no_line: String
+## Trait letter -> 1-5 value, e.g. {"A": 5, "C": 5}. Logged as `poi_choice` events.
+@export var yes_effects: Dictionary
+@export var no_effects: Dictionary
+## The prompt only opens while this item is held; until then E shows `line`.
+@export var requires_item: String
+## Use up requires_item when the player picks choice_yes.
+@export var consume_item := false
+
 func _ready() -> void:
 	assert(interact_id != "", "OptionalInteractable needs an interact_id")
 	add_to_group("optional_" + kind)
@@ -31,8 +48,20 @@ func interact_label() -> String:
 func set_focused(_on: bool) -> void:
 	pass
 
-func interact(_player) -> void:
-	$Label3D.visible = true
+func interact(player) -> void:
 	TelemetryTracker.mark_interacted(kind, interact_id)
+	var answered: String = TelemetryTracker.poi_choices.get(interact_id, "")
+	if choice_yes != "" and answered == "" and (requires_item == "" or InventoryManager.has(requires_item)):
+		player.input_enabled = false
+		var yes: bool = await ItemPopup.choice(get_tree(), title, prompt, choice_yes, choice_no)
+		player.input_enabled = true
+		answered = yes_line if yes else no_line
+		TelemetryTracker.poi_choices[interact_id] = answered
+		DatabaseManager.log_effects(yes_effects if yes else no_effects, "poi_choice",
+			{"id": interact_id, "choice": choice_yes if yes else choice_no})
+		if yes and consume_item:
+			InventoryManager.consume(requires_item)
+	$Label3D.text = answered if answered != "" else line
+	$Label3D.visible = true
 	await get_tree().create_timer(4.0).timeout
 	$Label3D.visible = false

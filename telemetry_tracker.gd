@@ -15,6 +15,9 @@ var available := {"poi": {}, "npc": {}, "collectible": {}}
 var interacted := {"poi": {}, "npc": {}}
 var tidied := {}        # task_id -> true; read by TidyTask so tidied objects stay tidy on room reload
 var tidy_scored := {}   # room name -> true; a room's tidiness is scored on the first visit only
+var poi_choices := {}   # interact_id -> line shown after the player answered its prompt (answered once per run)
+## Any E press on an optional POI/NPC, every time (mark_interacted only counts the first).
+signal poi_interacted(id: String)
 var _timer: Timer
 
 static func proximity_to_value(d: float) -> float:
@@ -74,6 +77,7 @@ func end_room() -> void:
 				{"room": room.name, "done": done, "total": total})
 
 func mark_interacted(kind: String, id: String) -> bool:
+	poi_interacted.emit(id)
 	if interacted[kind].has(id):
 		return false
 	interacted[kind][id] = true
@@ -103,5 +107,6 @@ func reset() -> void:
 	player = null
 	tidied.clear()
 	tidy_scored.clear()
+	poi_choices.clear()
 	for d in available.values() + interacted.values():
 		d.clear()

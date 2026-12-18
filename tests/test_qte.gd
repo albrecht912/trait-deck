@@ -37,8 +37,8 @@ func _initialize() -> void:
 	# Full sequence, no presses: both QTEs miss; carried the only available prep item.
 	dm.db.query("INSERT INTO SESSION (student_name) VALUES ('test_qte');")
 	dm.active_session_id = dm.db.get_last_insert_rowid()
-	root.get_node("TelemetryTracker").available["collectible"]["electrolyte_sachet"] = true
-	root.get_node("InventoryManager").items.append("electrolyte_sachet")
+	root.get_node("TelemetryTracker").available["collectible"]["flashlight_whistle"] = true
+	root.get_node("InventoryManager").items.append("flashlight_whistle")
 	await qte.run_sequence("rain_collapse")
 	check("two misses -> N 5", dm.get_domain_score("Negative Emotionality") == 5.0)
 	check("missed check (1) + full preparation (5) -> C 3", dm.get_domain_score("Conscientiousness") == 3.0)

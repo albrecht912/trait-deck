@@ -227,6 +227,15 @@ func load_seed():
 
 var active_session_id: int = -1
 
+## Trait letters used in story data (offers, POI choices) -> DOMAIN names.
+const TRAIT_NAMES := {"E": "Extraversion", "A": "Agreeableness", "C": "Conscientiousness",
+	"N": "Negative Emotionality", "O": "Open-Mindedness"}
+
+## Logs {"A": 5, "C": 5}-style effects, one event per trait, weight 1 (like a card's CARD_EFFECT rows).
+func log_effects(effects: Dictionary, event_type: String, meta: Dictionary = {}) -> void:
+	for t in effects:
+		log_event(TRAIT_NAMES[t], event_type, float(effects[t]), 1.0, meta)
+
 func log_event(domain: String, event_type: String, value: float, weight: float = 1.0, meta: Dictionary = {}) -> void:
 	if active_session_id == -1:
 		push_warning("[TraitDeck] log_event: no active session.")

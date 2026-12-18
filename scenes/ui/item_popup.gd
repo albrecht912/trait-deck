@@ -1,7 +1,8 @@
 class_name ItemPopup
 extends CanvasLayer
 
-## Pick Up / Leave It prompt for a found item. Use ItemPopup.open(tree, item_id).
+## Pick Up / Leave It prompt for a found item: ItemPopup.open(tree, item_id).
+## The same box asks any two-way question: ItemPopup.choice(tree, title, text, yes, no).
 
 signal _chosen(pick: bool)
 
@@ -33,5 +34,18 @@ static func open(tree: SceneTree, item_id: String) -> bool:
 	var popup: ItemPopup = load("res://scenes/ui/item_popup.tscn").instantiate()
 	tree.root.add_child(popup)
 	var pick: bool = await popup.ask(item_id)
+	popup.queue_free()
+	return pick
+
+static func choice(tree: SceneTree, title: String, text: String, yes: String, no: String) -> bool:
+	var popup = load("res://scenes/ui/item_popup.tscn").instantiate()  # untyped: see SessionManager._cutscene
+	tree.root.add_child(popup)
+	popup._pick.text = yes
+	popup._leave.text = no
+	popup._title.text = title
+	popup._desc.text = text
+	popup.show()
+	popup._pick.grab_focus()
+	var pick: bool = await popup._chosen
 	popup.queue_free()
 	return pick

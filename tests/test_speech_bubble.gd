@@ -12,7 +12,8 @@ func _initialize() -> void:
 	await process_frame  # autoload names resolve only after the first frame
 	var bubble_script := load("res://scenes/ui/speech_bubble.gd")
 
-	# Every reply must point at a real card, and its speaker must be a node in that card's room.
+	# Every reply must point at a real card, and its speaker must be a node in that card's room
+	# or one of the step's "cast".
 	var seed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/seed.json"))
 	var card_item := {}
 	for c in seed["CARD_OPTION"]:
@@ -26,7 +27,7 @@ func _initialize() -> void:
 		var room: Node = load(step[0]["room"]).instantiate()
 		for line: Array in story.RESPONSES[card_id]:
 			check("reply %d speaker '%s' is in %s" % [card_id, line[0], step[0]["room"].get_file()],
-				room.find_child(line[0], true, false) != null)
+				room.find_child(line[0], true, false) != null or step[0].get("cast", {}).has(line[0]))
 		room.free()
 
 	# A bubble sits above the NPC's head on screen and closes by itself.

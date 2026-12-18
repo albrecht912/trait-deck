@@ -38,6 +38,8 @@ What this means in practice:
 | G | `room_tidy` | Conscientiousness | ratio formula | 1 | 1 (Room 304, first visit only) |
 | H | `exploration_ratio` | Open-Mindedness | ratio formula | 1 | 1 (end of game) |
 | I | `optional_npc_ratio` | Extraversion | ratio formula | 1 | 1 (end of game) |
+| J | `poi_choice` | per POI (below) | the POI's `yes_effects` / `no_effects` | 1 | 0–3 (Room 304 whiteboard, cafe freshmen, musolla charger student) |
+| K | `item_offer` | per offer (below) | the offer's `effects` when the player says yes; nothing on no | 1 | 0–1 (wet wipes for Haris) |
 | – | `collectible_found`, `optional_poi`, `optional_npc` | O / O / E | 5 | **0** (record only) | per pickup / talk |
 
 ### A. Choice cards (the main source)
@@ -90,10 +92,24 @@ This is in [telemetry_tracker.gd:23](telemetry_tracker.gd:23). It is only logged
 
 | Event | found / available |
 |---|---|
-| E `crisis_preparation` | crisis items carried into the storm / crisis items that were placed in rooms the player visited (umbrella, electrolyte sachet, flashlight whistle) |
+| E `crisis_preparation` | crisis items carried into the storm / crisis items that were placed in rooms the player visited (umbrella, flashlight whistle). The electrolyte sachet was taken off this list: the story now has you give it to Haris on Tuesday, so carrying it to Thursday would mean you hadn't helped |
 | G `room_tidy` | tidy tasks done in Room 304 / tidy tasks in Room 304 (first visit only) |
 | H `exploration_ratio` | optional points of interest inspected + collectibles found / all of those in rooms the player visited |
 | I `optional_npc_ratio` | optional NPCs talked to / optional NPCs in rooms the player visited |
+
+### J and K. POI prompts and item offers
+
+Some points of interest ask a two-way question once per playthrough (`choice_yes` / `choice_no` on the node, in the room's `.tscn`), and some story steps offer to use a held item (`offers` in `scenes/story.gd`). The answer logs one event per trait letter, weight 1, exactly like a card's `CARD_EFFECT` rows ([database_manager.gd](database_manager.gd), `log_effects`).
+
+| Where | Yes | No |
+|---|---|---|
+| Room 304 compartment whiteboard (needs the highlighting pen) | Write Your Name: C 4, E 3 | nothing |
+| Cafe dining freshmen | Say "Hey, how are you guys?": E 4, A 4 | Just Keep Walking: E 2 |
+| Musolla charger student (needs the 3-pin adapter, uses it up) | Lend Spare 3-Pin Adapter: A 5, C 5, O 3 | nothing |
+| Brochure choice, card C, while carrying wet wipes | Offer Wet Wipes to Haris: A 5, C 5 (uses them up) | nothing |
+| Rain storm, while carrying the umbrella | Use Umbrella: no trait effect (it still counts as carried for E) | nothing |
+
+**To tweak:** edit the effects in the room's `.tscn` (Inspector → Choice group) or in the step's `offers` in `scenes/story.gd`.
 
 ### F. Crowd proximity (Extraversion)
 

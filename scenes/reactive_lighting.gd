@@ -262,15 +262,15 @@ func _process(delta: float) -> void:
 		_ambient_mult = lerpf(_ambient_mult, lerpf(EXPLORE_START, 1.0, explored()), k)
 		var dark := 1.0 if _mood == "storm" or _cutscene else 0.0
 		for lamp in _lamps:
-			if not is_instance_valid(lamp["light"]):
-				continue  # the room was swapped out; begin_room() refills these
+			if not is_instance_valid(lamp["light"]) or not lamp["light"].is_inside_tree():
+				continue  # the room was swapped out (removed now, freed later); begin_room() refills these
 			var near := 1.0 - clampf((p.distance_to(lamp["light"].global_position) - LAMP_NEAR) / (LAMP_FAR - LAMP_NEAR), 0.0, 1.0)
 			var glow := lerpf(0.15 + 0.45 * dark, 1.4, near)
 			lamp["light"].light_energy = lerpf(lamp["light"].light_energy, glow, k)
 			if lamp["mat"]:
 				lamp["mat"].emission_energy_multiplier = lamp["light"].light_energy * 1.5
 		for g in _glows:
-			if not is_instance_valid(g["light"]):
+			if not is_instance_valid(g["light"]) or not g["light"].is_inside_tree():
 				continue
 			var on: bool = is_instance_valid(g["node"]) and g["node"].is_visible_in_tree()
 			var d := Vector2(p.x - g["light"].global_position.x, p.z - g["light"].global_position.z).length()
