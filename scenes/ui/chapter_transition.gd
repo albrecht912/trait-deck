@@ -18,7 +18,7 @@ func cover(title: String) -> void:
 	var t := create_tween()
 	t.tween_property(_black, "color:a", 1.0, 0.6)
 	t.tween_property(_title, "modulate:a", 1.0, 0.5)
-	t.tween_interval(1.5)
+	t.tween_interval(1.5 if title != "" else 0.3)  # no title: just a short blink to black
 	await t.finished
 
 func reveal() -> void:

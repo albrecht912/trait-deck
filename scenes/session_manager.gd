@@ -43,7 +43,8 @@ const TALK_TARGET := preload("res://scenes/talk_target.gd")
 const QUEUE_GAP := Vector3(0, 0, 0.75)  # one place in a story "queue"
 const QUEUE_SERVE_SECS := 1.6
 const QUEUE_WALK_SPEED := 1.3
-const SEAT_LIFT := 0.17  # feet above the floor when sitting on a cafe stool
+const SEAT_LIFT := 0.17
+const CLAP_SFX := preload("res://sounds/sfx/clap.wav")  # feet above the floor when sitting on a cafe stool
 
 ## ==========================================
 ## PROGRESSION — the whole flow lives in scenes/story.gd
@@ -142,12 +143,17 @@ func _load_scenario(step: int) -> void:
 	if player:
 		player.velocity = Vector3.ZERO
 
+	# "stay": same room again after a short fade, the player kept where they stand
+	var stay: bool = story.get("stay", false)
+	var keep_at := player.global_position
+	var keep_yaw := player.rotation.y
+
 	# --- Step C: Chapter transition — fade to black over the old room before swapping ---
 	var chapter_title: String = story.get("title", "")
 	if chapter_title.begins_with("Act"):
 		await _reflect_on_act()
 		_act_title = chapter_title
-	if chapter_title != "":
+	if chapter_title != "" or stay:
 		await chapter_transition.cover(chapter_title)
 
 	# --- Hard-purge old room — always, even for identical scene paths.
@@ -189,12 +195,14 @@ func _load_scenario(step: int) -> void:
 	var spawn_node: Node3D = new_room.find_child("SpawnPoint", true, false) as Node3D
 	if spawn_node:
 		var spawn: Array = story.get("spawn", [])
-		var spawn_at: Vector3 = new_room.to_global(spawn[0]) if spawn else spawn_node.global_position
+		var spawn_at: Vector3 = keep_at if stay else new_room.to_global(spawn[0]) if spawn else spawn_node.global_position
 		if player and player.has_method("teleport_to_position"):
 			player.teleport_to_position(spawn_at)
 			player.visible = true  # a story "moves" walk may have hidden or seated the player
 			player.set_physics_process(true)
-			if spawn.size() > 1:
+			if stay:
+				player.rotation.y = keep_yaw
+			elif spawn.size() > 1:
 				player.rotation.y = deg_to_rad(spawn[1])
 			print("[TraitDeck] Player snapped to: %s" % spawn_at)
 	else:
@@ -235,7 +243,7 @@ func _load_scenario(step: int) -> void:
 	_process_environmental_updates()
 	ambience.set_room(target_scene_path, story.get("mood", ""))
 	_update_hud(story, chapter_title)
-	if chapter_title != "":
+	if chapter_title != "" or stay:
 		await chapter_transition.reveal()
 	await _cutscene(_lines(story, "intro"))
 	await _run_offers(story, "intro")
@@ -436,6 +444,30 @@ func _queue_walk(n: Node3D, to: Vector3) -> Tween:
 		n.rotation.y = PI)
 	return t
 
+## Story "claps" (see Story): after the card, phases of [who, claps]: everyone listed ("Player" too)
+## claps in sync while the clap sound plays on each beat, then goes back to idle.
+func _play_claps(room: Node3D, phases: Array) -> void:
+	if phases.is_empty():
+		return
+	player.set_physics_process(false)  # its idle/walk switching would cut the clap
+	var sfx := AudioStreamPlayer.new()
+	sfx.stream = CLAP_SFX
+	add_child(sfx)
+	for phase: Array in phases:
+		var anims: Array[AnimationPlayer] = []
+		for who: String in phase[0]:
+			anims.append(player._anim if who == "Player" else room.find_child(who, true, false).get_meta("anim"))
+		for a in anims:
+			CharacterAnimator.clap(a)
+		for k in phase[1]:
+			await get_tree().create_timer(CharacterAnimator.CLAP_HIT if k == 0 else CharacterAnimator.CLAP_BEAT).timeout
+			sfx.play()
+		await get_tree().create_timer(CharacterAnimator.CLAP_BEAT).timeout
+		for a in anims:
+			CharacterAnimator.set_walking(a, false)
+	sfx.queue_free()
+	player.set_physics_process(true)
+
 ## Story "moves" (see Story): after the card, characters walk paths in phases; everyone in a
 ## phase walks at once. A walk ends "sit" (onto a stool, facing yaw) or "leave" (despawns; the
 ## player just hides until the next room loads).
@@ -597,6 +629,7 @@ func _advance_to_next_scenario() -> void:
 	for line: Array in _lines({"reply": Story.RESPONSES.get(_played_card_id, [])}, "reply"):
 		await _npc_say(line[0], line[1])
 	await _run_gate(steps[current_step], "card")
+	await _play_claps(current_room_slot.get_child(0), steps[current_step].get("claps", {}).get(_played_card_id, []))
 	await _play_moves(current_room_slot.get_child(0), steps[current_step].get("moves", {}).get(_played_card_id, []))
 	await _cutscene(_lines(steps[current_step], "post"))
 

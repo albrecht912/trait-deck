@@ -596,7 +596,7 @@ def m_cafe(C, O):
 def m_musolla(C, O):
     """Mahallah musolla: red prayer carpet with beige rows at the front, lime-green square pillars,
     green qibla wall, wooden glass-front cabinet, bookshelves, noticeboards, dark-framed sliding
-    glass doors on the right, standing fans, the wall outlet for the charger student, CELPAD table."""
+    glass doors on the right, the imam's prayer mat, the wall outlet for the charger student, CELPAD table."""
     floor_tiles(C, -10, 10, -10, 10, 0.0, "carpet", "carpet", step=100)
     for k in range(12):
         box(f"Saf{k}", (19.6, 0.08, 0.008), (0, -8.6 + k * 1.2, 0.0), "gold", C, bevel=0, chunk=False)
@@ -605,11 +605,15 @@ def m_musolla(C, O):
         box(f"FrontSaf{k}", (19.6, 0.08, 0.014), (0, -9.4 + k * 1.2, 0.0), "walnut", C, bevel=0, chunk=False)
     walls4(C, -10, 10, -10, 10, 4.0, "warmwhite")
     box("GreenWall", (20, 0.06, 3.9), (0, 9.97, 0), "lime", C, bevel=0.01)
-    box("Cabinet", (2.4, 0.6, 2.4), (0, 9.6, 0), "walnut", C, bevel=0.04)
+    box("Cabinet", (2.4, 0.6, 2.4), (-7.0, 9.6, 0), "walnut", C, bevel=0.04)  # back-left corner
     for s in (-1, 1):
-        box(f"CabinetGlass{s}", (0.9, 0.05, 1.8), (s * 0.55, 9.28, 0.4), "glass", C, bevel=0.02)
-    for k, (gx, gz) in enumerate([(-4.6, -3.2), (1.6, -3.2), (6.6, -3.2)]):
-        box(f"Pillar{k}", (0.75, 0.75, 4.0), (*g(gx, gz), 0), "lime", C, bevel=0.04)
+        box(f"CabinetGlass{s}", (0.9, 0.05, 1.8), (-7.0 + s * 0.55, 9.28, 0.4), "glass", C, bevel=0.02)
+    x, y = g(0.2, -7.2)  # the imam's prayer mat at the front, pointing to the qibla wall
+    box("ImamMat", (1.1, 1.9, 0.02), (x, y, 0), "teal", C, bevel=0, chunk=False)
+    box("ImamMatPanel", (0.8, 1.3, 0.026), (x, y - 0.15, 0), "sage", C, bevel=0, chunk=False)
+    box("ImamMatArch", (0.42, 0.42, 0.026), (x, y + 0.55, 0), "sage", C, bevel=0, chunk=False, rot=(0, 0, 45))
+    for k, gx in enumerate((-5.0, 0.0, 5.0)):  # evenly spaced across the hall
+        box(f"Pillar{k}", (0.75, 0.75, 4.0), (*g(gx, -3.2), 0), "lime", C, bevel=0.04)
     # right: dark-framed sliding glass doors / windows
     for k in range(6):
         y = -8.0 + k * 3.0
@@ -632,15 +636,11 @@ def m_musolla(C, O):
             box(f"WallLamp{s}{k}", (0.12, 1.2, 0.14), (s * 9.9, y, 3.0), "warmwhite", C, bevel=0.04)
     box("Outlet", (0.04, 0.25, 0.15), (-9.96, -0.5, 0.4), "warmwhite", C, bevel=0.01)
     box("ChargerCable", (0.03, 0.03, 0.4), (-9.9, -0.5, 0.05), "ink", C, bevel=0, chunk=False)
-    for k, (gx, gz) in enumerate([(-8.6, -6.8), (8.2, 6.6)]):
-        x, y = g(gx, gz)
-        cyl(f"StandFanPole{k}", 0.05, 1.2, (x, y, 0), "warmwhite", C, bevel=0, verts=8)
-        cyl(f"StandFanHead{k}", 0.3, 0.1, (x, y, 1.25), "warmwhite", C, bevel=0.03, rot=(90, 0, 0), verts=16)
-    x, y = g(-4.6, 4.2)  # the empty CELPAD table where the campus map lies
+    x, y = g(3.4, 9.6)  # the empty CELPAD table against the front wall; the campus map lies on it
     box("CelpadTable", (1.4, 0.7, 0.72), (x, y, 0), "warmwhite", C, bevel=0.03)
+    box("CelpadTable-colonly", (1.4, 0.7, 0.72), (x, y, 0), "warmwhite", C, bevel=0)
     for sx in (-1, 1):
         box(f"CelpadLeg{sx}", (0.05, 0.6, 0.7), (x + sx * 0.62, y, 0), "ink", C, bevel=0.01)
-    box("Rehal", (0.4, 0.3, 0.2), (*g(2.6, -6.4), 0), "walnut", C, bevel=0.03)
 
 REMODELS = {"shas_foyer": m_shas_foyer, "mosque_walkway": m_mosque_walkway, "kulliyyah_courtyard": m_kulliyyah_courtyard,
             "rain_corridor": m_rain_corridor, "iium_clinic": m_iium_clinic,

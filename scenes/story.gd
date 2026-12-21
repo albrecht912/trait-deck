@@ -22,6 +22,8 @@ class_name Story
 ##   hide   room nodes to hide for this step
 ##   queue  "auto" steps: line ahead of the player that is served and leaves before the cards:
 ##          {"models": [character, ...], "front": first place, "exit": where they walk off to}
+##   stay   same room as the step before: a short fade, the player kept where they stand
+##   claps  after a card, the circle claps: {card_id: [[[who, ...], claps], ...]}, phases in turn
 ##   moves  after a card, characters walk paths: {card_id: [phase, ...]}; a phase is a list of
 ##          walks that run at once: [who ("Player" or a room/cast node), [points], "sit", yaw]
 ##          or [who, [points], "leave"] (despawns; the player hides until the next room)
@@ -108,6 +110,8 @@ const RESPONSES := {
 	1175: [["Haris", "Not planning on dying soon."]],
 }
 
+## Act I-5 musolla: everyone in your usrah circle who claps along in Choice 7.
+const USRAH_CIRCLE := ["Circle", "CircleStudent", "Haris", "Player"]
 ## Act I-4 cafe: the cafe's south entrance path, and you and Haris taking the corner table's two free stools.
 const CAFE_EXIT := [Vector3(-0.2, 0, 3.3), Vector3(-1.7, 0, 5.5), Vector3(-2.6, 0, 7.2), Vector3(-2.6, 0, 11.8)]
 const CAFE_TAKE_SEATS := [["Player", [Vector3(-2.0, 0, 6.7), Vector3(-4.35, 0, 6.7), Vector3(-4.35, 0, 6.1)], "sit", 180.0],
@@ -217,13 +221,14 @@ const STEPS: Array[Dictionary] = [
 		"room": "res://scenes/musolla.tscn", "item": 106,
 		"title": "Placement Tests & My Mahallah My Second Home", "mood": "act1",
 		"beat": ["20:00", "Sun", "20 Sep", "Join your usrah circle at the musolla", ""],
+		"spawn": [Vector3(8.3, 0.1, 8.5), -138.0],  # by the front-right corner, facing into the hall
 		"cast": {"Haris": ["haris", Vector3(-1.0, 0, 0.6)], "Circle": ["crowd_student_a", Vector3(1.2, 0, -0.8)],
 			"CircleStudent": ["crowd_student_b", Vector3(-1.2, 0, -0.9)]},
 		"intro": [
-			["", "The weekend blurs into exam slips and waves of Former-CFS students arriving with mountains of luggage. Outside CELPAD and the Musolla courtyard, you have a brief window to look around."],
+			["", "The weekend blurs into exam slips and waves of Former-CFS students arriving with mountains of luggage. Inside the quiet interior and hall of the Mahallah Musolla, you have a brief window to look around."],
 		],
 		"pre": [
-			["", "By Sunday night at 20:00, the Mahallah Musolla courtyard is packed for My Mahallah My Second Home. Facilitators split everyone into tight usrah circles."],
+			["", "By Sunday night at 20:00, the Mahallah Musolla hall is packed for My Mahallah My Second Home. Facilitators split everyone into tight usrah circles across the carpeted floor."],
 			["", "The microphone travels from hand to hand, one nervous introduction at a time. Haris gives you an encouraging thumbs-up as it lands in your lap. Twelve pairs of eyes turn toward you."],
 		],
 		"post": [
@@ -233,11 +238,18 @@ const STEPS: Array[Dictionary] = [
 	},
 	{
 		"room": "res://scenes/musolla.tscn", "item": 107, "mood": "act1",
+		"auto": true, "stay": true,
+		"claps": {
+			1071: [[USRAH_CIRCLE, 8]],
+			1072: [[["Haris"], 3], [USRAH_CIRCLE, 6]],
+			1073: [[USRAH_CIRCLE, 4], [USRAH_CIRCLE, 4]],
+			1074: [[["Facilitator"], 2], [USRAH_CIRCLE, 6]],
+		},
 		"beat": ["20:30", "Sun", "20 Sep", "Come up with a group chant", ""],
 		"cast": {"Haris": ["haris", Vector3(-1.0, 0, 0.6)], "Circle": ["crowd_student_a", Vector3(1.2, 0, -0.8)],
 			"CircleStudent": ["crowd_student_b", Vector3(-1.2, 0, -0.9)], "Facilitator": ["facilitator_m", Vector3(0.2, 0, -1.8)]},
 		"pre": [
-			["", "Ten minutes later, the facilitator asks each circle to invent a group chant. Five minutes in, yours is stuck in awkward silence. A catchy rhythm has been sitting in your head the whole time."],
+			["", "Ten minutes later, the facilitator asks each circle to invent a group chant. Five minutes in, your circle is stuck in awkward silence. A catchy rhythm has been sitting in your head the whole time."],
 		],
 		"post": [
 			["", "By the second try, the whole circle is clapping in sync and grinning.", "card:1071"],

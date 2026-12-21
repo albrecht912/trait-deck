@@ -1,10 +1,11 @@
 class_name CharacterAnimator
 extends RefCounted
 
-## Builds "idle" and "walk" clips for a character model on its own AnimationPlayer and starts idle.
+## Builds "idle", "walk", "sit" and "clap" clips for a character model on its own AnimationPlayer and starts idle.
 ##   idle (4.8 s): breathing, weight shift, slow head turn; kitten ear twitch + tail swish.
 ##   walk (0.5 s, two steps): legs swing from HipPivot*, arms counter-swing from ShoulderPivot*,
 ##        body bobs at each passing step and squashes slightly on each footfall.
+##   sit, clap: idle with the legs swung forward onto a seat / the arms clapping every CLAP_BEAT.
 ## Pivot empties come from art/src/build_characters.py. Keys are offsets from each node's rest pose,
 ## so crowd students pre-rotated to face each other keep their facing. Both clips key the same
 ## body/head/limb properties, so blending between them always settles back to the rest pose.
@@ -12,6 +13,8 @@ extends RefCounted
 const IDLE_LENGTH := 4.8
 const WALK_LENGTH := 0.5
 const BLEND := 0.15
+const CLAP_BEAT := 0.4  # seconds per clap
+const CLAP_HIT := 0.12  # into each beat, when the hands meet
 
 static func attach(model: Node3D) -> AnimationPlayer:
 	var heads := model.find_children("HeadPivot*", "Node3D", true, false)
@@ -20,6 +23,7 @@ static func attach(model: Node3D) -> AnimationPlayer:
 	var idle := _clip(IDLE_LENGTH)
 	var walk := _clip(WALK_LENGTH)
 	var hips := {}  # sit clip: hip pivot -> legs swung straight forward
+	var arms := {}  # clap clip: shoulder pivot -> [hands apart, hands together]
 	var it := [0.0, 1.2, 2.4, 3.6, 4.8]
 	var wt := [0.0, 0.125, 0.25, 0.375, 0.5]  # contact, passing, contact, passing, contact
 	for hp: Node3D in heads:
@@ -52,7 +56,10 @@ static func attach(model: Node3D) -> AnimationPlayer:
 			_track(walk, model, limb, "rotation", wt, [fwd, rest, back, rest, fwd])
 			_track(idle, model, limb, "rotation", [0.0, IDLE_LENGTH], [rest, rest])
 			if limb.name.begins_with("Hip"):
-				hips[limb] = rest - Vector3(PI / 2 if left else -PI / 2, 0, 0)
+				hips[limb] = rest - Vector3(PI / 2, 0, 0)  # -X swings both legs forward
+			else:  # clap: arms raised forward, swung in to meet in front of the chest and back out
+				var side := 1.0 if left else -1.0  # +Y turns the left arm (on -X) inward
+				arms[limb] = [rest + Vector3(-deg_to_rad(80), side * deg_to_rad(25), 0), rest + Vector3(-deg_to_rad(80), side * deg_to_rad(58), 0)]
 	for ear: Node3D in model.find_children("EarPivot*", "Node3D", true, false):
 		var e := ear.rotation
 		var at := 3.0 if ear.name.begins_with("EarPivotL") else 1.5
@@ -69,9 +76,21 @@ static func attach(model: Node3D) -> AnimationPlayer:
 		var i := sit.find_track(NodePath(str(model.get_path_to(limb)) + ":rotation"), Animation.TYPE_VALUE)
 		for k in sit.track_get_key_count(i):
 			sit.track_set_key_value(i, k, hips[limb])
+	var clap: Animation = idle.duplicate(true)  # idle breathing, a clap every CLAP_BEAT
+	for limb: Node3D in arms:
+		var i := clap.find_track(NodePath(str(model.get_path_to(limb)) + ":rotation"), Animation.TYPE_VALUE)
+		while clap.track_get_key_count(i) > 0:
+			clap.track_remove_key(i, 0)
+		var beat := 0.0
+		while beat < IDLE_LENGTH:
+			clap.track_insert_key(i, beat, arms[limb][0])
+			clap.track_insert_key(i, beat + CLAP_HIT, arms[limb][1])
+			beat += CLAP_BEAT
+		clap.track_insert_key(i, IDLE_LENGTH, arms[limb][0])
 	var lib := AnimationLibrary.new()
 	lib.add_animation(&"idle", idle)
 	lib.add_animation(&"sit", sit)
+	lib.add_animation(&"clap", clap)
 	lib.add_animation(&"walk", walk)
 	var player := AnimationPlayer.new()
 	player.name = "CharacterAnimation"
@@ -104,3 +123,9 @@ static func _track(anim: Animation, model: Node3D, node: Node3D, prop: String, t
 static func sit(player: AnimationPlayer) -> void:
 	if player:
 		player.play(&"sit", BLEND)
+
+## Clapping in time (speed reset so a whole circle claps in sync). set_walking(false) stops it.
+static func clap(player: AnimationPlayer) -> void:
+	if player:
+		player.speed_scale = 1.0
+		player.play(&"clap", BLEND)
