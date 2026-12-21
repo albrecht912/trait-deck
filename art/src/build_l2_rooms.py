@@ -193,15 +193,15 @@ def r_left_side_mosque(C, O):
     surroundings(O, -17, 17, -6, 18, 21, skyline=False)
 
 def r_shas_prayer_hall(C, O):
-    """SHAS Main Prayer Hall: red carpet with gold saf lines, white pillars and big arches,
-    mihrab wall with lattice panels, minbar, side mezzanines, fans and rehal shelves."""
+    """SHAS Main Prayer Hall: red carpet with gold saf lines, white pillars (no arches or chandelier,
+    per the Act II-1 plan), mihrab wall with lattice panels, minbar, side mezzanines, fans and rehal shelves."""
     w, d, cx, cy = interior_shell(C, "carpet", 7.0, wall_m="warmwhite")
     for k in range(13):  # saf (prayer row) lines
         y = -4.4 + k * 1.05
         box(f"Saf{k}", (17.6, 0.06, 0.008), (0, y, 0.0), "gold", C, bevel=0, chunk=False)
     box("CarpetBorderL", (0.5, 13.8, 0.01), (-8.6, 2.0, 0.0), "gold", C, bevel=0, chunk=False)
     box("CarpetBorderR", (0.5, 13.8, 0.01), (8.6, 2.0, 0.0), "gold", C, bevel=0, chunk=False)
-    # pillars and the arcades between them (Godot z -6.5, -2.5, 1.5 at x +-4.5)
+    # pillars (Godot z -6.5, -2.5, 1.5 at x +-4.5); the arches between them were removed for Act II-1
     for k, gz in enumerate((-6.5, -2.5, 1.5)):
         for s in (-1, 1):
             x, y = g(s * 4.5, gz)
@@ -210,13 +210,6 @@ def r_shas_prayer_hall(C, O):
             box(f"PillarCap{s}{k}", (0.9, 0.9, 0.45), (x, y, 5.2), "stone", C, bevel=0.06)
             cyl(f"Fan{s}{k}", 0.3, 0.08, (x, y - 0.4, 3.2), "ink", C, bevel=0.02, rot=(90, 0, 0), verts=14)
             ball(f"FanHub{s}{k}", 0.08, (x, y - 0.5, 3.2), "gold", C, u=8, v=6)
-            if k < 2:
-                ny = g(0, gz - 4.0)[1]
-                for j in range(5):  # side arcade arch along the aisle, between this pillar and the next
-                    t = math.pi * (j + 0.5) / 5
-                    box(f"SideArch{s}{k}{j}", (0.3, 4.0 / 5 * 1.3, 0.3),
-                        (x, (y + ny) / 2 - 2.0 * math.cos(t), 5.2 + 1.2 * math.sin(t) - 0.15), "warmwhite", C, bevel=0.03, chunk=False)
-        arch(C, f"BigArch{k}", 0, g(0, gz)[1], 5.6, 9.0, 1.3, thick=0.45, depth=0.6, n=15)
     # qibla wall: mihrab niche, lattice panels, minbar
     by = -(-9.0) - 0.02
     box("MihrabPanel", (5.0, 0.12, 5.4), (0, by, 0.4), "tile", C, bevel=0.04)
@@ -241,18 +234,12 @@ def r_shas_prayer_hall(C, O):
             box(f"MezzBaluster{s}{i}", (0.06, 0.06, 0.9), (s * 7.55, -4.3 + i * 0.95, 3.7), "warmwhite", C, bevel=0, chunk=False)
         for i in range(4):
             box(f"HighWin{s}{i}", (0.12, 1.4, 1.2), (s * 8.98, -2.0 + i * 3.0, 5.2), "glass", C, bevel=0.03)
-    # rehal bookshelves by the pillars and a chandelier glint above the centre
+    # rehal bookshelves by the pillars
     for k, (gx, gz) in enumerate([(-5.6, -2.0), (5.6, -6.0), (-5.6, 2.0)]):
         x, y = g(gx, gz)
         box(f"Shelf{k}", (0.9, 0.4, 0.9), (x, y, 0), "walnut", C, bevel=0.03)
         for i, c in enumerate(("teal", "leaf", "gold", "rose")):
             box(f"Mushaf{k}{i}", (0.16, 0.24, 0.3), (x - 0.3 + i * 0.2, y, 0.9), c, C, bevel=0.01, chunk=False)
-    x, y = g(-6.6, -4.5)  # the Islamic exhibition board (POI in shas_prayer_hall.tscn)
-    sign_board(C, "ExhibitionBoard", x, y, panel="warmwhite", frame="teal", strips=("roofteal", "gold", "teal", "copper"))
-    ball("Chandelier", 0.5, (0, 4.5, 5.6), "gold", C, scale=(1, 1, 0.6), u=14, v=8)
-    for i in range(6):
-        a = i / 6 * math.tau
-        ball(f"ChandelierLamp{i}", 0.12, (0.7 * math.cos(a), 4.5 + 0.7 * math.sin(a), 5.3), "warmwhite", C, u=8, v=6)
 
 def r_kulliyyah_hall(C, O):
     """Kulliyyah hall: wooden floor, beige acoustic panels with orange stripes, projector screen,

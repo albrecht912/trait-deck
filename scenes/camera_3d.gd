@@ -50,7 +50,8 @@ func setup_camera_for_room(mode: String, room_pos: Vector3, room_rot: Vector3, b
 
 ## Cutscene close-up: glide to `pos` looking at `look`, narrower lens; release() goes back.
 func shot(pos: Vector3, look: Vector3, shot_fov := 45.0) -> void:
-	_before_shot = [active_mode, target_base_position, quaternion, fov]
+	if active_mode != "Shot":  # cutting from one close-up to another still returns to the room view
+		_before_shot = [active_mode, target_base_position, quaternion, fov]
 	active_mode = "Shot"  # holds target_base_position (only "Interior" recomputes it)
 	target_base_position = pos
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
@@ -58,6 +59,8 @@ func shot(pos: Vector3, look: Vector3, shot_fov := 45.0) -> void:
 	t.tween_property(self, "fov", shot_fov, 0.8)
 
 func release() -> void:
+	if active_mode != "Shot":
+		return
 	active_mode = _before_shot[0]
 	target_base_position = _before_shot[1]
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)

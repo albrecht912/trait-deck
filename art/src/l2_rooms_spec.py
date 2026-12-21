@@ -19,10 +19,9 @@ ROOMS = {
     ),
     # Act II-1 and the Bai'ah (replaces icc_inside); the exhibition board POI moves here from icc_inside
     "shas_prayer_hall": dict(
-        title="ShasPrayerHall", spawn=(0.0, 0, 3.5), waypoint=(-3.3, 0.5, -1.4),
+        title="ShasPrayerHall", spawn=(0.0, 0, 4.2), waypoint=(-1.2, 0.5, -0.1),
         collectibles={}, npcs=[],
-        pois=[dict(name="ExhibitionBoard", id="islamic_exhibition_board", pos=(-6.6, 0, -3.6),
-                   line="An exhibition board on the history of the SHAS Mosque's copper domes.")],
+        pois=[],
         crowd=None, crowd_visual=False, decor=[], labels=[],
         camera_mode="Interior", walk_bounds=INDOOR_BOUNDS, walk=INDOOR_WALK,
     ),

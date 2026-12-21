@@ -1,11 +1,12 @@
 class_name CharacterAnimator
 extends RefCounted
 
-## Builds "idle", "walk", "sit", "clap" and "lean" clips for a character model on its own AnimationPlayer and starts idle.
+## Builds "idle", "walk", "sit", "clap", "lean", "reach", "sit_reach" and "sit_phone" clips for a character model on its own AnimationPlayer and starts idle.
 ##   idle (4.8 s): breathing, weight shift, slow head turn; kitten ear twitch + tail swish.
 ##   walk (0.5 s, two steps): legs swing from HipPivot*, arms counter-swing from ShoulderPivot*,
 ##        body bobs at each passing step and squashes slightly on each footfall.
 ##   sit, clap: idle with the legs swung forward onto a seat / the arms clapping every CLAP_BEAT.
+##   reach, sit_reach, sit_phone: right hand held out (standing / seated); seated head-down over a phone.
 ##   lean: panting, body tipped to its -X side with that hand propped out (Haris at the tree).
 ## Pivot empties come from art/src/build_characters.py. Keys are offsets from each node's rest pose,
 ## so crowd students pre-rotated to face each other keep their facing. Both clips key the same
@@ -104,7 +105,25 @@ static func attach(model: Node3D) -> AnimationPlayer:
 		for arm: Node3D in body.get_children().filter(func(n): return n is Node3D and n.name.begins_with("ShoulderPivotL")):
 			var brace := arm.rotation + Vector3(0, 0, -deg_to_rad(60))  # hand out to the -X side, propped
 			_rekey(lean_clip, model, arm, "rotation", [0.0, IDLE_LENGTH], [brace, brace])
+	var reach: Animation = idle.duplicate(true)  # right hand held out (taking or handing something)
+	var sit_reach: Animation = sit.duplicate(true)
+	var sit_phone: Animation = sit.duplicate(true)  # head down, both hands low in front
+	for limb: Node3D in arms:
+		var rest := limb.rotation
+		var side := 1.0 if limb.name.contains("PivotL") else -1.0
+		if side < 0:
+			var out := rest + Vector3(-deg_to_rad(100), 0, 0)
+			_rekey(reach, model, limb, "rotation", [0.0, IDLE_LENGTH], [out, out])
+			_rekey(sit_reach, model, limb, "rotation", [0.0, IDLE_LENGTH], [out, out])
+		var low := rest + Vector3(-deg_to_rad(55), side * deg_to_rad(30), 0)
+		_rekey(sit_phone, model, limb, "rotation", [0.0, IDLE_LENGTH], [low, low])
+	for hp: Node3D in heads:
+		var down := hp.rotation + Vector3(0.45, 0, 0)
+		_rekey(sit_phone, model, hp, "rotation", [0.0, IDLE_LENGTH], [down, down])
 	var lib := AnimationLibrary.new()
+	lib.add_animation(&"reach", reach)
+	lib.add_animation(&"sit_reach", sit_reach)
+	lib.add_animation(&"sit_phone", sit_phone)
 	lib.add_animation(&"lean", lean_clip)
 	lib.add_animation(&"idle", idle)
 	lib.add_animation(&"sit", sit)
@@ -160,3 +179,8 @@ static func clap(player: AnimationPlayer) -> void:
 static func lean(player: AnimationPlayer) -> void:
 	if player:
 		player.play(&"lean", BLEND)
+
+## Any clip by name (the poses above); set_walking ends it.
+static func pose(player: AnimationPlayer, clip: StringName) -> void:
+	if player:
+		player.play(clip, BLEND)

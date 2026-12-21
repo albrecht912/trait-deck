@@ -14,7 +14,8 @@ class_name Story
 ##   mood   lighting/ambience override: act1, golden, storm, bright
 ##   auto   true = scripted scene: no walking, the waypoint beat starts right after "intro"
 ##   cast   extra characters: {"NodeName": [model in assets/characters, offset from the
-##          waypoint, optional yaw in degrees]}; a name the room already has is skipped.
+##          waypoint, optional yaw in degrees, optional "floor" to start sat on the carpet]};
+##          a name the room already has is skipped.
 ##          Reply speakers (RESPONSES) must be a room node or in the step's cast.
 ##   place  room nodes to move (and show) for this step: {"NodeName": [position, optional yaw]}
 ##   spawn  player start instead of the SpawnPoint: [position, optional yaw in degrees]
@@ -23,6 +24,10 @@ class_name Story
 ##   queue  "auto" steps: line ahead of the player that is served and leaves before the cards:
 ##          {"models": [character, ...], "front": first place, "exit": where they walk off to}
 ##   dress  "formal": everyone in white long sleeves, black trousers/skirt and a black tie
+##   rows   {"fill": share 0-1, "empty": [Vector2(x, z) seats kept free]} seats freshmen in the room's PrayerRows
+##   arrive walk phases as in "moves", played on reaching the waypoint before "pre"
+##   shots  {"arrive" or card id: [camera position, look-at point]} close-up for that moment (released after the moves)
+##   fade   blink to black and back on load even without a title
 ##   follow cast character who walks beside the player (scenes/follower.gd)
 ##   midway scripted beat when the player crosses a trigger on the way to the waypoint:
 ##          {"trigger": Area3D node, "walks": [walk, ...] as in "moves" (a walk may end
@@ -30,8 +35,10 @@ class_name Story
 ##   stay   same room as the step before: a short fade, the player kept where they stand
 ##   claps  after a card, the circle claps: {card_id: [[[who, ...], claps], ...]}, phases in turn
 ##   moves  after a card, characters walk paths: {card_id: [phase, ...]}; a phase is a list of
-##          walks that run at once: [who ("Player" or a room/cast node), [points], "sit", yaw]
-##          or [who, [points], "leave"] (despawns; the player hides until the next room)
+##          walks that run at once: [who ("Player" or a room/cast node), [points], end, yaw] where
+##          end is "sit" (stool), "floor" (carpet), "stop", "lean" or "pose:<CharacterAnimator clip>";
+##          [who, [points], "leave"] despawns (the player hides until the next room); no points
+##          turns in place; ["Wait", seconds] pauses the phase
 ##   view   camera area (AABB) instead of the whole room, for a closer, fixed-area shot
 ##   intro  cutscene when the room loads, before the player can move
 ##   offers Yes/No prompts to use a held item:
@@ -288,10 +295,55 @@ const STEPS: Array[Dictionary] = [
 			],
 		},
 	},
-	{
+	{  # Act II-1 part 2: cast positions are relative to the waypoint, your seat at (-1.2, -0.1)
 		"room": "res://scenes/shas_prayer_hall.tscn", "item": 108,
 		"beat": ["09:20", "Mon", "21 Sep", "Find a spot in the Main Prayer Hall", ""],
-		"cast": {"Haris": ["haris", Vector3(1.0, 0, 0.4)]},
+		"spawn": [Vector3(0, 0, 4.2), 180.0],
+		"dress": "formal",
+		"rows": {"fill": 0.5, "empty": [Vector2(-1.2, -0.1), Vector2(-1.9, -0.1)]},
+		"cast": {"Haris": ["haris", Vector3(0.45, 0, 4.65), 180.0], "Facilitator": ["facilitator_m", Vector3(1.3, 0, -5.5), 0.0]},
+		"follow": "Haris",
+		"arrive": [  # you and Haris sit down, then the facilitator comes down the aisle to your row
+			[["Player", [Vector3(-1.2, 0, -0.1)], "floor", 180.0], ["Haris", [Vector3(-1.2, 0, 0.5), Vector3(-1.9, 0, -0.1)], "floor", 180.0]],
+			[["Facilitator", [Vector3(0.1, 0, -0.3)], "stop", -90.0]],
+		],
+		"shots": {
+			"arrive": [Vector3(-0.5, 1.15, -1.9), Vector3(-1.5, 0.45, -0.1)],  # you two centre, the facilitator at the edge
+			1081: [Vector3(1.6, 1.2, -0.9), Vector3(-0.4, 0.5, 1.5)],
+			1082: [Vector3(0.9, 1.1, -1.8), Vector3(-1.2, 0.4, 0.0)],
+			1083: [Vector3(-0.2, 1.0, -1.6), Vector3(-1.6, 0.45, -0.1)],
+			1084: [Vector3(0.4, 1.2, -2.2), Vector3(-1.4, 0.4, -0.1)],
+		},
+		"moves": {
+			1081: [  # A: take half the stack, hand them out down the aisle row by row
+				[["Player", [Vector3(-0.45, 0, -0.1)], "pose:reach", 90.0], ["Facilitator", [], "pose:reach", -90.0]],
+				[["Wait", 1.0]],
+				[["Facilitator", [], "stop", -90.0], ["Player", [Vector3(-0.45, 0, 1.9)], "pose:reach", -90.0]],
+				[["Wait", 0.8]],
+				[["Player", [Vector3(0.45, 0, 1.9)], "pose:reach", 90.0]],
+				[["Wait", 0.8]],
+				[["Player", [Vector3(-0.45, 0, 3.9)], "pose:reach", -90.0]],
+				[["Wait", 0.8]],
+			],
+			1082: [  # B: take a few sitting down and pass them round your spot
+				[["Facilitator", [Vector3(-0.6, 0, -0.15)], "pose:reach", -90.0], ["Player", [], "pose:sit_reach", 90.0]],
+				[["Wait", 1.0]],
+				[["Facilitator", [Vector3(0.1, 0, 0.6), Vector3(0.1, 0, 4.6)], "exit", 0.0], ["Player", [], "pose:sit_reach", 0.0]],
+				[["Wait", 1.0]],
+				[["Player", [], "pose:sit_reach", -90.0]],
+				[["Wait", 1.0]],
+				[["Player", [], "floor", 180.0]],
+			],
+			1083: [  # C: stay with Haris (the wet wipes offer plays first)
+				[["Player", [], "pose:sit", -60.0], ["Facilitator", [Vector3(0.1, 0, 4.6)], "exit", 0.0]],
+				[["Wait", 2.0]],
+				[["Player", [], "floor", 180.0]],
+			],
+			1084: [  # D: head down over your phone while he moves on
+				[["Player", [], "pose:sit_phone", 180.0], ["Facilitator", [Vector3(0.1, 0, 4.6)], "exit", 0.0]],
+				[["Wait", 1.5]],
+			],
+		},
 		"pre": [
 			["", "Inside the massive prayer hall, you find a spot near the pillars, surrounded by rows of white-clad freshmen."],
 			["", "Before the Deputy Rector's Welcoming Session (09:30), a harried facilitator walks down the crowded aisle carrying a towering stack of orientation brochures."],
@@ -308,10 +360,46 @@ const STEPS: Array[Dictionary] = [
 				"no_lines": [["", "You sit quietly beside him until he catches his breath."]]},
 		],
 	},
-	{
+	{  # after the washroom: back in from the entrance, your seat taken (waypoint moved to the aisle beside it)
 		"room": "res://scenes/shas_prayer_hall.tscn", "item": 109,
+		"fade": true,
 		"beat": ["12:00", "Mon", "21 Sep", "Get back to your spot", "Was gone for one minute."],
-		"cast": {"Haris": ["haris", Vector3(1.8, 0, 0.4)], "Stranger": ["crowd_student_c", Vector3(0.8, 0, 0.2)]},
+		"spawn": [Vector3(0, 0, 4.2), 180.0],
+		"dress": "formal",
+		"rows": {"fill": 1.0, "empty": [Vector2(-1.2, -0.1), Vector2(-1.9, -0.1), Vector2(-1.2, 1.9), Vector2(-1.2, -2.1)]},
+		"cast": {"Haris": ["haris", Vector3(-0.7, 0, 0), 180.0, "floor"], "Stranger": ["crowd_student_c", Vector3(0, 0, 0), 180.0, "floor"]},
+		"place": {"ActiveWaypoint": [Vector3(-0.45, 0.5, -0.1)]},
+		"shots": {
+			"arrive": [Vector3(0.9, 1.2, -1.9), Vector3(-1.3, 0.45, 0.3)],
+			1091: [Vector3(0.6, 1.0, -1.9), Vector3(-1.2, 0.4, -0.1)],
+			1092: [Vector3(0.6, 1.0, -1.9), Vector3(-1.2, 0.4, -0.1)],
+			1093: [Vector3(0.9, 1.3, -1.2), Vector3(-0.9, 0.4, 1.0)],
+			1094: [Vector3(0.9, 1.3, -1.2), Vector3(-0.9, 0.4, 1.0)],
+		},
+		"moves": {
+			1091: [  # A: he gets up and takes the free spot a row ahead; you sit by your bag
+				[["Stranger", [Vector3(-1.2, 0, -1.1), Vector3(-1.2, 0, -2.1)], "floor", 180.0]],
+				[["Player", [Vector3(-1.2, 0, -0.1)], "floor", 180.0]],
+			],
+			1092: [  # B: he shifts over and you squeeze in beside him
+				[["Stranger", [Vector3(-1.5, 0, -0.1)], "floor", 180.0]],
+				[["Player", [Vector3(-0.85, 0, -0.1)], "floor", 180.0]],
+			],
+			1093: [  # C: pick up your bag, wave to Haris, take the free spot a row back
+				[["Player", [], "pose:reach", -90.0], ["Haris", [], "pose:sit_reach", 90.0]],
+				[["Wait", 1.2]],
+				[["Haris", [], "floor", 180.0], ["Player", [Vector3(-0.45, 0, 1.9), Vector3(-1.2, 0, 1.9)], "floor", 180.0]],
+			],
+			1094: [  # D: shift on your feet, look across the rows, then go for the free spot a row back
+				[["Player", [], "stop", -60.0]],
+				[["Wait", 0.9]],
+				[["Player", [], "stop", 60.0]],
+				[["Wait", 0.9]],
+				[["Player", [], "stop", 0.0]],
+				[["Wait", 0.7]],
+				[["Player", [Vector3(-0.45, 0, 1.9), Vector3(-1.2, 0, 1.9)], "floor", 180.0]],
+			],
+		},
 		"pre": [
 			["", "Between the AMAD & CCC Forum and the Finance & Endowment Forum, you step out to the washroom. When you return, a stranger has settled right into your spot next to your bag and notebook."],
 			["", "Two seats down, Haris gives you a confused shrug."],
@@ -319,8 +407,7 @@ const STEPS: Array[Dictionary] = [
 		"post": [
 			["", "Haris gives a small apologetic wave from two seats down.", "card:1093"],
 			["", "The stranger stays focused forward, oblivious, until another row finally opens up.", "card:1094"],
-		],
-	},
+		],	},
 	{
 		"room": "res://scenes/shas_foyer.tscn", "item": 110,
 		"title": "The Queue Cutter",
