@@ -22,6 +22,11 @@ class_name Story
 ##   hide   room nodes to hide for this step
 ##   queue  "auto" steps: line ahead of the player that is served and leaves before the cards:
 ##          {"models": [character, ...], "front": first place, "exit": where they walk off to}
+##   dress  "formal": everyone in white long sleeves, black trousers/skirt and a black tie
+##   follow cast character who walks beside the player (scenes/follower.gd)
+##   midway scripted beat when the player crosses a trigger on the way to the waypoint:
+##          {"trigger": Area3D node, "walks": [walk, ...] as in "moves" (a walk may end
+##           [who, [points], "lean" or "stop", yaw]), "shot": [camera position, look-at point], "lines"}
 ##   stay   same room as the step before: a short fade, the player kept where they stand
 ##   claps  after a card, the circle claps: {card_id: [[[who, ...], claps], ...]}, phases in turn
 ##   moves  after a card, characters walk paths: {card_id: [phase, ...]}; a phase is a list of
@@ -264,12 +269,24 @@ const STEPS: Array[Dictionary] = [
 		"room": "res://scenes/left_side_mosque.tscn", "item": 0,
 		"title": "Act II\nSea of White at SHAS Mosque",
 		"beat": ["08:20", "Mon", "21 Sep", "Cross the plaza to SHAS Mosque", "Thousands of people. All in white."],
-		"post": [
-			["", "Walking across the outdoor plaza toward SHAS Mosque before the 08:30 STADD briefing, the sheer scale of the crowd makes your shoulders tense. Halfway across the courtyard, Haris abruptly stops and leans his shoulder heavily against one of the shade trees, his chest heaving."],
-			["YOU", "Haris? You okay?"],
-			["", "Haris forces a breath and waves his hand, though his knuckles are white against the bark."],
-			["HARIS", "Yeah—yeah, heat just hits different on an empty stomach, bro. Come on, before STADD locks the back doors."],
-		],
+		"spawn": [Vector3(0.3, 0, 3.6), 180.0],
+		"cast": {"Haris": ["haris", Vector3(-0.45, 0, 12.45), 180.0]},  # beside the spawn (cast is waypoint-relative)
+		"dress": "formal",  # white long sleeves, black trousers/skirt, black tie (scenes/dress_code.gd)
+		"follow": "Haris",
+		"midway": {
+			"trigger": "CutsceneTrigger",
+			"walks": [  # Haris stumbles to the left tree's planter; you stop beside him
+				["Haris", [Vector3(-2.1, 0, -2.0), Vector3(-2.5, 0, -2.3)], "lean", 0.0],
+				["Player", [Vector3(-1.5, 0, -2.0)], "stop", -107.0],
+			],
+			"shot": [Vector3(-1.3, 1.15, 0.0), Vector3(-2.5, 0.7, -2.3)],  # low, in front of Haris, you at the frame edge
+			"lines": [
+				["", "Walking across the outdoor plaza toward SHAS Mosque before the 08:30 STADD briefing, the sheer scale of the crowd makes your shoulders tense. Halfway across the courtyard, Haris abruptly stops and leans his shoulder heavily against one of the shade trees, his chest heaving."],
+				["YOU", "Haris? You okay?"],
+				["", "Haris forces a breath and waves his hand, though his knuckles are white against the bark."],
+				["HARIS", "Yeah—yeah, heat just hits different on an empty stomach, bro. Come on, before STADD locks the back doors."],
+			],
+		},
 	},
 	{
 		"room": "res://scenes/shas_prayer_hall.tscn", "item": 108,

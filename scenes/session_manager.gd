@@ -40,6 +40,7 @@ var _played_card_id: int = 0
 var _assessing := false
 
 const TALK_TARGET := preload("res://scenes/talk_target.gd")
+const FOLLOWER := preload("res://scenes/follower.gd")
 const QUEUE_GAP := Vector3(0, 0, 0.75)  # one place in a story "queue"
 const QUEUE_SERVE_SECS := 1.6
 const QUEUE_WALK_SPEED := 1.3
@@ -172,9 +173,20 @@ func _load_scenario(step: int) -> void:
 	print("[TraitDeck] Loaded room: %s" % target_scene_path)
 	_assessing = false
 	_spawn_cast(new_room, story.get("cast", {}))
+	var formal: bool = story.get("dress", "") == "formal"
+	DressCode.apply(new_room, formal)
+	DressCode.apply(player, formal)
 	_place_nodes(new_room, story.get("place", {}))
 	for who: String in story.get("hide", []):
 		(new_room.find_child(who, true, false) as Node3D).visible = false
+	if story.has("follow"):
+		var follower: Node = FOLLOWER.new()
+		follower.name = "Follower"
+		follower.player = player
+		new_room.find_child(story["follow"], true, false).add_child(follower)
+	if story.has("midway"):
+		(new_room.find_child(story["midway"]["trigger"], true, false) as Area3D).body_entered.connect(
+			_on_midway_entered.bind(new_room, story["midway"]))
 	if story.has("talk"):
 		var talk: Node3D = TALK_TARGET.new()
 		new_room.find_child(story["talk"], true, false).add_child(talk)
@@ -437,12 +449,38 @@ func _queue_walk(n: Node3D, to: Vector3) -> Tween:
 	var off := Vector3(to.x - n.global_position.x, 0.0, to.z - n.global_position.z)
 	n.rotation.y = atan2(off.x, off.z)
 	CharacterAnimator.set_walking(anim, true)
-	var t := create_tween()
+	var t := n.create_tween()  # dies with n: a student still walking out when the room is swapped
 	t.tween_property(n, "global_position", Vector3(to.x, n.global_position.y, to.z), off.length() / QUEUE_WALK_SPEED)
 	t.tween_callback(func() -> void:
 		CharacterAnimator.set_walking(anim, false)
 		n.rotation.y = PI)
 	return t
+
+## Story "midway" (see Story): crossing the trigger on the way stops the player for a scripted
+## beat: the walks play (a "follow" character stops following), the camera cuts in close, the
+## lines play, then everyone walks on together.
+func _on_midway_entered(body: Node3D, room: Node3D, m: Dictionary) -> void:
+	if body != player or room.has_meta("midway_done"):
+		return
+	room.set_meta("midway_done", true)
+	player.input_enabled = false
+	player.velocity = Vector3.ZERO
+	player.set_physics_process(false)  # its own idle/walk switching would fight the scripted walk
+	var follower := room.find_child("Follower", true, false)
+	if follower:
+		follower.paused = true
+	camera_3d.shot(room.to_global(m["shot"][0]), room.to_global(m["shot"][1]))
+	var left := [m["walks"].size()]
+	for w: Array in m["walks"]:
+		_walk_path(room, w, left)
+	while left[0] > 0:
+		await get_tree().process_frame
+	await _cutscene(_lines(m, "lines"))
+	camera_3d.release()
+	player.set_physics_process(true)
+	if follower:
+		follower.paused = false  # its walk/idle switching ends the lean
+	player.input_enabled = true
 
 ## Story "claps" (see Story): after the card, phases of [who, claps]: everyone listed ("Player" too)
 ## claps in sync while the clap sound plays on each beat, then goes back to idle.
@@ -491,7 +529,7 @@ func _walk_path(room: Node3D, w: Array, left: Array) -> void:
 		n.set_meta("seated", false)
 	CharacterAnimator.set_walking(anim, true)
 	var at := n.global_position
-	var t := create_tween()
+	var t := n.create_tween()  # dies with n if the room goes first
 	for p: Vector3 in w[1]:
 		var to := room.to_global(p)
 		to.y = at.y
@@ -500,7 +538,13 @@ func _walk_path(room: Node3D, w: Array, left: Array) -> void:
 		t.tween_property(n, "global_position", to, off.length() / QUEUE_WALK_SPEED)
 		at = to
 	await t.finished
-	if w[2] == "sit":
+	if w[2] == "lean":
+		n.rotation.y = deg_to_rad(w[3])
+		CharacterAnimator.lean(anim)
+	elif w[2] == "stop":
+		n.rotation.y = deg_to_rad(w[3])
+		CharacterAnimator.set_walking(anim, false)
+	elif w[2] == "sit":
 		n.global_position.y += SEAT_LIFT
 		n.rotation.y = deg_to_rad(w[3])
 		CharacterAnimator.sit(anim)

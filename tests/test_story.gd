@@ -64,11 +64,13 @@ func _initialize() -> void:
 				and (g.get("need", "") == "" or (bag.has(g["need"]) and _has_pickup(room, g["need"]))) \
 				and (g.get("poi", "") == "" or room.find_children("*", "Area3D", true, false).any(func(n): return n.get("interact_id") == g["poi"])) \
 				and (g.get("skip_if", "") == "" or bag.has(g["skip_if"]))
+		if st.has("midway"):
+			data_ok = data_ok and room.find_child(st["midway"]["trigger"], true, false) is Area3D
 		for who in st.get("cast", {}):
 			data_ok = data_ok and ResourceLoader.exists("res://assets/characters/%s.glb" % st["cast"][who][0])
 		room.free()
 	check("offers, gates and cast point at real items, cards, POIs and models", data_ok)
-	check("cutscene-only steps have something to play", steps.all(func(st): return st.get("item", 0) != 0 or not st.get("post", []).is_empty()))
+	check("cutscene-only steps have something to play", steps.all(func(st): return st.get("item", 0) != 0 or not st.get("post", []).is_empty() or st.has("midway")))
 
 	check("results moments point at real cards", tp.MOMENTS.keys().all(func(k): return card_ids.has(k)))
 	check("Haris lines point at played choices", tp.HARIS_LINES.keys().all(func(k): return used.has(k)))

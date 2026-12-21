@@ -79,5 +79,16 @@ func _initialize() -> void:
 	check("storm strength reaches material", sway != null and sway.get_shader_parameter("wind_strength") == 3.0)
 	WindSway.set_strength(1.0)
 	sway.shader.get_shader_uniform_list()  # forces the compile; a SHADER ERROR would print here
+	var kid := (load("res://assets/characters/protagonist.glb") as PackedScene).instantiate()
+	root.add_child(kid)
+	DressCode.apply(kid, true)
+	var torso := kid.find_children("Torso*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var legs := kid.find_children("Leg*", "MeshInstance3D", true, false)
+	check("formal: white shirt with a tie, black trousers", torso.material_override.albedo_color == DressCode.WHITE \
+		and torso.has_node("Tie") and legs.size() == 2 and legs.all(func(l): return l.material_override.albedo_color == DressCode.BLACK))
+	check("formal: hands stay skin", kid.find_children("Hand*", "MeshInstance3D", true, false).all(func(h): return h.material_override == null))
+	DressCode.apply(kid, false)
+	check("dress comes off", torso.material_override == null and not torso.has_node("Tie"))
+	kid.free()
 	room.free()
 	quit(1 if failed else 0)

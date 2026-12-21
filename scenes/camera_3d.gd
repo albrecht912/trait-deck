@@ -27,6 +27,7 @@ var _static_fov := fov
 var _bounds := AABB()
 var _wall_h := 3.0
 var _dist := 14.0
+var _before_shot: Array = []
 @onready var _player: Node3D = get_node_or_null("../Player")
 
 ## Called by SessionManager immediately after a new room is loaded.
@@ -46,6 +47,22 @@ func setup_camera_for_room(mode: String, room_pos: Vector3, room_rot: Vector3, b
 		rotation_degrees = room_rot
 		target_base_position = room_pos
 	global_position = target_base_position
+
+## Cutscene close-up: glide to `pos` looking at `look`, narrower lens; release() goes back.
+func shot(pos: Vector3, look: Vector3, shot_fov := 45.0) -> void:
+	_before_shot = [active_mode, target_base_position, quaternion, fov]
+	active_mode = "Shot"  # holds target_base_position (only "Interior" recomputes it)
+	target_base_position = pos
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	t.tween_property(self, "quaternion", Basis.looking_at(look - pos).get_rotation_quaternion(), 0.8)
+	t.tween_property(self, "fov", shot_fov, 0.8)
+
+func release() -> void:
+	active_mode = _before_shot[0]
+	target_base_position = _before_shot[1]
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	t.tween_property(self, "quaternion", _before_shot[2], 0.8)
+	t.tween_property(self, "fov", _before_shot[3], 0.8)
 
 func _physics_process(delta: float) -> void:
 	if active_mode == "Interior":
