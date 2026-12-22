@@ -156,75 +156,103 @@ def lattice_panel(C, name, x, y, along="x", z=1.6, s=1.1):
 
 # ---------------------------------------------------------------- remodels (new-style rooms: floor top 0)
 def m_shas_foyer(C, O):
-    """SHAS foyer: slate-blue tiled hall, red shoes-off line, marble steps to carved double doors,
-    sandstone pillars, big arches onto the plaza, lanterns, RHB/ASNB/NotebookLM booths, water table."""
-    floor_tiles(C, -9, 9, -9, 5, 0.0, "slate", "tile", step=0.8)
-    box("TileBand", (18, 0.3, 0.008), (0, -3.5, 0.0), "tile", C, bevel=0, chunk=False)
-    box("ShoesLine", (16.5, 0.12, 0.012), (0, -1.6, 0.0), "rose", C, bevel=0, chunk=False)
-    shoes(C, "Shoe", 0.5, -1.2, n=8, spread=6.5, seed=3)
-    for i in range(3):  # marble steps up to the door platform (behind the walkable area)
-        box(f"Step{i}", (18, 1.6 - i * 0.5, 0.17 * (i + 1)), (0, 8.2 + i * 0.25, 0), "warmwhite", C, bevel=0.03)
-    box("WallBack-colonly", (18.8, 0.4, 7.5), (0, 9.2, 0), "stone", C, bevel=0)
-    box("WallBack", (18.8, 0.4, 7.5), (0, 9.2, 0), "stone", C, bevel=0.06)
-    box("WallBackBand", (19.0, 0.5, 0.35), (0, 9.15, 4.2), "cream", C, bevel=0.05)
-    for k, x in enumerate((-5.6, 0.0, 5.6)):
-        door(C, f"Door{k}", x, 8.97, w=2.2, h=2.6)
-        box(f"DoorFrame{k}", (2.5, 0.14, 0.18), (x, 8.96, 3.1), "cream", C, bevel=0.03)
-        box(f"WallLamp{k}", (0.18, 0.2, 0.3), (x + 1.7, 8.9, 3.1), "ink", C, bevel=0.04)
+    """SHAS foyer: slate-blue tiled hall, red shoes-off line with everyone's shoes behind it, three
+    booths each with a roped queue lane, then marble steps up to a platform with carved double doors,
+    sandstone pillars, big arches onto the plaza, lanterns, water table, notice board (user's plan, 2026-12-22)."""
+    BACK = -15.0  # Godot z of the back wall; the steps run from z -10 to -12.4
+    TOP = 0.75    # door platform height
+    floor_tiles(C, -9, 9, BACK, 5, 0.0, "slate", "tile", step=0.8)
+    box("TileBand", (18, 0.3, 0.008), (0, -3.9, 0.0), "tile", C, bevel=0, chunk=False)
+    box("ShoesLine", (17.6, 0.12, 0.012), (0, -2.6, 0.0), "rose", C, bevel=0, chunk=False)
+    for k in range(3):  # three clusters so the pairs don't pile up
+        shoes(C, f"Shoe{k}", -5.6 + k * 5.6, -3.15, n=7, spread=2.5, seed=3 + k)
+    for i in range(5):  # marble steps up to the door platform
+        z0 = -10.0 - i * 0.6
+        box(f"Step{i}", (18, z0 - BACK, TOP / 5 * (i + 1)), (0, -(z0 + BACK) / 2, 0), "warmwhite" if i % 2 else "cream", C, bevel=0.03)
+    box("WallBack-colonly", (18.8, 0.4, 7.5), (0, 0.2 - BACK, 0), "stone", C, bevel=0)
+    box("WallBack", (18.8, 0.4, 7.5), (0, 0.2 - BACK, 0), "stone", C, bevel=0.06)
+    box("WallBackSkirt", (18, 0.08, 0.6), (0, -BACK - 0.03, TOP), "warmwhite", C, bevel=0.02)
+    for z in (4.4, 6.6):
+        box(f"WallBackBand{z}", (19.0, 0.5, 0.3), (0, 0.15 - BACK, z), "cream", C, bevel=0.05)
+    for k in range(6):  # dark gallery openings above the doors
+        box(f"Gallery{k}", (2.0, 0.06, 1.5), (-7.25 + k * 2.9, -BACK - 0.02, 4.9), "ink", C, bevel=0.01, chunk=False)
+    before = set(C.objects)
+    for k, x in enumerate((-6.0, 0.0, 6.0)):
+        for s in (-1, 1):
+            door(C, f"Door{k}{s}", x + s * 0.85, -BACK - 0.05, w=1.65, h=2.7)
+        box(f"DoorFrame{k}", (3.8, 0.14, 0.2), (x, -BACK - 0.05, 2.75), "cream", C, bevel=0.03)
+    for k, x in enumerate((-3.0, 3.0)):
+        box(f"WallLamp{k}", (0.18, 0.2, 0.3), (x, -BACK - 0.1, 2.3), "ink", C, bevel=0.04)
+    for o in set(C.objects) - before:
+        o.location.z += TOP
     for k, (bx, c) in enumerate([(-4.0, "denim"), (0.0, "gold"), (4.0, "lilac")]):  # booths
         x, y = g(bx, -7.0)
         box(f"Booth{k}Counter", (2.6, 0.8, 1.0), (x, y, 0), c, C, bevel=0.06)
         box(f"Booth{k}Top", (2.8, 0.95, 0.08), (x, y, 1.0), "oak", C, bevel=0.03)
-        box(f"Booth{k}Sign", (2.8, 0.15, 0.65), (x, 7.45, 2.45), "warmwhite", C, bevel=0.05)
-        box(f"Booth{k}SignBand", (2.85, 0.16, 0.12), (x, 7.45, 2.45), c, C, bevel=0.03)
+        box(f"Booth{k}Sign", (2.8, 0.15, 0.65), (x, 9.05, 2.45), "warmwhite", C, bevel=0.05)
+        box(f"Booth{k}SignBand", (2.85, 0.16, 0.12), (x, 9.05, 2.45), c, C, bevel=0.03)
         for s in (-1, 1):
-            cyl(f"Booth{k}Pole{s}", 0.05, 2.4, (x + s * 1.3, 7.45, 0.6), "walnut", C, bevel=0.01, verts=8)
-        box(f"Booth{k}Screen", (0.5, 0.05, 0.35), (x + 0.6, y + 0.1, 1.08), "ink", C, bevel=0.02, rot=(-15, 0, 0))
-    for k, z in enumerate([-6.5, -5.6, -4.7, -3.8, -2.9, -2.0]):  # queue stanchions along the RHB lane
-        for xl in (-1.5, -2.9):
-            x, y = g(xl, z)
-            cyl(f"StanchionBase{xl}{k}", 0.16, 0.05, (x, y, 0), "copper", C, bevel=0.015, verts=12)
-            cyl(f"Stanchion{xl}{k}", 0.04, 0.9, (x, y, 0.05), "copper", C, bevel=0.01, verts=8)
-            ball(f"StanchionTop{xl}{k}", 0.06, (x, y, 0.97), "gold", C, u=8, v=6)
-            if k:
-                cyl(f"Rope{xl}{k}", 0.025, 0.9, (x, y, 0.88), "rose", C, bevel=0, verts=6, rot=(-90, 0, 0))
-    # left side: two huge arches open onto the plaza; right side: sandstone wall
-    for k, (z0, z1) in enumerate([(-8.6, -3.2), (-2.4, 3.6)]):
+            cyl(f"Booth{k}Pole{s}", 0.05, 2.5, (x + s * 1.3, 9.05, 0), "walnut", C, bevel=0.01, verts=8)
+        box(f"Booth{k}Screen", (0.5, 0.05, 0.35), (x + 0.8, y + 0.1, 1.08), "ink", C, bevel=0.02, rot=(-15, 0, 0))
+    zs = [-5.6, -4.7, -3.8, -2.9, -2.0, -1.1, -0.2]  # queue stanchions down both sides of each lane
+    for lane, bx in enumerate((-4.0, 0.0, 4.0)):
+        for s in (-1, 1):
+            for k, z in enumerate(zs):
+                gap = bx == 0.0 and s == 1  # the opening the queue cutter slips through
+                if gap and z == -3.8:
+                    continue
+                x, y = g(bx + s * 0.95, z)
+                n = f"{lane}{s}{k}"
+                cyl(f"StanchionBase{n}", 0.16, 0.05, (x, y, 0), "copper", C, bevel=0.015, verts=12)
+                cyl(f"Stanchion{n}", 0.04, 0.9, (x, y, 0.05), "copper", C, bevel=0.01, verts=8)
+                ball(f"StanchionTop{n}", 0.06, (x, y, 0.97), "gold", C, u=8, v=6)
+                if k and not (gap and z == -2.9):
+                    cyl(f"Rope{n}", 0.025, 0.9, (x, y, 0.88), "rose", C, bevel=0, verts=6, rot=(-90, 0, 0))
+    # left side: huge arches open onto the plaza; right side: sandstone wall
+    for k, (z0, z1) in enumerate([(-14.6, -9.4), (-8.6, -3.2), (-2.4, 3.6)]):
         y0, y1 = -z1, -z0
         for e, y in enumerate((y0, y1)):  # a pier at each end of the arch
             box(f"WallLPier{k}{e}", (0.9, 0.9, 7.5), (-9.2, y, 0), "stone", C, bevel=0.06)
         arch_y(C, f"PlazaArch{k}", -9.2, (y0 + y1) / 2, 4.6, y1 - y0 - 0.9, 2.2, thick=0.6, depth=0.9, m="stone", n=11)
-    box("WallLTop", (0.9, 14.6, 1.4), (-9.2, 1.8, 6.6), "stone", C, bevel=0.06)
+    box("WallLTop", (0.9, 20.6, 1.4), (-9.2, 4.8, 6.6), "stone", C, bevel=0.06)
     box("WallLPierFront", (0.9, 0.9, 7.5), (-9.2, -4.8, 0), "stone", C, bevel=0.06)
-    box("WallR-colonly", (0.4, 14.4, 7.5), (9.2, 2.0, 0), "stone", C, bevel=0)
-    box("WallR", (0.4, 14.4, 7.5), (9.2, 2.0, 0), "stone", C, bevel=0.06)
-    for i in range(8):  # diamond lattice relief high on the right wall
+    box("WallR-colonly", (0.4, 20.4, 7.5), (9.2, 5.0, 0), "stone", C, bevel=0)
+    box("WallR", (0.4, 20.4, 7.5), (9.2, 5.0, 0), "stone", C, bevel=0.06)
+    for i in range(12):  # diamond lattice relief high on the right wall
         for j in range(2):
             box(f"LatticeR{i}{j}", (0.06, 0.9, 0.9), (8.97, -3.0 + i * 1.3, 5.2 + j * 1.0), "cream", C, bevel=0.01, chunk=False, rot=(45, 0, 0))
-    for k, gz in enumerate((-4.2, 0.8)):  # sandstone pillars inside the hall
+    for k, gz in enumerate((-10.6, -4.2, 0.8)):  # sandstone pillars: beside the steps and inside the hall
         for s in (-1, 1):
             x, y = g(s * 7.6, gz)
             box(f"Pillar{s}{k}", (1.1, 1.1, 7.0), (x, y, 0), "stone", C, bevel=0.06)
-            box(f"PillarSkirt{s}{k}", (1.16, 1.16, 0.6), (x, y, 0), "warmwhite", C, bevel=0.04)
-    for k, (gx, gz) in enumerate([(-4.0, -2.4), (2.5, -2.4), (-1.0, 2.0)]):
-        lantern(C, f"Lantern{k}", *g(gx, gz), 4.2)
+            box(f"PillarSkirt{s}{k}", (1.16, 1.16, 0.6 if gz > -10 else 1.2), (x, y, 0), "warmwhite", C, bevel=0.04)
+    for k, (gx, gz) in enumerate([(-4.0, -9.2), (4.0, -9.2)]):  # behind the booths, clear of the camera
+        lantern(C, f"Lantern{k}", *g(gx, gz), 4.4)
     wall_board(C, "NoticeR", 8.96, -1.0, along="y", m="maroon", frame="walnut", w=1.6, h=1.0, z=1.2)
     box("ShoeRack", (0.45, 2.0, 0.9), (8.7, 2.8, 0), "walnut", C, bevel=0.03)
     for i in range(3):
         box(f"ShoeRackShelf{i}", (0.42, 1.95, 0.04), (8.7, 2.8, 0.25 + i * 0.3), "oak", C, bevel=0.01, chunk=False)
     cyl("Bin", 0.25, 0.75, (*g(8.4, -6.2), 0), "ink", C, bevel=0.04, verts=10)
-    x, y = g(7.4, 1.0)  # refreshment table with water dispensers (electrolyte sachet nearby)
+    x, y = g(6.55, 0.7)  # refreshment table with water dispensers against the pillar; the electrolyte sachet lies on it
     box("WaterTable", (0.8, 1.8, 0.75), (x, y, 0), "warmwhite", C, bevel=0.04)
-    for k, dy in enumerate((-0.5, 0.4)):
-        box(f"Dispenser{k}", (0.4, 0.4, 0.6), (x, y + dy, 0.75), "denim", C, bevel=0.05)
-        cyl(f"DispenserJug{k}", 0.16, 0.4, (x, y + dy, 1.35), "glass", C, bevel=0.04, verts=12)
+    box("WaterTable-colonly", (0.8, 1.8, 0.75), (x, y, 0), "warmwhite", C, bevel=0)
+    for k, dy in enumerate((0.0, 0.6)):
+        box(f"Dispenser{k}", (0.4, 0.4, 0.6), (x + 0.1, y + dy, 0.75), "denim", C, bevel=0.05)
+        cyl(f"DispenserJug{k}", 0.16, 0.4, (x + 0.1, y + dy, 1.35), "glass", C, bevel=0.04, verts=12)
     for k in range(4):
-        cyl(f"Cup{k}", 0.04, 0.1, (x - 0.2, y + 0.1 + k * 0.1, 0.75), "warmwhite", C, bevel=0, verts=8)
-    x, y = g(-7.4, 0.6)
-    sign_board(C, "PrayerBoard", x, y, panel="warmwhite", frame="teal", strips=("gold", "leaf", "denim", "rose"))
+        cyl(f"Cup{k}", 0.04, 0.1, (x - 0.25, y + 0.15 + k * 0.12, 0.75), "warmwhite", C, bevel=0, verts=8)
+    # notice board by the left pillar, turned to face into the hall (+X)
+    x, y = g(-6.75, 0.55)
+    for s in (-1, 1):
+        cyl(f"PrayerBoardPost{s}", 0.06, 1.7, (x, y + s * 1.3, 0), "teal", C, bevel=0.02, verts=8)
+    box("PrayerBoardFrame", (0.1, 2.8, 1.2), (x, y, 0.6), "teal", C, bevel=0.04)
+    box("PrayerBoardPanel", (0.06, 2.6, 1.0), (x + 0.04, y, 0.7), "warmwhite", C, bevel=0.02)
+    for k, c in enumerate(("gold", "leaf", "denim", "rose")):
+        box(f"PrayerBoardStrip{k}", (0.02, 1.1, 0.12), (x + 0.075, y - 0.6, 1.45 - k * 0.2), c, C, bevel=0.01, chunk=False)
+        box(f"PrayerBoardPaper{k}", (0.02, 0.45, 0.35), (x + 0.075, y + 0.35 + 0.55 * (k % 2), 0.8 + 0.42 * (k // 2)), ("peach", "gold", "rose", "denim")[k], C, bevel=0.005, chunk=False)
     # the plaza seen through the arches: paving, palms, the small domed pavilion
-    box("Plaza", (14, 16, 0.05), (-17, 1.0, -0.05), "stone", O, bevel=0, chunk=False)
-    paving(O, "PlazaPaver", -24, -10, -7, 9)
+    box("Plaza", (14, 22, 0.05), (-17, 4.0, -0.05), "stone", O, bevel=0, chunk=False)
+    paving(O, "PlazaPaver", -24, -10, -7, 15)
     for k, y in enumerate((-4.0, 2.0, 8.0)):
         palm(O, f"Palm{k}", -13.0, y, 1.1)
     for s in (-1, 1):
@@ -236,7 +264,8 @@ def m_shas_foyer(C, O):
 
 def m_mosque_walkway(C, O):
     """Shaded mosque walkway: granite pillars and pointed cream arches across a mosaic-floored arcade,
-    white window wall behind, panel ceiling; plaza paving in front with bushes, a railing and a bench."""
+    white window wall behind, panel ceiling; plaza paving in front with bushes, a railing with
+    a bench in front of it and a trash bin by the left pillar (user's plan, 2026-12-23)."""
     box("Floor-colonly", (18, 14, 0.1), (0, 2.0, -0.1), "stone", C, bevel=0)
     box("Floor", (18.3, 7.0, 0.12), (0, -1.6, -0.12), "stone", C, bevel=0.03)  # plaza part (z -1.4..5)
     paving(C, "Paver", -9, 9, -5, 1.6)
@@ -279,10 +308,17 @@ def m_mosque_walkway(C, O):
         cyl(f"RailPost{i}", 0.04, 0.8, (x0 + i * 0.9, 1.3, 0), "teal", C, bevel=0, verts=6)
     box("RailTop", (3.8, 0.06, 0.06), (x0 + 1.8, 1.3, 0.8), "teal", C, bevel=0.02)
     box("RailMid", (3.8, 0.04, 0.04), (x0 + 1.8, 1.3, 0.4), "teal", C, bevel=0.01)
-    x, y = g(2.5, -4.6)
+    x, y = g(5.3, -0.75)
     box("BenchSeat", (1.7, 0.55, 0.14), (x, y, 0.4), "stone", C, bevel=0.05)
     for s in (-1, 1):
         box(f"BenchLeg{s}", (0.25, 0.45, 0.4), (x + s * 0.6, y, 0), "stone", C, bevel=0.05)
+    x, y = g(-5.95, -0.95)
+    cyl("TrashBin", 0.3, 0.8, (x, y, 0.04), "teal", C, bevel=0.03, r2=0.34, verts=20)
+    cyl("TrashBinFoot", 0.27, 0.05, (x, y, 0), "ink", C, bevel=0.01, verts=20)
+    cyl("TrashBinRim", 0.37, 0.08, (x, y, 0.82), "ink", C, bevel=0.02, verts=20)
+    ball("TrashBinLid", 0.34, (x, y, 0.88), "teal", C, scale=(1, 1, 0.45), u=20, v=10)
+    box("TrashBinFlap", (0.32, 0.03, 0.14), (x, y - 0.29, 0.92), "ink", C, bevel=0.01, chunk=False, rot=(-20, 0, 0))
+    box("TrashBinLabel", (0.2, 0.02, 0.2), (x, y - 0.325, 0.42), "warmwhite", C, bevel=0.01, chunk=False)
     x, y = g(-3.0, -6.6)
     sign_board(C, "WalkwaySign", x, y, panel="warmwhite", frame="walnut", strips=("teal",))
     teal_dome(O, 1.0, 19.0, r=4.0, base=7.0, gap=7.5)
@@ -297,12 +333,13 @@ def m_kulliyyah_courtyard(C, O):
     for k in range(18):  # brick-paver strip
         box(f"Brick{k}", (0.95, 0.5, 0.012), (-8.5 + k * 1.0, -1.2, 0.0), "paver" if k % 2 else "terracotta", C, bevel=0, chunk=False)
     box("Lawn", (4.0, 4.6, 0.06), (-7.0, -3.0, 0.0), "grass", C, bevel=0.02, chunk=False)
-    for k, (gx, gz, t) in enumerate([(-3.6, -2.6, True), (-6.2, -6.8, False), (0.4, -7.3, True), (4.4, 2.6, False)]):
+    for k, (gx, gz, t) in enumerate([(-6.2, -6.8, True), (-6.2, -1.75, False), (0.4, -7.3, True), (4.4, 2.6, False)]):
         x, y = g(gx, gz)
         cyl(f"Octo{k}", 1.2, 0.5, (x, y, 0), "stone", C, bevel=0.05, verts=8)
         cyl(f"OctoGrass{k}", 1.05, 0.06, (x, y, 0.5), "grass", C, bevel=0.02, verts=8)
         if t:
             tree(f"OctoTree{k}", x, y, 1.0, C)
+    cyl("Octo3Top-colonly", 1.05, 0.56, (*g(4.4, 2.6), 0), "stone", C, bevel=0, verts=8)  # the umbrella rests on it
     # covered walkway on the right with a blind-arch wall and a drain grate
     box("WallR-colonly", (0.4, 14.4, 5.0), (9.2, 2.0, 0), "stone", C, bevel=0)
     box("WallR", (0.4, 14.4, 5.0), (9.2, 2.0, 0), "cream", C, bevel=0.05)
@@ -322,12 +359,13 @@ def m_kulliyyah_courtyard(C, O):
             box(f"GazeboPost{sx}{sy}", (0.15, 0.15, 2.4), (x + sx * 1.05, y + sy * 1.05, 0.25), "ink", C, bevel=0.02)
     hip_roof(C, "GazeboRoof", x, y, 2.6, 2.4, 2.4, 1.1, m="ink", over=0.6, top=0.05)
     box("GazeboBench", (2.0, 0.4, 0.4), (x, y + 0.8, 0.25), "walnut", C, bevel=0.03)
-    x, y = g(-1.8, -6.4)
+    x, y = g(0.1, -1.9)
     cyl("FountainBasin", 1.3, 0.5, (x, y, 0), "stone", C, bevel=0.06, verts=20)
-    cyl("FountainWater", 1.15, 0.04, (x, y, 0.45), "glass", C, bevel=0, verts=20)
+    cyl("FountainWater", 1.1, 0.05, (x, y, 0.47), "denim", C, bevel=0, verts=20)  # just proud of the solid basin
     cyl("FountainStem", 0.2, 1.0, (x, y, 0.5), "stone", C, bevel=0.04, verts=12)
     cyl("FountainBowl", 0.55, 0.2, (x, y, 1.4), "stone", C, bevel=0.05, r2=0.7, verts=16)
-    x, y = g(-5.5, -6.2)
+    cyl("FountainBowlWater", 0.56, 0.05, (x, y, 1.57), "denim", C, bevel=0, verts=16)
+    x, y = g(-3.7, 1.55)
     sign_board(C, "Directory", x, y, panel="warmwhite", frame="teal", strips=("teal", "gold", "rose", "denim", "lilac", "leaf"))
     for k, (gx, gz) in enumerate([(-2.2, 1.6), (3.4, -4.4)]):
         lamp(C, f"Lamp{k}", *g(gx, gz))
@@ -365,6 +403,8 @@ def m_rain_corridor(C, O):
         for i in range(10):
             box(f"ZincRib{s}{i}", (2.6, 0.06, 0.06), (s * 1.15, -5.0 + i * 1.5, 3.87), "grout", C, bevel=0, chunk=False, rot=(0, s * 10, 0))
     box("Ridge", (0.3, 15.0, 0.15), (0, 2.0, 4.0), "grout", C, bevel=0.03)
+    for k, (gx, gz, r) in enumerate([(-1.5, -3.9, 0.55), (1.45, -1.1, 0.5), (-2.5, -1.9, 0.45), (2.6, -3.2, 0.5), (-1.3, 1.9, 0.5), (0.9, -5.2, 0.6)]):
+        cyl(f"Puddle{k}", r, 0.012, (*g(gx, gz), 0.04 if abs(gx) < 2.1 else 0.0), "glass", C, bevel=0, verts=14)
     # left: old admin wing wall with locked doors, noticeboard (hotline) and a maintenance box
     box("WallL-colonly", (0.4, 14.4, 4.2), (-3.6, 2.0, 0), "stone", C, bevel=0)
     box("WallL", (0.4, 14.4, 4.2), (-3.6, 2.0, 0), "cream", C, bevel=0.05)
@@ -372,7 +412,7 @@ def m_rain_corridor(C, O):
     for k, gz in enumerate((-1.0, -7.4)):
         door(C, f"OfficeDoor{k}", -3.38, -gz, w=1.3, h=2.2, along="y")
         box(f"Padlock{k}", (0.06, 0.1, 0.14), (-3.28, -gz + 0.2, 1.1), "gold", C, bevel=0.02)
-    wall_board(C, "Noticeboard", -3.36, 5.6, along="y", m="oak", frame="walnut", w=1.6, h=1.0, z=1.1)
+    wall_board(C, "Noticeboard", -3.36, -0.65, along="y", m="oak", frame="walnut", w=1.6, h=1.0, z=1.1)
     box("MaintenanceBox", (0.35, 0.8, 1.0), (-3.2, 8.4, 0.4), "sage", C, bevel=0.04)
     box("MaintenanceStripe", (0.37, 0.82, 0.12), (-3.2, 8.4, 1.0), "gold", C, bevel=0.02, chunk=False)
     # right: stone retaining wall, hedge and croton bank

@@ -44,7 +44,7 @@ func _initialize() -> void:
 				return false
 			var route := NavigationServer3D.map_get_path(map, start, goal, true)
 			return not route.is_empty() and route[route.size() - 1].distance_to(goal) < 0.3
-		var wp: Vector3 = room.get_node("ActiveWaypoint").global_position
+		var wp: Vector3 = room.get_node("ActiveWaypoint/Area3D").global_position  # its trigger: in the rain corridor the arrow is a decoy further on
 		# Someone ringed in by others or behind a counter leaves a walkable island under them:
 		# reaching any side of them within talking range counts.
 		var beside := func(at: Vector3) -> bool:

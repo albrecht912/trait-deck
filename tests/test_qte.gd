@@ -37,9 +37,15 @@ func _initialize() -> void:
 	# Full sequence, no presses: both QTEs miss; carried the only available prep item.
 	dm.db.query("INSERT INTO SESSION (student_name) VALUES ('test_qte');")
 	dm.active_session_id = dm.db.get_last_insert_rowid()
-	root.get_node("TelemetryTracker").available["collectible"]["flashlight_whistle"] = true
-	root.get_node("InventoryManager").items.append("flashlight_whistle")
-	await qte.run_sequence("rain_collapse")
+	root.get_node("TelemetryTracker").available["collectible"]["umbrella"] = true
+	root.get_node("InventoryManager").items.append("umbrella")
+	var acted := []
+	await qte.run_sequence("rain_collapse", func(id: String, moment: String) -> void: acted.append(id + " " + moment))
+	check("each QTE is acted out in order", acted == ["catch_haris before", "catch_haris during", "catch_haris miss",
+		"check_vitals before", "check_vitals during", "check_vitals miss"])
+	var staged: Dictionary = load("res://scenes/story.gd").STEPS.filter(func(st): return st.has("qte"))[0]["qte_moves"]
+	check("the storm step has moves for every moment", qte_script.SEQUENCES["rain_collapse"]["qtes"].all(func(q):
+		return staged[q["id"]].has_all(["before", "during", "hit", "miss"])))
 	check("two misses -> N 5", dm.get_domain_score("Negative Emotionality") == 5.0)
 	check("missed check (1) + full preparation (5) -> C 3", dm.get_domain_score("Conscientiousness") == 3.0)
 	root.get_node("TelemetryTracker").reset()

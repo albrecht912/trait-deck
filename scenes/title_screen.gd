@@ -6,12 +6,13 @@ extends Control
 
 const ONBOARDING_PATH: String = "res://scenes/ui/onboarding.tscn"
 const MAIN_SCENE_PATH: String = "res://scenes/main_scene.tscn"
+const DEV_CHAPTERS := preload("res://scenes/ui/dev_chapters.gd")
 const LOGO_MENU_Y := 110.0
 
 @onready var start_button: Button = $Menu/Items/StartButton
 @onready var settings_button: Button = $Menu/Items/SettingsButton
 @onready var quit_button: Button = $Menu/Items/QuitButton
-## Debug builds only (editor runs, debug exports): skips consent/demographics, session saved as "DEV".
+## Debug builds only (editor runs, debug exports): pick a chapter, skipping consent/demographics; session saved as "DEV".
 @onready var dev_button: Button = $Menu/Items/DevButton
 @onready var click: AudioStreamPlayer = $Sounds/click
 @onready var _logo: TextureRect = $TitleLogo
@@ -76,7 +77,16 @@ func _on_start_button_pressed() -> void:
 
 func _on_dev_button_pressed() -> void:
 	click.play()
+	var picker := DEV_CHAPTERS.new()
+	add_child(picker)
+	var step: int = await picker.picked
+	picker.queue_free()
+	click.play()
+	if step < 0:
+		dev_button.grab_focus()
+		return
 	DatabaseManager.dev_session = true
+	DatabaseManager.dev_start_step = step
 	get_tree().change_scene_to_file(MAIN_SCENE_PATH)
 
 func _on_settings_button_pressed() -> void:

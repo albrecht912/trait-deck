@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="water"]
+albedo_color = Color(0.45, 0.76, 0.9, 1)
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="body"]
+material = SubResource("water")
+top_radius = 0.045
+bottom_radius = 0.05
+height = 0.2
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="cap"]
+albedo_color = Color(0.95, 0.96, 0.94, 1)
+
+[sub_resource type="CylinderMesh" id="lid"]
+material = SubResource("cap")
+top_radius = 0.025
+bottom_radius = 0.028
+height = 0.05
+radial_segments = 12
+
+[node name="WaterBottle" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("body")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("lid")

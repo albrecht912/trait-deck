@@ -58,6 +58,55 @@ func _initialize() -> void:
 	check("limbs settle to rest after walking", absf(hip_l.rotation.x) < 0.01 and absf(arm_l.rotation.x) < 0.01)
 	check("squash released after walking", body.scale.y > 0.99)
 
+	# Phone clips put a phone in the hand; dozing shuts the eyes and sitting up opens them again.
+	var hero := (load("res://assets/characters/protagonist.glb") as PackedScene).instantiate() as Node3D
+	root.add_child(hero)
+	var hp := CharacterAnimator.attach(hero)
+	hp.speed_scale = 1.0
+	CharacterAnimator.pose(hp, &"sit_type")
+	var phone := hero.find_child("Phone", true, false) as Node3D
+	check("typing holds a phone", phone != null and phone.visible)
+	CharacterAnimator.pose(hp, &"sit_doze")
+	check("phone put away afterwards", not phone.visible)
+	var eye := hero.find_child("Eye1*", true, false) as Node3D
+	hp.play(&"sit_doze", 0.0)
+	hp.seek(1.2, true)
+	check("eyes shut while dozing", eye.scale.y < 0.2)
+	hp.play(&"sit", 0.0)
+	hp.seek(0.1, true)
+	check("eyes open again", eye.scale.y > 0.9)
+	var hero_body := hero.find_child("HeadPivot*", true, false).get_parent() as Node3D
+	hp.play(&"kneel", 0.0)
+	hp.seek(0.0, true)
+	check("kneeling lowers the body", hero_body.position.y < -0.2)
+	for clip: StringName in CharacterAnimator.ACTING:
+		CharacterAnimator.pose(hp, clip)
+	check("every acting clip builds", CharacterAnimator.ACTING.keys().all(func(c): return hp.has_animation(c)))
+	CharacterAnimator.pose(hp, &"sit_drink")
+	check("only the bottle is in hand while drinking", hp.get_meta("bottle").visible and not hp.get_meta("sachet").visible and not hp.get_meta("pen").visible)
+	CharacterAnimator.pose(hp, &"sit")
+	check("hands empty again when sitting back", not hp.get_meta("bottle").visible)
+	var shiver := hp.get_animation(&"sit_pen")
+	var arm := range(shiver.get_track_count()).filter(func(i): return String(shiver.track_get_path(i)).contains("ShoulderPivotL"))[0] as int
+	check("his pen hand trembles", absf(shiver.track_get_key_value(arm, 1).x - shiver.track_get_key_value(arm, 4).x) > 0.1)
+	CharacterAnimator.pose(hp, &"stand_pocket")
+	var strip: bool = hp.get_meta("blister").visible
+	CharacterAnimator.pose(hp, &"idle")
+	check("Haris holds the empty strip, then it is put away", strip and not hp.get_meta("blister").visible)
+	hp.set_meta("gait", "_weak")
+	CharacterAnimator.set_walking(hp, true)
+	check("a gait swaps in its own walk", hp.current_animation == "walk_weak" and hp.get_meta("backpack").visible)
+	hp.remove_meta("gait")
+	CharacterAnimator.set_walking(hp, false)
+	check("without it, the plain idle is back", hp.current_animation == "idle" and not hp.get_meta("backpack").visible)
+	check("people have no eating clip", not hp.has_animation(&"eat"))
+	var kitten := (load("res://assets/characters/stray_kitten.glb") as PackedScene).instantiate() as Node3D
+	root.add_child(kitten)
+	var kp := CharacterAnimator.attach(kitten)
+	kp.play(&"eat", 0.0)
+	kp.seek(0.0, true)
+	check("kitten puts its head down to eat", (kitten.find_child("HeadPivot*", true, false) as Node3D).rotation.x > 0.9)
+
 	var bare := Node3D.new()
 	check("no pivots -> no player", CharacterAnimator.attach(bare) == null)
 	CharacterAnimator.set_walking(null, true)  # must not crash for models without pivots

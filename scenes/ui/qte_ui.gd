@@ -14,7 +14,7 @@ const SEQUENCES := {
 			{"id": "catch_haris", "prompt": "Haris's knees buckle — catch him before he hits the tiles!", "action": "CATCH HIM", "window": 1.5},
 			{"id": "check_vitals", "prompt": "He's breathing, barely. Check his pulse and open his bag for his Medical Alert Card!", "action": "CHECK HIS BAG", "window": 3.0, "c": true},
 		],
-		"prep_items": ["umbrella", "flashlight_whistle"],  # electrolyte sachet left out: it is meant to be used up on Tuesday
+		"prep_items": ["umbrella"],  # electrolyte sachet left out: it is meant to be used up on Tuesday
 	},
 }
 
@@ -73,16 +73,22 @@ func _finish(success: bool) -> void:
 	_active = false
 	_resolved.emit({"success": success, "reaction_sec": (Time.get_ticks_msec() - _t0) / 1000.0})
 
-func run_sequence(sequence_name: String) -> void:
+## `stage` (QTE id, moment) acts each prompt out: "before" and then "hit" / "miss" are waited for, "during" isn't.
+func run_sequence(sequence_name: String, stage := Callable()) -> void:
 	var seq: Dictionary = SEQUENCES[sequence_name]
 	for q in seq["qtes"]:
 		await get_tree().create_timer(0.6).timeout  # beat between prompts
+		if stage:
+			await stage.call(q["id"], "before")
+			stage.call(q["id"], "during")
 		var r: Dictionary = await run(q["prompt"], q["action"], q["window"])
 		var meta := {"qte": q["id"], "success": r["success"], "reaction_sec": r["reaction_sec"], "window": q["window"]}
 		print("[TraitDeck] QTE %s: %s" % [q["id"], meta])
 		DatabaseManager.log_event("Negative Emotionality", "qte_reaction", reaction_to_n(r["reaction_sec"], q["window"], r["success"]), 1.0, meta)
 		if q.get("c", false):
 			DatabaseManager.log_event("Conscientiousness", "qte_action", 5.0 if r["success"] else 1.0, 1.0, meta)
+		if stage:
+			await stage.call(q["id"], "hit" if r["success"] else "miss")
 
 	# Preparation payoff: share of the crisis items the player could have found that they carried.
 	var available: Array = seq["prep_items"].filter(func(id): return TelemetryTracker.available["collectible"].has(id))

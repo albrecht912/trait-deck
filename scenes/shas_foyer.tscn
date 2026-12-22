@@ -1,108 +1,243 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bfi32rk2eyxxf"]
 
-[ext_resource type="Script" path="res://scenes/mahallah_room.gd" id="room_gd"]
-[ext_resource type="PackedScene" path="res://assets/rooms/shas_foyer.glb" id="visual"]
-[ext_resource type="PackedScene" path="res://assets/arrow.glb" id="arrow"]
-[ext_resource type="Script" path="res://scenes/floor_snap.gd" id="snap_fs"]
+[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="arrow"]
 [ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="coll"]
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="opt"]
-[ext_resource type="PackedScene" path="res://assets/characters/crowd_student_a.glb" id="chr_crowd_student_a"]
-[ext_resource type="PackedScene" path="res://assets/characters/crowd_student_b.glb" id="chr_crowd_student_b"]
-[ext_resource type="PackedScene" path="res://assets/characters/crowd_student_c.glb" id="chr_crowd_student_c"]
+[ext_resource type="Script" uid="uid://crv4q6nbih7yi" path="res://scenes/mahallah_room.gd" id="room_gd"]
+[ext_resource type="Script" uid="uid://ca2yhit33xmww" path="res://scenes/seated_student.gd" id="student"]
+[ext_resource type="PackedScene" uid="uid://b1sib01bu4nbf" path="res://assets/rooms/shas_foyer.glb" id="visual"]
 
 [sub_resource type="NavigationMesh" id="nav"]
 cell_size = 0.1
 agent_radius = 0.3
-vertices = PackedVector3Array(-6.7, 0.5, -2.6, -3.3, 0.5, -2.6, -3.3, 0.5, -6.2, -6.7, 0.5, -6.2, 5.4000006, 0.5, -2.8999999, 5.9000006, 0.5, -2.1, 6.7, 0.5, -2.1, 6.7, 0.5, -6.2, -1.0999999, 0.5, -2.1999998, 4.2, 0.5, -2.1999998, 4.5, 0.5, -2.8, -1.0999999, 0.5, -6.2, -2.2999997, 2, -6.1, -2.2999997, 2, -5.9, -2.1, 2, -5.9, -2.1, 2, -6.1, -2.2999997, 2, -4.3, -2.2999997, 2, -4, -2.1, 2, -4.1, -2.1, 2, -4.3, -6.7, 0.5, -0.099999905, -5.9, 0.5, -0.099999905, -5.7, 0.5, 0.20000029, -3.3, 0.5, -1.7999997, -3, 0.5, -1.5999999, -1.9000001, 0.5, -1.7999997, -1.9000001, 0.5, -2.6, -2.5, 0.5, -2.6, -2.5, 0.5, -1.7999997, -5.7, 0.5, 0.9000001, -5.9, 0.5, 1.0999999, -6.7, 0.5, 3.6999998, -1.0999999, 0.5, 3.6999998, -1.0999999, 0.5, -1.7999997, -1.6999998, 0.5, -1.5999999, -6.7, 0.5, 1.0999999, 5.4000006, 0.5, -1.2999997, 6.7, 0.5, 3.6999998, 4.7, 0.5, -1.2999997, 4.3, 0.5, -1.6999998)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(10, 9, 8), PackedInt32Array(4, 10, 7), PackedInt32Array(7, 10, 11), PackedInt32Array(11, 10, 8), PackedInt32Array(21, 20, 0), PackedInt32Array(21, 0, 22), PackedInt32Array(22, 0, 23), PackedInt32Array(23, 0, 1), PackedInt32Array(23, 24, 22), PackedInt32Array(28, 27, 25), PackedInt32Array(25, 27, 26), PackedInt32Array(30, 29, 31), PackedInt32Array(31, 29, 32), PackedInt32Array(32, 29, 34), PackedInt32Array(32, 34, 33), PackedInt32Array(25, 34, 28), PackedInt32Array(28, 34, 24), PackedInt32Array(24, 34, 22), PackedInt32Array(22, 34, 29), PackedInt32Array(30, 31, 35), PackedInt32Array(5, 6, 36), PackedInt32Array(36, 6, 37), PackedInt32Array(39, 38, 33), PackedInt32Array(33, 38, 32), PackedInt32Array(32, 38, 37), PackedInt32Array(8, 9, 33), PackedInt32Array(33, 9, 39), PackedInt32Array(38, 36, 37)]
+vertices = PackedVector3Array(-5.3, 0.5, 0.3000002, -5.2, 0.5, 0.20000029, -5.4, 0.5, 0, -5.6, 0.5, 0, -5.4, 0.5, -5.8, -6.7, 0.5, -6.2, -6.7, 0.5, -1.1999998, -6.3, 0.5, -1, -4.8, 0.5, -6, -4.8, 0.5, -6.2, -6.3, 0.5, 0.099999905, -4.1, 2, -6.2, -4.1, 2, -5.9, -3.8999999, 2, -6, -3.8999999, 2, -6.2, -1.1999998, 0.5, -6, -0.6999998, 0.5, -6, -0.6999998, 0.5, -6.2, -3.3, 0.5, -6.2, -3.3, 0.5, -6, -2.7999997, 0.5, -6, -2.6, 0.5, -0.099999905, -1.4000001, 0.5, -0.099999905, -1.4000001, 0.5, -5.8, -2.6, 0.5, -5.8, 1.1999998, 0.5, -4.3, 0.7000003, 0.5, -4.3, 0.9000001, 0.5, -4.1, 2.6000004, 0.5, -5.8, 3.1000004, 0.5, -6, 3.1000004, 0.5, -6.2, 0.8000002, 0.5, -6.2, 0.8000002, 0.5, -6, 1.4000006, 0.5, -5.8, 1.1999998, 0.5, -3.3, 1.4000006, 0.5, -3, 2.6000004, 0.5, -3, 1.4000006, 0.5, -4.5, 0.8000002, 0.5, -3.3, 4.8, 0.5, -6.2, 4.8, 0.5, -6, 5.4000006, 0.5, -5.8, 6.7, 0.5, -6.2, 5.4000006, 0.5, -2.7, 5.6000004, 0.5, -2.7, 6.1000004, 0.5, -3.1, 6.7, 0.5, -3.1, 3.9000006, 2, -6.1, 3.9000006, 2, -5.2, 4.1000004, 2, -5.3, -4.1, 2, -5.5, -3.8999999, 2, -5.1, -3.8999999, 2, -5.4, -0.099999905, 2, -5.5, -0.099999905, 2, -5.3, 0.099999905, 2, -5.3, 0.099999905, 1.75, -5.5, -4.1, 2, -4.8, -4.1, 2, -4.5, -3.8999999, 2, -4.5, 3.9000006, 2, -4.8, 3.9000006, 2, -4.3999996, 4.1000004, 2, -4.5, 3.9000006, 1.75, -4.1, 3.9000006, 2, -3.7, 4.1000004, 2, -3.8, -4.1, 2, -4, -3.8999999, 2, -3.7, -3.8999999, 2, -4, -0.099999905, 2, -4, 0.099999905, 2, -3.6, 0.099999905, 2, -3.8999999, -4.1, 2, -3.3, -4.1, 2, -3, -3.8999999, 2, -3, -3.8999999, 2, -3.3, -0.099999905, 2, -3.3, -0.099999905, 2, -2.8999999, 0.099999905, 2, -3, 3, 0.5, 0.9000001, 3, 0.5, 0.20000029, 2.6000004, 0.5, 0, 2.1000004, 0.5, 0.8000002, 1.4000006, 0.5, 0, 1.1000004, 0.5, 0.20000029, 1.6999998, 0.5, 1.2000003, 3.8000002, 0.5, 0, 3.5, 0.5, -0.19999981, 3.3000002, 0.5, 0.20000029, 3.6000004, 0.5, 0.8000002, 4.3, 0.5, 1.3000002, 4.3, 0.5, 1, 5.3, 0.5, 0.5999999, 5.2, 0.5, 0.20000029, 4.7, 0.5, 0.20000029, 4.6000004, 0.5, 0.7000003, 5.6000004, 0.5, -1.9000001, 5.4000006, 0.5, 0, 6, 0.5, -0.5, 6.7, 0.5, -0.5, 6.7, 0.5, -1.5, 6, 0.5, -1.5, 4.5, 0.5, -0.19999981, 5.8, 0.5, -0.2999997, 5.8, 0.5, 1, 3.9000006, 2, -2.5, 3.9000006, 2, -2.2999997, 4.1000004, 2, -2.2999997, 4.1000004, 1.75, -2.5, -0.099999905, 2, -2.4, -0.099999905, 2, -2.1999998, 0.099999905, 2, -2.1999998, 0.099999905, 2, -2.4, -4.1, 2, -1.7999997, -4.1, 2, -1.5, -3.8999999, 2, -1.5, 2.5, 0.5, 3.6999998, 2.6000004, 0.5, 2.4000006, 2, 0.5, 2.4000006, 0.5, 0.5, 0, 0.5999999, 0.5, -1.6999998, 0.4000001, 0.5, -1.5, -0.4000001, 0.5, -1.5, -0.5999999, 0.5, -1.6999998, -0.5, 0.5, 0, -0.6999998, 0.5, 0.20000029, 1.6999998, 0.5, 2.1000004, -1.2999997, 0.5, 0.099999905, -1.4000001, 0.5, 3.6999998, 3.9000006, 2, -1.5999999, 3.9000006, 2, -1.4000001, 4.1000004, 2, -1.4000001, 4.1000004, 2, -1.5999999, 3.9000006, 2, -1, 3.9000006, 2, -0.7999997, 4.1000004, 2, -0.7999997, 4.1000004, 1.75, -1, -4.7, 0.5, 0.20000029, -5.3, 0.5, 1, -6.3, 0.5, 2.1000004, -6.7, 0.5, 2.3000002, -6.7, 0.5, 3.6999998, -5.6, 0.5, 1.3000002, -6.3, 0.5, 1.2000003, -4.5, 0.5, 0, -3.3, 0.5, 0.20000029, -3.5, 0.5, 0, -3.3999999, 0.5, -0.9000001, -4.6, 0.5, -0.9000001, -2.6, 0.5, 3.6999998, -2.6, 0.5, 0, -2.7999997, 0.5, 0.20000029, 4.9000006, 2.25, 1.3000002, 4.9000006, 2.25, 1.5, 5.1000004, 2.25, 1.5, 5.1000004, 2.25, 1.3000002, 6, 0.5, 2, 5.8, 0.5, 1.8000002, 5.4000006, 0.5, 2.3000002, 3.6999998, 0.5, 2.4000006, 2.9000006, 0.5, 2.1999998, 4.8, 0.5, 2.3000002, 4.2, 0.5, 1.8000002, 6.7, 0.5, 2, 6.7, 0.5, 3.6999998)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5), PackedInt32Array(8, 4, 9), PackedInt32Array(9, 4, 5), PackedInt32Array(3, 10, 7), PackedInt32Array(3, 7, 2), PackedInt32Array(2, 7, 4), PackedInt32Array(17, 16, 15), PackedInt32Array(18, 20, 19), PackedInt32Array(15, 20, 17), PackedInt32Array(17, 20, 18), PackedInt32Array(24, 23, 21), PackedInt32Array(21, 23, 22), PackedInt32Array(24, 20, 23), PackedInt32Array(23, 20, 15), PackedInt32Array(27, 26, 25), PackedInt32Array(29, 28, 30), PackedInt32Array(30, 28, 33), PackedInt32Array(30, 33, 32), PackedInt32Array(30, 32, 31), PackedInt32Array(35, 34, 36), PackedInt32Array(36, 34, 37), PackedInt32Array(36, 37, 28), PackedInt32Array(38, 27, 34), PackedInt32Array(34, 27, 25), PackedInt32Array(37, 33, 28), PackedInt32Array(37, 34, 25), PackedInt32Array(40, 39, 41), PackedInt32Array(41, 39, 42), PackedInt32Array(44, 43, 45), PackedInt32Array(45, 43, 41), PackedInt32Array(45, 41, 46), PackedInt32Array(46, 41, 42), PackedInt32Array(80, 79, 81), PackedInt32Array(81, 79, 82), PackedInt32Array(82, 83, 81), PackedInt32Array(81, 83, 35), PackedInt32Array(81, 35, 36), PackedInt32Array(83, 82, 84), PackedInt32Array(84, 82, 85), PackedInt32Array(87, 86, 88), PackedInt32Array(88, 86, 89), PackedInt32Array(90, 89, 91), PackedInt32Array(80, 88, 79), PackedInt32Array(79, 88, 89), PackedInt32Array(93, 92, 94), PackedInt32Array(94, 92, 95), PackedInt32Array(44, 96, 43), PackedInt32Array(43, 96, 97), PackedInt32Array(101, 100, 98), PackedInt32Array(98, 100, 99), PackedInt32Array(95, 91, 94), PackedInt32Array(94, 91, 102), PackedInt32Array(102, 91, 86), PackedInt32Array(86, 91, 89), PackedInt32Array(103, 97, 98), PackedInt32Array(98, 97, 101), PackedInt32Array(101, 97, 96), PackedInt32Array(93, 97, 92), PackedInt32Array(92, 97, 103), PackedInt32Array(92, 103, 104), PackedInt32Array(118, 117, 116), PackedInt32Array(121, 120, 119), PackedInt32Array(124, 123, 122), PackedInt32Array(124, 119, 125), PackedInt32Array(125, 119, 84), PackedInt32Array(125, 84, 85), PackedInt32Array(125, 85, 126), PackedInt32Array(121, 119, 122), PackedInt32Array(122, 119, 124), PackedInt32Array(118, 116, 126), PackedInt32Array(126, 116, 128), PackedInt32Array(126, 128, 125), PackedInt32Array(125, 128, 127), PackedInt32Array(1, 137, 0), PackedInt32Array(0, 137, 138), PackedInt32Array(140, 139, 141), PackedInt32Array(139, 143, 142), PackedInt32Array(146, 145, 144), PackedInt32Array(144, 145, 137), PackedInt32Array(137, 145, 138), PackedInt32Array(144, 148, 146), PackedInt32Array(146, 148, 147), PackedInt32Array(149, 151, 150), PackedInt32Array(145, 151, 138), PackedInt32Array(138, 151, 139), PackedInt32Array(139, 151, 141), PackedInt32Array(141, 151, 149), PackedInt32Array(142, 138, 139), PackedInt32Array(150, 21, 22), PackedInt32Array(22, 127, 150), PackedInt32Array(150, 127, 128), PackedInt32Array(150, 128, 149), PackedInt32Array(158, 157, 156), PackedInt32Array(160, 159, 117), PackedInt32Array(117, 159, 116), PackedInt32Array(159, 162, 161), PackedInt32Array(156, 163, 158), PackedInt32Array(158, 163, 164), PackedInt32Array(161, 158, 159), PackedInt32Array(159, 158, 116), PackedInt32Array(116, 158, 164)]
 
 [sub_resource type="BoxShape3D" id="wp_shape"]
 
-[node name="ShasFoyer" type="Node3D"]
+[node name="ShasFoyer" type="Node3D" unique_id=75542794]
 script = ExtResource("room_gd")
+custom_camera_position = Vector3(0, 6.2, 7.3)
+custom_camera_rotation = Vector3(-27, 0, 0)
 walk_bounds = AABB(-7, -5, -6.5, 14, 20, 10.5)
 
-[node name="SpawnPoint" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0, 3.0)
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=338557022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0, 3)
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2043643386]
 navigation_mesh = SubResource("nav")
 
-[node name="VisualMap" parent="NavigationRegion3D" instance=ExtResource("visual")]
+[node name="VisualMap" parent="NavigationRegion3D" unique_id=786835376 instance=ExtResource("visual")]
 
-[node name="ActiveWaypoint" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.5, -2.2)
+[node name="ActiveWaypoint" type="Node3D" parent="." unique_id=2139810319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -1.6)
 
-[node name="Area3D" type="Area3D" parent="ActiveWaypoint"]
+[node name="Area3D" type="Area3D" parent="ActiveWaypoint" unique_id=762869478]
 collision_layer = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ActiveWaypoint/Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ActiveWaypoint/Area3D" unique_id=257328674]
 shape = SubResource("wp_shape")
 
-[node name="arrow" parent="ActiveWaypoint" instance=ExtResource("arrow")]
+[node name="arrow" parent="ActiveWaypoint" unique_id=1248360962 instance=ExtResource("arrow")]
 transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 0.722363, 0)
 
-[node name="Collectible_electrolyte_sachet" parent="." instance=ExtResource("coll")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, 1.0)
+[node name="Collectible_electrolyte_sachet" parent="." unique_id=431220697 instance=ExtResource("coll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, 0.8, 1.3)
 item_id = "electrolyte_sachet"
 
-[node name="FoyerFacilitator" parent="." instance=ExtResource("opt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 0, -2.0)
+[node name="FoyerFacilitator" parent="." unique_id=1960266675 instance=ExtResource("opt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, -2.2)
 kind = "npc"
 interact_id = "foyer_facilitator"
 line = "Assalamualaikum! Registration line starts by the pillars. Please queue properly, ya."
 character = "facilitator_f"
 
-[node name="PrayerTimesBoard" parent="." instance=ExtResource("opt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, 0.5)
-kind = "poi"
+[node name="PrayerTimesBoard" parent="." unique_id=1142142866 instance=ExtResource("opt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 0, 0.65)
 interact_id = "prayer_times_board"
 line = "Today's prayer times, plus the Ta'aruf Week schedule for the SHAS Mosque."
 
-[node name="Crowd" type="Marker3D" parent="." groups=["crowd"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -4.5)
+[node name="Crowd" type="Marker3D" parent="." unique_id=1061109484 groups=["crowd"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
 
-[node name="Decor0" parent="." instance=ExtResource("chr_crowd_student_a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -6.0)
-script = ExtResource("snap_fs")
+[node name="QueueL0" type="Node3D" parent="." unique_id=385488311]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, -6.1)
+script = ExtResource("student")
+seated = false
 
-[node name="Decor1" parent="." instance=ExtResource("chr_crowd_student_b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -5.1)
-script = ExtResource("snap_fs")
+[node name="QueueL1" type="Node3D" parent="." unique_id=1799441395]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, -5.35)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
 
-[node name="Decor2" parent="." instance=ExtResource("chr_crowd_student_c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -4.2)
-script = ExtResource("snap_fs")
+[node name="QueueL2" type="Node3D" parent="." unique_id=1214529352]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, -4.6)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
 
-[node name="Decor3" parent="." instance=ExtResource("chr_crowd_student_b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -3.3)
-script = ExtResource("snap_fs")
+[node name="QueueL3" type="Node3D" parent="." unique_id=1087156038]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, -3.85)
+script = ExtResource("student")
+seated = false
 
-[node name="Label0" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 2.75, -7.3)
+[node name="QueueL4" type="Node3D" parent="." unique_id=874915314]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, -3.1)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+
+[node name="QueueL5" type="Node3D" parent="." unique_id=390221066]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, -2.35)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+
+[node name="QueueL6" type="Node3D" parent="." unique_id=410615098]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, -1.6)
+script = ExtResource("student")
+seated = false
+
+[node name="QueueM0" type="Node3D" parent="." unique_id=279715533]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -6.1)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+
+[node name="QueueM1" type="Node3D" parent="." unique_id=737288187]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -5.35)
+script = ExtResource("student")
+seated = false
+
+[node name="QueueM2" type="Node3D" parent="." unique_id=1541258304]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -4.6)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+
+[node name="QueueM3" type="Node3D" parent="." unique_id=1975237609]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -3.85)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+
+[node name="QueueM4" type="Node3D" parent="." unique_id=143036066]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -3.1)
+script = ExtResource("student")
+seated = false
+
+[node name="QueueM5" type="Node3D" parent="." unique_id=1753827815]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -2.35)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+
+[node name="QueueR0" type="Node3D" parent="." unique_id=1789338133]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -6.1)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+
+[node name="QueueR1" type="Node3D" parent="." unique_id=573021029]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -5.35)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+
+[node name="QueueR2" type="Node3D" parent="." unique_id=1340073756]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -4.6)
+script = ExtResource("student")
+seated = false
+
+[node name="QueueR3" type="Node3D" parent="." unique_id=1543526424]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -3.85)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+
+[node name="QueueR4" type="Node3D" parent="." unique_id=887888502]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -3.1)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+
+[node name="QueueR5" type="Node3D" parent="." unique_id=1344351930]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -2.35)
+script = ExtResource("student")
+seated = false
+
+[node name="QueueR6" type="Node3D" parent="." unique_id=1358761793]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -1.6)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+
+[node name="QueueR7" type="Node3D" parent="." unique_id=886005257]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -0.85)
+script = ExtResource("student")
+seated = false
+
+[node name="QueueLate0" type="Node3D" parent="." unique_id=1485098520]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.5, 0, 1.6)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+
+[node name="QueueLate1" type="Node3D" parent="." unique_id=227949530]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.4, 0, 1.6)
+script = ExtResource("student")
+seated = false
+
+[node name="QueueCutter" type="Node3D" parent="." unique_id=1906119477]
+transform = Transform3D(0, 0, -1.12, 0, 1.12, 0, 1.12, 0, 0, 5, 0, 1.4)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+
+[node name="BoothStaff0" type="Node3D" parent="." unique_id=778663408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8.2)
+script = ExtResource("student")
+character = "facilitator_f"
+seated = false
+
+[node name="BoothStaff1" type="Node3D" parent="." unique_id=1103777202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.2)
+script = ExtResource("student")
+character = "facilitator_m"
+seated = false
+
+[node name="BoothStaff2" type="Node3D" parent="." unique_id=1334939676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8.2)
+script = ExtResource("student")
+character = "facilitator_f"
+seated = false
+
+[node name="Label0" type="Label3D" parent="." unique_id=2144525286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.75, -8.95)
 pixel_size = 0.006
-text = "RHB"
-font_size = 72
-outline_size = 16
 modulate = Color(0.29, 0.231, 0.2, 1)
 outline_modulate = Color(1, 0.953, 0.863, 1)
-
-[node name="Label1" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 2.75, -7.3)
-pixel_size = 0.006
 text = "ASNB"
 font_size = 72
 outline_size = 16
+
+[node name="Label1" type="Label3D" parent="." unique_id=1070947229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -8.95)
+pixel_size = 0.006
 modulate = Color(0.29, 0.231, 0.2, 1)
 outline_modulate = Color(1, 0.953, 0.863, 1)
+text = "RHB"
+font_size = 72
+outline_size = 16
 
-[node name="Label2" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 2.75, -7.3)
+[node name="Label2" type="Label3D" parent="." unique_id=741537008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.75, -8.95)
 pixel_size = 0.006
+modulate = Color(0.29, 0.231, 0.2, 1)
+outline_modulate = Color(1, 0.953, 0.863, 1)
 text = "NotebookLM"
 font_size = 72
 outline_size = 16
-modulate = Color(0.29, 0.231, 0.2, 1)
-outline_modulate = Color(1, 0.953, 0.863, 1)
 
 [connection signal="body_entered" from="ActiveWaypoint/Area3D" to="." method="_on_area_3d_body_entered"]

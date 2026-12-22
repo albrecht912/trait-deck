@@ -28,6 +28,7 @@ var _bounds := AABB()
 var _wall_h := 3.0
 var _dist := 14.0
 var _before_shot: Array = []
+var _glide: Tween
 @onready var _player: Node3D = get_node_or_null("../Player")
 
 ## Called by SessionManager immediately after a new room is loaded.
@@ -48,24 +49,54 @@ func setup_camera_for_room(mode: String, room_pos: Vector3, room_rot: Vector3, b
 		target_base_position = room_pos
 	global_position = target_base_position
 
-## Cutscene close-up: glide to `pos` looking at `look`, narrower lens; release() goes back.
-func shot(pos: Vector3, look: Vector3, shot_fov := 45.0) -> void:
+## Hard cut to a close-up (also a step that opens in one, before the screen fades in). `roll` tilts the horizon.
+func start_shot(pos: Vector3, look: Vector3, shot_fov := 45.0, roll := 0.0) -> void:
+	_enter_shot(pos)
+	global_position = pos
+	quaternion = _facing(pos, look, roll)
+	fov = shot_fov
+
+func _enter_shot(pos: Vector3) -> void:
 	if active_mode != "Shot":  # cutting from one close-up to another still returns to the room view
 		_before_shot = [active_mode, target_base_position, quaternion, fov]
 	active_mode = "Shot"  # holds target_base_position (only "Interior" recomputes it)
 	target_base_position = pos
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	t.tween_property(self, "quaternion", Basis.looking_at(look - pos).get_rotation_quaternion(), 0.8)
-	t.tween_property(self, "fov", shot_fov, 0.8)
+	if _glide:
+		_glide.kill()
 
-func release() -> void:
+static func _facing(pos: Vector3, look: Vector3, roll: float) -> Quaternion:
+	return (Basis.looking_at(look - pos) * Basis(Vector3.BACK, deg_to_rad(roll))).get_rotation_quaternion()
+
+## A jolt, e.g. someone hitting the ground.
+func shake(size := 0.06) -> void:
+	var t := create_tween()
+	for k in 8:
+		var amp := size * (1.0 - k / 7.0)
+		t.tween_property(self, "h_offset", amp * [1, -1][k % 2], 0.045)
+		t.parallel().tween_property(self, "v_offset", amp * [0.6, -0.8, -0.3, 0.9][k % 4], 0.045)
+
+## Cutscene close-up: glide to `pos` looking at `look`, narrower lens; release() goes back.
+func shot(pos: Vector3, look: Vector3, shot_fov := 45.0, roll := 0.0) -> void:
+	_enter_shot(pos)
+	_glide = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	_glide.tween_property(self, "quaternion", _facing(pos, look, roll), 0.8)
+	_glide.tween_property(self, "fov", shot_fov, 0.8)
+
+func release(cut := false) -> void:
 	if active_mode != "Shot":
 		return
 	active_mode = _before_shot[0]
 	target_base_position = _before_shot[1]
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	t.tween_property(self, "quaternion", _before_shot[2], 0.8)
-	t.tween_property(self, "fov", _before_shot[3], 0.8)
+	if _glide:
+		_glide.kill()
+	if cut:
+		global_position = target_base_position
+		quaternion = _before_shot[2]
+		fov = _before_shot[3]
+		return
+	_glide = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	_glide.tween_property(self, "quaternion", _before_shot[2], 0.8)
+	_glide.tween_property(self, "fov", _before_shot[3], 0.8)
 
 func _physics_process(delta: float) -> void:
 	if active_mode == "Interior":

@@ -92,7 +92,7 @@ This is in [telemetry_tracker.gd:23](telemetry_tracker.gd:23). It is only logged
 
 | Event | found / available |
 |---|---|
-| E `crisis_preparation` | crisis items carried into the storm / crisis items that were placed in rooms the player visited (umbrella, flashlight whistle). The electrolyte sachet was taken off this list: the story now has you give it to Haris on Tuesday, so carrying it to Thursday would mean you hadn't helped |
+| E `crisis_preparation` | crisis items carried into the storm / crisis items that were placed in rooms the player visited (the umbrella; the flashlight & whistle was removed from the game on 2026-12-23). The electrolyte sachet was taken off this list: the story now has you give it to Haris on Tuesday, so carrying it to Thursday would mean you hadn't helped |
 | G `room_tidy` | tidy tasks done in Room 304 / tidy tasks in Room 304 (first visit only) |
 | H `exploration_ratio` | optional points of interest inspected + collectibles found / all of those in rooms the player visited |
 | I `optional_npc_ratio` | optional NPCs talked to / optional NPCs in rooms the player visited |

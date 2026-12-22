@@ -49,42 +49,42 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.16, 0.13, 0.06, 0.55)
+color = Color(0.16, 0.13, 0.06, 0.12)
 
 [node name="Backdrop" type="Panel" parent="Root"]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 offset_left = -470.0
-offset_top = -180.0
+offset_top = -292.0
 offset_right = 470.0
-offset_bottom = 180.0
+offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("sb_panel")
 
 [node name="Box" type="VBoxContainer" parent="Root"]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 offset_left = -420.0
-offset_top = -140.0
+offset_top = -272.0
 offset_right = 420.0
-offset_bottom = 140.0
+offset_bottom = -48.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 14
 
 [node name="Prompt" type="Label" parent="Root/Box"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 28
 text = "..."
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -97,8 +97,8 @@ theme_override_styles/fill = SubResource("sb_fill")
 show_percentage = false
 
 [node name="Action" type="Button" parent="Root/Box"]
-custom_minimum_size = Vector2(360, 90)
+custom_minimum_size = Vector2(340, 72)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 text = "ACT"

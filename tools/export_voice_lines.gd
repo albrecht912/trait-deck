@@ -18,9 +18,12 @@ func _initialize() -> void:
 	for i in steps.size():
 		var st: Dictionary = steps[i]
 		var room: String = st["room"].get_file().get_basename()
-		for key in ["intro", "pre", "after_qte", "post"]:
+		for key in ["intro", "pre", "post"]:
 			for l in st.get(key, []):
 				add.call(l[0], l[1], "step %d %s %s" % [i + 1, room, key])
+		for scene: Array in st.get("during", []):
+			for l in scene:
+				add.call(l[0], l[1], "step %d %s during" % [i + 1, room])
 		var beat: Array = st.get("beat", [])
 		if beat.size() > 4:
 			add.call("YOU", beat[4], "step %d %s arrival monologue" % [i + 1, room])

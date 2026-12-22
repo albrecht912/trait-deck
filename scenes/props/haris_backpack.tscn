@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="navy"]
+albedo_color = Color(0.204, 0.314, 0.549, 1)
+
+[sub_resource type="CapsuleMesh" id="pack"]
+material = SubResource("navy")
+radius = 0.17
+height = 0.42
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.961, 0.745, 0.227, 1)
+
+[sub_resource type="CapsuleMesh" id="pocket"]
+material = SubResource("gold")
+radius = 0.09
+height = 0.2
+
+[node name="HarisBackpack" type="Node3D"]
+
+[node name="Pack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7, 0, 0.21, 0)
+mesh = SubResource("pack")
+
+[node name="Pocket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.2, 0, 0, 0, 0.9, 0, 0, 0, 0.5, 0, 0.15, -0.1)
+mesh = SubResource("pocket")

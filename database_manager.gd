@@ -138,6 +138,8 @@ var participant_id: int = -1
 var participant_code: String = ""
 ## True when the title screen's dev skip was used; sessions are then named "DEV" for filtering out.
 var dev_session := false
+## Story step the dev chapter picker starts from (scenes/ui/dev_chapters.gd).
+var dev_start_step := 0
 
 const CODE_CHARS := "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no 0/O/1/I, easy to read out
 

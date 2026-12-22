@@ -66,7 +66,8 @@ func bake_walkable_area() -> NavigationMesh:
 		nav.filter_baking_aabb = AABB(Vector3(walk_bounds.position.x, -50.0, walk_bounds.position.z),
 			Vector3(walk_bounds.size.x, 100.0, walk_bounds.size.z))
 	for child in get_children():
-		if child.name != &"ActiveWaypoint" and not child.is_in_group("collectible"):
+		if child.name != &"ActiveWaypoint" and not child.is_in_group("collectible") \
+				and not (child is Node3D and not child.visible):  # props a story step shows later
 			child.add_to_group(&"nav_bake")
 	var source := NavigationMeshSourceGeometryData3D.new()
 	NavigationServer3D.parse_source_geometry_data(nav, source, self)
