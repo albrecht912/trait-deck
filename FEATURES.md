@@ -12,7 +12,7 @@ Committing does not clear a 🟡. Items stay in **Waiting on you** until you sig
 
 ## Phases
 
-**Current phase: L2 scene-by-scene layout. Act I (office, Room 304, cafe, musolla) and Act II-1 (plaza, then the prayer hall for Choices 8 and 9) are laid out from your annotated plans and merged into `main` (`a6c26b2`, 2026-12-22). Act II-2 (the foyer, Choice 10) and the dev-mode chapter picker were built on 2026-12-22, and Act II-3 (the safety briefing, Choice 11, and the kitten, Choice 12) Act II-4 (silent tremors, Choice 13) Act II-5 (the lost freshman, Choice 14) and Act III-1 (the rainstorm and Haris's collapse) on 2026-12-23; none of these are committed yet. All of it is waiting for your review. Handoff for the next model: [HANDOFF.md](HANDOFF.md).** Next up: Act III-2 (the clinic) to the epilogue in story order, your room reviews, then L10–L11
+**Current phase: L2 scene-by-scene layout. Act I (office, Room 304, cafe, musolla) and Act II-1 (plaza, then the prayer hall for Choices 8 and 9) are laid out from your annotated plans and merged into `main` (`a6c26b2`, 2026-12-22). Act II-2 (the foyer, Choice 10) and the dev-mode chapter picker were built on 2026-12-22, and Act II-3 (the safety briefing, Choice 11, and the kitten, Choice 12) Act II-4 (silent tremors, Choice 13) Act II-5 (the lost freshman, Choice 14) and Act III-1 (the rainstorm and Haris's collapse) on 2026-12-23, merged into `main` (`94e0af0`). All of it is waiting for your review. Handoff for the next model: [HANDOFF.md](HANDOFF.md).** Next up: Act III-2 (the clinic) to the epilogue in story order, your room reviews, then L10–L11
 
 | Phase | Covers | Built | Committed | Still needs you |
 |-------|--------|-------|-----------|-----------------|
