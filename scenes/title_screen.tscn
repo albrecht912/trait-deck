@@ -321,7 +321,7 @@ theme_override_styles/normal = SubResource("sb_empty")
 theme_override_styles/hover = SubResource("sb_empty")
 theme_override_styles/pressed = SubResource("sb_empty")
 theme_override_styles/focus = SubResource("sb_empty")
-text = "DEV: SKIP TO GAME"
+text = "DEV: CHAPTER SELECT"
 alignment = 0
 
 [node name="Version" type="Label" parent="."]

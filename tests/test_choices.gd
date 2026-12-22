@@ -122,18 +122,20 @@ func _initialize() -> void:
 
 	# Gate: feeding the kitten without a dish lets the player go and find one.
 	sm._played_card_id = 1121
+	var kitten_step: Dictionary = by_item.call(112).duplicate(true)
+	kitten_step["gate"].erase("back")  # needs the walkway and Haris; this room is another one
 	done[0] = false
 	var run_gate := func(step: Dictionary, at: String):
 		await sm._run_gate(step, at)
 		done[0] = true
-	run_gate.call(by_item.call(112), "card")
+	run_gate.call(kitten_step, "card")
 	await _drive([false], true, 0.8)  # clears the gate's narration
 	check("gate: player can move while looking for the dish", not done[0] and player.input_enabled)
 	inv.add("plastic_dish")
 	await create_timer(0.5).timeout
 	check("gate: picking up the dish ends it and freezes the player", done[0] and not player.input_enabled)
 	done[0] = false
-	run_gate.call(by_item.call(112), "card")
+	run_gate.call(kitten_step, "card")
 	await create_timer(0.3).timeout
 	check("gate: skipped when the dish is already held", done[0])
 
@@ -174,8 +176,9 @@ func _initialize() -> void:
 	var tiles := quiz.find_children("Answer*", "Button", true, false)
 	check("quiz: four answer tiles", tiles.size() == 4 and tiles[2].text.ends_with("C"))
 	tiles[1].pressed.emit()
-	await process_frame
-	check("quiz: picking a tile sends its card and closes", got[0] == 1152 and not is_instance_valid(quiz))
+	check("quiz: picking a tile sends its card", got[0] == 1152)
+	await create_timer(1.8).timeout  # stays black while the next fade comes in
+	check("quiz: it closes by itself", not is_instance_valid(quiz))
 
 	inv.clear()
 	tt.reset()

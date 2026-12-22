@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="foil"]
+albedo_color = Color(0.78, 0.8, 0.84, 1)
+metallic = 0.5
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="card"]
+material = SubResource("foil")
+size = Vector3(0.13, 0.012, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="hole"]
+albedo_color = Color(0.3, 0.32, 0.38, 1)
+
+[sub_resource type="CylinderMesh" id="pocket"]
+material = SubResource("hole")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.018
+radial_segments = 10
+
+[node name="BlisterPack" type="Node3D"]
+
+[node name="Card" type="MeshInstance3D" parent="."]
+mesh = SubResource("card")
+
+[node name="Hole1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.032, 0, -0.066)
+mesh = SubResource("pocket")
+
+[node name="Hole2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.032, 0, -0.022)
+mesh = SubResource("pocket")
+
+[node name="Hole3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.032, 0, 0.022)
+mesh = SubResource("pocket")
+
+[node name="Hole4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.032, 0, 0.066)
+mesh = SubResource("pocket")
+
+[node name="Hole5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032, 0, -0.066)
+mesh = SubResource("pocket")
+
+[node name="Hole6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032, 0, -0.022)
+mesh = SubResource("pocket")
+
+[node name="Hole7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032, 0, 0.022)
+mesh = SubResource("pocket")
+
+[node name="Hole8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032, 0, 0.066)
+mesh = SubResource("pocket")

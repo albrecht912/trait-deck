@@ -42,7 +42,7 @@ Written 2026-12-22 when the user moved from Opus 5.5 to Opus 5.6. It merges what
 | `data/seed.json` | ITEM (choice context text) / CARD_OPTION / CARD_EFFECT. Upserted into SQLite on launch, never deleted. Card id = item × 10 + option (A=1…D=4); a bag card (needs a held item) takes the last number |
 | `database_manager.gd`, `telemetry_tracker.gd`, `trait_profile.gd` | Autoloads: the DB (`user://traitdeck_save.db`), stealth telemetry, scoring/archetypes/results text |
 | `inventory_manager.gd` | Items, names, descriptions. Every collectible is used by a card, a POI or an offer |
-| `scenes/ui/` | `game_hud` (clock card, monologue, pixel portrait, item deck), `hand` (card fan + L9 bag-card flight), `quiz_ui` (black-screen Kahoot choice), `item_popup`, `cutscene_ui`, `speech_bubble`, `qte_ui`, `chapter_eval`, `onboarding`, `settings_menu`, `palette.gd` + `game_theme.tres` |
+| `scenes/ui/` | `game_hud` (clock card, monologue, pixel portrait, item deck), `hand` (card fan + L9 bag-card flight), `quiz_ui` (dark-screen question panel + four answer bars), `item_popup`, `cutscene_ui`, `speech_bubble`, `qte_ui`, `chapter_eval`, `onboarding`, `settings_menu`, `palette.gd` + `game_theme.tres` |
 | `scenes/optional_interactable.gd` | POIs, including two-way item prompts. "Leave It" doesn't lock the prompt; handing the item over does |
 | `scenes/reactive_lighting.gd`, `scenes/ambience.gd`, `voice.gd`, `settings.gd` | Lighting by trait and mood, per-room ambience, voice playback, settings |
 | `tools/bake_navmeshes.gd` | **Re-run after moving anything in a room.** It carves props out of the walkable area. Don't use the editor's Bake button |
@@ -59,9 +59,13 @@ Godot executable: `/c/Program Files/Godot/Godot.exe`. Reference photos: `G:\Pict
 
 - **Quit crash:** a coroutine still waiting at quit must not hold script-class-typed locals or a `PackedScene`. Return a `Signal` to await instead, and keep popups untyped. `_cutscene()`, `ItemPopup.choice()` and the quiz all follow this.
 - **Tests:**
+  - Run the suites one at a time, or give each its own `APPDATA` folder holding a copy of `Godot/app_userdata/TraitDeck/traitdeck_save.db` (checked with 4 at once). Most share `user://traitdeck_save.db`, so parallel runs lock each other out ("Out of bounds get index '0'" in `migrate`).
   - Lambdas capture arrays by reference. Set `done[0] = false`; don't rebind `done = [false]`.
   - Referencing `CardUI` by name at the top of a test can fail to compile before the main scene loads. Check the script path instead.
   - Headless frames aren't 1/60 s, so time loops with `Time.get_ticks_msec()`.
+- **Dev start:** title menu → DEV: CHAPTER SELECT, or set `DatabaseManager.dev_session = true` and `dev_start_step` before loading `main_scene` in a script.
+- **Baking rewrites every room's `.tscn`.** Restore the ones you didn't change (`git checkout -- <room>`), if they had no other edits.
+- **Don't leave a coroutine awaiting a tween on a node the room swap frees:** it never resumes and crashes Godot on quit. Use `tween_callback` (see `_line_moves_up`).
 - **Navmesh:** collectibles and the ActiveWaypoint are excluded from the bake. POIs (even with hidden capsules) are baked, and `test_collision` requires that. Spawned cast actors aren't carved, so the player walks through them.
 - **The player clamp** (`scenes/player.gd` ~line 107) only clamps to the navmesh while input is on and a real floor is found. This was the DEBUG chat's fix: during a room swap, the empty map returned (0, 0) and dropped the player inside seat blocks.
 - **Scripted walks belong to the character doing them,** so they stop when the room is freed. This fixed red errors at the end of Act I Scene 1.
@@ -83,12 +87,9 @@ The user annotates a plan per scene, and Claude lays the room out to match and s
 | Act II-1 plaza, left side of SHAS | `left_side_mosque` | walk, Haris's tree lean | `4e1e242` |
 | Act II-1 part 2 SHAS prayer hall | `shas_prayer_hall` | 8–9 (seated rows, close-ups) | `5b7a3d5`, merge `a6c26b2` |
 
-**Next:** Act II-2, the Queue Cutter (`shas_foyer`, choice 10). Then, in order:
-- Act II-3 safety briefing (`kulliyyah_hall`, 11)
-- the kitten (`mosque_walkway`, 12)
-- Act II-4 tremors (`kulliyyah_hall`, 13)
-- Act II-5 the lost freshman (`kulliyyah_courtyard`, 14)
-- Act III-1 the rain collapse (`rain_corridor`, 15, with QTE and quiz)
+Act II-2, the Queue Cutter (`shas_foyer`, choice 10), was built on 2026-12-22, and Act II-3 (safety briefing `kulliyyah_hall` 11, kitten `mosque_walkway` 12) Act II-4 (silent tremors, `kulliyyah_hall` 13), Act II-5 (lost freshman, `kulliyyah_courtyard` 14) and Act III-1 (rain collapse, `rain_corridor` 15: `qte_moves`, `call_moves`, `gait`, the arrow is a decoy and the trigger sits halfway) on 2026-12-23. All committed in `35af57c`.
+
+**Next,** in order:
 - Act III-2 the clinic (`iium_clinic`, 16)
 - Act III-3 the Bai'ah (`shas_prayer_hall`, 17)
 - the epilogue (`behind_masjid_courtyard`)

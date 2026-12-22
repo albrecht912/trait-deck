@@ -38,7 +38,7 @@ func _ready() -> void:
 		var model := (load(path) as PackedScene).instantiate() as Node3D
 		add_child(model)
 		FloorSnap.snap(self, model)
-		CharacterAnimator.attach(model)
+		set_meta("anim", CharacterAnimator.attach(model))  # story "moves" can walk and pose it
 	$Label3D.text = line.get_slice("|", 0)
 
 ## "line" may hold several lines split by "|" (filler chatter): each Talk shows the next one.

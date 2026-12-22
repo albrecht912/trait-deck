@@ -243,7 +243,9 @@ def r_shas_prayer_hall(C, O):
 
 def r_kulliyyah_hall(C, O):
     """Kulliyyah hall: wooden floor, beige acoustic panels with orange stripes, projector screen,
-    front table and podium, rows of blue chairs and narrow tables either side of a centre aisle."""
+    raised stage with the front table and podium, rows of blue chairs and narrow tables either side of a
+    centre aisle, doors on the right (user's plan, 2026-12-23)."""
+    STAGE = 0.9  # stage height, Godot z -9 to -6.2
     w, d, cx, cy = interior_shell(C, "oak", 6.0, wall_m="stone")
     for i in range(36):  # floor boards
         box(f"Board{i}", (0.03, d, 0.006), (-9 + 0.5 * (i + 0.5), cy, 0.0), "walnut", C, bevel=0, chunk=False)
@@ -259,22 +261,31 @@ def r_kulliyyah_hall(C, O):
             off = -length / 2 + (i + 1) * 2.2
             loc = (sx + (off if along == "x" else 0), sy + (off if along == "y" else 0), 1.2)
             box(f"Wall{wall}Seam{i}", sz(0.05, 0.1, 3.6), loc, "stone", C, bevel=0, chunk=False)
+    box("Stage-colonly", (18, 2.8, STAGE), (0, 7.6, 0), "stone", C, bevel=0)
+    box("Stage", (18, 2.8, STAGE), (0, 7.6, 0), "walnut", C, bevel=0.03)
+    box("StageTop", (18, 2.74, 0.05), (0, 7.63, STAGE - 0.03), "oak", C, bevel=0.01)
+    box("StageEdge", (18, 0.1, 0.1), (0, 6.2, STAGE - 0.06), "orange", C, bevel=0.02)
+    for i in range(3):  # steps up from the aisle
+        box(f"StageStep{i}", (1.8, 0.3 * (3 - i), 0.225 * (i + 1)), (0, 6.2 - 0.15 * (3 - i), 0), "oak", C, bevel=0.02)
+    before = set(C.objects)  # the screen hangs higher and the furniture stands on the stage
     box("ScreenFrame", (4.6, 0.12, 2.8), (0, 8.9, 1.9), "ink", C, bevel=0.04)
     box("Screen", (4.3, 0.06, 2.5), (0, 8.84, 2.05), "warmwhite", C, bevel=0.02)
     box("SlideBand", (3.4, 0.04, 0.5), (0, 8.8, 3.7), "teal", C, bevel=0.01, chunk=False)
     box("SlideBox", (1.2, 0.04, 1.1), (-1.0, 8.8, 2.35), "gold", C, bevel=0.01, chunk=False)
     for i in range(3):
         box(f"SlideLine{i}", (1.6, 0.04, 0.12), (0.9, 8.8, 3.1 - i * 0.35), "stone", C, bevel=0, chunk=False)
+    for o in set(C.objects) - before:
+        o.location.z += 0.4
     cyl("Projector", 0.25, 0.2, (0, 3.0, 5.6), "warmwhite", C, bevel=0.04, verts=12)
     for s in (-1, 1):
         box(f"Speaker{s}", (0.5, 0.4, 0.7), (s * 5.0, 8.8, 3.6), "ink", C, bevel=0.04)
     # front table with cloth, podium
     x, y = g(-2.5, -7.4)
-    box("FrontTable", (3.6, 0.8, 0.76), (x, y, 0), "rose", C, bevel=0.05)
-    box("FrontTableTop", (3.7, 0.9, 0.05), (x, y, 0.76), "warmwhite", C, bevel=0.02)
+    box("FrontTable", (3.6, 0.8, 0.76), (x, y, STAGE), "rose", C, bevel=0.05)
+    box("FrontTableTop", (3.7, 0.9, 0.05), (x, y, STAGE + 0.76), "warmwhite", C, bevel=0.02)
     x, y = g(2.6, -7.2)
-    box("Podium", (0.9, 0.7, 1.15), (x, y, 0), "walnut", C, bevel=0.05)
-    cyl("Mic", 0.02, 0.35, (x, y - 0.1, 1.15), "ink", C, bevel=0, verts=6, rot=(-25, 0, 0))
+    box("Podium", (0.9, 0.7, 0.85), (x, y, STAGE), "walnut", C, bevel=0.05)
+    cyl("Mic", 0.02, 0.35, (x, y - 0.1, STAGE + 0.85), "ink", C, bevel=0, verts=6, rot=(-25, 0, 0))
     # audience: rows of blue chairs + narrow walnut tables, centre aisle x -1.2..1.2
     for r in range(6):
         gz = -4.6 + r * 1.55
@@ -285,8 +296,8 @@ def r_kulliyyah_hall(C, O):
                 x, y = g(s * (1.9 + i * 0.9), gz)
                 box(f"Chair{s}{r}{i}", (0.5, 0.48, 0.45), (x, y, 0), "denim", C, bevel=0.06)
                 box(f"ChairBack{s}{r}{i}", (0.5, 0.08, 0.55), (x, y - 0.22, 0.45), "denim", C, bevel=0.04)
-    for k, gz in enumerate((-3.0, 1.5)):  # side doors with green exit signs
-        x, y = g(-8.95, gz)
+    for k, gz in enumerate((-3.0, 1.5)):  # side doors with green exit signs, on the right
+        x, y = g(8.95, gz)
         box(f"Door{k}", (0.12, 1.6, 2.3), (x, y, 0), "walnut", C, bevel=0.04)
         box(f"Exit{k}", (0.1, 0.6, 0.25), (x, y, 2.5), "leaf", C, bevel=0.02)
 

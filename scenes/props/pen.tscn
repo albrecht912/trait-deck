@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.13, 0.2, 0.45, 1)
+
+[sub_resource type="CylinderMesh" id="barrel"]
+material = SubResource("ink")
+top_radius = 0.014
+bottom_radius = 0.006
+height = 0.2
+radial_segments = 8
+
+[node name="Pen" type="Node3D"]
+
+[node name="Barrel" type="MeshInstance3D" parent="."]
+mesh = SubResource("barrel")

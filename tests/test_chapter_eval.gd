@@ -78,6 +78,14 @@ func _initialize() -> void:
 	await create_timer(0.4).timeout
 	check("highlight follows focus", hl.position.y > start_y + 40.0)
 	check("dev skip shown in debug builds only", title.dev_button.visible == OS.is_debug_build())
+	title.dev_button.pressed.emit()
+	await process_frame
+	var picker: Node = title.get_child(-1)
+	check("chapter picker lists every step", picker.find_children("*", "Button", true, false).size() == load("res://scenes/story.gd").STEPS.size() + 1)
+	picker.picked.emit(-1)
+	await process_frame
+	await process_frame
+	check("Back closes the picker and stays on the title", not is_instance_valid(picker) and not dm.dev_session)
 	check("logo moved up",is_equal_approx(title.get_node("TitleLogo").position.y, title.LOGO_MENU_Y))
 	title.queue_free()
 

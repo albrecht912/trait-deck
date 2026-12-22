@@ -1,15 +1,17 @@
 extends Node3D
+## Also seats the Kulliyyah hall (chairs: `lift` up, brothers on the right).
 ## Rows of freshmen (brothers left of the aisle, sisters right) sitting on the carpet facing the qibla (-Z), with an empty saf between
 ## each filled one and a clear centre aisle. Story "rows" fills a share of the seats.
 
 const BOYS := ["crowd_student_a", "crowd_student_c"]  # left of the aisle
 const GIRLS := ["crowd_student_b"]  # right of the aisle: brothers and sisters never sit side by side
-const FLOOR_SIT := -0.27  # same as SessionManager.FLOOR_SIT
 
 @export var rows: PackedFloat32Array = [-4.1, -2.1, -0.1, 1.9, 3.9]  # z of each filled row
 @export var first_x := 1.2  # nearest seat to the aisle, either side
 @export var spacing := 0.85
 @export var last_x := 8.0
+@export var lift := -0.27  # feet above the floor: SessionManager.FLOOR_SIT on the carpet
+@export var boys_on_right := false
 ## Spots kept clear: pillars, shelves (x, z, radius).
 @export var keep_out: Array[Vector3] = []
 
@@ -28,7 +30,7 @@ func fill(share: float, empty: Array) -> void:
 				if roll >= share or empty.any(func(e): return e.distance_to(spot) < 0.3) \
 						or keep_out.any(func(o): return Vector2(o.x, o.y).distance_to(spot) < o.z):
 					continue
-				var models: Array = BOYS if sx < 0 else GIRLS
+				var models: Array = BOYS if (sx > 0) == boys_on_right else GIRLS
 				var who := (load("res://assets/characters/%s.glb" % models[k % models.size()]) as PackedScene).instantiate() as Node3D
 				k += 1
 				add_child(who)
@@ -40,7 +42,10 @@ func fill(share: float, empty: Array) -> void:
 	# dressed by the caller now; the carpet height needs the room's collision (one physics frame)
 	await get_tree().physics_frame
 	var from := global_position + Vector3(0, 3, 0)
-	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 6.0))
+	var query := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 6.0)
+	for body: CollisionObject3D in get_tree().root.find_children("*", "CharacterBody3D", true, false):
+		query.exclude += [body.get_rid()]  # the player may not have been moved to their start yet
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	var floor_y: float = hit.position.y if hit else global_position.y
 	for who in seated:
-		who.global_position.y = floor_y + FLOOR_SIT
+		who.global_position.y = floor_y + lift

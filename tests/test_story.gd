@@ -45,6 +45,9 @@ func _initialize() -> void:
 		for key in ["intro", "pre", "after_qte", "post"]:
 			for l in st.get(key, []):
 				lines_ok = lines_ok and (l.size() == 2 or (l.size() == 3 and _cond_ok(l[2], bag, st, card_ids)))
+		for scene in st.get("during", []):
+			for l in scene:
+				lines_ok = lines_ok and l.size() == 2
 		for o in st.get("offers", []):
 			for l in o.get("yes_lines", []) + o.get("no_lines", []):
 				lines_ok = lines_ok and l.size() == 2
@@ -64,12 +67,17 @@ func _initialize() -> void:
 				and (g.get("need", "") == "" or (bag.has(g["need"]) and _has_pickup(room, g["need"]))) \
 				and (g.get("poi", "") == "" or room.find_children("*", "Area3D", true, false).any(func(n): return n.get("interact_id") == g["poi"])) \
 				and (g.get("skip_if", "") == "" or bag.has(g["skip_if"]))
+		if st.has("line"):  # everyone in the line stands in the room, is cast, or is the player
+			data_ok = data_ok and st["line"]["who"].all(func(w): return w == "Player" or st.get("cast", {}).has(w) or room.find_child(w, true, false) != null)
 		if st.has("midway"):
 			data_ok = data_ok and room.find_child(st["midway"]["trigger"], true, false) is Area3D
 		for who in st.get("cast", {}):
 			data_ok = data_ok and ResourceLoader.exists("res://assets/characters/%s.glb" % st["cast"][who][0])
 		room.free()
 	check("offers, gates and cast point at real items, cards, POIs and models", data_ok)
+	var story = load("res://scenes/story.gd")
+	check("dev picker: chapter and act carry on from the steps before", steps.size() > 10 and story.chapter_at(9).begins_with("Act II: ")
+		and story.act_before(10).begins_with("Act II") and story.act_before(7) == "" and story.act_before(0) == "")
 	check("cutscene-only steps have something to play", steps.all(func(st): return st.get("item", 0) != 0 or not st.get("post", []).is_empty() or st.has("midway")))
 
 	check("results moments point at real cards", tp.MOMENTS.keys().all(func(k): return card_ids.has(k)))

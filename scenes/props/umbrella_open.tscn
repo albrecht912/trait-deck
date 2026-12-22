@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="cloth"]
+albedo_color = Color(0.373, 0.635, 0.867, 1)
+roughness = 0.7
+cull_mode = 2
+
+[sub_resource type="CylinderMesh" id="canopy"]
+material = SubResource("cloth")
+top_radius = 0.03
+bottom_radius = 1.05
+height = 0.38
+radial_segments = 8
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color = Color(0.29, 0.2, 0.157, 1)
+
+[sub_resource type="CylinderMesh" id="pole"]
+material = SubResource("metal")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 1.5
+radial_segments = 8
+
+[node name="UmbrellaOpen" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("pole")
+
+[node name="Canopy" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, 0)
+mesh = SubResource("canopy")

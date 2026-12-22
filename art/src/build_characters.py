@@ -3,6 +3,7 @@
 import bpy, math, os, re
 exec(open(os.path.join(r"G:/IIUM Docs/Year 3/Sem 2/FYP 1/trait-deck/art/src", "build_batch.py")).read())
 
+PAL["ginger"] = "F2A050"
 CHARACTERS = {
     # shirt, legs ("skirt_<colour>" for a long skirt), hair style, hair/tudung colour, extras
     "haris":                 dict(shirt="denim", legs="navy", hair="spiky", hc="hair", extras=["glasses", "lanyard"]),
@@ -84,23 +85,43 @@ def build_character(P, spec, root):
         box("HeldMap", (0.22, 0.02, 0.16), (0.24, -0.2, 0.36), "sage", P, bevel=0.005, chunk=False, rot=(-20, 0, -15), parent=root)
 
 def build_kitten(P, root):
-    ball("Body", 0.13, (0, 0.05, 0.12), "peach", P, scale=(0.85, 1.25, 0.8), u=16, v=10, parent=root)
-    ball("Head", 0.11, (0, -0.13, 0.22), "peach", P, u=16, v=10, parent=root)
+    """Thin ginger stray: oversized head, skinny ribbed body, big wet eyes (~0.46 m to the ear tips)."""
+    ball("Body", 0.12, (0, 0.09, 0.17), "ginger", P, scale=(0.72, 1.45, 0.8), u=20, v=12, parent=root)
+    ball("Chest", 0.085, (0, -0.045, 0.16), "warmwhite", P, scale=(0.8, 0.7, 1.05), u=14, v=10, parent=root)
+    for k in range(3):  # ribs showing through on both flanks, tabby bands over the back
+        y = 0.03 + k * 0.05
+        for s in (-1, 1):
+            ball(f"Rib{s}{k}", 0.05, (s * 0.074, y, 0.165), "copper", P, scale=(0.3, 0.16, 0.95), u=8, v=8, parent=root)
+        ball(f"Stripe{k}", 0.05, (0, y + 0.06, 0.25), "copper", P, scale=(1.0, 0.3, 0.45), u=10, v=6, parent=root)
     for s in (-1, 1):
-        cyl(f"Ear{s}", 0.045, 0.07, (s * 0.06, -0.13, 0.3), "peach", P, bevel=0, r2=0.0, verts=6, rot=(0, s * 15, 0), parent=root)
-        ball(f"Eye{s}", 0.022, (s * 0.045, -0.225, 0.235), "ink", P, scale=(0.9, 0.5, 1.2), u=8, v=6, parent=root)
-        ball(f"Paw{s}", 0.035, (s * 0.06, -0.1, 0.03), "warmwhite", P, u=8, v=6, parent=root)
-    ball("Muzzle", 0.04, (0, -0.215, 0.2), "warmwhite", P, scale=(1.2, 0.6, 0.8), u=10, v=6, parent=root)
-    ball("Nose", 0.012, (0, -0.24, 0.215), "rose", P, u=6, v=4, parent=root)
-    for k in range(3):
-        box(f"Stripe{k}", (0.16, 0.04, 0.02), (0, k * 0.08, 0.215), "copper", P, bevel=0.01, chunk=False, parent=root)
-    cyl("Tail", 0.025, 0.24, (0.02, 0.2, 0.1), "peach", P, bevel=0.01, verts=8, rot=(-40, 0, 10), parent=root)
+        cyl(f"Shank{s}", 0.026, 0.13, (s * 0.05, -0.04, 0.02), "ginger", P, bevel=0.005, verts=10, parent=root)
+        ball(f"Paw{s}", 0.036, (s * 0.05, -0.055, 0.025), "warmwhite", P, scale=(0.9, 1.2, 0.7), u=10, v=8, parent=root)
+        ball(f"Haunch{s}", 0.065, (s * 0.06, 0.19, 0.105), "ginger", P, scale=(0.6, 1.0, 1.15), u=12, v=8, parent=root)
+        ball(f"BackPaw{s}", 0.036, (s * 0.065, 0.155, 0.025), "warmwhite", P, scale=(0.9, 1.4, 0.7), u=10, v=8, parent=root)
+    hy, hz = -0.12, 0.31
+    ball("Head", 0.135, (0, hy, hz), "ginger", P, scale=(1.12, 0.95, 0.94), u=24, v=16, parent=root)
+    for s in (-1, 1):
+        cyl(f"Ear{s}", 0.058, 0.11, (s * 0.09, hy + 0.01, hz + 0.09), "ginger", P, bevel=0, r2=0.004, verts=10, rot=(0, s * 18, 0), parent=root)
+        cyl(f"EarIn{s}", 0.036, 0.08, (s * 0.09, hy - 0.022, hz + 0.095), "rose", P, bevel=0, r2=0.003, verts=8, rot=(0, s * 18, 0), parent=root)
+        ball(f"Eye{s}", 0.033, (s * 0.058, hy - 0.113, hz + 0.005), "ink", P, scale=(0.85, 0.5, 1.2), u=14, v=10, parent=root)
+        ball(f"EyeShine{s}", 0.011, (s * 0.058 + 0.009, hy - 0.131, hz + 0.02), "warmwhite", P, u=8, v=6, parent=root)
+        ball(f"Muzzle{s}", 0.032, (s * 0.021, hy - 0.115, hz - 0.045), "warmwhite", P, scale=(1.0, 0.7, 0.8), u=10, v=8, parent=root)
+        for k in range(2):
+            box(f"Whisker{s}{k}", (0.085, 0.004, 0.004), (s * 0.095, hy - 0.118, hz - 0.045 - k * 0.018), "warmwhite", P, bevel=0, chunk=False,
+                rot=(0, s * (k * 14 - 6), s * 12), parent=root)
+    ball("Nose", 0.013, (0, hy - 0.14, hz - 0.03), "rose", P, scale=(1.2, 0.7, 0.8), u=8, v=6, parent=root)
+    for k, x in enumerate((-0.035, 0, 0.035)):  # tabby "M"
+        ball(f"Brow{k}", 0.028, (x, hy - 0.075, hz + 0.1), "copper", P, scale=(0.35, 0.5, 1.0), u=8, v=6, rot=(35, 0, 0), parent=root)
+    for k in range(4):  # tail curling up
+        a = k * 0.32
+        ball(f"Tail{k}", 0.034, (0.0, 0.26 + 0.05 * k * math.cos(a), 0.14 + 0.052 * k), "warmwhite" if k == 3 else "copper" if k == 1 else "ginger", P,
+             scale=(0.8, 1.0, 1.25), u=10, v=8, parent=root)
 
 # Idle-animation pivots (scenes/idle_animator.gd turns these): head parts hang off a neck pivot,
 # kitten ears/tail off their base. Matched by the object's base name (Blender adds .001 / digits).
 HEAD_PARTS = {"Head", "Ear", "Eye", "EyeShine", "Blush", "Hair", "Fringe", "FringeSide", "Spike", "Tuft", "Curl",
               "CurlTop", "Tudung", "Kopiah", "Lens", "LensIn", "Bridge", "CapCrown", "CapBrim", "Moustache",
-              "Muzzle", "Nose"}
+              "Muzzle", "Nose", "Whisker", "Brow"}
 
 def _base(o):
     return re.match(r"[A-Za-z]+", o.name).group()
@@ -114,12 +135,12 @@ def add_pivots(P, root, kitten=False):
     bpy.context.view_layer.update()
     kids = list(root.children)
     if kitten:
-        hp = empty("HeadPivot", P, loc=(0, -0.05, 0.2), parent=root)
+        hp = empty("HeadPivot", P, loc=(0, -0.05, 0.24), parent=root)
         for s in (-1, 1):
-            ep = empty(f"EarPivot{'L' if s < 0 else 'R'}", P, loc=(s * 0.06, -0.13, 0.3), parent=root)
-            _reparent([o for o in kids if _base(o) == "Ear" and o.location.x * s > 0], ep)
+            ep = empty(f"EarPivot{'L' if s < 0 else 'R'}", P, loc=(s * 0.09, -0.11, 0.4), parent=root)
+            _reparent([o for o in kids if _base(o) in ("Ear", "EarIn") and o.location.x * s > 0], ep)
             _reparent([ep], hp)
-        tp = empty("TailPivot", P, loc=(0.02, 0.2, 0.1), parent=root)
+        tp = empty("TailPivot", P, loc=(0, 0.24, 0.14), parent=root)
         _reparent([o for o in kids if _base(o) == "Tail"], tp)
         _reparent([o for o in kids if _base(o) in HEAD_PARTS and _base(o) != "Ear"], hp)
     else:
@@ -132,13 +153,18 @@ def add_pivots(P, root, kitten=False):
             sh = empty(f"ShoulderPivot{side}", P, loc=(s * 0.25, 0, 0.62), parent=root)
             _reparent([o for o in kids if _base(o) in ("Sleeve", "Arm", "Hand") and o.location.x * s > 0], sh)
 
+def build_stray_kitten():
+    _use_scene()
+    P = coll("EX_stray_kitten"); root = empty("Model", P); build_kitten(P, root); add_pivots(P, root, kitten=True)
+    export(P, "assets/characters/stray_kitten.glb")
+    return tris(P)
+
 def build_characters():
     _use_scene(); out = {}
     for cid, spec in CHARACTERS.items():
         P = coll("EX_" + cid); root = empty("Model", P); build_character(P, spec, root); add_pivots(P, root)
         export(P, f"assets/characters/{cid}.glb"); out[cid] = tris(P)
-    P = coll("EX_stray_kitten"); root = empty("Model", P); build_kitten(P, root); add_pivots(P, root, kitten=True)
-    export(P, "assets/characters/stray_kitten.glb"); out["stray_kitten"] = tris(P)
+    out["stray_kitten"] = build_stray_kitten()
     P = build_protagonist(); add_pivots(P, next(o for o in P.objects if o.name.startswith("Model")))
     export(P, "assets/characters/protagonist.glb"); out["protagonist"] = tris(P)
     # crowd cluster: 5 students in a loose ring facing the centre; origin = marker point on the floor

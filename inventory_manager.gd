@@ -9,7 +9,6 @@ const ITEMS := {
 	"electrolyte_sachet": "Electrolyte Sachet",
 	"plastic_dish": "Clean Plastic Dish",
 	"umbrella": "Foldable Umbrella",
-	"flashlight_whistle": "Flashlight & Whistle",
 	"ors_packets": "ORS Packets",
 	"osem_hotline_note": "OSEM Hotline Note",
 }
@@ -22,9 +21,8 @@ const DESCRIPTIONS := {
 	"cat_treats": "Smells like tuna treats. Never know when a campus cat might cross my path.",
 	"campus_map": "A campus directory and Kulliyyah map leaflet on an empty CELPAD table. Could save me from getting lost next week.",
 	"electrolyte_sachet": "An electrolyte sachet, tucked near the refreshment table by the water dispenser.",
-	"plastic_dish": "A clean plastic dish (a Tupperware lid, really), left by the walkway bench.",
-	"umbrella": "A compact foldable umbrella, leaning against a covered walkway pillar.",
-	"flashlight_whistle": "An emergency flashlight and whistle, hanging inside an open maintenance box along the back corridor.",
+	"plastic_dish": "A clean plastic dish (a Tupperware lid, really), left beside the trash bin.",
+	"umbrella": "A compact foldable umbrella, left on top of an empty courtyard planter.",
 	"ors_packets": "Glucose and oral rehydration salt packets, resting by the clinic dispenser counter.",
 	"osem_hotline_note": "The OSEM emergency hotline from the safety briefing, saved in your notes.",
 }
