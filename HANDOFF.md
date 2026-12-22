@@ -87,7 +87,7 @@ The user annotates a plan per scene, and Claude lays the room out to match and s
 | Act II-1 plaza, left side of SHAS | `left_side_mosque` | walk, Haris's tree lean | `4e1e242` |
 | Act II-1 part 2 SHAS prayer hall | `shas_prayer_hall` | 8–9 (seated rows, close-ups) | `5b7a3d5`, merge `a6c26b2` |
 
-Act II-2, the Queue Cutter (`shas_foyer`, choice 10), was built on 2026-12-22, and Act II-3 (safety briefing `kulliyyah_hall` 11, kitten `mosque_walkway` 12) Act II-4 (silent tremors, `kulliyyah_hall` 13), Act II-5 (lost freshman, `kulliyyah_courtyard` 14) and Act III-1 (rain collapse, `rain_corridor` 15: `qte_moves`, `call_moves`, `gait`, the arrow is a decoy and the trigger sits halfway) on 2026-12-23. None of it is committed yet.
+Act II-2, the Queue Cutter (`shas_foyer`, choice 10), was built on 2026-12-22, and Act II-3 (safety briefing `kulliyyah_hall` 11, kitten `mosque_walkway` 12) Act II-4 (silent tremors, `kulliyyah_hall` 13), Act II-5 (lost freshman, `kulliyyah_courtyard` 14) and Act III-1 (rain collapse, `rain_corridor` 15: `qte_moves`, `call_moves`, `gait`, the arrow is a decoy and the trigger sits halfway) on 2026-12-23. All committed in `35af57c`.
 
 **Next,** in order:
 - Act III-2 the clinic (`iium_clinic`, 16)
