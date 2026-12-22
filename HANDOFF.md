@@ -1,0 +1,150 @@
+# TraitDeck — Handoff for the next Claude session
+
+Written 2026-12-22 when the user moved from Opus 5.5 to Opus 5.6. It merges what four earlier chats did: **MAIN** (features and ideas), **Assets** (level layout, Blender, scene scripting), **DEBUG** and **HUD/UI**. Read this first, then [FEATURES.md](FEATURES.md). That file is the live tracker and has the detail.
+
+## 1. What the project is
+
+- A Godot 4.6.1 final-year project (IIUM, FYP 1). It measures the Big Five through a stealth-assessment story game and compares the result with the BFPT questionnaire.
+- The player is a freshman during orientation week at IIUM Gombak, with a roommate, Haris, who has a hidden heart condition. The story has three acts and 17 choices (ITEM 101–117). Each choice deals 3–4 "competing-values" cards, each tagged with several traits.
+- Repo: `G:\IIUM Docs\Year 3\Sem 2\FYP 1\trait-deck`, remote `https://github.com/albrecht912/trait-deck.git`, branch `main`.
+- At handoff, `main` = `origin/main` = `a6c26b2`, and the working tree is clean apart from the junk files listed in §3.
+- The story is written by the user in a Google Doc (id `1MpOjsPIA1OCgq7UOyL0ri4gnp9DFFs34fWjckq2HbkM`). The relevant part is section 4, "Full Interactive Story Script & Dialogue (Competing-Values Edition)". Read it with the Google Docs connector. The game follows that doc: when the user says "I updated the doc", re-read section 4 and sync `scenes/story.gd` and `data/seed.json`.
+
+## 2. Standing rules from the user (follow every session)
+
+- **FEATURES.md every session.** Update the status ticks, the "Last update" date and the **Current phase** line. Committing **never** clears a 🟡. Review items stay in "Waiting on you" until the user signs them off.
+- **The user writes the story, and trait weights will change later.** Don't invent story text beyond what's needed. Flag anything you drafted as DRAFT.
+- **Commit and push only when asked.**
+  - The Assets chat's pattern: "Commit and push" puts the work on a new feature branch (e.g. `act2/prayer-hall`) and pushes the branch. "Merge and push" merges into `main` and pushes.
+  - The MAIN chat committed straight to `main`.
+  - If unsure, ask.
+- **Commit messages** end with the `Co-Authored-By:` line the harness gives you.
+- **Never commit:** `graphify-out/`, `art/src/*.blend1`, `data/seed.backup.json`, or `addons/godot-sqlite/bin/~libgdsqlite.windows.template_debug.x86_64.dll`. That last file is a copy Godot makes at runtime.
+- **Commit only your own changes.** If a file mixes your edits with someone else's uncommitted work, stage only your hunks. One way: build the blob from `HEAD` plus your edits, then use `git hash-object -w` and `git update-index --cacheinfo`.
+- **Godot editor open = no headless runs.**
+  - Check first with `tasklist //FI "IMAGENAME eq Godot*"`. Never kill the user's Godot.
+  - A headless `--import` while the editor is open corrupted `.godot/uid_cache.bin` once. The fix was to delete it, reimport once and reload the editor.
+  - After any Godot run, if `git status` shows the sqlite DLL changed or deleted, run `git checkout -- "addons/godot-sqlite/bin/~libgdsqlite.windows.template_debug.x86_64.dll"`.
+- **Blender:** the room art lives in `art/src/batch.blend` (plus `hero_room304.blend`). The Assets chat rebuilt rooms from the command line (`art/src/build_*.py`) and also used the Blender MCP. If the user has Blender open on the same `.blend`, tell them to reload it before saving, or it overwrites your rebuild.
+- **Voice lines** are placeholders (OS text-to-speech). The user will record real ones later.
+- **Ponytail plugin:** the user switched it off more than once in MAIN, but a resume hook can turn it back on. Follow what the user says most recently.
+- **The user's working style:**
+  - For level work, the user sends an annotated screenshot or plan per scene, with marked spawn spots, objectives, rows and paths.
+  - They usually ask for close-up camera angles and per-card animations.
+  - They like replies with a plain summary and an honest "checked / not checked" list.
+
+## 3. Repo map (what matters)
+
+| Path | What |
+|---|---|
+| `scenes/story.gd` | The whole game flow, `STEPS` in play order. The header documents every key: room, item, beat, mood, auto, cast, place, spawn, talk, hide, queue, dress, rows, arrive, shots, fade, follow, midway, stay, claps, moves, view, intro, offers, pre, qte, gate, after_qte, quiz, post. It also holds `RESPONSES` (NPC reply bubbles keyed by card id) |
+| `scenes/session_manager.gd` | Runs the steps: loads rooms, runs cutscenes, offers, gates, cast, moves, shots, the quiz, the hand, saving and telemetry |
+| `data/seed.json` | ITEM (choice context text) / CARD_OPTION / CARD_EFFECT. Upserted into SQLite on launch, never deleted. Card id = item × 10 + option (A=1…D=4); a bag card (needs a held item) takes the last number |
+| `database_manager.gd`, `telemetry_tracker.gd`, `trait_profile.gd` | Autoloads: the DB (`user://traitdeck_save.db`), stealth telemetry, scoring/archetypes/results text |
+| `inventory_manager.gd` | Items, names, descriptions. Every collectible is used by a card, a POI or an offer |
+| `scenes/ui/` | `game_hud` (clock card, monologue, pixel portrait, item deck), `hand` (card fan + L9 bag-card flight), `quiz_ui` (black-screen Kahoot choice), `item_popup`, `cutscene_ui`, `speech_bubble`, `qte_ui`, `chapter_eval`, `onboarding`, `settings_menu`, `palette.gd` + `game_theme.tres` |
+| `scenes/optional_interactable.gd` | POIs, including two-way item prompts. "Leave It" doesn't lock the prompt; handing the item over does |
+| `scenes/reactive_lighting.gd`, `scenes/ambience.gd`, `voice.gd`, `settings.gd` | Lighting by trait and mood, per-room ambience, voice playback, settings |
+| `tools/bake_navmeshes.gd` | **Re-run after moving anything in a room.** It carves props out of the walkable area. Don't use the editor's Bake button |
+| `art/src/` | Blender build scripts (`build_l2_rooms.py`, `build_l2_remodels.py`, `l2_rooms_spec.py`, `build_characters.py`…) |
+| `tests/` | 20 headless suites (`extends SceneTree`, PASS/FAIL lines, exit code). Run: `Godot.exe --headless --path . -s res://tests/<name>.gd` |
+| `SCORING.md` | Every scoring formula and weight, and where to change it |
+| `FEATURES.md` | The tracker: phases, "Waiting on you", the Later list (L1–L11), locations |
+| `docs/l2_review/`, `docs/batch_review/`, `docs/hero_review/` | Render snapshots for the user to review |
+| `CODEBASE_REFERENCE.md` | **Out of date** (2026-06). Don't trust it |
+
+Godot executable: `/c/Program Files/Godot/Godot.exe`. Reference photos: `G:\Pictures\traitdeck reference\`. They are iPhone HEIC files; convert them with Windows WIC via PowerShell, because ffmpeg fails on them.
+
+## 4. Gotchas learned the hard way
+
+- **Quit crash:** a coroutine still waiting at quit must not hold script-class-typed locals or a `PackedScene`. Return a `Signal` to await instead, and keep popups untyped. `_cutscene()`, `ItemPopup.choice()` and the quiz all follow this.
+- **Tests:**
+  - Lambdas capture arrays by reference. Set `done[0] = false`; don't rebind `done = [false]`.
+  - Referencing `CardUI` by name at the top of a test can fail to compile before the main scene loads. Check the script path instead.
+  - Headless frames aren't 1/60 s, so time loops with `Time.get_ticks_msec()`.
+- **Navmesh:** collectibles and the ActiveWaypoint are excluded from the bake. POIs (even with hidden capsules) are baked, and `test_collision` requires that. Spawned cast actors aren't carved, so the player walks through them.
+- **The player clamp** (`scenes/player.gd` ~line 107) only clamps to the navmesh while input is on and a real floor is found. This was the DEBUG chat's fix: during a room swap, the empty map returned (0, 0) and dropped the player inside seat blocks.
+- **Scripted walks belong to the character doing them,** so they stop when the room is freed. This fixed red errors at the end of Act I Scene 1.
+- **Reactive lighting** skips lamps whose node is out of the tree, because rooms are removed a frame before they're freed.
+- **A full-playthrough bot** existed in the MAIN chat's scratchpad and isn't in the repo. To recreate it: load `main_scene`, auto-advance cutscenes, play the first card each step, click Yes on popups, press the first quiz tile, satisfy gates (add `plastic_dish`, emit `TelemetryTracker.poi_interacted("old_noticeboard")`), and check that `ResultsUI` appears.
+
+## 5. Where each line of work stands
+
+### L2 scene-by-scene layout (the Assets chat's main job, ongoing)
+
+The user annotates a plan per scene, and Claude lays the room out to match and scripts the scene. Done, merged into `main`, and waiting for the user's review:
+
+| Scene | Room | Choices | Commit |
+|---|---|---|---|
+| Act I-1 Mahallah Office | `mo_office` | 1–2 (queue scripted) | `6c98f7d` |
+| Act I-2/3 Room 304 | `mahallah_room` | 3–4 | `5611668` |
+| Act I-4 Mahallah Cafe | `cafe` | 5 | `29945b1` |
+| Act I-5 Musolla | `musolla` | 6–7 (claps) | `cb1a602` |
+| Act II-1 plaza, left side of SHAS | `left_side_mosque` | walk, Haris's tree lean | `4e1e242` |
+| Act II-1 part 2 SHAS prayer hall | `shas_prayer_hall` | 8–9 (seated rows, close-ups) | `5b7a3d5`, merge `a6c26b2` |
+
+**Next:** Act II-2, the Queue Cutter (`shas_foyer`, choice 10). Then, in order:
+- Act II-3 safety briefing (`kulliyyah_hall`, 11)
+- the kitten (`mosque_walkway`, 12)
+- Act II-4 tremors (`kulliyyah_hall`, 13)
+- Act II-5 the lost freshman (`kulliyyah_courtyard`, 14)
+- Act III-1 the rain collapse (`rain_corridor`, 15, with QTE and quiz)
+- Act III-2 the clinic (`iium_clinic`, 16)
+- Act III-3 the Bai'ah (`shas_prayer_hall`, 17)
+- the epilogue (`behind_masjid_courtyard`)
+
+These rooms were built from photos on 2026-12-18 (`0441df5`), but they haven't had the per-scene annotated pass yet. Their cast members are still placeholders placed by offset from the waypoint.
+
+Known gaps:
+- There's no brochure prop.
+- There's only one model for female students (in tudung).
+- There's no doctor model (the clinic uses `facilitator_m`).
+- The queue cutter, stranger and usrah circle reuse `crowd_student_*`.
+
+### Features (the MAIN chat)
+
+**Done, waiting for the user's review:**
+- Phases 0–6: WASD, onboarding/consent/demographics, end-of-act reflection, UI theme, interiors camera, the new storyline, voice.
+- L1 story synced to doc section 4 (`9a90c31`).
+- L3 lighting.
+- L5 collision.
+- L6 AA.
+- L7 settings.
+- L8 NPC reply bubbles.
+- L9 item-to-hand flight (`d64ba2f`).
+- The black-screen quiz for the post-crisis reflection, item 115 (`3d6b96e`).
+
+**Not started:**
+- **L4**, a hidden standard BFPT questionnaire on the start menu. Planned for after the game is finished.
+- **L10**, one aggregate crowd model for big scenes like the Bai'ah. `crowd_cluster.glb` exists but is small. The prayer hall rows currently seat individual characters.
+- **L11**, the animations from the doc's notes, listed in FEATURES.md. Many have since been done per scene by the Assets chat. Tick those off as you confirm them.
+
+### HUD/UI chat (2026-11-24, finished)
+
+- Built the cozy HUD (`ec761a1`): the clock/chapter/objective card, the typed monologue bubble, a live pixel portrait of the player, and the item deck that fans on hover.
+- `STORY_BEATS` from that chat later moved into `beat` in `story.gd`.
+- Nothing open beyond the FEATURES.md review items.
+
+### DEBUG chat (2026-11-24, finished)
+
+- Fixed the player being dropped behind the ICC seats on room change (the player clamp, §4).
+- `icc_inside` is no longer used by the story.
+- Nothing open.
+
+## 6. Open questions and review items for the user
+
+The full list is in FEATURES.md → **Waiting on you**. The big ones:
+- **Text:** onboarding text still has `[RESEARCHER: …]` placeholders. Reflection questions, archetype text and item descriptions are drafts.
+- **Scoring:** Agreeableness and Open-Mindedness card values are almost all 4–5, so neither can score low (SCORING.md §6). `CHAPTER_EVAL_WEIGHT` and the QTE timing are untuned.
+- **Study validity:** the "explore brightens the room" and "interactables glow" lighting may nudge the Open-Mindedness telemetry. Switches for both are documented.
+- **By hand:** nobody has done a full human playthrough. The automated run reaches the results screen.
+
+## 7. How to start
+
+1. Read FEATURES.md (Current phase, Waiting on you).
+2. Run `git status` and `git log -5`. Confirm the Godot editor state before any headless run.
+3. Ask the user which scene or feature is next, or take "Next" from §5 if they say "continue".
+4. Before finishing a piece of work:
+   - run the full suite (`for t in tests/test_*.gd`), and check the scene in game with a screenshot script when it's visual;
+   - update FEATURES.md;
+   - say plainly what was and wasn't checked.
