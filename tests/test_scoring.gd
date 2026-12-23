@@ -44,9 +44,13 @@ func _init() -> void:
 	check("weight-0 event alone gives 3.0", dm.get_domain_score("Extraversion") == 3.0)
 	dm.active_session_id = prev
 
+	dm.db.query("INSERT INTO CARD_EFFECT (card_id, domain_id, value) VALUES (1111, 1, 5);")  # not in the seed
 	var sessions: int = count(dm, "SESSION")
 	var logs: int = count(dm, "TELEMETRY_LOG")
 	dm.initialize_database(TEST_DB)
 	check("re-init keeps sessions and telemetry", count(dm, "SESSION") == sessions and count(dm, "TELEMETRY_LOG") == logs and logs == 4)
+
+	var seed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/seed.json"))
+	check("re-init drops card effects the seed no longer has", count(dm, "CARD_EFFECT") == seed["CARD_EFFECT"].size())
 
 	quit(1 if failed else 0)

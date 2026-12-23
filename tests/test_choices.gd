@@ -112,6 +112,12 @@ func _initialize() -> void:
 	run_offer.call()
 	await _drive(done, true)
 	check("offer: yes uses the wet wipes", done[0] and not inv.has("wet_wipes"))
+	inv.items.append("wet_wipes")  # add() gives each item only once
+	done[0] = false
+	run_offer.call()
+	await _drive(done, false)
+	dm.db.query("SELECT value FROM TELEMETRY_LOG WHERE event_type = 'item_offer' ORDER BY log_id DESC LIMIT 1;")
+	check("offer: no keeps the wipes and logs its own effect", done[0] and inv.has("wet_wipes") and dm.db.query_result[0]["value"] == 3.0)
 	sm._played_card_id = 1081
 	inv.add("umbrella")
 	done[0] = false

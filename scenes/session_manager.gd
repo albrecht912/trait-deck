@@ -385,7 +385,7 @@ func _run_offers(story: Dictionary, at: String) -> void:
 		if offer.has("cards") and not offer["cards"].has(_played_card_id):
 			continue
 		var yes: bool = await ItemPopup.choice(get_tree(), InventoryManager.ITEMS[offer["item"]], offer["ask"], offer["yes"], offer["no"])
-		DatabaseManager.log_effects(offer.get("effects", {}) if yes else {}, "item_offer",
+		DatabaseManager.log_effects(offer.get("effects" if yes else "no_effects", {}), "item_offer",
 			{"item": offer["item"], "used": yes, "item_id": current_item_id})
 		if yes and offer.has("gait"):
 			player._anim.set_meta("gait", offer["gait"])

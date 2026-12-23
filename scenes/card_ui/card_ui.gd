@@ -409,14 +409,20 @@ func _update_likert_labels() -> void:
 func set_dialogue_text(new_text: String) -> void:
 	var label: Label = answer_label if answer_label else get_node("CardBackground/AnswerLabel")
 	label.text = new_text
-	_fit_text.call_deferred(label)
+	fit_text.call_deferred(label)
 
-## Shrinks the font until long card text fits the card face (the label clips otherwise).
-func _fit_text(label: Label) -> void:
+## Shrinks the font until long card text, and its longest word, fits the card face (the label clips otherwise).
+static func fit_text(label: Label) -> void:
 	if label.size.x <= 0.0:
 		return
 	label.remove_theme_font_size_override("font_size")
 	var fs := label.get_theme_font_size("font_size")
-	while fs > 11 and label.get_line_count() > label.get_visible_line_count():
+	while fs > 11 and (label.get_line_count() > label.get_visible_line_count() or _longest_word(label, fs) > label.size.x):
 		fs -= 1
 		label.add_theme_font_size_override("font_size", fs)
+
+static func _longest_word(label: Label, font_size: int) -> float:
+	var widest := 0.0
+	for word in label.text.split(" "):
+		widest = maxf(widest, label.get_theme_font("font").get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+	return widest

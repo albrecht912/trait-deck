@@ -150,16 +150,15 @@ item_id = "adapter_plug"
 [node name="CompartmentWhiteboard" parent="." unique_id=1362036242 instance=ExtResource("opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.2, 2.6)
 interact_id = "compartment_whiteboard"
-line = "A blank compartment board. If only I had a marker to write my name."
+line = "Blank. If only I had a marker."
 title = "Compartment Whiteboard"
 prompt = "A small hanging marker board beside your desk partition."
 choice_yes = "Write Your Name"
 choice_no = "Leave It"
-yes_line = "You neatly label your compartment so everyone knows it's yours."
+yes_line = "You write your name. The territory is yours. All one square metre of it."
 no_line = "You leave the board blank for now."
 yes_effects = {
-"C": 4,
-"E": 3
+"C": 4
 }
 requires_item = "highlighter_pen"
 

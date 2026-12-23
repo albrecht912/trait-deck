@@ -44,7 +44,7 @@ transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 1.45, 0)
 [node name="QueueScreen" parent="." unique_id=986572872 instance=ExtResource("opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 0, -3.3)
 interact_id = "clinic_queue_screen"
-line = "Now serving: 042. Please take a number and wait to be called."
+line = "Now serving: 042. Please take a number."
 
 [node name="ClinicBed" parent="." unique_id=1689613355 instance=ExtResource("bed")]
 transform = Transform3D(0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.93969, -3.2, 0, -7)

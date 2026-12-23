@@ -15,15 +15,15 @@ const ITEMS := {
 
 ## One-line flavour text shown in the Pick Up / Leave It popup (DRAFT — author to rewrite).
 const DESCRIPTIONS := {
-	"highlighter_pen": "Might be useful for marking briefing schedules. A bright yellow highlighter, capped and waiting, left on an empty registration side-desk.",
-	"wet_wipes": "Travel pack of wet wipes from the pantry cabinet. Always useful in this heat.",
-	"adapter_plug": "Extra universal 3-pin adapter, tucked inside an unused desk drawer. Might come in handy.",
-	"cat_treats": "Smells like tuna treats. Never know when a campus cat might cross my path.",
-	"campus_map": "A campus directory and Kulliyyah map leaflet on an empty CELPAD table. Could save me from getting lost next week.",
-	"electrolyte_sachet": "An electrolyte sachet, tucked near the refreshment table by the water dispenser.",
-	"plastic_dish": "A clean plastic dish (a Tupperware lid, really), left beside the trash bin.",
-	"umbrella": "A compact foldable umbrella, left on top of an empty courtyard planter.",
-	"ors_packets": "Glucose and oral rehydration salt packets, left on top of the clinic's magazine shelf.",
+	"highlighter_pen": "Could be useful for the briefing schedule.",
+	"wet_wipes": "Always useful in this heat.",
+	"adapter_plug": "Might come in handy.",
+	"cat_treats": "Smells like tuna. I might meet a campus cat.",
+	"campus_map": "Could save me from getting lost next week.",
+	"electrolyte_sachet": "Good for a day this hot.",
+	"plastic_dish": "A Tupperware lid. Clean enough.",
+	"umbrella": "Someone left this behind. Looks like rain this week.",
+	"ors_packets": "Rehydration salts. I know someone who needs these.",
 	"osem_hotline_note": "The OSEM emergency hotline from the safety briefing, saved in your notes.",
 }
 

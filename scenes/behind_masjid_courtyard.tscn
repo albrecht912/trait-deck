@@ -153,7 +153,7 @@ pose = "stand_nod"
 [node name="BoothCats" parent="." unique_id=736405546 instance=ExtResource("opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0, 0.9)
 interact_id = "abu_hurairah_booth"
-line = "Abu Hurairah Club: \"We look after the campus strays. Come along on a feeding round!\"|The kitten on the table looks very well fed."
+line = "Abu Hurairah Club: \"We look after the campus strays. Come feed them with us!\"|The kitten on the table looks very well fed."
 
 [node name="Label3D" parent="BoothCats" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.7, 0)
@@ -189,7 +189,7 @@ seated = false
 [node name="BoothSilat" parent="." unique_id=1901056067 instance=ExtResource("opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0, -3.9)
 interact_id = "silat_booth"
-line = "Seni Silat Gayong Club: \"Never tried silat? Beginners are welcome. Everything starts with the stance.\""
+line = "Seni Silat Gayong Club: \"Never tried silat? Beginners welcome. It all starts with the stance.\""
 
 [node name="Label3D" parent="BoothSilat" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.7, 0)
@@ -226,7 +226,7 @@ pose = "stand_explain"
 [node name="BoothDebate" parent="." unique_id=1662039942 instance=ExtResource("opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, 0.9)
 interact_id = "debate_booth"
-line = "Debate & Toastmasters: \"Nervous about public speaking? So were we. Try one minute, on anything you like.\""
+line = "Debate & Toastmasters: \"Scared of public speaking? So were we. Try one minute, any topic.\""
 
 [node name="Label3D" parent="BoothDebate" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 2.7, 0)
@@ -262,7 +262,7 @@ pose = "stand_grin"
 [node name="BoothAdventure" parent="." unique_id=545145816 instance=ExtResource("opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -3.85)
 interact_id = "adventure_booth"
-line = "Adventure & Recreational Club: \"Hiking, camping, fresh air. You bring good shoes, we bring the map.\""
+line = "Adventure & Recreational Club: \"Hiking, camping, fresh air. You bring the shoes, we bring the map.\""
 
 [node name="Label3D" parent="BoothAdventure" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 2.7, 0)

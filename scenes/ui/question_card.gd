@@ -91,6 +91,7 @@ func _update_labels(text: String, number: int) -> void:
 
 	if prompt_label:
 		prompt_label.text = text
+		CardUI.fit_text.call_deferred(prompt_label)
 	if q_number_top_left:
 		q_number_top_left.text = q_num_str
 	if q_number_bottom_right:
