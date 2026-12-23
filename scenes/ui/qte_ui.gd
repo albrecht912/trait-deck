@@ -11,8 +11,8 @@ signal _resolved(result: Dictionary)
 const SEQUENCES := {
 	"rain_collapse": {
 		"qtes": [
-			{"id": "catch_haris", "prompt": "Haris's knees buckle — catch him before he hits the tiles!", "action": "CATCH HIM", "window": 1.5},
-			{"id": "check_vitals", "prompt": "He's breathing, barely. Check his pulse and open his bag for his Medical Alert Card!", "action": "CHECK HIS BAG", "window": 3.0, "c": true},
+			{"id": "catch_haris", "prompt": "Haris is falling!", "action": "CATCH HIM", "window": 1.5},
+			{"id": "check_vitals", "prompt": "He's barely breathing. Check his pulse, then his bag for a medical card!", "action": "CHECK HIS BAG", "window": 3.0, "c": true},
 		],
 		"prep_items": ["umbrella"],  # electrolyte sachet left out: it is meant to be used up on Tuesday
 	},

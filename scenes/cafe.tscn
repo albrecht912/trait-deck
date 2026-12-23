@@ -66,8 +66,8 @@ title = "Group of Dining Freshmen"
 prompt = "A table of freshmen digging into their dinner."
 choice_yes = "Say \"Hey, how are you guys?\""
 choice_no = "Just Keep Walking"
-yes_line = "Hey! Surviving Day 1, mostly! The nasi goreng here is surprisingly good, right?"
-no_line = "You smile faintly and continue past toward the drink stall."
+yes_line = "Hey! Surviving Day 1, mostly! The nasi goreng kampung's good, right?"
+no_line = "You smile and keep walking. A flawless escape from people who only said hello."
 yes_effects = {
 "A": 4,
 "E": 4
@@ -98,7 +98,7 @@ script = ExtResource("seat_ss")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.1, 2)
 kind = "npc"
 interact_id = "dining_freshmen_2"
-line = "We're in Block C too! Want to study together for the placement tests?|Bro, try the sambal. Trust me.|Has anyone figured out where CELPAD is yet?"
+line = "We're in Block C too! Want to study together for the placement tests?|Bro, try the sambal. Trust me.|Has anyone found CELPAD yet?"
 
 [node name="Seat1" type="Node3D" parent="DiningFreshmen2" unique_id=35447088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.17, -0.6)
@@ -123,7 +123,7 @@ character = "crowd_student_b"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 0.1, 4.4)
 kind = "npc"
 interact_id = "dining_freshmen_3"
-line = "This teh tarik is the best thing that's happened all week.|My roommate snores like a motorbike, I swear.|Are you guys going to the usrah on Sunday?"
+line = "This teh tarik is the best thing that's happened all week.|My roommate snores like a motorbike, I swear.|You guys going to usrah on Sunday?"
 
 [node name="Seat1" type="Node3D" parent="DiningFreshmen3" unique_id=282364994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.17, -0.6)

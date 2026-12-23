@@ -205,6 +205,8 @@ func load_seed():
 		return
 
 	db.query("BEGIN;")
+	if data.get("CARD_EFFECT", []) != []:
+		db.query("DELETE FROM CARD_EFFECT;")  # nothing points at it, and an upsert alone would keep effects the seed dropped
 	for table in SEED_PKS:
 		var pks: Array = SEED_PKS[table]
 		for row in data.get(table, []):

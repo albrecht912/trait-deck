@@ -47,7 +47,7 @@ item_id = "umbrella"
 [node name="KulliyyahDirectory" parent="." unique_id=1455536841 instance=ExtResource("opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0, 2.3)
 interact_id = "kulliyyah_directory"
-line = "Directory: KICT, KENMS, AIKOL, KIRKHS, KOE, KAED. IRK briefing room: Level 2, follow the blue signs."
+line = "IRK briefing room: Level 2. Follow the blue signs."
 
 [node name="Crowd" type="Marker3D" parent="." unique_id=1496682048 groups=["crowd"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -2.65)

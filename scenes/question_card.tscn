@@ -53,9 +53,9 @@ metadata/_edit_use_anchors_ = true
 [node name="PromptLabel" type="Label" parent="CardBackground" unique_id=2074315682]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.11717293
+anchor_left = 0.225
 anchor_top = 0.13997026
-anchor_right = 0.8859374
+anchor_right = 0.785
 anchor_bottom = 0.86225116
 offset_top = -0.00017929077
 offset_bottom = -0.00018310547

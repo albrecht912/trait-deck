@@ -49,13 +49,13 @@ item_id = "electrolyte_sachet"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, -2.2)
 kind = "npc"
 interact_id = "foyer_facilitator"
-line = "Assalamualaikum! Registration line starts by the pillars. Please queue properly, ya."
+line = "Assalamualaikum! The line starts by the pillars. Queue properly, ya."
 character = "facilitator_f"
 
 [node name="PrayerTimesBoard" parent="." unique_id=1142142866 instance=ExtResource("opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 0, 0.65)
 interact_id = "prayer_times_board"
-line = "Today's prayer times, plus the Ta'aruf Week schedule for the SHAS Mosque."
+line = "Today's prayer times and the Ta'aruf Week schedule."
 
 [node name="Crowd" type="Marker3D" parent="." unique_id=1061109484 groups=["crowd"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)

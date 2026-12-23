@@ -53,18 +53,20 @@ item_id = "campus_map"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.54, 0.5)
 kind = "npc"
 interact_id = "charger_student"
-line = "(You offer sympathy) Sorry, I don't have a spare either. Maybe check the kiosk?"
+line = "You: \"Sorry, I don't have a spare either. Try the kiosk?\""
 character = "crowd_student_a"
 title = "Student with a Mismatched Charger"
 prompt = "A tired freshman keeps jamming a two-pin foreign charger into the Malaysian three-pin socket."
 choice_yes = "Lend Spare 3-Pin Adapter"
 choice_no = "Leave It"
-yes_line = "Wait—seriously?! You're an actual lifesaver, bro! My phone's on 3% and my parents are waiting for my call!"
-no_line = "The freshman sighs and keeps jiggling the plug."
+yes_line = "Wait, seriously?! You're a lifesaver, bro! I'm on 3% and my parents are waiting for my call!"
+no_line = "The freshman sighs and keeps jiggling the plug. You keep the adapter, and the knowledge of it."
 yes_effects = {
 "A": 5,
-"C": 5,
-"O": 3
+"C": 4
+}
+no_effects = {
+"A": 2
 }
 requires_item = "adapter_plug"
 

@@ -68,13 +68,13 @@ script = ExtResource("snap_fs")
 [node name="NoticeBoard" parent="." unique_id=810000002 instance=ExtResource("98_opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.2047, 2)
 interact_id = "mahallah_noticeboard"
-line = "A laminated Ta'aruf Week schedule and a faded block layout map, pinned under glass."
+line = "The Ta'aruf Week schedule, and a block map faded beyond all usefulness."
 
 [node name="InternationalStudent" parent="." unique_id=810000003 instance=ExtResource("98_opt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.72, 0.20477223, 5.2)
 kind = "npc"
 interact_id = "international_student"
-line = "Excuse me... do you know where registration for Block C is?"
+line = "Excuse me... where's registration for Block C?"
 character = "international_student"
 
 [node name="Facilitator" parent="." unique_id=715044493 instance=ExtResource("chr_fm")]
@@ -85,7 +85,7 @@ script = ExtResource("snap_fs")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.27, 0.20477223, -4.6)
 kind = "npc"
 interact_id = "chatting_freshmen"
-line = "Bro, you're from Kelantan too? Your slang gave it away!|Which block did you get? I heard Block C has the best view.|Should've come at eight, this queue is so long already."
+line = "Bro, you're from Kelantan too? Your slang gave it away!|Which block did you get? I heard Block C has the best view.|Should've come at eight. This queue is so long already."
 character = "crowd_student_a"
 
 [node name="Friend1" parent="ChattingGroup" instance=ExtResource("chr_c")]
