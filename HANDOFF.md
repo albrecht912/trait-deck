@@ -37,7 +37,7 @@ Written 2026-12-22 when the user moved from Opus 5.5 to Opus 5.6. It merges what
 
 | Path | What |
 |---|---|
-| `scenes/story.gd` | The whole game flow, `STEPS` in play order. The header documents every key: room, item, beat, mood, auto, cast, place, spawn, talk, hide, queue, dress, rows, arrive, shots, fade, follow, midway, stay, claps, moves, view, intro, offers, pre, qte, gate, after_qte, quiz, post. It also holds `RESPONSES` (NPC reply bubbles keyed by card id) |
+| `scenes/story.gd` | The whole game flow, `STEPS` in play order. The header documents every key: room, item, beat, mood, auto, cast, place, spawn, talk, hide, queue, dress, rows, arrive, shots, fade, follow, midway, props, gait, opening, moves, view, intro, offers, pre, qte, gate, after_qte, quiz, post. It also holds `RESPONSES` (NPC reply bubbles keyed by card id) |
 | `scenes/session_manager.gd` | Runs the steps: loads rooms, runs cutscenes, offers, gates, cast, moves, shots, the quiz, the hand, saving and telemetry |
 | `data/seed.json` | ITEM (choice context text) / CARD_OPTION / CARD_EFFECT. Upserted into SQLite on launch, never deleted. Card id = item × 10 + option (A=1…D=4); a bag card (needs a held item) takes the last number |
 | `database_manager.gd`, `telemetry_tracker.gd`, `trait_profile.gd` | Autoloads: the DB (`user://traitdeck_save.db`), stealth telemetry, scoring/archetypes/results text |
@@ -57,7 +57,7 @@ Godot executable: `/c/Program Files/Godot/Godot.exe`. Reference photos: `G:\Pict
 
 ## 4. Gotchas learned the hard way
 
-- **Quit crash:** a coroutine still waiting at quit must not hold script-class-typed locals or a `PackedScene`. Return a `Signal` to await instead, and keep popups untyped. `_cutscene()`, `ItemPopup.choice()` and the quiz all follow this.
+- **Quit crash:** a coroutine still waiting at quit must not hold script-class-typed locals or a `PackedScene`. Return a `Signal` to await instead, and keep popups untyped. `_cutscene()`, `ItemPopup.choice()` and the quiz all follow this. The same crash came from the "Tip" locals sitting inside `_walk_path`, so quitting during any scripted move crashed; they now live in `_tip()`. If a test exits 139 after all its checks pass, look for this first.
 - **Tests:**
   - Run the suites one at a time, or give each its own `APPDATA` folder holding a copy of `Godot/app_userdata/TraitDeck/traitdeck_save.db` (checked with 4 at once). Most share `user://traitdeck_save.db`, so parallel runs lock each other out ("Out of bounds get index '0'" in `migrate`).
   - Lambdas capture arrays by reference. Set `done[0] = false`; don't rebind `done = [false]`.
@@ -89,10 +89,20 @@ The user annotates a plan per scene, and Claude lays the room out to match and s
 
 Act II-2, the Queue Cutter (`shas_foyer`, choice 10), was built on 2026-12-22, and Act II-3 (safety briefing `kulliyyah_hall` 11, kitten `mosque_walkway` 12) Act II-4 (silent tremors, `kulliyyah_hall` 13), Act II-5 (lost freshman, `kulliyyah_courtyard` 14) and Act III-1 (rain collapse, `rain_corridor` 15: `qte_moves`, `call_moves`, `gait`, the arrow is a decoy and the trigger sits halfway) on 2026-12-23. All committed in `35af57c`. Act III-2 (clinic, `iium_clinic` 16) followed on 2026-12-23, committed in `0acbda6`: `["Fade", "out"/"in"]` drains the colour, `closing` plays after any card, the bed is `assets/props/clinic_bed.glb` (hidden until the fade). Clinic staff and patients are `seated_student.gd` nodes in the room scene; its `pose` picks the clip they hold. Act III-3 (Bai'ah, `shas_prayer_hall` 17), same day, committed in `0acbda6`: `rows` takes `"stand": clip`, `["Rows", clip]` poses the whole hall, `["Pan", ...]` drifts a close-up. Act III-4 (epilogue, `behind_masjid_courtyard` 18), same day, committed in `0acbda6`: camera mode `"Follow"` walks behind the player, `["Turn", who, yaw, seconds]`, mood `"sunset"`, `shots.start` can drift, `DressCode` skips `BoothRep*` nodes, and the HUD stays off once Haris is found. Booths, students and name signs are hand-placed in the `.tscn`.
 
+**Staging pass, 2026-12-23 (merged into `main`):** Act I and Act II-1 were restaged with new shots and acting; steps 10 and 11 were improved; the rest were replayed and left alone. What changed in the scripting (the `story.gd` header has the details):
+- New step keys: `props`, `opening`, `gait`. `midway` is now `{"trigger", "moves"}`. The `claps` and `stay` keys are gone; use `["Claps", who, times]` inside moves.
+- New moves: `["At", who, pos, yaw]` puts someone in place for a cut, `["Gait", who, "_x"]` changes what they carry.
+- Each step starts empty-handed: the loader resets the player's `gait` to the step's own `gait` (or none).
+- Using an item always uses it up (offers, POI prompts, bag cards, the gate's `need` and `skip_if`). The `consume` and `consume_item` flags are gone.
+- `UsrahCircle1`-`5` in `musolla.tscn` (`scenes/usrah_circle.gd`) are the background circles. Mahallah office and musolla are brothers only; `crowd_student_b` and `crowd_cluster` contain girls.
+- `["Reply"]` must be a top-level entry in a phase. Inside `Seq` it isn't found, and the bubble plays twice.
+- `stand_sad` is `stand_droop` without the phone. Check `PHONE_CLIPS` before picking a clip.
+- Heads are about 0.4 m in radius, so put over-the-shoulder cameras well to the side.
+- `mahallah_room` has a front wall that `mahallah_room.gd` shows in full only while a shot is inside the room.
+
 **Next:** every scene has had its first layout pass. What is left is the user's review (**Waiting on you** in FEATURES.md) and the gaps below.
 
 Known gaps:
-- There's no brochure prop.
 - There's only one model for female students (in tudung).
 - The queue cutter, stranger and usrah circle reuse `crowd_student_*`.
 

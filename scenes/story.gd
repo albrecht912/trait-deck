@@ -18,8 +18,11 @@ class_name Story
 ##          "pose:<CharacterAnimator clip>", or "gait:_x" for their own walk_x / idle_x clips]};
 ##          a name the room already has is skipped.
 ##          Reply speakers (RESPONSES) must be a room node or in the step's cast.
-##   place  room nodes to move (and show) for this step: {"NodeName": [position, optional yaw]}
-##   spawn  player start instead of the SpawnPoint: [position, optional yaw in degrees, optional "sit" to start in a chair]
+##   place  room nodes to move (and show) for this step: {"NodeName": [position, optional yaw, optional "pose:<clip>"]}
+##   props  small things from scenes/props set down for this step: {"NodeName": [prop, position, optional yaw, optional false: hidden until ["Show", node]]}
+##   gait   the player's own walk_x / idle_x clips from the start of the step, e.g. "_plate"
+##   opening  phases as in "moves" played as the step fades in, before "intro"
+##   spawn  player start instead of the SpawnPoint: [position, optional yaw in degrees, optional "sit" / "floor" to start in a chair / on the carpet]
 ##   talk   room node to press E on ("Talk") to start the cards; walking into the waypoint doesn't
 ##   hide   room nodes to hide for this step
 ##   queue  "auto" steps: line ahead of the player that is served and leaves before the cards:
@@ -35,10 +38,7 @@ class_name Story
 ##   fade   blink to black and back on load even without a title
 ##   follow cast character who walks beside the player (scenes/follower.gd)
 ##   midway scripted beat when the player crosses a trigger on the way to the waypoint:
-##          {"trigger": Area3D node, "walks": [walk, ...] as in "moves" (a walk may end
-##           [who, [points], "lean" or "stop", yaw]), "shot": [camera position, look-at point], "lines"}
-##   stay   same room as the step before: a short fade, the player kept where they stand
-##   claps  after a card, the circle claps: {card_id: [[[who, ...], claps], ...]}, phases in turn
+##          {"trigger": Area3D node, "moves": [phase, ...] as in "moves"}
 ##   moves  after a card, characters walk paths: {card_id: [phase, ...]}; a phase is a list of
 ##          walks that run at once: [who ("Player" or a room/cast node), [points], end, yaw] where
 ##          end is "sit" (stool), "floor" (carpet), "stop", "back" (walks backwards, facing yaw), "lean" or "pose:<CharacterAnimator clip>";
@@ -53,6 +53,8 @@ class_name Story
 ##          (0 seconds: just puts them there); ["Drop", node] lets go of what a "gait" carries; ["Shake"] jolts the camera with lightning
 ##          ["Fade", "out"] drains the colour and fades to black, ["Fade", "in"] comes back;
 ##          ["Pan", camera position, look-at point, seconds] drifts the close-up there, nobody waits; ["Rows", clip] poses everyone in "rows";
+##          ["Claps", [who, ...], times] claps in time; ["At", who, position, yaw] puts them there at once, for a camera cut;
+##          ["Gait", who, "_x"] gives them their own walk_x / idle_x clips ("" ends it);
 ##          ["Turn", who, yaw, seconds] turns them round on the spot, keeping their pose
 ##   closing  phases as in "moves" played after any card's own moves
 ##   during cutscenes played from inside "arrive" by ["Lines", i]: [[line, ...], ...]
@@ -60,9 +62,9 @@ class_name Story
 ##          served walk out along]}; it moves up on ["Queue", ...] and again as the scene fades out
 ##   view   camera area (AABB) instead of the whole room, for a closer, fixed-area shot
 ##   intro  cutscene when the room loads, before the player can move
-##   offers Yes/No prompts to use a held item:
+##   offers Yes/No prompts to use a held item (yes uses it up):
 ##          {"at": "intro" | "card", "cards": [card_id, ...] (at "card" only), "item",
-##           "ask", "yes", "no", "effects": {"A": 5, ...}, "consume", "gait" (the player's walk from then on), "yes_lines", "no_lines"}
+##           "ask", "yes", "no", "effects": {"A": 5, ...}, "gait" (the player's walk from then on), "yes_lines", "no_lines"}
 ##   pre    cutscene at the waypoint, before the cards
 ##   qte    QTEUI sequence played after "pre", before the cards
 ##   gate   the player must find something before the story goes on:
@@ -90,8 +92,8 @@ class_name Story
 ## "cast"; an optional third entry "has:<item>" / "not:<item>" works as in cutscenes.
 const RESPONSES := {
 	# Act I, Scene 1 — the registration queue and the counter
-	1013: [["Crowd", "(laughs) Finally, someone else! Their GPS literally sent us past the bus depot twice."],
-		["Crowd", "Welcome to the club, bro. Good luck with check-in—maybe we'll bump into each other at the briefing later!"]],
+	1013: [["Freshman1", "(laughs) Finally, someone else! Their GPS literally sent us past the bus depot twice."],
+		["Freshman2", "Welcome to the club, bro. Good luck with check-in—maybe we'll bump into each other at the briefing later!"]],
 	1021: [["Facilitator", "Wah, steady lah! Honestly? Tiring, lots of walking, tons of briefings—but you'll meet good people. Just keep water with you and don't skip meals, okay? Block C, third floor, straight that way."]],
 	1022: [["Facilitator", "Yep, right through that doorway and up the stairwell on the left. Room 304 is the second door from the pantry. Safe settling in!"]],
 	1023: [["Facilitator", "Oh, alright then. Must be tired from the drive. Block C, third floor—go get some rest before the online briefing."]],
@@ -183,6 +185,8 @@ const CLINIC_BED := ["Shot", Vector3(-3.68, 1.15, -4.51), Vector3(-2.82, 0.78, -
 
 ## Act II-2 foyer, cards A and B: he steps out of the gap and walks round to the back of the line,
 ## then you and Haris close it up.
+const CUTTER_TOLD := [["Shot", Vector3(1.75, 1.45, -4.35), Vector3(0.1, 0.95, -3.1), "cut"], ["Player", [], "pose:chat_talk", 180.0], ["Wait", 1.6]]
+const CUTTER_SORRY := [["Shot", Vector3(1.9, 1.5, -2.6), Vector3(-0.05, 0.95, -4.0), "cut"], ["Player", [], "stop", 180.0], ["QueueCutter", [], "pose:chat_talk", 20.0], ["Reply"]]
 const CUTTER_RETREATS := [
 	[["QueueCutter", [Vector3(2.05, 0, -3.8), Vector3(2.05, 0, 0.4), Vector3(0, 0, 0.4), Vector3(0, 0, -1.3)], "stop", 180.0],
 		["Shot", Vector3(3.2, 3.6, 1.8), Vector3(0, 0.6, -2.4)]],
@@ -190,75 +194,217 @@ const CUTTER_RETREATS := [
 		["QueueLate0", [Vector3(0, 0, -3.65)], "stop", 180.0], ["QueueLate1", [Vector3(0, 0, -2.9)], "stop", 180.0]],
 ]
 
-## Act I-5 musolla: everyone in your usrah circle who claps along in Choice 7.
-const USRAH_CIRCLE := ["Circle", "CircleStudent", "Haris", "Player"]
-## Act I-4 cafe: the cafe's south entrance path, and you and Haris taking the corner table's two free stools.
-const CAFE_EXIT := [Vector3(-0.2, 0, 3.3), Vector3(-1.7, 0, 5.5), Vector3(-2.6, 0, 7.2), Vector3(-2.6, 0, 11.8)]
-const CAFE_TAKE_SEATS := [["Player", [Vector3(-2.0, 0, 6.7), Vector3(-4.35, 0, 6.7), Vector3(-4.35, 0, 6.1)], "sit", 180.0],
-	["Haris", [Vector3(-2.9, 0, 7.2), Vector3(-5.35, 0, 7.2), Vector3(-5.35, 0, 6.1)], "sit", 180.0]]
+## Act I-2 Room 304 angles: Haris by his bed past your shoulder, you from his side, then him sitting on the bed and you.
+const ROOM_HARIS := ["Shot", Vector3(1.6, 1.5, -1.2), Vector3(3.2, 0.95, -0.3), "cut"]
+const ROOM_YOU := ["Shot", Vector3(2.85, 1.45, -0.95), Vector3(1.5, 1.0, -0.25), "cut"]
+const ROOM_BED := ["Shot", Vector3(2.3, 1.6, 0.15), Vector3(3.95, 1.2, -0.25), "cut"]
+const ROOM_BED_YOU := ["Shot", Vector3(3.5, 1.6, 0.1), Vector3(2.3, 1.05, -0.75), "cut"]
+## Act I-3 at the desk, from behind the laptop: you, and both of you.
+const DESK_YOU := ["Shot", Vector3(3.95, 1.45, 0.85), Vector3(3.4, 1.15, 2.2), "cut"]
+const DESK_BOTH := ["Shot", Vector3(4.15, 1.75, 0.7), Vector3(3.8, 1.1, 2.2), "cut"]
+## Act I-4 cafe: the south entrance path, and dinner at the corner table (you at x -4.35, Haris at -5.35, facing -Z).
+const CAFE_EXIT := [Vector3(-1.9, 0, 5.5), Vector3(-2.6, 0, 7.2), Vector3(-2.6, 0, 11.8)]
+const CAFE_SEATED := [["Shot", Vector3(-4.85, 1.7, 4.1), Vector3(-4.85, 1.0, 6.1), "cut"], ["Haris", [], "sit", 180.0], ["Wait", 1.6]]
+const CAFE_FRESH := [["Shot", Vector3(-4.85, 1.4, 5.25), Vector3(-5.25, 1.12, 6.1), "cut"], ["Haris", [], "pose:sit_tired", 180.0], ["Lines", 7]]
+const CAFE_KEROPOK := [["Shot", Vector3(-4.85, 1.5, 5.15), Vector3(-4.95, 1.1, 6.1), "cut"], ["Haris", [], "pose:sit_steal", 180.0], ["Lines", 8]]
+## Act I-5 musolla: twelve in the usrah circle besides you, seat by seat from your right (Haris) round to CircleStudent.
+const USRAH_CAST := {
+	"Haris": ["haris", Vector3(0.95, 0, -0.23), -152.0, "floor"],
+	"Circle2": ["crowd_student_a", Vector3(1.69, 0, -0.89), -125.0, "floor"],
+	"Circle3": ["crowd_student_c", Vector3(2.04, 0, -1.80), -97.0, "floor"],
+	"Circle4": ["crowd_student_a", Vector3(1.92, 0, -2.78), -69.0, "floor"],
+	"Circle5": ["crowd_student_c", Vector3(1.36, 0, -3.58), -42.0, "floor"],
+	"Circle6": ["crowd_student_c", Vector3(0.49, 0, -4.04), -14.0, "floor"],
+	"Circle": ["crowd_student_a", Vector3(-0.49, 0, -4.04), 14.0, "floor"],
+	"Circle8": ["crowd_student_c", Vector3(-1.36, 0, -3.58), 42.0, "floor"],
+	"Circle9": ["crowd_student_a", Vector3(-1.92, 0, -2.78), 69.0, "floor"],
+	"Circle10": ["crowd_student_c", Vector3(-2.04, 0, -1.80), 97.0, "floor"],
+	"Circle11": ["crowd_student_a", Vector3(-1.69, 0, -0.89), 125.0, "floor"],
+	"CircleStudent": ["crowd_student_c", Vector3(-0.95, 0, -0.23), 152.0, "floor"],
+	"Facilitator": ["facilitator_m", Vector3(0.9, 0, -4.95), -10.0],
+}
+const USRAH_CIRCLE := ["Haris", "Circle2", "Circle3", "Circle4", "Circle5", "Circle6", "Circle", "Circle8", "Circle9", "Circle10", "Circle11", "CircleStudent", "Player"]
+const USRAH_YOU := ["Shot", Vector3(3.15, 1.15, 0.75), Vector3(3.5, 0.6, 2.65), "cut"]
+const USRAH_FACE := ["Shot", Vector3(2.75, 1.05, 1.05), Vector3(3.04, 0.62, 2.74), "cut"]
+const USRAH_ACROSS := ["Shot", Vector3(4.0, 2.1, 4.9), Vector3(2.8, 1.05, 0.5), "cut"]
+const USRAH_LOOK := [USRAH_ACROSS, ["Haris", [], "pose:sit_right", -152.0],
+	["Circle2", [], "pose:sit_right", -125.0], ["Circle3", [], "pose:sit_right", -97.0], ["Circle4", [], "pose:sit_right", -69.0], ["Circle5", [], "pose:sit_right", -52.0],
+	["Circle8", [], "pose:sit_left", 52.0], ["Circle9", [], "pose:sit_left", 69.0], ["Circle10", [], "pose:sit_left", 97.0], ["Circle11", [], "pose:sit_left", 125.0], ["CircleStudent", [], "pose:sit_left", 152.0]]
+const USRAH_LAUGH := [USRAH_ACROSS, ["Haris", [], "pose:sit_laugh", -152.0], ["Circle2", [], "pose:sit_laugh", -125.0], ["Circle4", [], "pose:sit_laugh", -69.0], ["Circle6", [], "pose:sit_laugh", -14.0],
+	["Circle", [], "pose:sit_laugh", 14.0], ["Circle9", [], "pose:sit_laugh", 69.0], ["Circle10", [], "pose:sit_laugh", 97.0], ["CircleStudent", [], "pose:sit_laugh", 152.0]]
+
+## Act II-1 prayer hall, from the row in front: you and Haris with the aisle at the edge, your taken seat, and the row behind.
+const HALL_BOTH := ["Shot", Vector3(-0.45, 1.3, -2.2), Vector3(-1.2, 0.6, -0.1), "cut"]
+const SEAT_WIDE := ["Shot", Vector3(0.3, 1.5, -2.5), Vector3(-1.1, 0.6, -0.1), "cut"]
+const SEAT_BACK := ["Shot", Vector3(0.9, 1.7, -0.6), Vector3(-1.0, 0.5, 1.7), "cut"]
 
 const STEPS: Array[Dictionary] = [
 	# ---------------- ACT I: SETUP ----------------
-	{
-		"room": "res://scenes/mo_office.tscn", "item": 101, "talk": "Crowd",
+	{  # the three freshmen talk by the waypoint; two people already queue where the next step's line stands
+		"room": "res://scenes/mo_office.tscn", "item": 101, "talk": "Freshman1",
 		"title": "Act I\nArrival in Solitude", "mood": "act1",
 		"beat": ["09:00", "Fri", "18 Sep", "Register at the Mahallah Office", "Nobody from my school came here. Just me."],
-		"intro": [
-			["", "You stand at the edge of the Mahallah registration queue, clutching your offer letter folder until the plastic sleeve warps under your thumb."],
-			["", "Around you, clusters of freshmen are already trading jokes: old schoolmates, boarding-school batches, cousins. Nobody from your secondary school enrolled at IIUM."],
+		"spawn": [Vector3(-1.2, 0.1, 3.4), 150.0],
+		"hide": ["Crowd"],
+		"cast": {"Freshman1": ["crowd_student_c", Vector3(-0.55, 0, -0.35), 57.0, "pose:chat_talk"],
+			"Freshman2": ["crowd_student_a", Vector3(0.6, 0, -0.3), -62.0, "pose:chat_laugh"],
+			"Freshman3": ["crowd_student_a", Vector3(0.1, 0, 0.7), -175.0, "pose:chat_laugh"],
+			"Queue0": ["crowd_student_a", Vector3(-8.1, 0, -0.9), 180.0], "Queue1": ["crowd_student_c", Vector3(-8.1, 0, -0.15), 180.0]},
+		"shots": {"start": [Vector3(-0.5, 1.35, 1.3), Vector3(-1.2, 0.95, 3.4), Vector3(-0.8, 1.25, 1.75), Vector3(-1.2, 0.95, 3.4), 7.0]},
+		"hold_shot": true,
+		"opening": [
+			[["Player", [], "pose:stand_folder", 165.0], ["Lines", 0]],
+			[["Shot", Vector3(3.6, 1.7, 3.4), Vector3(5.9, 0.85, 1.0), "cut"], ["Pan", Vector3(3.2, 2.3, 4.6), Vector3(3.4, 0.7, 0.4), 6.0], ["Lines", 1]],
 		],
-		"pre": [
-			["", "Just ahead in line, a group of three freshmen are laughing about taking the wrong turn at the Gombak roundabout. One of them glances back toward the queue."],
+		"arrive": [
+			[["Shot", Vector3(4.05, 1.35, 2.6), Vector3(5.95, 0.95, 0.95), "cut"], ["At", "Player", Vector3(4.2, 0, 0.7), 80.0],
+				["Lines", 2], ["Seq", [["Wait", 2.2], ["Freshman3", [], "stop", -175.0], ["Turn", "Freshman3", -88.0, 0.5]]]],
+			[["Shot", Vector3(3.0, 1.75, 2.3), Vector3(5.4, 0.95, 0.8), "cut"]],
 		],
-		"post": [
-			["", "The freshmen finish laughing and walk forward into the registration line. You join the queue behind them."],
+		"moves": {
+			1011: [  # A: over at the noticeboard, one ear on the group
+				[["Shot", Vector3(-6.7, 1.5, 3.7), Vector3(-8.5, 1.05, 2.0), "cut"], ["At", "Player", Vector3(-8.0, 0, 2.05), -90.0], ["Freshman3", [], "pose:chat_laugh", -175.0]],
+				[["Player", [], "pose:stand_read", -90.0], ["Pan", Vector3(-7.0, 1.4, 3.2), Vector3(-8.6, 1.1, 2.0), 3.6], ["Wait", 3.6]],
+			],
+			1012: [  # B: every document in the folder
+				[["Shot", Vector3(5.1, 1.35, 1.9), Vector3(4.2, 0.95, 0.7), "cut"], ["Player", [], "pose:stand_papers", 60.0]],
+				[["Wait", 3.6]],
+			],
+			1013: [  # C: laughing along
+				[["Shot", Vector3(4.6, 1.7, 3.7), Vector3(5.3, 0.95, 0.7), "cut"], ["Player", [], "pose:chat_laugh", 80.0], ["Freshman1", [], "pose:chat_laugh", -80.0], ["Freshman2", [], "pose:chat_laugh", -88.0], ["Freshman3", [], "pose:stand_wave", -110.0], ["Reply"]],
+			],
+			1014: [  # D: earbuds in, eyes down
+				[["Shot", Vector3(3.0, 1.3, 1.75), Vector3(4.2, 0.95, 0.75), "cut"], ["Player", [], "pose:stand_earbuds", -55.0], ["Freshman3", [], "pose:chat_laugh", -175.0]],
+				[["Pan", Vector3(3.25, 1.2, 1.5), Vector3(4.2, 0.9, 0.75), 4.0], ["Wait", 4.0]],
+			],
+		},
+		"closing": [  # the freshmen stroll into the line and you fall in behind them, where the next step picks up
+			[["Shot", Vector3(1.9, 2.0, 5.6), Vector3(0.3, 0.7, 1.4), "cut"], ["Pan", Vector3(0.6, 1.8, 5.7), Vector3(-1.6, 0.7, 1.4), 4.5], ["At", "Player", Vector3(4.2, 0, 3.4), -90.0],
+				["At", "Freshman1", Vector3(2.6, 0, 1.3), -90.0], ["At", "Freshman2", Vector3(3.4, 0, 1.9), -90.0], ["At", "Freshman3", Vector3(4.1, 0, 2.5), -90.0]],
+			[["Freshman1", [Vector3(-2.15, 0, 1.65)], "stop", 180.0], ["Freshman2", [Vector3(-2.15, 0, 2.4)], "stop", 180.0], ["Freshman3", [Vector3(-2.15, 0, 3.15)], "stop", 180.0],
+				["Player", [Vector3(-2.15, 0, 3.9)], "stop", 180.0], ["Lines", 3]],
+		],
+		"during": [
+			[["", "You stand at the edge of the Mahallah registration queue, clutching your offer letter folder until the plastic sleeve warps under your thumb."]],
+			[["", "Around you, clusters of freshmen are already trading jokes: old schoolmates, boarding-school batches, cousins. Nobody from your secondary school enrolled at IIUM."]],
+			[["", "Just ahead in line, a group of three freshmen are laughing about taking the wrong turn at the Gombak roundabout. One of them glances back toward the queue."]],
+			[["", "The freshmen finish laughing and walk forward into the registration line. You join the queue behind them."]],
 		],
 	},
 	{
 		"room": "res://scenes/mo_office.tscn", "item": 102, "mood": "act1", "auto": true,
 		# the freshmen are served one by one and leave by the exit doors; the player shuffles up to the counter
-		"view": AABB(Vector3(-8.3, -5, -3.0), Vector3(13.2, 20, 8.65)),
 		"spawn": [Vector3(-2.15, 0.1, 3.9), 180.0],
 		"hide": ["Crowd"],
-		"queue": {"models": ["crowd_student_a", "crowd_student_b", "crowd_student_c", "crowd_student_a", "crowd_student_b"],
+		"queue": {"models": ["crowd_student_a", "crowd_student_c", "crowd_student_a", "crowd_student_c", "crowd_student_a"],
 			"front": Vector3(-2.15, 0.1, 0.15), "exit": Vector3(9.3, 0.1, 4.5)},
 		"beat": ["09:40", "Fri", "18 Sep", "Collect your room key", ""],
-		"pre": [
-			["", "The senior Ta'aruf facilitator in a crisp vest checks your slip and slides a brass key across the table."],
-			["FACILITATOR", "Room 304, third floor. Alone ah? Where are you from? Long drive to Gombak?"],
+		"shots": {"start": [Vector3(1.3, 2.3, -2.4), Vector3(-2.0, 0.6, 2.0), Vector3(-0.3, 1.6, -1.9), Vector3(-2.2, 0.85, 0.9), 14.0]},
+		"arrive": [
+			[["Shot", Vector3(-0.3, 1.6, 0.9), Vector3(-2.35, 0.95, -0.75), "cut"], ["Facilitator", [], "pose:stand_chart", 5.0]],
+			[["Seq", [["Wait", 1.8], ["Facilitator", [], "pose:stand_key", 5.0], ["Wait", 0.6], ["Player", [], "pose:stand_take", 180.0]]], ["Lines", 0]],
+			[["Shot", Vector3(-1.15, 1.45, -0.05), Vector3(-2.3, 1.08, -1.25), "cut"], ["Facilitator", [], "pose:chat_talk", 5.0], ["Lines", 1]],
+			[["Shot", Vector3(0.6, 1.6, 1.0), Vector3(-2.1, 1.0, -0.4), "cut"], ["Player", [], "stop", 180.0], ["Facilitator", [], "stop", 5.0]],
+		],
+		"moves": {
+			1021: [[["Shot", Vector3(-0.95, 1.45, -1.35), Vector3(-2.1, 1.0, 0.1), "cut"], ["Player", [], "pose:chat_talk", 180.0], ["Wait", 1.4]],
+				[["Shot", Vector3(-1.15, 1.45, -0.05), Vector3(-2.3, 1.08, -1.25), "cut"], ["Facilitator", [], "pose:chat_laugh", 5.0], ["Reply"]]],
+			1022: [[["Shot", Vector3(-0.95, 1.45, -1.35), Vector3(-2.1, 1.0, 0.1), "cut"], ["Player", [], "pose:stand_nod", 180.0], ["Wait", 1.4]],
+				[["Shot", Vector3(-0.6, 1.6, 0.4), Vector3(-2.3, 1.0, -1.2), "cut"], ["Facilitator", [], "pose:stand_point", 5.0], ["Reply"]]],
+			1023: [[["Shot", Vector3(-0.95, 1.45, -1.35), Vector3(-2.1, 1.0, 0.1), "cut"], ["Player", [], "pose:stand_got_key", 180.0], ["Wait", 2.4]],
+				[["Shot", Vector3(-1.15, 1.45, -0.05), Vector3(-2.3, 1.08, -1.25), "cut"], ["Facilitator", [], "pose:stand_nod", 5.0], ["Reply"]]],
+			1024: [[["Shot", Vector3(-0.95, 1.45, -1.35), Vector3(-2.1, 1.0, 0.1), "cut"], ["Player", [], "pose:stand_sad", 180.0], ["Wait", 1.0]],
+				[["Shot", Vector3(1.5, 1.6, 2.4), Vector3(-1.6, 1.0, -0.2), "cut"], ["Player", [Vector3(0.6, 0, 1.6)], "stop", 60.0], ["Facilitator", [], "pose:stand_wave", 30.0], ["Reply"]]],
+		},
+		"closing": [  # off to the Block C stairwell
+			[["Shot", Vector3(4.6, 1.7, 6.6), Vector3(1.4, 0.8, 2.4), "cut"], ["At", "Player", Vector3(-0.4, 0, 1.8), 75.0], ["Pan", Vector3(5.6, 1.7, 7.0), Vector3(4.2, 0.8, 3.8), 3.4]],
+			[["Player", [Vector3(5.6, 0, 3.9)], "stop", 75.0]],
+		],
+		"during": [
+			[["", "The senior Ta'aruf facilitator in a crisp vest checks your slip and slides a brass key across the table."]],
+			[["FACILITATOR", "Room 304, third floor. Alone ah? Where are you from? Long drive to Gombak?"]],
 		],
 	},
 	{
 		"room": "res://scenes/mahallah_room.tscn", "item": 103,
 		"title": "Room 304 & The Hidden Pillbox", "mood": "act1",
 		"beat": ["13:00", "Fri", "18 Sep", "Settle in, then rest on your bed before the 14:45 briefing", ""],
-		"intro": [
-			["", "You push open the heavy wooden door of Room 304, bracing yourself for an awkward nod from a stranger. Instead, a guy your age is tangled waist-deep in a navy-blue fitted bedsheet, losing the fight with his mattress."],
-			["", "He freezes, peeks out from behind the fabric, and bursts out laughing."],
-			["HARIS", "Assalamualaikum! Give me five seconds—I swear this bedsheet is winning the fight. I'm Haris, by the way. KICT."],
-			["YOU", "Waalaikumussalam. KICT too."],
-			["HARIS", "No way! Wait—did you come with anyone from your old school?"],
-			["YOU", "No. Just me."],
-			["HARIS", "Seriously? Same here! Everyone from my batch went down south. Looks like it's you and me against Gombak, bro."],
+		"spawn": [Vector3(0.1, 0.1, 3.0), 160.0],
+		"place": {"Haris": [Vector3(3.25, 0.1, -0.35), -80.0, "pose:stand_tangle"]},
+		"shots": {"start": [Vector3(-1.45, 2.0, 2.75), Vector3(2.0, 0.8, 0.45), Vector3(-0.95, 1.75, 2.2), Vector3(2.6, 0.9, 0.0), 7.0]},
+		"hold_shot": true,
+		"opening": [
+			[["Player", [Vector3(0.25, 0, 2.0)], "stop", 128.0], ["Lines", 0]],
+			[ROOM_HARIS, ["At", "Player", Vector3(1.45, 0, -0.3), 92.0], ["Haris", [], "pose:stand_caught", -88.0], ["Lines", 1]],
+			[["Haris", [], "stop", -88.0], ["Lines", 2]],
+			[ROOM_YOU, ["Player", [], "pose:stand_wave", 92.0], ["Lines", 3]],
+			[ROOM_HARIS, ["Player", [], "stop", 92.0], ["Haris", [], "pose:chat_talk", -88.0], ["Lines", 4]],
+			[ROOM_YOU, ["Player", [], "pose:stand_awkward", 92.0], ["Lines", 5]],
+			[ROOM_HARIS, ["Player", [], "stop", 92.0], ["Haris", [], "pose:chat_laugh", -88.0], ["Lines", 6]],
+			[["Haris", [Vector3(2.66, 0, -0.61)], "stop", -34.0]],  # back to his desk while you unpack
 		],
-		"pre": [
-			["", "As you unpack, you turn to ask where the wall socket is, and catch Haris zipping a small padded black medical pouch and sliding it beneath his folded baju Melayu."],
-			["", "He notices you looking and closes the wardrobe door with a smooth, practiced smile."],
-			["HARIS", "Just travel stuff my mom overpacked. You know how mothers are—panadol, plasters, enough minyak angin for a whole battalion."],
+		"arrive": [  # Haris at his wardrobe; then on his bed, phone out
+			[["Shot", Vector3(0.95, 1.5, -1.05), Vector3(2.95, 0.95, 0.1), "cut"], ["At", "Player", Vector3(0.6, 0, 1.4), 120.0], ["At", "Haris", Vector3(2.95, 0, -0.1), 0.0]],
+			[["Haris", [], "pose:stand_zip", 0.0], ["Pan", Vector3(1.5, 1.4, -0.95), Vector3(2.95, 0.95, 0.05), 5.0], ["Lines", 7]],
+			[["Haris", [], "pose:stand_shut", 0.0], ["Lines", 8]],
+			[["Turn", "Haris", -60.0, 0.4]],
+			[["Haris", [], "pose:chat_talk", -60.0], ["Lines", 9]],
+			[["Shot", Vector3(1.75, 1.7, 0.3), Vector3(3.8, 1.3, -0.1), "cut"], ["At", "Player", Vector3(2.3, 0, -0.75), 80.0], ["At", "Haris", Vector3(4.0, 0.13, -0.25), -90.0]],
+			[["Haris", [], "sit", -90.0]],
+			[["Haris", [], "pose:sit_phone", -90.0]],
+		],
+		"moves": {
+			1031: [[ROOM_BED_YOU, ["Player", [], "pose:chat_talk", 75.0], ["Haris", [], "sit", -90.0], ["Wait", 1.6]], [ROOM_BED, ["Player", [], "stop", 75.0], ["Haris", [], "pose:sit_chat", -80.0], ["Reply"]]],
+			1032: [[ROOM_BED_YOU, ["Player", [], "pose:stand_count", 75.0], ["Haris", [], "sit", -90.0], ["Wait", 2.4]], [ROOM_BED, ["Player", [], "stop", 75.0], ["Haris", [], "pose:sit_laugh", -80.0], ["Reply"]]],
+			1033: [[ROOM_BED_YOU, ["Player", [], "pose:stand_cheer", 75.0], ["Haris", [], "sit", -90.0], ["Wait", 1.6]], [ROOM_BED, ["Player", [], "stop", 75.0], ["Haris", [], "pose:sit_fist", -80.0], ["Reply"]]],
+			1034: [[ROOM_BED_YOU, ["Player", [], "pose:stand_sad", 75.0], ["Haris", [], "sit", -90.0], ["Wait", 1.6]], [ROOM_BED, ["Player", [], "stop", 75.0], ["Haris", [], "pose:sit_soften", -80.0], ["Reply"]]],
+		},
+		"closing": [  # your own bed, a breath before the briefing
+			[["Shot", Vector3(2.7, 1.8, 1.7), Vector3(3.85, 0.95, 3.2), "cut"], ["At", "Player", Vector3(3.75, 0.13, 3.15), 180.0]],
+			[["Player", [], "sit", 180.0]],
+			[["Player", [], "pose:sit_exhale", 180.0], ["Wait", 2.2]],
+		],
+		"during": [
+			[["", "You push open the heavy wooden door of Room 304, bracing yourself for an awkward nod from a stranger. Instead, a guy your age is tangled waist-deep in a navy-blue fitted bedsheet, losing the fight with his mattress."]],
+			[["", "He freezes, peeks out from behind the fabric, and bursts out laughing."]],
+			[["HARIS", "Assalamualaikum! Give me five seconds—I swear this bedsheet is winning the fight. I'm Haris, by the way. KICT."]],
+			[["YOU", "Waalaikumussalam. KICT too."]],
+			[["HARIS", "No way! Wait—did you come with anyone from your old school?"]],
+			[["YOU", "No. Just me."]],
+			[["HARIS", "Seriously? Same here! Everyone from my batch went down south. Looks like it's you and me against Gombak, bro."]],
+			[["", "As you unpack, you turn to ask where the wall socket is, and catch Haris zipping a small padded black medical pouch and sliding it beneath his folded baju Melayu."]],
+			[["", "He notices you looking and closes the wardrobe door with a smooth, practiced smile."]],
+			[["HARIS", "Just travel stuff my mom overpacked. You know how mothers are—panadol, plasters, enough minyak angin for a whole battalion."]],
 		],
 	},
-	{
+	{  # side by side at your desk, Haris (4.35) at your right on a spare stool, his laptop between you
 		"room": "res://scenes/mahallah_room.tscn", "item": 104, "auto": true,
 		"title": "Surviving the Online Briefings", "mood": "act1",
 		"beat": ["14:45", "Fri", "18 Sep", "Watch the online briefings with Haris", ""],
-		# the player's compartment only: both at the player's desk, Haris's laptop between them
-		"view": AABB(Vector3(0.7, -5, 1.1), Vector3(4.3, 20, 2.9)),
-		"spawn": [Vector3(4.3, 0.1, 2.45), 180.0],
-		"place": {"Haris": [Vector3(3.2, 0.1, 2.45), 180.0], "Laptop": [Vector3(3.85, 0.88, 1.5)]},
-		"pre": [
-			["", "Your student Wi-Fi login hasn't activated yet, so Haris props his laptop right in the middle of the shared desk and you both watch the CELPAD and CCC broadcasts together."],
-			["", "On screen, slides flash past: English Proficiency Test. Arabic Proficiency Test. Fardhu Ain Test. Tomorrow already looks packed, and your chest tightens at the thought of an unfamiliar exam hall."],
-			["HARIS", "Relax, bro. If we fail Arabic, we just learn it together. At least neither of us has to suffer alone."],
+		"spawn": [Vector3(3.3, 0.1, 2.2), 180.0, "sit"],
+		"place": {"Haris": [Vector3(4.35, 0.27, 2.2), 180.0, "pose:sit_screen"], "Laptop": [Vector3(3.8, 0.88, 1.5)]},
+		"props": {"StoolYou": ["stool", Vector3(3.3, 0.1, 2.2)], "StoolHaris": ["stool", Vector3(4.35, 0.1, 2.2)], "Glow": ["laptop_glow", Vector3(3.8, 1.15, 1.6)]},
+		"shots": {"start": [Vector3(2.75, 1.95, 3.6), Vector3(3.85, 0.95, 1.5), Vector3(3.05, 1.8, 3.35), Vector3(3.85, 0.95, 1.5), 8.0]},
+		"arrive": [
+			[["Player", [], "pose:sit_screen", 180.0], ["Lines", 0]],
+			[DESK_YOU, ["Player", [], "pose:sit_worry", 180.0], ["Lines", 1]],
+			[DESK_BOTH, ["Haris", [], "pose:sit_nudge", 180.0], ["Lines", 2]],
+		],
+		"moves": {
+			1041: [[DESK_YOU, ["Player", [], "pose:sit_write", 180.0], ["Wait", 2.0]], [DESK_BOTH, ["Haris", [], "pose:sit_peek", 180.0], ["Reply"]]],
+			1042: [[DESK_YOU, ["Player", [], "pose:sit_ask", 180.0], ["Wait", 1.4]], [DESK_BOTH, ["Haris", [], "pose:sit_laugh", 180.0], ["Reply"]]],
+			1043: [[["Shot", Vector3(3.75, 1.35, 1.05), Vector3(3.35, 1.2, 2.2), "cut"], ["Player", [], "pose:sit_hands", 180.0], ["Wait", 2.6]], [DESK_BOTH, ["Haris", [], "pose:sit_peek", 180.0], ["Reply"]]],
+			1044: [[DESK_BOTH, ["Player", [], "pose:sit_stretch", 180.0], ["Wait", 1.4]], [["Haris", [], "pose:sit_stretch", 180.0], ["Reply"]]],
+		},
+		"closing": [  # laptop shut, up and off to dinner
+			[["Shot", Vector3(2.5, 2.1, 4.1), Vector3(3.85, 0.9, 1.9), "cut"], ["Haris", [], "pose:sit_reach", 180.0], ["Player", [], "sit", 180.0], ["Wait", 0.5]],
+			[["Show", "Glow", false], ["Show", "Laptop", false], ["Wait", 0.4]],
+			[["Haris", [Vector3(4.2, 0, 2.6)], "stop", -110.0], ["Player", [Vector3(3.3, 0, 2.5)], "stop", 120.0]],
+		],
+		"during": [
+			[["", "Your student Wi-Fi login hasn't activated yet, so Haris props his laptop right in the middle of the shared desk and you both watch the CELPAD and CCC broadcasts together."]],
+			[["", "On screen, slides flash past: English Proficiency Test. Arabic Proficiency Test. Fardhu Ain Test. Tomorrow already looks packed, and your chest tightens at the thought of an unfamiliar exam hall."]],
+			[["HARIS", "Relax, bro. If we fail Arabic, we just learn it together. At least neither of us has to suffer alone."]],
 		],
 	},
 	{
@@ -266,76 +412,146 @@ const STEPS: Array[Dictionary] = [
 		"title": "First Dinner at the Mahallah Cafe", "mood": "golden",
 		"beat": ["19:30", "Fri", "18 Sep", "Meet Haris at the drink stall", ""],
 		"spawn": [Vector3(-2.6, 0.1, 8.8), 180.0],
+		"gait": "_plate",
 		"talk": "Haris",
-		"cast": {"Haris": ["haris", Vector3.ZERO]},
+		"cast": {"Haris": ["haris", Vector3.ZERO, 180.0]},
+		"props": {"Bench": ["stone_bench", Vector3(-3.6, 0.08, 13.6), 180.0]},
+		"shots": {"start": [Vector3(-1.2, 1.5, 6.7), Vector3(-2.6, 0.95, 8.8), Vector3(-1.5, 1.4, 7.0), Vector3(-2.6, 0.95, 8.8), 4.0]},
+		"hold_shot": true,
+		"opening": [
+			[["Lines", 11], ["Seq", [["Wait", 3.0], ["Shot", Vector3(-4.4, 2.9, 12.0), Vector3(-1.0, 0.8, 3.0), "cut"], ["Pan", Vector3(-3.2, 2.4, 10.8), Vector3(-0.6, 0.8, 2.5), 5.0]]]],
+		],
+		"arrive": [
+			[["Shot", Vector3(1.7, 1.45, 3.4), Vector3(0.15, 0.95, 1.8), "cut"], ["At", "Player", Vector3(-1.3, 0, 4.2), 145.0], ["Haris", [], "pose:stand_swallow", 60.0], ["Lines", 0]],
+			[["Haris", [], "pose:stand_temple", -30.0], ["Shot", Vector3(-0.75, 1.55, 3.9), Vector3(0.2, 1.05, 1.9), "cut"], ["Wait", 1.9]],
+			[["Gait", "Haris", "_cups"], ["Haris", [Vector3(-0.55, 0, 3.05)], "stop", -30.0], ["Shot", Vector3(0.9, 1.6, 5.0), Vector3(-0.8, 0.9, 3.3), "cut"], ["Lines", 1]],
+			[["Lines", 2]],
+		],
 		"moves": {
-			1051: [CAFE_TAKE_SEATS],
-			1052: [[["DinerB1", [Vector3(-3.6, 0, 4.9), Vector3(-3.0, 0, 7.4), Vector3(-2.5, 0, 11.5)], "leave"],
-					["DinerB2", [Vector3(-6.1, 0, 4.9), Vector3(-6.1, 0, 7.2), Vector3(-2.9, 0, 9.0), Vector3(-2.5, 0, 11.5)], "leave"]],
-				CAFE_TAKE_SEATS],
-			1053: [[["Player", CAFE_EXIT, "leave"],
-					["Haris", [Vector3(0.4, 0, 3.1), Vector3(-1.2, 0, 5.6), Vector3(-2.0, 0, 7.4), Vector3(-2.0, 0, 11.8)], "leave"]]],
-			1054: [[["Player", CAFE_EXIT, "leave"]]],
+			1051: [
+				[["Shot", Vector3(-6.9, 2.1, 8.0), Vector3(-3.9, 0.85, 5.9), "cut"], ["Player", [Vector3(-2.0, 0, 6.7), Vector3(-3.3, 0, 6.9)], "stop", -140.0], ["Haris", [Vector3(-1.4, 0, 6.6), Vector3(-2.5, 0, 7.4)], "stop", -130.0],
+					["Seq", [["Wait", 1.6], ["DinerB1", [], "pose:sit_wave", 20.0]]]],
+				[["Lines", 3]],
+				[["DinerB1", [], "pose:sit_chat", 0.0], ["DinerB2", [], "pose:sit_chat", 0.0], ["Player", [Vector3(-4.35, 0, 6.8), Vector3(-4.35, 0, 6.1)], "pose:sit_eat", 180.0], ["Haris", [Vector3(-5.35, 0, 7.4), Vector3(-5.35, 0, 6.1)], "stop", 180.0]],
+				[["Shot", Vector3(-7.0, 1.7, 5.9), Vector3(-4.8, 1.0, 5.5), "cut"], ["Haris", [], "pose:sit_laugh", 180.0], ["DinerB1", [], "pose:sit_laugh", 0.0], ["Lines", 4]],
+				CAFE_FRESH, CAFE_KEROPOK,
+			],
+			1052: [
+				[["Shot", Vector3(-1.9, 2.0, 8.1), Vector3(-4.4, 0.7, 5.6), "cut"], ["DinerB1", [Vector3(-3.6, 0, 4.9), Vector3(-3.0, 0, 7.4), Vector3(-2.9, 0, 8.9)], "leave"],
+					["DinerB2", [Vector3(-6.1, 0, 4.9), Vector3(-6.1, 0, 7.2), Vector3(-4.6, 0, 9.0)], "leave"], ["Lines", 5]],
+				[["Shot", Vector3(-6.9, 2.1, 8.0), Vector3(-3.9, 0.85, 5.9), "cut"], ["At", "Player", Vector3(-2.6, 0, 6.7), -90.0], ["At", "Haris", Vector3(-1.8, 0, 6.8), -90.0], ["Player", [Vector3(-4.35, 0, 6.8), Vector3(-4.35, 0, 6.1)], "pose:sit_eat", 180.0], ["Haris", [Vector3(-3.4, 0, 7.4), Vector3(-5.35, 0, 7.4), Vector3(-5.35, 0, 6.1)], "stop", 180.0]],
+				CAFE_SEATED,
+				CAFE_FRESH, CAFE_KEROPOK,
+			],
+			1053: [  # the bench outside: you first, then you wave Haris over
+				[["Shot", Vector3(-1.2, 1.7, 11.6), Vector3(-2.4, 0.8, 8.6), "cut"], ["At", "Player", Vector3(-2.2, 0, 7.2), 0.0], ["Pan", Vector3(-1.2, 1.7, 15.2), Vector3(-3.6, 0.8, 13.2), 3.4], ["Player", [Vector3(-2.4, 0, 10.4), Vector3(-3.15, 0, 13.0)], "stop", 0.0]],
+				[["Shot", Vector3(-4.6, 1.5, 15.6), Vector3(-3.0, 0.9, 12.6), "cut"], ["Gait", "Player", ""], ["Player", [], "pose:stand_wave", 170.0], ["At", "Haris", Vector3(-2.4, 0, 9.4), 0.0], ["Lines", 6]],
+				[["Haris", [Vector3(-3.0, 0, 11.6), Vector3(-4.05, 0, 12.9), Vector3(-4.05, 0, 13.55)], "stop", 0.0]],
+				[["At", "Player", Vector3(-3.15, 0, 13.55), 0.0], ["Haris", [], "sit", 0.0], ["Shot", Vector3(-2.3, 1.45, 16.0), Vector3(-3.6, 1.0, 13.5), "cut"]],
+				[["Player", [], "sit", 0.0]],
+				[["Player", [], "pose:sit_eat", 0.0], ["Haris", [], "pose:sit_exhale", 0.0], ["Wait", 1.8]],
+				[["Shot", Vector3(-3.5, 1.45, 15.1), Vector3(-4.0, 1.2, 13.5), "cut"], ["Haris", [], "pose:sit_tired", 0.0], ["Lines", 7]],
+				[["Shot", Vector3(-3.5, 1.6, 15.7), Vector3(-3.6, 1.05, 13.5), "cut"], ["Haris", [], "pose:sit_peek", 0.0], ["Lines", 8]],
+			],
+			1054: [
+				[["Shot", Vector3(-1.9, 1.45, 2.9), Vector3(-1.25, 1.0, 4.2), "cut"], ["Gait", "Player", ""], ["Player", [], "pose:stand_lost", 200.0], ["Wait", 0.1]],
+				[["Player", [], "pose:phone", 200.0], ["Wait", 1.8]],
+				[["Shot", Vector3(-4.0, 1.6, 7.6), Vector3(-1.0, 0.95, 3.6), "cut"], ["Player", CAFE_EXIT, "leave"], ["Seq", [["Wait", 0.9], ["Haris", [], "pose:stand_stunned", -20.0], ["Lines", 9]]]],
+				[["Shot", Vector3(-1.4, 1.4, 4.5), Vector3(-0.55, 1.05, 3.05), "cut"], ["Haris", [], "pose:stand_stunned", -20.0], ["Wait", 2.2]],
+				[["Fade", "out"]],
+				[["Lines", 10]],
+			],
 		},
-		"intro": [
-			["", "After Maghrib, Haris invites you down to the Mahallah Cafe for your first proper dinner on campus. You're already carrying a warm plate of nasi goreng; Haris is ordering at the drink stall."],
-		],
-		"pre": [
-			["", "As you reach the drink stall, Haris steps over from the water dispenser, where a second earlier you glimpsed him dry-swallowing a small white tablet."],
-			["", "He spots you watching, taps his temple with a grin, and walks up holding two cups of iced teh o' limau."],
-			["HARIS", "Vitamin C, bro. Cannot afford to catch a flu during orientation week."],
-		],
-		"post": [
-			["", "You walk over holding your plate. \"Hey, mind if we join you? We're new here!\" One of the seniors grins and scoots a chair out.", "card:1051"],
-			["SENIOR", "Of course, sit lah! Welcome to IIUM!", "card:1051"],
-			["", "You and Haris spend dinner trading jokes with the whole table.", "card:1051"],
-			["", "A pair of students stand up and bus their trays. You and Haris slip into the warm little corner table by the string lights, talking comfortably, just the two of you.", "card:1052"],
-			["", "You carry your plate out to the quiet stone bench beneath the walkway trees and wave Haris over. The evening air is cool, and the chatter inside softens to a cozy hum.", "card:1053"],
-			["HARIS", "You know, back in secondary school, people always put me in a box the moment they met me. It's nice... starting fresh.", "card:1051,1052,1053"],
-			["", "He smiles, though for half a second his eyes look tired. Then he laughs and steals a keropok off your plate.", "card:1051,1052,1053"],
-			["", "You turn and walk back toward the Mahallah exit without Haris, leaving him briefly surprised with both drinks in hand.", "card:1054"],
-			["", "Back in the quiet of Room 304, you eat alone while the campus hums outside.", "card:1054"],
+		"during": [
+			[["", "As you reach the drink stall, Haris steps over from the water dispenser, where a second earlier you glimpsed him dry-swallowing a small white tablet."]],
+			[["", "He spots you watching, taps his temple with a grin, and walks up holding two cups of iced teh o' limau."]],
+			[["HARIS", "Vitamin C, bro. Cannot afford to catch a flu during orientation week."]],
+			[["", "You walk over holding your plate. \"Hey, mind if we join you? We're new here!\" One of the seniors grins and scoots a chair out."], ["SENIOR", "Of course, sit lah! Welcome to IIUM!"]],
+			[["", "You and Haris spend dinner trading jokes with the whole table."]],
+			[["", "A pair of students stand up and bus their trays. You and Haris slip into the warm little corner table by the string lights, talking comfortably, just the two of you."]],
+			[["", "You carry your plate out to the quiet stone bench beneath the walkway trees and wave Haris over. The evening air is cool, and the chatter inside softens to a cozy hum."]],
+			[["HARIS", "You know, back in secondary school, people always put me in a box the moment they met me. It's nice... starting fresh."]],
+			[["", "He smiles, though for half a second his eyes look tired. Then he laughs and steals a keropok off your plate."]],
+			[["", "You turn and walk back toward the Mahallah exit without Haris, leaving him briefly surprised with both drinks in hand."]],
+			[["", "Back in the quiet of Room 304, you eat alone while the campus hums outside."]],
+			[["", "After Maghrib, Haris invites you down to the Mahallah Cafe for your first proper dinner on campus. You're already carrying a warm plate of nasi goreng; Haris is ordering at the drink stall."]],
 		],
 	},
-	{
+	{  # twelve in the circle besides you, seat by seat from your right; the microphone comes round to you
 		"room": "res://scenes/musolla.tscn", "item": 106,
 		"title": "Placement Tests & My Mahallah My Second Home", "mood": "act1",
 		"beat": ["20:00", "Sun", "20 Sep", "Join your usrah circle at the musolla", ""],
 		"spawn": [Vector3(8.3, 0.1, 8.5), -138.0],  # by the front-right corner, facing into the hall
-		"cast": {"Haris": ["haris", Vector3(-1.0, 0, 0.6)], "Circle": ["crowd_student_a", Vector3(1.2, 0, -0.8)],
-			"CircleStudent": ["crowd_student_b", Vector3(-1.2, 0, -0.9)]},
+		"cast": USRAH_CAST,
+		"shots": {"start": [Vector3(7.8, 3.6, 6.6), Vector3(2.6, 0.4, 0.4), Vector3(6.6, 2.8, 5.4), Vector3(2.8, 0.4, 0.6), 7.0]},
+		"hold_shot": true,
 		"intro": [
 			["", "The weekend blurs into exam slips and waves of Former-CFS students arriving with mountains of luggage. Inside the quiet interior and hall of the Mahallah Musolla, you have a brief window to look around."],
 		],
-		"pre": [
-			["", "By Sunday night at 20:00, the Mahallah Musolla hall is packed for My Mahallah My Second Home. Facilitators split everyone into tight usrah circles across the carpeted floor."],
-			["", "The microphone travels from hand to hand, one nervous introduction at a time. Haris gives you an encouraging thumbs-up as it lands in your lap. Twelve pairs of eyes turn toward you."],
+		"arrive": [
+			[["Shot", Vector3(6.0, 3.1, 5.4), Vector3(3.0, 0.4, 0.7), "cut"], ["Player", [Vector3(3.04, 0, 2.74)], "floor", 180.0], ["Pan", Vector3(5.0, 2.5, 5.2), Vector3(3.0, 0.4, 0.7), 6.0]],
+			[["Circle4", [], "pose:sit_mic", -69.0], ["Lines", 0]],
+			[["Shot", Vector3(2.2, 1.0, 0.1), Vector3(5.0, 0.62, 0.4), "cut"], ["Pan", Vector3(2.2, 1.0, 0.5), Vector3(4.6, 0.62, 2.0), 4.5], ["Circle4", [], "floor", -69.0], ["Circle3", [], "pose:sit_mic", -97.0], ["Wait", 1.5]],
+			[["Circle3", [], "floor", -97.0], ["Circle2", [], "pose:sit_mic", -125.0], ["Wait", 1.5]],
+			[["Circle2", [], "floor", -125.0], ["Haris", [], "pose:sit_mic", -152.0], ["Wait", 1.5]],
+			[USRAH_YOU, ["Haris", [], "pose:sit_thumbs", -152.0], ["Player", [], "pose:sit_mic", 180.0], ["Lines", 1]],
+			USRAH_LOOK,
 		],
-		"post": [
-			["", "A couple of polite nods around the circle as the microphone moves quietly to the next student.", "card:1063"],
-			["", "A brief awkward hush as you hand off the mic. Haris gives you a subtle, reassuring tap on the shoulder.", "card:1064"],
+		"moves": {
+			1061: [[USRAH_FACE, ["Wait", 1.8]], [["Shot", Vector3(3.5, 1.05, 0.7), Vector3(2.5, 0.65, -1.2), "cut"], ["Circle", [], "pose:sit_wave", 14.0], ["Circle6", [], "pose:sit_chat", -14.0], ["Circle8", [], "pose:sit_nod", 41.0], ["Reply"]]],
+			1062: [[USRAH_FACE, ["Wait", 1.8]], USRAH_LAUGH, [["Wait", 1.2]], [["Shot", Vector3(3.3, 1.05, 0.9), Vector3(1.9, 0.6, 2.4), "cut"], ["CircleStudent", [], "pose:sit_chat", 152.0], ["Reply"]]],
+			1063: [[USRAH_FACE, ["Wait", 1.8]], [USRAH_ACROSS, ["Circle", [], "pose:sit_nod", 14.0], ["Circle5", [], "pose:sit_nod", -42.0], ["Circle9", [], "pose:sit_nod", 69.0], ["Player", [], "floor", 180.0], ["CircleStudent", [], "pose:sit_mic", 152.0], ["Lines", 2]]],
+			1064: [[USRAH_FACE, ["Player", [], "pose:sit_rush", 180.0], ["Wait", 2.2]], [["Player", [], "pose:sit_shrink", 180.0], ["CircleStudent", [], "pose:sit_mic", 152.0], USRAH_YOU, ["Haris", [], "pose:sit_tap", -152.0], ["Lines", 3]]],
+		},
+		"during": [
+			[["", "By Sunday night at 20:00, the Mahallah Musolla hall is packed for My Mahallah My Second Home. Facilitators split everyone into tight usrah circles across the carpeted floor."]],
+			[["", "The microphone travels from hand to hand, one nervous introduction at a time. Haris gives you an encouraging thumbs-up as it lands in your lap. Twelve pairs of eyes turn toward you."]],
+			[["", "A couple of polite nods around the circle as the microphone moves quietly to the next student."]],
+			[["", "A brief awkward hush as you hand off the mic. Haris gives you a subtle, reassuring tap on the shoulder."]],
 		],
 	},
 	{
 		"room": "res://scenes/musolla.tscn", "item": 107, "mood": "act1",
-		"auto": true, "stay": true,
-		"claps": {
-			1071: [[USRAH_CIRCLE, 8]],
-			1072: [[["Haris"], 3], [USRAH_CIRCLE, 6]],
-			1073: [[USRAH_CIRCLE, 4], [USRAH_CIRCLE, 4]],
-			1074: [[["Facilitator"], 2], [USRAH_CIRCLE, 6]],
-		},
+		"auto": true, "fade": true,
 		"beat": ["20:30", "Sun", "20 Sep", "Come up with a group chant", ""],
-		"cast": {"Haris": ["haris", Vector3(-1.0, 0, 0.6)], "Circle": ["crowd_student_a", Vector3(1.2, 0, -0.8)],
-			"CircleStudent": ["crowd_student_b", Vector3(-1.2, 0, -0.9)], "Facilitator": ["facilitator_m", Vector3(0.2, 0, -1.8)]},
-		"pre": [
-			["", "Ten minutes later, the facilitator asks each circle to invent a group chant. Five minutes in, your circle is stuck in awkward silence. A catchy rhythm has been sitting in your head the whole time."],
+		"spawn": [Vector3(3.04, 0.1, 2.74), 180.0, "floor"],
+		"cast": USRAH_CAST,
+		"shots": {"start": [Vector3(0.3, 2.3, 3.9), Vector3(3.0, 0.4, 0.7), Vector3(1.2, 1.7, 4.3), Vector3(3.0, 0.45, 0.7), 8.0]},
+		"arrive": [
+			[["Player", [], "pose:sit_stuck", 180.0], ["Haris", [], "pose:sit_stuck", -152.0], ["Circle", [], "pose:sit_shrink", 14.0], ["Circle5", [], "pose:sit_stuck", -42.0], ["Circle9", [], "pose:sit_stuck", 69.0], ["Lines", 0]],
+			[USRAH_ACROSS],
 		],
-		"post": [
-			["", "By the second try, the whole circle is clapping in sync and grinning.", "card:1071"],
-			["", "The circle nods along and adopts your beat.", "card:1072"],
-			["", "The group rehearses it cleanly twice and nails the timing.", "card:1073"],
-			["", "You feel a tiny twinge of wish-you-had-spoken-up.", "card:1074"],
+		"moves": {
+			1071: [
+				[USRAH_FACE, ["Player", [], "pose:sit_pitch", 180.0], ["Wait", 2.2]],
+				[USRAH_ACROSS, ["Reply"]],
+				[["Shot", Vector3(5.6, 2.7, 4.2), Vector3(3.0, 0.5, 0.7), "cut"], ["Pan", Vector3(4.2, 2.5, 5.0), Vector3(3.0, 0.5, 0.7), 5.0], ["Claps", USRAH_CIRCLE, 8], ["Lines", 1]],
+				USRAH_LAUGH, [["Wait", 1.2]],
+			],
+			1072: [
+				[USRAH_YOU, ["Player", [], "pose:sit_whisper", 180.0], ["Haris", [], "pose:sit_peek", -152.0], ["Wait", 2.6]],
+				[["Player", [], "floor", 180.0], ["Haris", [], "pose:sit_pitch", -152.0], ["Reply"]],
+				[["Claps", ["Haris"], 3]],
+				[["Shot", Vector3(5.6, 2.7, 4.2), Vector3(3.0, 0.5, 0.7), "cut"], ["Pan", Vector3(4.2, 2.5, 5.0), Vector3(3.0, 0.5, 0.7), 5.0], ["Claps", USRAH_CIRCLE, 6], ["Lines", 2]],
+			],
+			1073: [
+				[USRAH_FACE, ["Player", [], "pose:sit_ask", 180.0], ["Wait", 1.6]],
+				[USRAH_ACROSS, ["Circle", [], "pose:sit_nod", 14.0], ["Reply"]],
+				[["Shot", Vector3(5.6, 2.7, 4.2), Vector3(3.0, 0.5, 0.7), "cut"], ["Pan", Vector3(4.2, 2.5, 5.0), Vector3(3.0, 0.5, 0.7), 5.0], ["Seq", [["Claps", USRAH_CIRCLE, 4], ["Wait", 0.5], ["Claps", USRAH_CIRCLE, 4]]], ["Lines", 3]],
+			],
+			1074: [
+				[USRAH_FACE, ["Player", [], "pose:sit_shrink", 180.0], ["Wait", 2.4]],
+				[["Shot", Vector3(3.0, 1.3, 1.0), Vector3(3.9, 1.0, -2.2), "cut"], ["Claps", ["Facilitator"], 2]],
+				[["Facilitator", [], "pose:chat_talk", -10.0], ["Reply"]],
+				[USRAH_FACE, ["Pan", Vector3(2.9, 1.0, 1.35), Vector3(3.04, 0.62, 2.74), 4.0], ["Lines", 4]],
+			],
+		},
+		"during": [
+			[["", "Ten minutes later, the facilitator asks each circle to invent a group chant. Five minutes in, your circle is stuck in awkward silence. A catchy rhythm has been sitting in your head the whole time."]],
+			[["", "By the second try, the whole circle is clapping in sync and grinning."]],
+			[["", "The circle nods along and adopts your beat."]],
+			[["", "The group rehearses it cleanly twice and nails the timing."]],
+			[["", "You feel a tiny twinge of wish-you-had-spoken-up."]],
 		],
 	},
 
@@ -348,20 +564,24 @@ const STEPS: Array[Dictionary] = [
 		"cast": {"Haris": ["haris", Vector3(-0.45, 0, 12.45), 180.0]},  # beside the spawn (cast is waypoint-relative)
 		"dress": "formal",  # white long sleeves, black trousers/skirt, black tie (scenes/dress_code.gd)
 		"follow": "Haris",
+		"shots": {"start": [Vector3(0, 7.0, 1.0), Vector3(0, 4.2, -14.0), Vector3(0, 2.3, 7.8), Vector3(0, 1.3, 0.0), 3.6]},
+		"opening": [[["Wait", 3.4]]],
 		"midway": {
 			"trigger": "CutsceneTrigger",
-			"walks": [  # Haris stumbles to the left tree's planter; you stop beside him
-				["Haris", [Vector3(-2.1, 0, -2.0), Vector3(-2.5, 0, -2.3)], "lean", 0.0],
-				["Player", [Vector3(-1.5, 0, -2.0)], "stop", -107.0],
-			],
-			"shot": [Vector3(-1.3, 1.15, 0.0), Vector3(-2.5, 0.7, -2.3)],  # low, in front of Haris, you at the frame edge
-			"lines": [
-				["", "Walking across the outdoor plaza toward SHAS Mosque before the 08:30 STADD briefing, the sheer scale of the crowd makes your shoulders tense. Halfway across the courtyard, Haris abruptly stops and leans his shoulder heavily against one of the shade trees, his chest heaving."],
-				["YOU", "Haris? You okay?"],
-				["", "Haris forces a breath and waves his hand, though his knuckles are white against the bark."],
-				["HARIS", "Yeah—yeah, heat just hits different on an empty stomach, bro. Come on, before STADD locks the back doors."],
+			"moves": [  # Haris stumbles to the left tree's planter; you stop beside him
+				[["Shot", Vector3(-1.3, 1.15, 0.0), Vector3(-2.5, 0.7, -2.3)], ["Haris", [Vector3(-2.1, 0, -2.0), Vector3(-2.5, 0, -2.3)], "lean", 0.0], ["Player", [Vector3(-1.5, 0, -2.0)], "stop", -107.0]],
+				[["Pan", Vector3(-1.75, 1.05, -0.75), Vector3(-2.5, 0.85, -2.3), 5.0], ["Lines", 0]],
+				[["Shot", Vector3(-2.75, 1.25, -0.95), Vector3(-1.5, 0.95, -2.05), "cut"], ["Player", [], "pose:stand_catch", -107.0], ["Lines", 1]],
+				[["Shot", Vector3(-1.95, 1.0, -0.85), Vector3(-2.5, 0.92, -2.3), "cut"], ["Haris", [], "pose:lean_wave", 0.0], ["Lines", 2]],
+				[["Shot", Vector3(-2.2, 1.35, 0.1), Vector3(-2.0, 0.85, -2.15), "cut"], ["Haris", [], "pose:chat_talk", 60.0], ["Player", [], "stop", -107.0], ["Lines", 3]],
 			],
 		},
+		"during": [
+			[["", "Walking across the outdoor plaza toward SHAS Mosque before the 08:30 STADD briefing, the sheer scale of the crowd makes your shoulders tense. Halfway across the courtyard, Haris abruptly stops and leans his shoulder heavily against one of the shade trees, his chest heaving."]],
+			[["YOU", "Haris? You okay?"]],
+			[["", "Haris forces a breath and waves his hand, though his knuckles are white against the bark."]],
+			[["HARIS", "Yeah—yeah, heat just hits different on an empty stomach, bro. Come on, before STADD locks the back doors."]],
+		],
 	},
 	{  # Act II-1 part 2: cast positions are relative to the waypoint, your seat at (-1.2, -0.1)
 		"room": "res://scenes/shas_prayer_hall.tscn", "item": 108,
@@ -369,58 +589,60 @@ const STEPS: Array[Dictionary] = [
 		"spawn": [Vector3(0, 0, 4.2), 180.0],
 		"dress": "formal",
 		"rows": {"fill": 0.5, "empty": [Vector2(-1.2, -0.1), Vector2(-1.9, -0.1)]},
-		"cast": {"Haris": ["haris", Vector3(0.45, 0, 4.65), 180.0], "Facilitator": ["facilitator_m", Vector3(1.3, 0, -5.5), 0.0]},
+		"cast": {"Haris": ["haris", Vector3(0.45, 0, 4.65), 180.0], "Facilitator": ["facilitator_m", Vector3(1.3, 0, -5.5), 0.0, "gait:_stack"]},
+		"hold_shot": true,
+		"opening": [[["Wait", 3.2]]],
 		"follow": "Haris",
+		"shots": {"start": [Vector3(2.6, 4.4, 5.4), Vector3(-0.6, 0.2, -3.0), Vector3(0.6, 2.2, 6.4), Vector3(-0.4, 0.6, -2.0), 3.6]},
 		"arrive": [  # you and Haris sit down, then the facilitator comes down the aisle to your row
-			[["Player", [Vector3(-1.2, 0, -0.1)], "floor", 180.0], ["Haris", [Vector3(-1.2, 0, 0.5), Vector3(-1.9, 0, -0.1)], "floor", 180.0]],
-			[["Facilitator", [Vector3(0.1, 0, -0.3)], "stop", -90.0]],
+			[["Shot", Vector3(1.2, 2.2, -2.6), Vector3(-1.2, 0.4, 1.0), "cut"], ["Player", [Vector3(-1.2, 0, -0.1)], "floor", 180.0], ["Haris", [Vector3(-1.2, 0, 0.5), Vector3(-1.9, 0, -0.1)], "floor", 180.0], ["Lines", 0]],
+			[["At", "Facilitator", Vector3(0.1, 0, -3.6), 0.0], ["Shot", Vector3(-0.75, 1.5, 1.4), Vector3(0.1, 0.9, -1.8), "cut"], ["Haris", [], "pose:sit_exhale", 180.0], ["Lines", 1],
+				["Facilitator", [Vector3(0.1, 0, -0.5)], "stop", -80.0]],
+			[["Shot", Vector3(-1.1, 1.0, -1.5), Vector3(0.05, 1.05, -0.45), "cut"], ["Lines", 2]],
+			[HALL_BOTH, ["Player", [], "pose:sit_left", 170.0]],
 		],
-		"shots": {
-			"arrive": [Vector3(-0.5, 1.15, -1.9), Vector3(-1.5, 0.45, -0.1)],  # you two centre, the facilitator at the edge
-			1081: [Vector3(1.6, 1.2, -0.9), Vector3(-0.4, 0.5, 1.5)],
-			1082: [Vector3(0.9, 1.1, -1.8), Vector3(-1.2, 0.4, 0.0)],
-			1083: [Vector3(-0.2, 1.0, -1.6), Vector3(-1.6, 0.45, -0.1)],
-			1084: [Vector3(0.4, 1.2, -2.2), Vector3(-1.4, 0.4, -0.1)],
-		},
 		"moves": {
 			1081: [  # A: take half the stack, hand them out down the aisle row by row
-				[["Player", [Vector3(-0.45, 0, -0.1)], "pose:reach", 90.0], ["Facilitator", [], "pose:reach", -90.0]],
-				[["Wait", 1.0]],
-				[["Facilitator", [], "stop", -90.0], ["Player", [Vector3(-0.45, 0, 1.9)], "pose:reach", -90.0]],
-				[["Wait", 0.8]],
-				[["Player", [Vector3(0.45, 0, 1.9)], "pose:reach", 90.0]],
-				[["Wait", 0.8]],
-				[["Player", [Vector3(-0.45, 0, 3.9)], "pose:reach", -90.0]],
-				[["Wait", 0.8]],
+				[HALL_BOTH, ["Player", [Vector3(-0.45, 0, -0.3)], "pose:stand_take", 90.0], ["Facilitator", [], "pose:stand_handout", -80.0]],
+				[["Wait", 0.6]],
+				[["Gait", "Player", "_stack"], ["Facilitator", [], "pose:stand_nod", -80.0]],
+				[["Shot", Vector3(1.0, 1.7, 0.3), Vector3(-0.8, 0.6, 2.3), "cut"], ["Player", [Vector3(-0.35, 0, 1.9)], "pose:stand_handout", -90.0], ["Go", "Facilitator", [Vector3(0.6, 0, -0.5), Vector3(0.6, 0, -4.5)]]],
+				[["Wait", 0.9]],
+				[["Player", [Vector3(0.3, 0, 1.9)], "pose:stand_handout", 90.0]],
+				[["Wait", 0.9]],
+				[["Shot", Vector3(0.0, 2.3, 7.2), Vector3(0.0, 0.6, 2.6), "cut"], ["Player", [Vector3(-0.3, 0, 3.9)], "pose:stand_handout", -90.0]],
+				[["Wait", 0.9]],
+				[["Player", [], "pose:stand_handout", 90.0], ["Wait", 0.9]],
 			],
 			1082: [  # B: take a few sitting down and pass them round your spot
-				[["Facilitator", [Vector3(-0.6, 0, -0.15)], "pose:reach", -90.0], ["Player", [], "pose:sit_reach", 90.0]],
-				[["Wait", 1.0]],
-				[["Facilitator", [Vector3(0.1, 0, 0.6), Vector3(0.1, 0, 4.6)], "exit", 0.0], ["Player", [], "pose:sit_reach", 0.0]],
-				[["Wait", 1.0]],
-				[["Player", [], "pose:sit_reach", -90.0]],
-				[["Wait", 1.0]],
-				[["Player", [], "floor", 180.0]],
+				[["Shot", Vector3(-1.6, 1.15, -1.6), Vector3(-0.8, 0.7, -0.15), "cut"], ["Facilitator", [Vector3(-0.55, 0, -0.35)], "pose:stand_handout", -90.0], ["Player", [], "pose:sit_reach", 110.0]],
+				[["Wait", 0.9]],
+				[HALL_BOTH, ["Go", "Facilitator", [Vector3(0.1, 0, 0.6), Vector3(0.1, 0, 4.6)]], ["Player", [], "pose:sit_handout", 0.0]],
+				[["Wait", 1.2]],
+				[["Haris", [], "pose:sit_take", 90.0], ["Player", [], "pose:sit_handout", -90.0]],
+				[["Wait", 1.2]],
+				[["Player", [], "floor", 180.0], ["Haris", [], "pose:sit_nod", 180.0], ["Wait", 0.8]],
 			],
 			1083: [  # C: stay with Haris (the wet wipes offer plays first)
-				[["Player", [], "pose:sit", -60.0], ["Facilitator", [Vector3(0.1, 0, 4.6)], "exit", 0.0]],
-				[["Wait", 2.0]],
-				[["Player", [], "floor", 180.0]],
+				[["Shot", Vector3(-1.0, 1.05, -1.65), Vector3(-1.75, 0.6, -0.1), "cut"], ["Player", [], "pose:sit_right", 200.0], ["Haris", [], "pose:sit_exhale", 165.0], ["Go", "Facilitator", [Vector3(0.1, 0, 4.6)]]],
+				[["Wait", 2.4]],
+				[["Haris", [], "pose:sit_soften", 150.0], ["Player", [], "pose:sit_nod", 200.0], ["Wait", 2.0]],
 			],
 			1084: [  # D: head down over your phone while he moves on
-				[["Player", [], "pose:sit_phone", 180.0], ["Facilitator", [Vector3(0.1, 0, 4.6)], "exit", 0.0]],
-				[["Wait", 1.5]],
+				[["Shot", Vector3(-1.75, 1.0, -1.35), Vector3(-1.0, 0.65, 0.1), "cut"], ["Player", [], "pose:sit_phone", 180.0], ["Facilitator", [], "pose:stand_weary", -80.0]],
+				[["Wait", 1.0]],
+				[["Facilitator", [Vector3(0.1, 0, 4.6)], "exit", 0.0], ["Pan", Vector3(-1.6, 0.95, -1.1), Vector3(-1.2, 0.6, -0.1), 3.0]],
 			],
 		},
-		"pre": [
-			["", "Inside the massive prayer hall, you find a spot near the pillars, surrounded by rows of white-clad freshmen."],
-			["", "Before the Deputy Rector's Welcoming Session (09:30), a harried facilitator walks down the crowded aisle carrying a towering stack of orientation brochures."],
-			["FACILITATOR", "Anyone with some energy wanna help hand these out to the rows behind?"],
+		"during": [
+			[["", "Inside the massive prayer hall, you find a spot near the pillars, surrounded by rows of white-clad freshmen."]],
+			[["", "Before the Deputy Rector's Welcoming Session (09:30), a harried facilitator walks down the crowded aisle carrying a towering stack of orientation brochures."]],
+			[["FACILITATOR", "Anyone with some energy wanna help hand these out to the rows behind?"]],
 		],
 		"offers": [
 			{"at": "card", "cards": [1083], "item": "wet_wipes",
 				"ask": "Haris is still catching his breath, sweat beading on his brow.",
-				"yes": "Offer Wet Wipes to Haris", "no": "Keep Them in Bag", "effects": {"A": 5, "C": 5}, "consume": true,
+				"yes": "Offer Wet Wipes to Haris", "no": "Keep Them in Bag", "effects": {"A": 5, "C": 5},
 				"yes_lines": [
 					["", "You pull the cool travel pack from your pocket and hand him a sheet for the sweat on his brow."],
 					["HARIS", "(blinks, smiles warmly) Whoa... bro, you actually carry these? You're a lifesaver."],
@@ -437,45 +659,49 @@ const STEPS: Array[Dictionary] = [
 		"rows": {"fill": 1.0, "empty": [Vector2(-1.2, -0.1), Vector2(-1.9, -0.1), Vector2(-1.2, 1.9), Vector2(-1.2, -2.1)]},
 		"cast": {"Haris": ["haris", Vector3(-0.7, 0, 0), 180.0, "floor"], "Stranger": ["crowd_student_c", Vector3(0, 0, 0), 180.0, "floor"]},
 		"place": {"ActiveWaypoint": [Vector3(-0.45, 0.5, -0.1)]},
-		"shots": {
-			"arrive": [Vector3(0.9, 1.2, -1.9), Vector3(-1.3, 0.45, 0.3)],
-			1091: [Vector3(0.6, 1.0, -1.9), Vector3(-1.2, 0.4, -0.1)],
-			1092: [Vector3(0.6, 1.0, -1.9), Vector3(-1.2, 0.4, -0.1)],
-			1093: [Vector3(0.9, 1.3, -1.2), Vector3(-0.9, 0.4, 1.0)],
-			1094: [Vector3(0.9, 1.3, -1.2), Vector3(-0.9, 0.4, 1.0)],
-		},
+		"props": {"YourBag": ["player_bag", Vector3(-1.0, 0, -0.62), 10.0]},
+		"hold_shot": true,
+		"arrive": [
+			[SEAT_WIDE, ["Player", [Vector3(-0.45, 0, -0.1)], "stop", -100.0], ["Lines", 0]],
+			[["Shot", Vector3(-1.05, 1.1, -1.75), Vector3(-1.75, 0.65, -0.1), "cut"], ["Haris", [], "pose:sit_shrug", 160.0], ["Lines", 1]],
+			[SEAT_WIDE, ["Haris", [], "pose:sit_left", 180.0]],
+		],
 		"moves": {
-			1091: [  # A: he gets up and takes the free spot a row ahead; you sit by your bag
-				[["Stranger", [Vector3(-1.2, 0, -1.1), Vector3(-1.2, 0, -2.1)], "floor", 180.0]],
+			1091: [  # A: he starts, sees the notebook, and takes the free spot a row ahead; you sit by your bag
+				[["Shot", Vector3(-1.9, 1.35, -1.7), Vector3(-0.75, 0.8, -0.15), "cut"], ["Player", [], "pose:stand_ask", -100.0], ["Wait", 1.2]],
+				[["Shot", Vector3(-0.35, 1.0, -1.6), Vector3(-1.2, 0.6, -0.2), "cut"], ["Player", [], "stop", -100.0], ["Stranger", [], "pose:sit_jolt", 180.0], ["Reply"]],
+				[SEAT_WIDE, ["Stranger", [Vector3(-1.45, 0, -1.1), Vector3(-1.2, 0, -2.1)], "floor", 180.0]],
 				[["Player", [Vector3(-1.2, 0, -0.1)], "floor", 180.0]],
+				[["Haris", [], "pose:sit_nod", 170.0], ["Wait", 1.4]],
 			],
 			1092: [  # B: he shifts over and you squeeze in beside him
-				[["Stranger", [Vector3(-1.5, 0, -0.1)], "floor", 180.0]],
+				[["Shot", Vector3(-1.9, 1.35, -1.7), Vector3(-0.75, 0.8, -0.15), "cut"], ["Player", [], "pose:stand_ask", -100.0], ["Wait", 1.2]],
+				[["Shot", Vector3(-0.35, 1.0, -1.6), Vector3(-1.2, 0.6, -0.2), "cut"], ["Player", [], "stop", -100.0], ["Stranger", [], "pose:sit_nod", 165.0], ["Reply"]],
+				[SEAT_WIDE, ["Stranger", [Vector3(-1.5, 0, -0.1)], "floor", 180.0]],
 				[["Player", [Vector3(-0.85, 0, -0.1)], "floor", 180.0]],
+				[["Stranger", [], "pose:sit_left", 180.0], ["Wait", 1.4]],
 			],
 			1093: [  # C: pick up your bag, wave to Haris, take the free spot a row back
-				[["Player", [], "pose:reach", -90.0], ["Haris", [], "pose:sit_reach", 90.0]],
-				[["Wait", 1.2]],
-				[["Haris", [], "floor", 180.0], ["Player", [Vector3(-0.45, 0, 1.9), Vector3(-1.2, 0, 1.9)], "floor", 180.0]],
+				[SEAT_WIDE, ["Player", [Vector3(-0.7, 0, -0.35)], "pose:stand_bend", -140.0]],
+				[["Wait", 0.7]],
+				[["Show", "YourBag", false], ["Wait", 0.7]],
+				[["Shot", Vector3(-2.6, 1.3, -1.7), Vector3(-1.2, 0.8, -0.2), "cut"], ["Player", [], "pose:stand_wave", -90.0], ["Haris", [], "pose:sit_wave", 140.0], ["Lines", 2]],
+				[SEAT_BACK, ["Haris", [], "floor", 180.0], ["Player", [Vector3(-0.45, 0, 1.9), Vector3(-1.2, 0, 1.9)], "floor", 180.0]],
+				[["Wait", 1.0]],
 			],
 			1094: [  # D: shift on your feet, look across the rows, then go for the free spot a row back
-				[["Player", [], "stop", -60.0]],
-				[["Wait", 0.9]],
-				[["Player", [], "stop", 60.0]],
-				[["Wait", 0.9]],
-				[["Player", [], "stop", 0.0]],
-				[["Wait", 0.7]],
-				[["Player", [Vector3(-0.45, 0, 1.9), Vector3(-1.2, 0, 1.9)], "floor", 180.0]],
+				[["Shot", Vector3(0.7, 1.5, -1.5), Vector3(-0.6, 0.95, 0.0), "cut"], ["Player", [], "pose:stand_fidget", 160.0], ["Lines", 3], ["Wait", 3.4]],
+				[SEAT_BACK, ["Player", [Vector3(-0.45, 0, 1.9), Vector3(-1.2, 0, 1.9)], "floor", 180.0]],
+				[["Player", [], "pose:sit_shrink", 180.0], ["Wait", 1.0]],
 			],
 		},
-		"pre": [
-			["", "Between the AMAD & CCC Forum and the Finance & Endowment Forum, you step out to the washroom. When you return, a stranger has settled right into your spot next to your bag and notebook."],
-			["", "Two seats down, Haris gives you a confused shrug."],
+		"during": [
+			[["", "Between the AMAD & CCC Forum and the Finance & Endowment Forum, you step out to the washroom. When you return, a stranger has settled right into your spot next to your bag and notebook."]],
+			[["", "Two seats down, Haris gives you a confused shrug."]],
+			[["", "Haris gives a small apologetic wave from two seats down."]],
+			[["", "The stranger stays focused forward, oblivious, until another row finally opens up."]],
 		],
-		"post": [
-			["", "Haris gives a small apologetic wave from two seats down.", "card:1093"],
-			["", "The stranger stays focused forward, oblivious, until another row finally opens up.", "card:1094"],
-		],	},
+	},
 	{  # Act II-2: Haris holds a place in the middle line; you two stand side by side in it (x -0.4 / 0.4)
 		"room": "res://scenes/shas_foyer.tscn", "item": 110, "talk": "Haris",
 		"title": "The Queue Cutter",
@@ -529,13 +755,17 @@ const STEPS: Array[Dictionary] = [
 			1104: [Vector3(1.9, 1.4, -4.6), Vector3(0, 0.8, -2.9)],
 		},
 		"moves": {
-			1101: CUTTER_RETREATS,
-			1102: CUTTER_RETREATS,
+			1101: [CUTTER_TOLD, CUTTER_SORRY, CUTTER_RETREATS[0], CUTTER_RETREATS[1]],
+			1102: [CUTTER_TOLD, CUTTER_SORRY, CUTTER_RETREATS[0], CUTTER_RETREATS[1]],
 			1103: [  # C: draw Haris back half a step beside you
 				[["Player", [], "pose:reach", -90.0], ["Haris", [], "stop", 90.0]],
 				[["Wait", 0.7]],
 				[["Haris", [Vector3(-0.4, 0, -2.85)], "back", 180.0], ["Player", [Vector3(0.4, 0, -2.85)], "back", 180.0]],
 				[["Wait", 0.8]],
+			],
+			1104: [  # D: you look away, Haris glances over and shuffles half a step back by himself
+				[["Player", [], "pose:stand_sad", 150.0], ["Haris", [], "pose:stand_ponder", 120.0], ["Wait", 1.8]],
+				[["Haris", [Vector3(-0.4, 0, -2.85)], "back", 180.0], ["Wait", 0.8]],
 			],
 		},
 		"post": [
@@ -552,7 +782,8 @@ const STEPS: Array[Dictionary] = [
 		"cast": {"Haris": ["haris", Vector3(3.7, 0, 1.25), 180.0, "sit"]},
 		"place": {"SlideTitle": [Vector3(0, 4.35, -8.74)]},
 		"shots": {  # over your shoulder, up at the stage
-			"start": [Vector3(3.25, 2.0, 1.4), Vector3(1.6, 1.8, -7.0)],
+			"start": [Vector3(3.25, 2.0, 1.4), Vector3(1.6, 1.8, -7.0), Vector3(2.9, 1.9, 0.9), Vector3(1.4, 1.9, -7.0), 5.0],
+			"arrive": [Vector3(3.25, 2.0, 1.4), Vector3(1.6, 1.8, -7.0), "cut"],
 			1111: [Vector3(2.65, 1.35, -1.05), Vector3(2.85, 0.92, 0.05), "cut"],  # from the desk in front: your hands and face
 			1112: [Vector3(2.65, 1.35, -1.05), Vector3(2.85, 0.92, 0.05), "cut"],
 			1113: [Vector3(2.65, 1.35, -1.05), Vector3(2.85, 0.92, 0.05), "cut"],
@@ -577,9 +808,14 @@ const STEPS: Array[Dictionary] = [
 				[["Wait", 0.4]],
 			],
 		},
-		"pre": [
-			["", "The afternoon safety briefing wraps up with slides on campus emergencies, clinic hours, and campus security."],
-			["PRESENTER", "Remember, Ta'aruf students—keep the OSEM emergency hotline saved somewhere accessible. Never assume someone else has it written down."],
+		"arrive": [
+			[["Lines", 0]],
+			[["Shot", Vector3(1.0, 1.9, -4.6), Vector3(2.0, 1.55, -7.4), "cut"], ["Lines", 1]],
+			[TREMOR_BOTH, ["Haris", [], "pose:sit_nod", 180.0], ["Wait", 1.4]],
+		],
+		"during": [
+			[["", "The afternoon safety briefing wraps up with slides on campus emergencies, clinic hours, and campus security."]],
+			[["PRESENTER", "Remember, Ta'aruf students—keep the OSEM emergency hotline saved somewhere accessible. Never assume someone else has it written down."]],
 		],
 	},
 	{

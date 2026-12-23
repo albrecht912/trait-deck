@@ -20,10 +20,8 @@ extends Area3D
 ## Trait letter -> 1-5 value, e.g. {"A": 5, "C": 5}. Logged as `poi_choice` events.
 @export var yes_effects: Dictionary
 @export var no_effects: Dictionary
-## The prompt only opens while this item is held; until then E shows `line`.
+## The prompt only opens while this item is held; until then E shows `line`. Yes uses it up.
 @export var requires_item: String
-## Use up requires_item when the player picks choice_yes.
-@export var consume_item := false
 
 var _said := 0
 
@@ -69,7 +67,7 @@ func interact(player) -> void:
 			TelemetryTracker.poi_choices[interact_id] = shown
 			DatabaseManager.log_effects(yes_effects if yes else no_effects, "poi_choice",
 				{"id": interact_id, "choice": choice_yes if yes else choice_no})
-		if yes and consume_item:
+		if yes:
 			InventoryManager.consume(requires_item)
 		answered = shown
 	$Label3D.text = answered if answered != "" else _next_line()

@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.9922, 0.9843, 0.9569, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="m0"]
+material = SubResource("mat0")
+top_radius = 0.19
+bottom_radius = 0.12
+height = 0.03
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.8902, 0.6078, 0.2471, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="m1"]
+material = SubResource("mat1")
+radius = 0.12
+height = 0.12
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="m2"]
+material = SubResource("mat2")
+top_radius = 0.055
+bottom_radius = 0.06
+height = 0.012
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.9686, 0.7608, 0.1843, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="m3"]
+material = SubResource("mat3")
+radius = 0.025
+height = 0.03
+
+[sub_resource type="StandardMaterial3D" id="mat4"]
+albedo_color = Color(0.949, 0.851, 0.6275, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="m4"]
+material = SubResource("mat4")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.01
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="m5"]
+material = SubResource("mat4")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.01
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+albedo_color = Color(0.3569, 0.6588, 0.3059, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="m6"]
+material = SubResource("mat5")
+size = Vector3(0.03, 0.02, 0.06)
+
+[sub_resource type="BoxMesh" id="m7"]
+material = SubResource("mat5")
+size = Vector3(0.03, 0.02, 0.06)
+
+[node name="PlateOfNasiGoreng" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("m0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.03, 0)
+mesh = SubResource("m1")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9781, 0.2079, 0, -0.2079, 0.9781, 0, 0, 0, 1, 0.03, 0.095, 0.02)
+mesh = SubResource("m2")
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.105, 0.02)
+mesh = SubResource("m3")
+
+[node name="Part4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, -0.5, 0, 0.4698, 0.8138, -0.342, 0.171, 0.2962, 0.9397, 0.12, 0.05, -0.04)
+mesh = SubResource("m4")
+
+[node name="Part5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.766, -0.6428, 0, 0.604, 0.7198, 0.342, -0.2198, -0.262, 0.9397, 0.11, 0.05, 0.05)
+mesh = SubResource("m5")
+
+[node name="Part6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -0.12, 0.03, 0.05)
+mesh = SubResource("m6")
+
+[node name="Part7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, -0.13, 0.03, -0.02)
+mesh = SubResource("m7")

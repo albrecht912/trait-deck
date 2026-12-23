@@ -150,17 +150,12 @@ func _load_scenario(step: int) -> void:
 	if player:
 		player.velocity = Vector3.ZERO
 
-	# "stay": same room again after a short fade, the player kept where they stand
-	var stay: bool = story.get("stay", false) and current_room_slot.get_child_count() > 0  # nothing to stay in when picked in dev mode
-	var keep_at := player.global_position
-	var keep_yaw := player.rotation.y
-
 	# --- Step C: Chapter transition — fade to black over the old room before swapping ---
 	var chapter_title: String = story.get("title", "")
 	if chapter_title.begins_with("Act"):
 		await _reflect_on_act()
 		_act_title = chapter_title
-	var fade: bool = chapter_title != "" or stay or story.get("fade", false)
+	var fade: bool = chapter_title != "" or story.get("fade", false)
 	if fade:
 		await chapter_transition.cover(chapter_title)
 
@@ -180,6 +175,7 @@ func _load_scenario(step: int) -> void:
 	print("[TraitDeck] Loaded room: %s" % target_scene_path)
 	_assessing = false
 	_spawn_cast(new_room, story.get("cast", {}))
+	_spawn_props(new_room, story.get("props", {}))
 	if story.has("rows"):
 		new_room.get_node("PrayerRows").fill(story["rows"]["fill"], story["rows"].get("empty", []), story["rows"].get("stand", ""))
 	var formal: bool = story.get("dress", "") == "formal"
@@ -212,19 +208,20 @@ func _load_scenario(step: int) -> void:
 	var spawn_node: Node3D = new_room.find_child("SpawnPoint", true, false) as Node3D
 	if spawn_node:
 		var spawn: Array = story.get("spawn", [])
-		var spawn_at: Vector3 = keep_at if stay else new_room.to_global(spawn[0]) if spawn else spawn_node.global_position
+		var spawn_at: Vector3 = new_room.to_global(spawn[0]) if spawn else spawn_node.global_position
 		if player and player.has_method("teleport_to_position"):
 			player.teleport_to_position(spawn_at)
 			player.visible = true  # a story "moves" walk may have hidden or seated the player
 			player.remove_meta("seat_lift")
 			player.set_physics_process(true)
-			if stay:
-				player.rotation.y = keep_yaw
-			elif spawn.size() > 1:
+			if spawn.size() > 1:
 				player.rotation.y = deg_to_rad(spawn[1])
-			if spawn.size() > 2:  # "sit": already in a chair when the scene opens
+			# Whatever they carried stays in the last scene, unless this step starts them with something.
+			player._anim.set_meta("gait", story.get("gait", ""))
+			CharacterAnimator.set_walking(player._anim, false)
+			if spawn.size() > 2:  # "sit" / "floor": already sitting when the scene opens
 				player.set_physics_process(false)
-				_sit_down(player, player._anim, SEAT_LIFT, spawn[1])
+				_sit_down(player, player._anim, FLOOR_SIT if spawn[2] == "floor" else SEAT_LIFT, spawn[1])
 			print("[TraitDeck] Player snapped to: %s" % spawn_at)
 	else:
 		push_warning("[TraitDeck] Room '%s' is missing a 'SpawnPoint' node!" % new_room.name)
@@ -271,6 +268,9 @@ func _load_scenario(step: int) -> void:
 		camera_3d.pan(new_room.to_global(opening[2]), new_room.to_global(opening[3]), opening[4])
 	if fade:
 		await chapter_transition.reveal()
+	if story.has("opening"):
+		await _play_moves(new_room, story["opening"])
+		player.set_physics_process(not story.get("auto", false))
 	await _cutscene(_lines(story, "intro"))
 	if opening and not story.get("auto", false):  # free to walk: down behind the player
 		camera_3d.release()
@@ -377,7 +377,7 @@ func _cond_ok(cond: String) -> bool:
 	return InventoryManager.has(arg) == cond.begins_with("has:")
 
 ## Story "offers" (see Story): a Yes/No prompt to use a held item, at "intro" (after the intro
-## cutscene) or "card" (after a matching card). Yes logs its effects and can use the item up.
+## cutscene) or "card" (after a matching card). Yes logs its effects and uses the item up.
 func _run_offers(story: Dictionary, at: String) -> void:
 	for offer: Dictionary in story.get("offers", []):
 		if offer["at"] != at or not InventoryManager.has(offer["item"]):
@@ -390,7 +390,7 @@ func _run_offers(story: Dictionary, at: String) -> void:
 		if yes and offer.has("gait"):
 			player._anim.set_meta("gait", offer["gait"])
 			CharacterAnimator.set_walking(player._anim, false)
-		if yes and offer.get("consume", false):
+		if yes:
 			InventoryManager.consume(offer["item"])
 		await _cutscene(offer.get("yes_lines" if yes else "no_lines", []))
 
@@ -489,6 +489,16 @@ func _spawn_cast(room: Node, cast: Dictionary) -> void:
 		elif cast[who].size() > 3:
 			_seat_cast(actor, FLOOR_SIT if cast[who][3] == "floor" else SEAT_LIFT, cast[who][2])
 
+## Story "props" (see Story): small things from scenes/props set down for this step.
+func _spawn_props(room: Node, props: Dictionary) -> void:
+	for id: String in props:
+		var prop := (load("res://scenes/props/%s.tscn" % props[id][0]) as PackedScene).instantiate() as Node3D
+		prop.name = id
+		prop.position = props[id][1]
+		prop.rotation.y = deg_to_rad(props[id][2]) if props[id].size() > 2 else 0.0
+		prop.visible = props[id].size() < 4  # a fourth entry keeps it hidden until ["Show", id]
+		room.add_child(prop)
+
 ## Story "queue" (see Story): students lined up ahead of the player at the counter. Each is served
 ## in turn, then walks to the exit and despawns while the line, player included, shuffles up.
 func _play_queue(room: Node3D, q: Dictionary) -> void:
@@ -527,8 +537,7 @@ func _queue_walk(n: Node3D, to: Vector3) -> Tween:
 	return t
 
 ## Story "midway" (see Story): crossing the trigger on the way stops the player for a scripted
-## beat: the walks play (a "follow" character stops following), the camera cuts in close, the
-## lines play, then everyone walks on together.
+## beat: its moves play (a "follow" character stops following), then everyone walks on together.
 func _on_midway_entered(body: Node3D, room: Node3D, m: Dictionary) -> void:
 	if body != player or room.has_meta("midway_done"):
 		return
@@ -539,42 +548,32 @@ func _on_midway_entered(body: Node3D, room: Node3D, m: Dictionary) -> void:
 	var follower := room.find_child("Follower", true, false)
 	if follower:
 		follower.paused = true
-	camera_3d.shot(room.to_global(m["shot"][0]), room.to_global(m["shot"][1]))
-	var left := [m["walks"].size()]
-	for w: Array in m["walks"]:
-		_walk_path(room, w, left)
-	while left[0] > 0:
-		await get_tree().process_frame
-	await _cutscene(_lines(m, "lines"))
+	await _play_moves(room, m["moves"])
 	camera_3d.release()
 	player.set_physics_process(true)
 	if follower:
 		follower.paused = false  # its walk/idle switching ends the lean
 	player.input_enabled = true
 
-## Story "claps" (see Story): after the card, phases of [who, claps]: everyone listed ("Player" too)
-## claps in sync while the clap sound plays on each beat, then goes back to idle.
-func _play_claps(room: Node3D, phases: Array) -> void:
-	if phases.is_empty():
-		return
-	player.set_physics_process(false)  # its idle/walk switching would cut the clap
+## ["Claps", [who, ...], times] in story moves: everyone listed ("Player" too) claps in sync while the
+## clap sound plays on each beat, then goes back to sitting or standing.
+func _play_claps(room: Node3D, who_claps: Array, times: int) -> void:
 	var sfx := AudioStreamPlayer.new()
 	sfx.stream = CLAP_SFX
 	add_child(sfx)
-	for phase: Array in phases:
-		var anims: Array[AnimationPlayer] = []
-		for who: String in phase[0]:
-			anims.append(player._anim if who == "Player" else room.find_child(who, true, false).get_meta("anim"))
-		for a in anims:
-			CharacterAnimator.clap(a)
-		for k in phase[1]:
-			await get_tree().create_timer(CharacterAnimator.CLAP_HIT if k == 0 else CharacterAnimator.CLAP_BEAT).timeout
-			sfx.play()
-		await get_tree().create_timer(CharacterAnimator.CLAP_BEAT).timeout
-		for a in anims:
-			CharacterAnimator.set_walking(a, false)
+	var people: Array = who_claps.map(func(who: String) -> Node3D: return player if who == "Player" else room.find_child(who, true, false))
+	for n: Node3D in people:
+		CharacterAnimator.clap(n.get_meta("anim"), n.has_meta("seat_lift"))
+	for k in times:
+		await get_tree().create_timer(CharacterAnimator.CLAP_HIT if k == 0 else CharacterAnimator.CLAP_BEAT).timeout
+		sfx.play()
+	await get_tree().create_timer(CharacterAnimator.CLAP_BEAT).timeout
+	for n: Node3D in people:
+		if n.has_meta("seat_lift"):
+			CharacterAnimator.sit(n.get_meta("anim"))
+		else:
+			CharacterAnimator.set_walking(n.get_meta("anim"), false)
 	sfx.queue_free()
-	player.set_physics_process(true)
 
 ## Story "moves" (see Story): after the card, characters walk paths in phases; everyone in a
 ## phase walks at once. A walk ends "sit" (onto a stool, facing yaw) or "leave" (despawns; the
@@ -609,18 +608,28 @@ func _walk_path(room: Node3D, w: Array, left: Array) -> void:
 		left[0] -= 1
 		return
 	if w[0] == "Tip":  # ["Tip", who, head direction, face direction, position, seconds]: tips over / is placed
+		_tip(room, w)
+		left[0] -= 1
+		return
+	if w[0] == "Claps":
+		await _play_claps(room, w[1], w[2])
+		left[0] -= 1
+		return
+	if w[0] == "At":  # ["At", who, position, yaw]: already there when the camera cuts to them (height above their floor in y)
 		n = player if w[1] == "Player" else room.find_child(w[1], true, false)
-		if n.has_meta("tip"):
-			(n.get_meta("tip") as Tween).kill()
-		var up: Vector3 = w[2].normalized()
-		var side: Vector3 = up.cross(w[3]).normalized()
-		var to := Transform3D(Basis(side, up, side.cross(up)), room.to_global(w[4]))
-		if w[5] == 0:
-			n.global_transform = to
-		else:
-			var t := n.create_tween()
-			t.tween_property(n, "global_transform", to, w[5]).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			n.set_meta("tip", t)
+		if n.has_meta("seat_lift"):
+			n.global_position.y -= n.get_meta("seat_lift")
+			n.remove_meta("seat_lift")
+		var spot := room.to_global(w[2])
+		n.global_position = Vector3(spot.x, n.global_position.y + w[2].y, spot.z)
+		n.rotation.y = deg_to_rad(w[3])
+		CharacterAnimator.set_walking(n.get_meta("anim"), false)
+		left[0] -= 1
+		return
+	if w[0] == "Gait":  # ["Gait", who, "_x" or ""]: from now on they walk and idle with their walk_x / idle_x clips
+		n = player if w[1] == "Player" else room.find_child(w[1], true, false)
+		n.get_meta("anim").set_meta("gait", w[2])
+		CharacterAnimator.set_walking(n.get_meta("anim"), false)
 		left[0] -= 1
 		return
 	if w[0] == "Drop":  # ["Drop", node]: lets go of what the "gait" carried; it shows up on the ground
@@ -715,6 +724,21 @@ func _walk_path(room: Node3D, w: Array, left: Array) -> void:
 		n.queue_free()
 	left[0] -= 1
 
+## Kept out of _walk_path: with these locals in a coroutine, quitting while it waits crashes Godot on exit (see _cutscene).
+func _tip(room: Node3D, w: Array) -> void:
+	var n: Node3D = player if w[1] == "Player" else room.find_child(w[1], true, false)
+	if n.has_meta("tip"):
+		(n.get_meta("tip") as Tween).kill()
+	var up: Vector3 = w[2].normalized()
+	var side: Vector3 = up.cross(w[3]).normalized()
+	var to := Transform3D(Basis(side, up, side.cross(up)), room.to_global(w[4]))
+	if w[5] == 0:
+		n.global_transform = to
+	else:
+		var t := n.create_tween()
+		t.tween_property(n, "global_transform", to, w[5]).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		n.set_meta("tip", t)
+
 ## Walks n through room points, facing where it goes (or `yaw` degrees throughout).
 func _path_tween(room: Node3D, n: Node3D, points: Array, yaw: Variant = null) -> Tween:
 	CharacterAnimator.set_walking(n.get_meta("anim"), true)
@@ -778,6 +802,8 @@ func _place_nodes(room: Node, place: Dictionary) -> void:
 		node.position = place[who][0]
 		if place[who].size() > 1:
 			node.rotation.y = deg_to_rad(place[who][1])
+		if place[who].size() > 2:
+			CharacterAnimator.pose(node.get_meta("anim"), StringName(place[who][2].trim_prefix("pose:")))
 		node.visible = true
 
 func _update_hud(story: Dictionary, chapter_title: String) -> void:
@@ -840,6 +866,7 @@ func _on_player_reached_waypoint() -> void:
 		await _run_gate(story, "qte")
 		for call: Array in _lines(story, "call_moves"):
 			await _play_moves(current_room_slot.get_child(0), call[1])
+		InventoryManager.consume(story.get("gate", {}).get("skip_if", ""))  # after the calls: they check for it
 
 	# Cutscene-only step: no cards, straight on.
 	if current_item_id == 0:
@@ -903,7 +930,9 @@ func _advance_to_next_scenario() -> void:
 		for line: Array in _lines({"reply": Story.RESPONSES.get(_played_card_id, [])}, "reply"):
 			await _npc_say(line[0], line[1])
 	await _run_gate(steps[current_step], "card")
-	await _play_claps(current_room_slot.get_child(0), steps[current_step].get("claps", {}).get(_played_card_id, []))
+	var gate: Dictionary = steps[current_step].get("gate", {})
+	if gate.get("cards", []).has(_played_card_id):
+		InventoryManager.consume(gate.get("need", ""))  # it's on the ground now
 	await _play_moves(current_room_slot.get_child(0), moves + steps[current_step].get("closing", []))
 	if not steps[current_step].has("line") and not steps[current_step].get("shots", {}).has("start") \
 			and not steps[current_step].get("hold_shot", false):  # in close-up to the end

@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.1647, 0.1647, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="m0"]
+material = SubResource("mat0")
+top_radius = 0.024
+bottom_radius = 0.018
+height = 0.17
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.6039, 0.6275, 0.6706, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="m1"]
+material = SubResource("mat1")
+radius = 0.04
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.851, 0.651, 0.1804, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="m2"]
+material = SubResource("mat2")
+top_radius = 0.027
+bottom_radius = 0.027
+height = 0.015
+radial_segments = 20
+
+[node name="Microphone" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("m0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("m1")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+mesh = SubResource("m2")
