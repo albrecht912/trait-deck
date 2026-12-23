@@ -112,22 +112,29 @@ def bollard(C, name, x, y):
     cyl(name, 0.11, 0.8, (x, y, 0), "warmwhite", C, bevel=0.03, verts=10)
     cyl(name + "Cap", 0.12, 0.08, (x, y, 0.8), "ink", C, bevel=0.02, verts=10)
 
-def tent(C, name, x, y, w=3.2, colour="teal"):
-    """Club stall: four posts, white pyramid canopy, grey skirt on three sides, table + club banner."""
+def tent(C, name, x, y, w=3.2, colour="teal", turn=0):
+    """Club stall: four posts, white pyramid canopy, grey skirt on three sides, table + club banner.
+    turn: degrees; 90 opens to +x, -90 to -x (low side skirts and a second banner toward the camera)."""
+    def at(dx, dy):
+        return {0: (x + dx, y + dy), 90: (x - dy, y + dx), -90: (x + dy, y - dx)}[turn]
+    rot = (0, 0, turn)
     h = 2.3
     for sx in (-1, 1):
         for sy in (-1, 1):
             cyl(f"{name}Post{sx}{sy}", 0.05, h, (x + sx * w / 2, y + sy * w / 2, 0), "stone", C, bevel=0, verts=6)
     box(f"{name}Valance", (w + 0.1, w + 0.1, 0.3), (x, y, h - 0.1), "warmwhite", C, bevel=0.04)
     hip_roof(C, f"{name}Canopy", x, y, h + 0.2, w, w, 1.3, "warmwhite", over=0.25, top=0.02)
-    box(f"{name}SkirtBack", (w, 0.06, h - 0.3), (x, y + w / 2, 0), "stone", C, bevel=0.02)
+    box(f"{name}SkirtBack", (w, 0.06, h - 0.3), (*at(0, w / 2), 0), "stone", C, bevel=0.02, rot=rot)
     for sx in (-1, 1):
-        box(f"{name}Skirt{sx}", (0.06, w, h - 0.3), (x + sx * w / 2, y, 0), "stone", C, bevel=0.02)
-    box(f"{name}Table", (w - 0.6, 0.75, 0.75), (x, y - 0.3, 0), colour, C, bevel=0.04)
-    box(f"{name}TableTop", (w - 0.5, 0.85, 0.06), (x, y - 0.3, 0.75), "warmwhite", C, bevel=0.02)
-    box(f"{name}Banner", (w - 0.4, 0.06, 0.45), (x, y - w / 2 - 0.02, h - 0.5), colour, C, bevel=0.03)
+        box(f"{name}Skirt{sx}", (0.06, w, 0.7 if turn else h - 0.3), (*at(sx * w / 2, 0), 0), "stone", C, bevel=0.02, rot=rot)
+    box(f"{name}Table", (w - 0.6, 0.75, 0.75), (*at(0, -0.3), 0), colour, C, bevel=0.04, rot=rot)
+    box(f"{name}TableTop", (w - 0.5, 0.85, 0.06), (*at(0, -0.3), 0.75), "warmwhite", C, bevel=0.02, rot=rot)
+    box(f"{name}Banner", (w - 0.4, 0.06, 0.6), (*at(0, -w / 2 - 0.02), h - 0.6), colour, C, bevel=0.03, rot=rot)
+    if turn:
+        box(f"{name}SideBanner", (w - 0.4, 0.06, 0.6), (x, y - w / 2 - 0.02, h - 0.6), colour, C, bevel=0.03)
     for k, c in enumerate(("gold", "peach", "lilac")):
-        box(f"{name}Flyer{k}", (0.24, 0.32, 0.02), (x - 0.6 + k * 0.6, y - 0.35, 0.81), c, C, bevel=0.005, chunk=False, rot=(0, 0, 8 * k - 8))
+        box(f"{name}Flyer{k}", (0.24, 0.32, 0.02), (*at(-0.6 + k * 0.6, -0.45), 0.81), c, C, bevel=0.005, chunk=False, rot=(0, 0, turn + 8 * k - 8))
+    return at
 
 def paving(C, name, x0, x1, y0, y1, step_x=3.0, step_y=2.4):
     """SHAS plaza paving: plum-brown rectangles set into the grey stone grid."""
@@ -302,23 +309,32 @@ def r_kulliyyah_hall(C, O):
         box(f"Exit{k}", (0.1, 0.6, 0.25), (x, y, 2.5), "leaf", C, bevel=0.02)
 
 def r_behind_masjid_courtyard(C, O):
-    """Courtyard behind SHAS Mosque: concrete plaza with diamond inlays, raised grass planters,
-    bollards, small trees, white pyramid club tents, the mosque's back facade, kerb and road."""
+    """Courtyard behind SHAS Mosque: concrete plaza with a diamond inlay, a tree planter in each corner,
+    two club tents each side of the walkway to the porch, the mosque's back facade, kerb and bollards."""
     shell(C, "stone", "grout", 1.6)
-    for k, (gx, gz, sz) in enumerate([(0.0, -2.0, 3.2), (-4.5, 1.5, 2.0), (3.5, 2.0, 1.6)]):  # diamond inlays
-        box(f"Diamond{k}", (sz, sz, 0.012), (*g(gx, gz), 0.0), "tile", C, bevel=0, chunk=False, rot=(0, 0, 45))
-        box(f"DiamondCore{k}", (sz * 0.45, sz * 0.45, 0.016), (*g(gx, gz), 0.0), "stone", C, bevel=0, chunk=False, rot=(0, 0, 45))
-    for k, (gx, gz) in enumerate([(-2.5, -0.5), (2.5, 0.5), (-6.8, -2.5), (0.5, 3.6)]):  # raised grass planters
-        x, y = g(gx, gz)
-        box(f"Raised{k}", (1.7, 1.7, 0.5), (x, y, 0), "stone", C, bevel=0.05)
-        box(f"RaisedGrass{k}", (1.4, 1.4, 0.06), (x, y, 0.5), "grass", C, bevel=0.02, chunk=False)
-    for k, (gx, gz) in enumerate([(-7.6, -6.5), (7.8, 2.5), (-8.0, 1.0)]):
-        tree(f"YardTree{k}", *g(gx, gz), 0.75, C)
+    box("Diamond", (3.2, 3.2, 0.012), (*g(0, -2), 0.0), "tile", C, bevel=0, chunk=False, rot=(0, 0, 45))
+    box("DiamondCore", (1.44, 1.44, 0.016), (*g(0, -2), 0.0), "stone", C, bevel=0, chunk=False, rot=(0, 0, 45))
+    for k, (gx, gz) in enumerate([(-7.35, -7.4), (7.4, -7.5), (-7.6, 3.6), (7.3, 3.5)]):
+        sq_planter(C, f"Corner{k}", *g(gx, gz), w=2.0, m="stone")
+        tree(f"YardTree{k}", *g(gx, gz), 1.15, C)
     for k in range(8):
         bollard(C, f"Bollard{k}", -7.0 + k * 2.0, -4.6)
-    tents = [(-4.3, -6.6, "teal"), (-0.5, -7.0, "rose"), (3.4, -6.6, "gold"), (7.4, -3.4, "denim")]
-    for k, (gx, gz, c) in enumerate(tents):
-        tent(C, f"Tent{k}", *g(gx, gz), colour=c)
+    # club booths: cats, silat (left), debate, adventure (right); names are Label3Ds in the .tscn
+    cats, silat, debate, adventure = [tent(C, f"Tent{k}", *g(gx, gz), colour=c, turn=t) for k, (gx, gz, c, t) in enumerate(
+        [(-4.2, 0.9, "peach", 90), (-4.25, -3.9, "rose", 90), (4.2, 0.9, "denim", -90), (4.15, -3.85, "leaf", -90)])]
+    for k, m in enumerate(("teal", "gold")):  # food bowls beside the kitten
+        cyl(f"CatBowl{k}", 0.13, 0.07, (*cats(0.95 - k * 0.32, -0.1), 0.81), m, C, bevel=0.02, r2=0.16, verts=12)
+    def trophy(n, p):
+        cyl(n + "Base", 0.09, 0.06, (*p, 0.81), "walnut", C, bevel=0.01, verts=12)
+        cyl(n + "Stem", 0.025, 0.12, (*p, 0.87), "gold", C, bevel=0, verts=8)
+        cyl(n + "Cup", 0.05, 0.17, (*p, 0.97), "gold", C, bevel=0.01, r2=0.11, verts=12)
+    trophy("SilatTrophy", silat(-0.9, -0.1)); trophy("DebateTrophy", debate(0.9, -0.1))
+    box("SilatUniform", (0.42, 0.34, 0.1), (*silat(0.85, -0.2), 0.81), "ink", C, bevel=0.03, rot=(0, 0, 90))
+    box("SilatSash", (0.1, 0.36, 0.12), (*silat(0.85, -0.2), 0.81), "gold", C, bevel=0.01, rot=(0, 0, 90))
+    cyl("MicBase", 0.09, 0.03, (*debate(-0.85, -0.25), 0.81), "ink", C, bevel=0.01, verts=12)
+    cyl("MicStand", 0.015, 0.32, (*debate(-0.85, -0.25), 0.84), "ink", C, bevel=0, verts=6)
+    ball("MicHead", 0.06, (*debate(-0.85, -0.25), 1.18), "ink", C, u=10, v=8)
+    cyl("MiniTent", 0.3, 0.32, (*adventure(-0.85, -0.2), 0.81), "orange", C, bevel=0.01, r2=0.02, verts=4)
     kerb(C, "Kerb", -5.35)
     # mosque back facade with arched windows, lattice panels and a small teal-roofed porch + banner screen
     box("MosqueBack", (22, 3.0, 9.0), (0, 11.5, 0), "cream", C, bevel=0.1)

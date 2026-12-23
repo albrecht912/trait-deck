@@ -4,6 +4,8 @@ extends Node3D
 @export var character := "crowd_student_a"
 ## false: a background student standing idle instead (plaza groups, foyer queues and booth staff).
 @export var seated := true
+## CharacterAnimator clip to hold instead of plain sitting / idling, e.g. "sit_phone".
+@export var pose := ""
 
 func _ready() -> void:
 	var model := (load("res://assets/characters/%s.glb" % character) as PackedScene).instantiate() as Node3D
@@ -13,3 +15,5 @@ func _ready() -> void:
 	if seated:
 		CharacterAnimator.sit(anim)
 		set_meta("seat_lift", 0.17)
+	if pose != "":
+		CharacterAnimator.pose(anim, StringName(pose))

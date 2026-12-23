@@ -7,6 +7,8 @@ extends Camera3D
 ##   "Static":   sits at the room's configured position and rotation.
 ##   "Interior": Animal Crossing-style: high, narrow and tilted down, it follows the
 ##               player but keeps its view inside the room's floor bounds.
+##   "Follow":   the room's rotation and height, custom_camera_position.z behind the player as they
+##               walk up or down a long outdoor room.
 ## ==========================================
 
 @export var smooth_speed: float = 5.0
@@ -27,6 +29,7 @@ var _static_fov := fov
 var _bounds := AABB()
 var _wall_h := 3.0
 var _dist := 14.0
+var _behind := 0.0  # "Follow": metres behind the player
 var _before_shot: Array = []
 var _glide: Tween
 @onready var _player: Node3D = get_node_or_null("../Player")
@@ -35,7 +38,7 @@ var _glide: Tween
 ## Snaps the camera to the room's view so there's no visible slide-in.
 ## tight: frame just the bounds (a story step's "view"), allowing a closer camera than the room minimum.
 func setup_camera_for_room(mode: String, room_pos: Vector3, room_rot: Vector3, bounds := AABB(), wall_h := 3.0, tight := false) -> void:
-	active_mode = "Interior" if mode == "Interior" and bounds.has_volume() else "Static"
+	active_mode = "Interior" if mode == "Interior" and bounds.has_volume() else "Follow" if mode == "Follow" else "Static"
 	_bounds = bounds
 	_wall_h = wall_h if wall_h > 0.0 else 3.0
 	if active_mode == "Interior":
@@ -47,6 +50,9 @@ func setup_camera_for_room(mode: String, room_pos: Vector3, room_rot: Vector3, b
 		fov = _static_fov
 		rotation_degrees = room_rot
 		target_base_position = room_pos
+		if active_mode == "Follow":
+			_behind = room_pos.z
+			target_base_position.z = _player.global_position.z + _behind
 	global_position = target_base_position
 
 ## Hard cut to a close-up (also a step that opens in one, before the screen fades in). `roll` tilts the horizon.
@@ -82,6 +88,14 @@ func shot(pos: Vector3, look: Vector3, shot_fov := 45.0, roll := 0.0) -> void:
 	_glide.tween_property(self, "quaternion", _facing(pos, look, roll), 0.8)
 	_glide.tween_property(self, "fov", shot_fov, 0.8)
 
+## A slow drift from where the close-up is now, e.g. across two faces.
+func pan(pos: Vector3, look: Vector3, seconds: float) -> void:
+	if _glide:
+		_glide.kill()
+	_glide = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_glide.tween_property(self, "target_base_position", pos, seconds)
+	_glide.tween_property(self, "quaternion", _facing(pos, look, 0.0), seconds)
+
 func release(cut := false) -> void:
 	if active_mode != "Shot":
 		return
@@ -101,6 +115,8 @@ func release(cut := false) -> void:
 func _physics_process(delta: float) -> void:
 	if active_mode == "Interior":
 		target_base_position = _interior_target()
+	elif active_mode == "Follow":
+		target_base_position.z = _player.global_position.z + _behind
 	global_position = global_position.lerp(target_base_position, smooth_speed * delta)
 
 ## Camera spot for the current player position. The look-at point is clamped so the frame

@@ -16,7 +16,8 @@ const GIRLS := ["crowd_student_b"]  # right of the aisle: brothers and sisters n
 @export var keep_out: Array[Vector3] = []
 
 ## fill: share of seats taken (0-1, same pick every load). empty: Vector2(x, z) seats left free.
-func fill(share: float, empty: Array) -> void:
+## stand: CharacterAnimator clip they hold on their feet instead of sitting.
+func fill(share: float, empty: Array, stand := "") -> void:
 	var seated: Array[Node3D] = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 304
@@ -31,13 +32,17 @@ func fill(share: float, empty: Array) -> void:
 						or keep_out.any(func(o): return Vector2(o.x, o.y).distance_to(spot) < o.z):
 					continue
 				var models: Array = BOYS if (sx > 0) == boys_on_right else GIRLS
-				var who := (load("res://assets/characters/%s.glb" % models[k % models.size()]) as PackedScene).instantiate() as Node3D
+				var who := (load("res://assets/characters/%s.glb" % models[k / 2 % models.size()]) as PackedScene).instantiate() as Node3D
 				k += 1
 				add_child(who)
 				who.position = Vector3(sx, 0, z)
 				who.rotation.y = PI
 				seated.append(who)
-				CharacterAnimator.sit(CharacterAnimator.attach(who))
+				who.set_meta("anim", CharacterAnimator.attach(who))
+				if stand == "":
+					CharacterAnimator.sit(who.get_meta("anim"))
+				else:
+					CharacterAnimator.pose(who.get_meta("anim"), StringName(stand))
 			x += spacing
 	# dressed by the caller now; the carpet height needs the room's collision (one physics frame)
 	await get_tree().physics_frame
@@ -48,4 +53,9 @@ func fill(share: float, empty: Array) -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	var floor_y: float = hit.position.y if hit else global_position.y
 	for who in seated:
-		who.global_position.y = floor_y + lift
+		who.global_position.y = floor_y + (lift if stand == "" else 0.0)
+
+## Everyone in the rows does the same thing at once.
+func pose(clip: String) -> void:
+	for who in get_children():
+		CharacterAnimator.pose(who.get_meta("anim"), StringName(clip))

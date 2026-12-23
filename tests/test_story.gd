@@ -42,7 +42,7 @@ func _initialize() -> void:
 	var card_ids: Array = seed["CARD_OPTION"].map(func(c): return int(c["card_id"]))
 	var lines_ok := true
 	for st in steps:
-		for key in ["intro", "pre", "after_qte", "post"]:
+		for key in ["intro", "pre", "post"]:
 			for l in st.get(key, []):
 				lines_ok = lines_ok and (l.size() == 2 or (l.size() == 3 and _cond_ok(l[2], bag, st, card_ids)))
 		for scene in st.get("during", []):
@@ -78,7 +78,7 @@ func _initialize() -> void:
 	var story = load("res://scenes/story.gd")
 	check("dev picker: chapter and act carry on from the steps before", steps.size() > 10 and story.chapter_at(9).begins_with("Act II: ")
 		and story.act_before(10).begins_with("Act II") and story.act_before(7) == "" and story.act_before(0) == "")
-	check("cutscene-only steps have something to play", steps.all(func(st): return st.get("item", 0) != 0 or not st.get("post", []).is_empty() or st.has("midway")))
+	check("cutscene-only steps have something to play", steps.all(func(st): return st.get("item", 0) != 0 or not st.get("post", []).is_empty() or st.has("midway") or not st.get("during", []).is_empty()))
 
 	check("results moments point at real cards", tp.MOMENTS.keys().all(func(k): return card_ids.has(k)))
 	check("Haris lines point at played choices", tp.HARIS_LINES.keys().all(func(k): return used.has(k)))

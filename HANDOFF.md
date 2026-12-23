@@ -87,19 +87,13 @@ The user annotates a plan per scene, and Claude lays the room out to match and s
 | Act II-1 plaza, left side of SHAS | `left_side_mosque` | walk, Haris's tree lean | `4e1e242` |
 | Act II-1 part 2 SHAS prayer hall | `shas_prayer_hall` | 8–9 (seated rows, close-ups) | `5b7a3d5`, merge `a6c26b2` |
 
-Act II-2, the Queue Cutter (`shas_foyer`, choice 10), was built on 2026-12-22, and Act II-3 (safety briefing `kulliyyah_hall` 11, kitten `mosque_walkway` 12) Act II-4 (silent tremors, `kulliyyah_hall` 13), Act II-5 (lost freshman, `kulliyyah_courtyard` 14) and Act III-1 (rain collapse, `rain_corridor` 15: `qte_moves`, `call_moves`, `gait`, the arrow is a decoy and the trigger sits halfway) on 2026-12-23. All committed in `35af57c`.
+Act II-2, the Queue Cutter (`shas_foyer`, choice 10), was built on 2026-12-22, and Act II-3 (safety briefing `kulliyyah_hall` 11, kitten `mosque_walkway` 12) Act II-4 (silent tremors, `kulliyyah_hall` 13), Act II-5 (lost freshman, `kulliyyah_courtyard` 14) and Act III-1 (rain collapse, `rain_corridor` 15: `qte_moves`, `call_moves`, `gait`, the arrow is a decoy and the trigger sits halfway) on 2026-12-23. All committed in `35af57c`. Act III-2 (clinic, `iium_clinic` 16) followed on 2026-12-23, not committed yet: `["Fade", "out"/"in"]` drains the colour, `closing` plays after any card, the bed is `assets/props/clinic_bed.glb` (hidden until the fade). Clinic staff and patients are `seated_student.gd` nodes in the room scene; its `pose` picks the clip they hold. Act III-3 (Bai'ah, `shas_prayer_hall` 17), same day, not committed yet: `rows` takes `"stand": clip`, `["Rows", clip]` poses the whole hall, `["Pan", ...]` drifts a close-up. Act III-4 (epilogue, `behind_masjid_courtyard` 18), same day, not committed yet: camera mode `"Follow"` walks behind the player, `["Turn", who, yaw, seconds]`, mood `"sunset"`, `shots.start` can drift, `DressCode` skips `BoothRep*` nodes, and the HUD stays off once Haris is found. Booths, students and name signs are hand-placed in the `.tscn`.
 
-**Next,** in order:
-- Act III-2 the clinic (`iium_clinic`, 16)
-- Act III-3 the Bai'ah (`shas_prayer_hall`, 17)
-- the epilogue (`behind_masjid_courtyard`)
-
-These rooms were built from photos on 2026-12-18 (`0441df5`), but they haven't had the per-scene annotated pass yet. Their cast members are still placeholders placed by offset from the waypoint.
+**Next:** every scene has had its first layout pass. What is left is the user's review (**Waiting on you** in FEATURES.md) and the gaps below.
 
 Known gaps:
 - There's no brochure prop.
 - There's only one model for female students (in tudung).
-- There's no doctor model (the clinic uses `facilitator_m`).
 - The queue cutter, stranger and usrah circle reuse `crowd_student_*`.
 
 ### Features (the MAIN chat)

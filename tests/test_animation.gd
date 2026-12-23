@@ -99,6 +99,12 @@ func _initialize() -> void:
 	hp.remove_meta("gait")
 	CharacterAnimator.set_walking(hp, false)
 	check("without it, the plain idle is back", hp.current_animation == "idle" and not hp.get_meta("backpack").visible)
+	var poses := {}
+	var named := RegEx.create_from_string("pose:(\\w+)")
+	for m in named.search_all(str(load("res://scenes/story.gd").STEPS)):
+		poses[m.get_string(1)] = true
+	check("every pose the story names exists", poses.size() > 20 and poses.keys().all(func(p):
+		return CharacterAnimator.ACTING.has(StringName(p)) or hp.has_animation(p) or p == "eat"))  # the kitten's
 	check("people have no eating clip", not hp.has_animation(&"eat"))
 	var kitten := (load("res://assets/characters/stray_kitten.glb") as PackedScene).instantiate() as Node3D
 	root.add_child(kitten)
@@ -147,6 +153,9 @@ func _initialize() -> void:
 	check("prayer rows: boys left of the aisle, girls right", kids.size() > 20 and kids.all(func(k):
 		return (k.scene_file_path.ends_with("crowd_student_b.glb")) == (k.position.x > 0)))
 	check("prayer rows: kept seat stays free", not kids.any(func(k): return Vector2(k.position.x, k.position.z).distance_to(Vector2(-1.2, -0.1)) < 0.3))
+	check("prayer rows: both boy models used", rows.BOYS.all(func(b): return kids.any(func(k): return k.scene_file_path.ends_with(b + ".glb"))))
+	rows.pose("pledge")
+	check("prayer rows: everyone takes the pledge together", kids.all(func(k): return k.get_meta("anim").current_animation == "pledge"))
 	rows.free()
 	room.free()
 	quit(1 if failed else 0)

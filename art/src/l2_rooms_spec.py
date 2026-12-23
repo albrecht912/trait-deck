@@ -34,9 +34,9 @@ ROOMS = {
     ),
     # Act III-4 epilogue (was the SHAS foyer -> CELPAD -> IRK hallway walk)
     "behind_masjid_courtyard": dict(
-        title="BehindMasjidCourtyard", spawn=(-6.0, 0, 3.0), waypoint=(5.0, 0.5, -3.6),
+        title="BehindMasjidCourtyard", spawn=(-0.15, 0, 4.1), waypoint=(1.0, 0.5, -5.4),
         collectibles={}, npcs=[], pois=[],
-        crowd=(-2.0, 0, -4.0), crowd_visual=True, decor=[], labels=[],
-        walk_bounds=OUTDOOR_BOUNDS,
+        crowd=(-2.0, 0, 2.9), decor=[], labels=[],  # booths, students and names: hand-placed in the .tscn
+        walk_bounds="AABB(-3.1, -5, -7.7, 6.1, 20, 12.6)",
     ),
 }

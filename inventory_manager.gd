@@ -23,7 +23,7 @@ const DESCRIPTIONS := {
 	"electrolyte_sachet": "An electrolyte sachet, tucked near the refreshment table by the water dispenser.",
 	"plastic_dish": "A clean plastic dish (a Tupperware lid, really), left beside the trash bin.",
 	"umbrella": "A compact foldable umbrella, left on top of an empty courtyard planter.",
-	"ors_packets": "Glucose and oral rehydration salt packets, resting by the clinic dispenser counter.",
+	"ors_packets": "Glucose and oral rehydration salt packets, left on top of the clinic's magazine shelf.",
 	"osem_hotline_note": "The OSEM emergency hotline from the safety briefing, saved in your notes.",
 }
 

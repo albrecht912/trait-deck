@@ -10,6 +10,7 @@ uniform vec3 storm_top : source_color = vec3(0.30, 0.36, 0.46);
 uniform vec3 storm_horizon : source_color = vec3(0.52, 0.57, 0.64);
 uniform float cloud_cover : hint_range(0.0, 1.0) = 0.45;
 uniform float overcast : hint_range(0.0, 1.0) = 0.0;
+uniform float sunset : hint_range(0.0, 1.0) = 0.0;  // late-afternoon gold (the epilogue)
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
@@ -27,9 +28,9 @@ float fbm(vec2 p) {
 
 void sky() {
 	vec3 d = EYEDIR;
-	vec3 top = mix(top_color, storm_top, overcast);
-	vec3 hor = mix(horizon_color, storm_horizon, overcast);
-	vec3 col = mix(hor, top, smoothstep(0.0, 0.6, d.y));
+	vec3 top = mix(mix(top_color, vec3(0.52, 0.56, 0.80), sunset), storm_top, overcast);
+	vec3 hor = mix(mix(horizon_color, vec3(1.0, 0.66, 0.36), sunset), storm_horizon, overcast);
+	vec3 col = mix(hor, top, smoothstep(0.0, mix(0.6, 1.15, sunset), d.y));
 	if (d.y > 0.0) {
 		vec2 uv = d.xz / (d.y + 0.25) * 1.4 + vec2(TIME * 0.006, 0.0);
 		float n = fbm(uv);
@@ -37,6 +38,7 @@ void sky() {
 		float c = smoothstep(1.0 - cover, 1.0 - cover + 0.04, n);  // crisp, cartoon edges
 		float shade = smoothstep(0.3, 0.9, fbm(uv + 0.15));
 		vec3 cc = mix(cloud_color, cloud_color * vec3(0.82, 0.86, 0.95), shade);
+		cc = mix(cc, cc * vec3(1.0, 0.84, 0.66), sunset);
 		cc = mix(cc, vec3(0.45, 0.49, 0.56), overcast);
 		col = mix(col, cc, c * smoothstep(0.0, 0.12, d.y));
 		if (LIGHT0_ENABLED) {

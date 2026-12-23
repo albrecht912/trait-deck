@@ -2901,7 +2901,7 @@
         "format": "glb",
         "anchor": "world origin, floor top y=0",
         "scale": "1u=1m, transforms applied",
-        "actual_tris": 63100,
+        "actual_tris": 66400,
         "max_tris": 70000
       },
       "visual_locks": [

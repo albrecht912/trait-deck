@@ -72,7 +72,8 @@ func _initialize() -> void:
 			return v.x >= b.position.x and v.x <= b.end.x and v.z >= b.position.z and v.z <= b.end.z))
 		var walk_through: Array = []
 		for child in room.get_children():
-			if child is NavigationRegion3D or child.name == &"ActiveWaypoint" or child.is_in_group("collectible"):
+			if child is NavigationRegion3D or child.name == &"ActiveWaypoint" or child.is_in_group("collectible") \
+					or (child is Node3D and not child.visible):  # props a story step shows later (the bake skips them too)
 				continue
 			# Each solid piece standing on the player's floor (not wall signs or overhead decor);
 			# per piece, since a crowd's middle is a gap you can walk through.

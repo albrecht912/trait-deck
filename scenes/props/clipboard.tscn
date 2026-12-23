@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.6, 0.36, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="board"]
+material = SubResource("wood")
+size = Vector3(0.24, 0.02, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(1, 0.98, 0.95, 1)
+
+[sub_resource type="BoxMesh" id="paper"]
+material = SubResource("white")
+size = Vector3(0.2, 0.026, 0.26)
+
+[node name="Clipboard" type="Node3D"]
+
+[node name="Board" type="MeshInstance3D" parent="."]
+mesh = SubResource("board")
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.01)
+mesh = SubResource("paper")
