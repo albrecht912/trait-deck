@@ -52,7 +52,6 @@ func _initialize() -> void:
 	board.yes_line = "Written."
 	board.yes_effects = {"C": 4}
 	board.requires_item = "highlighter_pen"
-	board.consume_item = true
 	room.add_child(board)
 	var fake := FakePlayer.new()
 	room.add_child(fake)
@@ -97,11 +96,11 @@ func _initialize() -> void:
 	var by_item := func(id: int) -> Dictionary:
 		return story.STEPS.filter(func(st): return st.get("item", 0) == id)[0]
 
+	var talk := {"post": [["", "both", "card:1051,1052"], ["", "solo", "card:1054"], ["", "everyone"]]}
 	sm._played_card_id = 1054
-	var dinner: Array = sm._lines(by_item.call(105), "post")
-	check("card lines: only the solo ending plays for card D", dinner.size() == 2 and dinner[0][1].begins_with("You turn and walk back"))
+	check("card lines: only that card's lines and the shared ones play", sm._lines(talk, "post").map(func(l): return l[1]) == ["solo", "everyone"])
 	sm._played_card_id = 1052
-	check("card lines: card B gets its ending plus the shared talk", sm._lines(by_item.call(105), "post").size() == 3)
+	check("card lines: a line can belong to several cards", sm._lines(talk, "post").map(func(l): return l[1]) == ["both", "everyone"])
 
 	# Offer after card C of the brochure choice: yes uses the wipes and logs A and C.
 	inv.add("wet_wipes")
@@ -179,6 +178,16 @@ func _initialize() -> void:
 	check("quiz: picking a tile sends its card", got[0] == 1152)
 	await create_timer(1.8).timeout  # stays black while the next fade comes in
 	check("quiz: it closes by itself", not is_instance_valid(quiz))
+
+	# What the player carried stays in its own scene.
+	player._anim.set_meta("gait", "_plate")
+	CharacterAnimator.set_walking(player._anim, false)
+	var plate: Node3D = player._anim.get_meta("plate")
+	check("hands: the plate shows while carried", plate.visible)
+	sm.current_step = 5
+	sm._load_scenario(5)
+	await create_timer(5.0).timeout
+	check("hands: empty in the next scene", sm.current_room_slot.get_child(0).name == "musolla" and not plate.visible)
 
 	inv.clear()
 	tt.reset()

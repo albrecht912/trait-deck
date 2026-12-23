@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.851, 0.651, 0.1804, 1)
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="m0"]
+material = SubResource("mat0")
+inner_radius = 0.022
+outer_radius = 0.04
+
+[sub_resource type="BoxMesh" id="m1"]
+material = SubResource("mat0")
+size = Vector3(0.018, 0.1, 0.012)
+
+[sub_resource type="BoxMesh" id="m2"]
+material = SubResource("mat0")
+size = Vector3(0.04, 0.014, 0.012)
+
+[sub_resource type="BoxMesh" id="m3"]
+material = SubResource("mat0")
+size = Vector3(0.035, 0.014, 0.012)
+
+[node name="RoomKey" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.05, 0)
+mesh = SubResource("m0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+mesh = SubResource("m1")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018, -0.07, 0)
+mesh = SubResource("m2")
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, -0.045, 0)
+mesh = SubResource("m3")

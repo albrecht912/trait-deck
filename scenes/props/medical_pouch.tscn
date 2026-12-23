@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.1098, 0.1098, 0.1333, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="m0"]
+material = SubResource("mat0")
+size = Vector3(0.24, 0.15, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.1647, 0.1647, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="m1"]
+material = SubResource("mat1")
+size = Vector3(0.2, 0.11, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.7255, 0.7412, 0.7765, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="m2"]
+material = SubResource("mat2")
+size = Vector3(0.22, 0.012, 0.095)
+
+[sub_resource type="BoxMesh" id="m3"]
+material = SubResource("mat2")
+size = Vector3(0.03, 0.05, 0.012)
+
+[node name="MedicalPouch" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("m0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005, 0)
+mesh = SubResource("m1")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("m2")
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.03, 0.052)
+mesh = SubResource("m3")

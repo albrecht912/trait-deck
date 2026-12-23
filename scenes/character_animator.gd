@@ -97,6 +97,9 @@ const ACTING := {
 	&"stand_droop": {"base": &"idle", "length": 2.0, "body": [[0, Vector3(4, 0, 0)], [1.0, Vector3(9, 0, 0)]],
 		"head": [[0, Vector3(-6, 0, 0)], [1.0, Vector3(14, 0, 0)], [2.0, Vector3(12, 8, 5)]],
 		"L": [[0, Vector3(-40, 0, 0)], [1.0, Vector3(-6, 0, 0)]], "R": [[0, Vector3(-66, -10, 0)], [1.2, Vector3(-30, -6, 0)]]},
+	&"stand_sad": {"base": &"idle", "length": 2.0, "body": [[0, Vector3(4, 0, 0)], [1.0, Vector3(9, 0, 0)]],
+		"head": [[0, Vector3(-6, 0, 0)], [1.0, Vector3(14, 0, 0)], [2.0, Vector3(12, 8, 5)]],
+		"L": [[0, Vector3(-40, 0, 0)], [1.0, Vector3(-6, 0, 0)]], "R": [[0, Vector3(-66, -10, 0)], [1.2, Vector3(-30, -6, 0)]]},
 	&"stand_take": {"base": &"idle", "length": 1.4, "body": [[0, Vector3(4, 0, 0)], [1.2, Vector3(9, 0, 0)]],
 		"head": [[0, Vector3(-4, 0, 0)], [0.6, Vector3(8, 0, 0)]], "eyes": [[0, 1.0], [0.7, 1.0], [0.78, 0.1], [0.9, 1.0]],
 		"L": [[0, Vector3(-20, 0, 0)], [0.5, Vector3(-20, 0, 0)], [1.2, Vector3(-86, 14, 0)]], "R": [[0, Vector3(-20, 0, 0)]]},
@@ -247,9 +250,112 @@ const ACTING := {
 	&"stand_smother": {"base": &"idle", "length": 3.6, "holds": ["ors", "Hand-1"], "lift": [[0, 0.0], [0.2, 0.015], [0.4, 0.0], [0.6, 0.015], [0.8, 0.0], [1.0, 0.015], [1.2, 0.0]], "body": [[0, Vector3(4, 0, 0)], [1.0, Vector3(8, 0, 0)], [2.2, Vector3.ZERO]],
 		"head": [[0, Vector3(10, 0, 0)], [1.2, Vector3(14, 0, -5)], [2.2, Vector3(-3, 0, 4)]], "eyes": [[0, 1.0], [0.2, 0.15], [1.3, 0.15], [1.7, 1.0]],
 		"L": [[0, Vector3(-62, 10, 0)], [1.6, Vector3(-62, 10, 0)], [2.4, Vector3(-14, 10, -6)]], "R": [[0, Vector3.ZERO], [0.4, Vector3(-124, -34, 0)], [1.5, Vector3(-124, -34, 0)], [2.2, Vector3.ZERO]]},
+	# Act I. Background chatter: laughing, telling a story; then you with the offer letter folder, the noticeboard, earbuds, the key
+	&"chat_laugh": {"base": &"idle", "length": 3.6, "loop": true, "lift": [[0, 0.0], [0.2, 0.02], [0.4, 0.0], [0.6, 0.02], [0.8, 0.0], [1.0, 0.02], [1.2, 0.0]], "body": [[0, Vector3(2, 0, 0)], [0.5, Vector3(-7, 0, 0)], [1.5, Vector3(6, 0, 0)], [2.6, Vector3(2, 0, 0)]],
+		"head": [[0, Vector3.ZERO], [0.5, Vector3(-12, 0, 5)], [1.5, Vector3(8, 0, -4)], [2.6, Vector3(0, 12, 0)], [3.6, Vector3.ZERO]], "eyes": [[0, 1.0], [0.2, 0.15], [1.7, 0.15], [1.9, 1.0]],
+		"L": [[0, Vector3(-10, 0, 0)]], "R": [[0, Vector3(-20, 0, 0)], [0.6, Vector3(-74, -44, 0)], [1.8, Vector3(-74, -44, 0)], [2.6, Vector3(-20, 0, 0)]]},
+	&"chat_talk": {"base": &"idle", "loop": true, "body": [[0, Vector3(2, 0, 0)], [1.4, Vector3(4, 10, 0)], [3.2, Vector3(3, -10, 0)], [4.8, Vector3(2, 0, 0)]],
+		"head": [[0, Vector3.ZERO], [0.8, Vector3(6, 14, 0)], [1.6, Vector3(-4, 14, 4)], [2.8, Vector3(5, -14, 0)], [3.8, Vector3(-4, -10, -4)], [4.8, Vector3.ZERO]],
+		"L": [[0, Vector3(-40, 0, 0)], [1.0, Vector3(-86, -14, 0)], [2.0, Vector3(-52, 10, 0)], [3.0, Vector3(-96, -30, 0)], [4.8, Vector3(-40, 0, 0)]],
+		"R": [[0, Vector3(-52, 0, 0)], [1.2, Vector3(-88, 22, 0)], [2.4, Vector3(-52, -8, 0)], [3.4, Vector3(-80, 26, 0)], [4.8, Vector3(-52, 0, 0)]]},
+	&"stand_folder": {"base": &"idle", "loop": true, "holds": ["folder", "Torso"], "shake": {"L": 0.8, "R": 0.8}, "body": [[0, Vector3(3, 0, 0)]],
+		"head": [[0, Vector3(8, 0, 0)], [1.0, Vector3(8, 0, 0)], [1.6, Vector3(0, 30, 0)], [2.6, Vector3(0, 30, 0)], [3.2, Vector3(2, -30, 0)], [4.0, Vector3(2, -30, 0)], [4.8, Vector3(8, 0, 0)]],
+		"L": [[0, Vector3(-62, 34, 0)]], "R": [[0, Vector3(-62, -34, 0)]]},
+	&"stand_papers": {"base": &"idle", "length": 3.6, "loop": true, "holds": ["folder", "Torso"], "body": [[0, Vector3(5, 0, 0)]],
+		"head": [[0, Vector3(20, -8, 0)], [0.8, Vector3(22, 8, 0)], [1.2, Vector3(20, -8, 0)], [2.0, Vector3(24, 8, 0)], [2.6, Vector3(12, 0, 0)], [3.0, Vector3(20, 0, 0)], [3.6, Vector3(20, -8, 0)]],
+		"L": [[0, Vector3(-62, 34, 0)]], "R": [[0, Vector3(-62, -30, 0)], [0.5, Vector3(-92, -26, 0)], [0.9, Vector3(-86, 10, 0)], [1.3, Vector3(-62, -30, 0)], [2.0, Vector3(-92, -26, 0)], [2.4, Vector3(-86, 10, 0)], [2.8, Vector3(-62, -30, 0)]]},
+	&"stand_read": {"base": &"idle", "loop": true, "body": [[0, Vector3(-2, 0, 0)]],
+		"head": [[0, Vector3(-10, -16, 0)], [1.4, Vector3(-10, 16, 0)], [1.8, Vector3(-4, -16, 0)], [3.2, Vector3(-4, 16, 0)], [3.8, Vector3(-6, 0, 6)], [4.8, Vector3(-10, -16, 0)]],
+		"L": [[0, Vector3(-66, 44, 0)]], "R": [[0, Vector3(-128, -26, 0)]]},
+	&"stand_earbuds": {"base": &"idle", "length": 4.0, "body": [[0, Vector3.ZERO], [2.4, Vector3(6, 0, 0)]], "head": [[0, Vector3.ZERO], [0.6, Vector3(4, 0, 0)], [1.8, Vector3(4, 0, 0)], [2.8, Vector3(26, 0, 0)]], "eyes": [[0, 1.0], [2.2, 1.0], [2.8, 0.55]],
+		"L": [[0, Vector3(-10, 0, 0)], [0.7, Vector3(-158, 0, -22)], [1.1, Vector3(-152, 0, -22)], [1.4, Vector3(-158, 0, -22)], [2.4, Vector3(-4, 0, 0)]], "R": [[0, Vector3(-10, 0, 0)], [0.7, Vector3(-158, 0, 22)], [1.1, Vector3(-152, 0, 22)], [1.4, Vector3(-158, 0, 22)], [2.4, Vector3(-4, 0, 0)]]},
+	&"stand_key": {"base": &"idle", "length": 1.6, "holds": ["key", "Hand-1"], "body": [[0, Vector3.ZERO], [1.0, Vector3(12, 0, 0)]], "head": [[0, Vector3(10, 0, 0)], [1.0, Vector3(-6, 0, 0)]],
+		"L": [[0, Vector3(-60, 20, 0)], [1.0, Vector3(-92, 8, 0)]], "R": [[0, Vector3(-20, 0, 0)]]},
+	&"stand_got_key": {"base": &"idle", "length": 2.6, "holds": ["key", "Hand-1"], "body": [[0, Vector3(4, 0, 0)]], "head": [[0, Vector3.ZERO], [0.5, Vector3(20, -6, 0)], [1.9, Vector3(20, 4, 0)], [2.4, Vector3(-3, 0, 0)]],
+		"L": [[0, Vector3(-60, 0, 0)], [0.5, Vector3(-98, 26, 0)]], "R": [[0, Vector3(-20, 0, 0)]]},
+	&"stand_wave": {"base": &"idle", "length": 1.6, "loop": true, "body": [[0, Vector3(0, 0, -3)]], "head": [[0, Vector3(-5, 0, -5)], [0.8, Vector3(-5, 0, 3)], [1.6, Vector3(-5, 0, -5)]],
+		"R": [[0, Vector3(-168, 0, 8)], [0.4, Vector3(-164, 0, 36)], [0.8, Vector3(-168, 0, 8)], [1.2, Vector3(-164, 0, 36)], [1.6, Vector3(-168, 0, 8)]], "L": [[0, Vector3.ZERO]]},
+	# Room 304: Haris losing to the bedsheet, making the bed, the pouch in the wardrobe, on his bed; at the laptop
+	&"stand_tangle": {"base": &"idle", "length": 2.4, "loop": true, "holds": ["bedsheet", "Torso"], "lift": [[0, 0.0], [0.3, 0.06], [0.6, 0.0], [1.4, 0.0], [1.7, 0.05], [2.0, 0.0]],
+		"body": [[0, Vector3(6, -20, 5)], [0.6, Vector3(12, 18, -7)], [1.2, Vector3(4, -14, 6)], [1.8, Vector3(12, 22, -5)], [2.4, Vector3(6, -20, 5)]], "head": [[0, Vector3(14, 10, 0)], [0.8, Vector3(18, -14, 0)], [1.6, Vector3(12, 14, 0)], [2.4, Vector3(14, 10, 0)]],
+		"eyes": [[0, 0.5]], "L": [[0, Vector3(-70, -20, 0)], [0.6, Vector3(-130, 20, 0)], [1.2, Vector3(-60, 10, 0)], [1.8, Vector3(-110, -30, 0)], [2.4, Vector3(-70, -20, 0)]],
+		"R": [[0, Vector3(-120, -10, 0)], [0.6, Vector3(-60, 24, 0)], [1.2, Vector3(-124, -20, 0)], [1.8, Vector3(-66, 10, 0)], [2.4, Vector3(-120, -10, 0)]]},
+	&"stand_caught": {"base": &"idle", "length": 4.6, "holds": ["bedsheet", "Torso"], "lift": [[0, 0.0], [1.5, 0.0], [1.7, 0.025], [1.9, 0.0], [2.1, 0.025], [2.3, 0.0], [2.5, 0.025], [2.7, 0.0]],
+		"body": [[0, Vector3(6, 10, 0)], [0.2, Vector3(0, 0, 0)], [1.4, Vector3(0, 0, 0)], [1.8, Vector3(-8, 0, 0)], [3.0, Vector3(4, 0, 0)]], "head": [[0, Vector3(14, -8, 0)], [0.25, Vector3(0, 0, 0)], [1.0, Vector3(0, 0, 12)], [1.8, Vector3(-12, 0, 4)], [3.0, Vector3(2, 0, -5)]],
+		"eyes": [[0, 1.2], [1.4, 1.2], [1.7, 0.12], [3.2, 0.12], [3.5, 1.0]], "L": [[0, Vector3(-100, 10, 0)], [1.4, Vector3(-100, 10, 0)], [1.9, Vector3(-64, 28, 0)]], "R": [[0, Vector3(-60, 10, 0)], [1.4, Vector3(-60, 10, 0)], [2.0, Vector3(-150, 0, 30)], [2.4, Vector3(-144, 0, 22)], [2.8, Vector3(-150, 0, 30)], [3.4, Vector3(-60, -20, 0)]]},
+	&"stand_zip": {"base": &"idle", "length": 4.4, "holds": ["pouch", "Hand-1"], "body": [[0, Vector3(6, 0, 0)], [2.6, Vector3(6, 0, 0)], [3.6, Vector3(26, 0, 0)]], "head": [[0, Vector3(18, 0, 0)], [0.9, Vector3(4, -34, 0)], [1.3, Vector3(4, -34, 0)], [1.7, Vector3(18, 0, 0)], [3.6, Vector3(12, 0, 0)]],
+		"L": [[0, Vector3(-78, 22, 0)], [2.6, Vector3(-78, 22, 0)], [3.6, Vector3(-62, 8, 0)]], "R": [[0, Vector3(-80, -46, 0)], [1.5, Vector3(-80, -46, 0)], [2.3, Vector3(-78, -16, 0)], [3.6, Vector3(-62, -8, 0)]]},
+	&"stand_shut": {"base": &"idle", "length": 1.6, "body": [[0, Vector3(14, 0, 0)], [0.4, Vector3(2, -10, 0)], [1.1, Vector3(2, 0, 0)]], "head": [[0, Vector3(10, 0, 0)], [0.3, Vector3(0, -48, 0)], [1.6, Vector3(-3, -48, 5)]],
+		"L": [[0, Vector3(-80, -40, 0)], [0.8, Vector3(-92, 10, 0)], [1.5, Vector3(-6, 0, 0)]], "R": [[0, Vector3(-80, 40, 0)], [0.8, Vector3(-92, -10, 0)], [1.5, Vector3(-6, 0, 0)]]},
+	&"sit_fist": {"length": 3.0, "lift": [[0, 0.0], [0.3, 0.04], [0.55, 0.0], [0.8, 0.04], [1.05, 0.0]], "body": [[0, Vector3(4, 0, 0)], [0.4, Vector3(-5, 0, 0)]], "head": [[0, Vector3(4, 0, 0)], [0.4, Vector3(-12, 0, 0)], [1.4, Vector3(-3, 0, 6)]],
+		"eyes": [[0, 1.0], [0.25, 0.15], [1.3, 0.15], [1.6, 1.0]], "L": [[0, Vector3(-52, 14, 0)]], "R": [[0, Vector3(-70, 0, 0)], [0.35, Vector3(-168, 0, 10)], [0.6, Vector3(-118, 0, 0)], [0.85, Vector3(-168, 0, 10)], [1.5, Vector3(-124, -6, 0)], [2.4, Vector3(-52, -14, 0)]]},
+	&"sit_screen": {"loop": true, "body": [[0, Vector3(9, 0, 0)], [2.4, Vector3(11, 0, 0)], [4.8, Vector3(9, 0, 0)]], "head": [[0, Vector3(6, 0, 0)], [1.0, Vector3(6, 0, 0)], [1.3, Vector3(12, 0, 0)], [1.6, Vector3(6, 0, 0)], [3.4, Vector3(5, 0, 5)], [4.8, Vector3(6, 0, 0)]],
+		"L": [[0, Vector3(-60, 20, 0)]], "R": [[0, Vector3(-60, -20, 0)]]},
+	&"sit_nudge": {"length": 2.0, "body": [[0, Vector3(6, 0, 0)], [0.4, Vector3(6, 0, -9)], [0.7, Vector3(6, 0, -2)], [1.0, Vector3(6, 0, -9)], [1.4, Vector3(6, 10, -3)]], "head": [[0, Vector3(4, 0, 0)], [0.4, Vector3(4, 40, 0)], [1.6, Vector3(0, 40, 5)]],
+		"L": [[0, Vector3(-60, 20, 0)]], "R": [[0, Vector3(-60, -20, 0)], [0.4, Vector3(-64, 6, 34)], [0.7, Vector3(-60, 0, 16)], [1.0, Vector3(-64, 6, 34)], [1.6, Vector3(-60, -14, 6)]]},
+	&"sit_peek": {"length": 2.4, "body": [[0, Vector3(5, 0, 0)], [0.8, Vector3(8, 8, -4)]], "head": [[0, Vector3(4, 0, 0)], [0.7, Vector3(12, 32, 0)], [1.7, Vector3(12, 32, 0)], [2.2, Vector3(-3, 32, 5)]], "eyes": [[0, 1.0], [0.8, 1.15]],
+		"L": [[0, Vector3(-60, 20, 0)]], "R": [[0, Vector3(-60, -14, 0)]]},
+	&"sit_stretch": {"length": 3.0, "lift": [[0, 0.0], [0.9, 0.03], [2.2, 0.0]], "body": [[0, Vector3(6, 0, 0)], [0.9, Vector3(-9, 0, 0)], [2.0, Vector3(-9, 0, 4)], [2.8, Vector3(-2, 0, 0)]], "head": [[0, Vector3(6, 0, 0)], [0.9, Vector3(-14, 0, 0)], [2.8, Vector3(-3, 0, 4)]], "eyes": [[0, 1.0], [0.6, 0.12], [2.2, 0.12], [2.5, 1.0]],
+		"L": [[0, Vector3(-60, 10, 0)], [0.9, Vector3(-176, 0, -14)], [2.0, Vector3(-176, 0, -22)], [2.8, Vector3(-52, 12, 0)]], "R": [[0, Vector3(-60, -10, 0)], [0.9, Vector3(-176, 0, 14)], [2.0, Vector3(-176, 0, 6)], [2.8, Vector3(-52, -12, 0)]]},
+	# the cafe. Gaits: you with your plate, Haris with two cups of teh o' limau; the tablet; dinner
+	&"walk_plate": {"base": &"walk", "length": 0.5, "loop": true, "holds": ["plate", "Torso"], "L": [[0, Vector3(-66, 24, 0)]], "R": [[0, Vector3(-66, -24, 0)]]},
+	&"idle_plate": {"base": &"idle", "loop": true, "holds": ["plate", "Torso"], "L": [[0, Vector3(-66, 24, 0)]], "R": [[0, Vector3(-66, -24, 0)]]},
+	&"walk_cups": {"base": &"walk", "length": 0.5, "loop": true, "holds": ["cups", "Torso"], "L": [[0, Vector3(-84, 0, 0)]], "R": [[0, Vector3(-84, 0, 0)]]},
+	&"idle_cups": {"base": &"idle", "loop": true, "holds": ["cups", "Torso"], "L": [[0, Vector3(-84, 0, 0)]], "R": [[0, Vector3(-84, 0, 0)]]},
+	&"stand_swallow": {"base": &"idle", "length": 3.0, "body": [[0, Vector3(4, 0, 0)], [0.9, Vector3(-6, 0, 0)], [2.0, Vector3(2, 0, 0)]], "head": [[0, Vector3(16, 0, 0)], [0.5, Vector3(16, 0, 0)], [1.0, Vector3(-26, 0, 0)], [1.6, Vector3(-26, 0, 0)], [2.0, Vector3(10, 0, 0)], [2.6, Vector3.ZERO]], "eyes": [[0, 1.0], [0.9, 0.12], [1.9, 0.12], [2.2, 1.0]],
+		"L": [[0, Vector3(-78, 24, 0)], [0.6, Vector3(-78, 24, 0)], [1.0, Vector3(-138, 30, 0)], [1.5, Vector3(-138, 30, 0)], [2.3, Vector3(-4, 0, 0)]], "R": [[0, Vector3(-10, 0, 0)]]},
+	&"stand_temple": {"base": &"idle", "length": 3.0, "body": [[0, Vector3.ZERO], [0.4, Vector3(0, 0, -4)]], "head": [[0, Vector3.ZERO], [0.4, Vector3(-3, 0, -8)]],
+		"R": [[0, Vector3(-20, 0, 0)], [0.4, Vector3(-158, 0, 20)], [0.7, Vector3(-150, 0, 26)], [1.0, Vector3(-158, 0, 20)], [1.3, Vector3(-150, 0, 26)], [2.0, Vector3(-158, 0, 20)], [2.6, Vector3(-6, 0, 0)]], "L": [[0, Vector3.ZERO]]},
+	&"stand_stunned": {"base": &"idle", "length": 3.4, "holds": ["cups", "Torso"], "lift": [[0, 0.0], [0.15, 0.05], [0.35, 0.0]], "body": [[0, Vector3.ZERO], [0.2, Vector3(-6, 0, 0)], [2.2, Vector3(4, 0, 0)]], "head": [[0, Vector3.ZERO], [0.2, Vector3(-4, 0, 0)], [1.4, Vector3(-2, 0, 10)], [2.6, Vector3(16, 0, 0)]], "eyes": [[0, 1.2], [1.8, 1.2], [2.6, 0.8]],
+		"L": [[0, Vector3(-84, 0, 0)]], "R": [[0, Vector3(-84, 0, 0)]]},
+	&"sit_eat": {"loop": true, "holds": ["plate", "Torso"], "body": [[0, Vector3(4, 0, 0)]], "head": [[0, Vector3(14, 0, 0)], [0.9, Vector3(4, 0, 0)], [1.5, Vector3(0, 0, 0)], [2.6, Vector3(0, -34, 0)], [3.8, Vector3(0, -34, 4)], [4.8, Vector3(14, 0, 0)]],
+		"L": [[0, Vector3(-66, 24, 0)]], "R": [[0, Vector3(-74, -22, 0)], [0.9, Vector3(-136, -30, 0)], [1.4, Vector3(-136, -30, 0)], [2.2, Vector3(-74, -22, 0)]]},
+	&"sit_chat": {"loop": true, "body": [[0, Vector3(3, 0, 0)], [2.4, Vector3(5, 10, 0)], [4.8, Vector3(3, 0, 0)]], "head": [[0, Vector3(0, -34, 0)], [0.8, Vector3(8, -34, 0)], [1.4, Vector3(-3, -30, 4)], [2.6, Vector3(0, 20, 0)], [3.6, Vector3(6, 20, 0)], [4.8, Vector3(0, -34, 0)]],
+		"L": [[0, Vector3(-52, 14, 0)], [1.0, Vector3(-92, -10, 0)], [2.0, Vector3(-52, 14, 0)]], "R": [[0, Vector3(-52, -14, 0)], [2.4, Vector3(-52, -14, 0)], [3.0, Vector3(-92, 14, 0)], [4.0, Vector3(-52, -14, 0)]]},
+	&"sit_tired": {"length": 5.4, "body": [[0, Vector3(2, 0, 0)], [3.0, Vector3(8, 0, 0)]], "head": [[0, Vector3(-3, -32, 0)], [1.6, Vector3(0, -26, 5)], [3.0, Vector3(16, -6, 0)], [5.0, Vector3(14, -4, 0)]], "eyes": [[0, 1.0], [2.4, 0.9], [3.0, 0.35]],
+		"L": [[0, Vector3(-52, 14, 0)], [0.8, Vector3(-84, -8, 0)], [2.4, Vector3(-56, 26, 0)]], "R": [[0, Vector3(-56, -26, 0)]]},
+	&"sit_steal": {"length": 3.4, "lift": [[0, 0.0], [2.0, 0.0], [2.15, 0.02], [2.3, 0.0], [2.45, 0.02], [2.6, 0.0]], "body": [[0, Vector3(6, 0, 0)], [0.8, Vector3(8, -18, 9)], [1.7, Vector3(-4, 0, 0)]], "head": [[0, Vector3(12, -20, 0)], [0.8, Vector3(10, -40, 0)], [1.7, Vector3(-6, -20, 6)]], "eyes": [[0, 1.0], [1.7, 1.0], [1.9, 0.12], [3.0, 0.12], [3.3, 1.0]],
+		"L": [[0, Vector3(-56, 14, 0)], [0.8, Vector3(-88, -50, 0)], [1.1, Vector3(-84, -50, 0)], [1.7, Vector3(-138, 30, 0)], [2.6, Vector3(-138, 30, 0)], [3.2, Vector3(-56, 14, 0)]], "R": [[0, Vector3(-52, -14, 0)]]},
+	# the usrah circle, on the carpet
+	&"sit_mic": {"loop": true, "holds": ["mic", "Hand-1"], "body": [[0, Vector3(3, 0, 0)], [2.4, Vector3(3, 6, 0)], [4.8, Vector3(3, 0, 0)]], "head": [[0, Vector3(4, 0, 0)], [0.5, Vector3(-2, 10, 0)], [1.0, Vector3(4, 14, 0)], [1.6, Vector3(-2, 4, 0)], [2.2, Vector3(4, -14, 0)], [3.0, Vector3(-3, -10, 4)], [3.8, Vector3(4, 0, 0)], [4.8, Vector3(4, 0, 0)]],
+		"L": [[0, Vector3(-112, 34, 0)]], "R": [[0, Vector3(-52, -14, 0)], [1.0, Vector3(-52, -14, 0)], [1.6, Vector3(-86, 14, 0)], [2.6, Vector3(-52, -14, 0)]]},
+	&"sit_rush": {"length": 2.6, "holds": ["mic", "Hand-1"], "shake": {"L": 4.0, "R": 3.0}, "body": [[0, Vector3(9, 0, 0)], [1.4, Vector3(9, 0, 0)], [1.9, Vector3(10, 34, 0)]], "head": [[0, Vector3(20, 0, 0)], [0.3, Vector3(14, 0, 0)], [0.6, Vector3(20, 0, 0)], [0.9, Vector3(14, 0, 0)], [1.2, Vector3(22, 0, 0)], [1.9, Vector3(20, 10, 0)]], "eyes": [[0, 0.6]],
+		"L": [[0, Vector3(-112, 34, 0)], [1.3, Vector3(-112, 34, 0)], [1.8, Vector3(-94, 30, 0)]], "R": [[0, Vector3(-60, -34, 0)]]},
+	&"sit_shrink": {"loop": true, "body": [[0, Vector3(10, 0, 0)]], "head": [[0, Vector3(24, 0, 0)], [2.4, Vector3(24, 0, 5)], [4.8, Vector3(24, 0, 0)]], "eyes": [[0, 0.5]], "shake": {"L": 1.5, "R": 1.5}, "L": [[0, Vector3(-62, 34, 0)]], "R": [[0, Vector3(-62, -34, 0)]]},
+	&"sit_thumbs": {"length": 3.0, "body": [[0, Vector3(3, 0, 0)], [0.5, Vector3(3, 12, 0)]], "head": [[0, Vector3(0, 0, 0)], [0.5, Vector3(0, 34, 0)], [0.9, Vector3(12, 34, 0)], [1.3, Vector3(-3, 34, 5)]], "L": [[0, Vector3(-52, 14, 0)]], "R": [[0, Vector3(-60, -14, 0)], [0.5, Vector3(-108, 10, 0)], [0.8, Vector3(-94, 10, 0)], [1.1, Vector3(-108, 10, 0)], [2.8, Vector3(-104, 10, 0)]]},
+	&"sit_tap": {"length": 3.0, "body": [[0, Vector3(3, 0, 0)], [0.7, Vector3(4, 14, -8)]], "head": [[0, Vector3.ZERO], [0.6, Vector3(4, 44, 0)]], "L": [[0, Vector3(-52, 14, 0)]], "R": [[0, Vector3(-52, -14, 0)], [0.7, Vector3(-98, 62, 0)], [1.0, Vector3(-86, 62, 0)], [1.3, Vector3(-98, 62, 0)], [1.6, Vector3(-86, 62, 0)], [1.9, Vector3(-94, 62, 0)]]},
+	&"sit_wave": {"length": 1.6, "loop": true, "body": [[0, Vector3(0, 0, -3)]], "head": [[0, Vector3(-4, 0, -5)], [0.8, Vector3(-4, 0, 3)], [1.6, Vector3(-4, 0, -5)]], "L": [[0, Vector3(-52, 14, 0)]],
+		"R": [[0, Vector3(-168, 0, 8)], [0.4, Vector3(-164, 0, 36)], [0.8, Vector3(-168, 0, 8)], [1.2, Vector3(-164, 0, 36)], [1.6, Vector3(-168, 0, 8)]]},
+	&"sit_left": {"loop": true, "head": [[0, Vector3(0, -38, 0)]], "body": [[0, Vector3(2, -6, 0)]], "L": [[0, Vector3(-52, 14, 0)]], "R": [[0, Vector3(-52, -14, 0)]]},
+	&"sit_right": {"loop": true, "head": [[0, Vector3(0, 38, 0)]], "body": [[0, Vector3(2, 6, 0)]], "L": [[0, Vector3(-52, 14, 0)]], "R": [[0, Vector3(-52, -14, 0)]]},
+	&"sit_stuck": {"loop": true, "body": [[0, Vector3(6, 0, 0)]], "head": [[0, Vector3(16, 0, 0)], [1.0, Vector3(16, 0, 0)], [1.5, Vector3(4, 34, 0)], [2.4, Vector3(4, 34, 0)], [2.9, Vector3(4, -34, 0)], [3.8, Vector3(4, -34, 0)], [4.8, Vector3(16, 0, 0)]], "L": [[0, Vector3(-62, 34, 0)]], "R": [[0, Vector3(-62, -34, 0)]]},
+	&"sit_whisper": {"length": 3.0, "body": [[0, Vector3(3, 0, 0)], [0.7, Vector3(5, -14, 9)]], "head": [[0, Vector3.ZERO], [0.7, Vector3(4, -46, 0)], [1.2, Vector3(8, -46, 0)], [1.7, Vector3(3, -46, 0)], [2.2, Vector3(8, -46, 0)]], "L": [[0, Vector3(-52, 14, 0)], [0.7, Vector3(-128, 12, 0)]], "R": [[0, Vector3(-52, -14, 0)]]},
+	&"sit_pitch": {"length": 3.6, "lift": [[0, 0.0], [0.2, 0.04], [0.4, 0.0]], "body": [[0, Vector3(3, 0, 0)], [0.4, Vector3(-3, 0, 0)]], "head": [[0, Vector3(10, 0, 0)], [0.3, Vector3(-6, 0, 0)], [1.0, Vector3(-3, 24, 0)], [1.8, Vector3(-3, -24, 0)], [2.6, Vector3(-3, 0, 0)]], "eyes": [[0, 1.0], [0.3, 1.15]],
+		"L": [[0, Vector3(-52, 14, 0)], [1.0, Vector3(-52, 14, 0)], [1.5, Vector3(-86, -14, 0)], [3.0, Vector3(-78, 6, 0)]], "R": [[0, Vector3(-52, -14, 0)], [0.4, Vector3(-156, 0, 6)], [0.9, Vector3(-156, 0, 6)], [1.5, Vector3(-86, 14, 0)], [3.0, Vector3(-78, -6, 0)]]},
+	&"lean_wave": {"base": &"lean", "length": 2.8, "head": [[0, Vector3(18, 0, 0)], [0.6, Vector3(-2, 26, 0)], [2.8, Vector3(4, 22, 0)]], "eyes": [[0, 0.5], [0.8, 0.8]], "R": [[0, Vector3(-20, 0, 0)], [0.6, Vector3(-104, 0, 20)], [0.9, Vector3(-100, 0, 44)], [1.2, Vector3(-104, 0, 16)], [1.5, Vector3(-100, 0, 44)], [2.2, Vector3(-30, 0, 0)]]},
+	# Act II-1. The brochure stack (facilitator's gait and yours), the stranger in your place, Haris's shrug, picking up your bag
+	&"walk_stack": {"base": &"walk", "length": 0.5, "loop": true, "holds": ["brochures", "Torso"], "L": [[0, Vector3(-52, 26, 0)]], "R": [[0, Vector3(-52, -26, 0)]]},
+	&"idle_stack": {"base": &"idle", "loop": true, "holds": ["brochures", "Torso"], "L": [[0, Vector3(-52, 26, 0)]], "R": [[0, Vector3(-52, -26, 0)]]},
+	&"stand_handout": {"base": &"idle", "length": 1.0, "holds": ["brochures", "Torso"], "body": [[0, Vector3(4, 0, 0)], [0.5, Vector3(14, 0, 0)], [1.0, Vector3(6, 0, 0)]], "head": [[0, Vector3(4, 0, 0)], [0.5, Vector3(10, 0, 0)]], "L": [[0, Vector3(-52, 26, 0)]], "R": [[0, Vector3(-52, -26, 0)], [0.5, Vector3(-88, 4, 0)], [1.0, Vector3(-52, -26, 0)]]},
+	&"sit_handout": {"length": 1.0, "holds": ["brochure", "Hand-1"], "body": [[0, Vector3(4, 0, 0)], [0.5, Vector3(10, 0, 0)]], "head": [[0, Vector3(6, 0, 0)]], "L": [[0, Vector3(-60, 14, 0)], [0.5, Vector3(-96, 4, 0)]], "R": [[0, Vector3(-52, -14, 0)]]},
+	&"sit_shrug": {"length": 3.0, "body": [[0, Vector3(3, 0, 0)]], "lift": [[0, 0.0], [0.5, 0.03], [1.6, 0.03], [2.1, 0.0]], "head": [[0, Vector3(0, 0, 0)], [0.5, Vector3(-3, 0, 12)], [1.6, Vector3(-3, 0, 12)], [2.2, Vector3(0, 0, -6)]],
+		"L": [[0, Vector3(-52, 14, 0)], [0.5, Vector3(-74, -44, 0)], [1.6, Vector3(-74, -44, 0)], [2.2, Vector3(-52, 14, 0)]], "R": [[0, Vector3(-52, -14, 0)], [0.5, Vector3(-74, 44, 0)], [1.6, Vector3(-74, 44, 0)], [2.2, Vector3(-52, -14, 0)]]},
+	&"sit_jolt": {"length": 2.8, "lift": [[0, 0.0], [0.15, 0.06], [0.35, 0.0]], "body": [[0, Vector3(3, 0, 0)], [0.2, Vector3(-5, 0, 0)], [1.0, Vector3(6, 0, 0)]], "head": [[0, Vector3(6, 0, 0)], [0.2, Vector3(-6, -30, 0)], [0.8, Vector3(-6, -30, 0)], [1.2, Vector3(18, -34, 0)], [1.9, Vector3(18, -34, 0)], [2.3, Vector3(-4, -34, 0)]], "eyes": [[0, 1.2]],
+		"L": [[0, Vector3(-52, 14, 0)], [0.2, Vector3(-90, 0, 0)], [1.4, Vector3(-60, 10, 0)]], "R": [[0, Vector3(-52, -14, 0)], [0.2, Vector3(-90, 0, 0)], [1.4, Vector3(-150, -6, 26)], [2.6, Vector3(-150, -6, 26)]]},
+	&"stand_bend": {"base": &"idle", "length": 1.4, "body": [[0, Vector3.ZERO], [0.6, Vector3(46, 0, 0)], [0.9, Vector3(46, 0, 0)], [1.4, Vector3.ZERO]], "head": [[0, Vector3.ZERO], [0.6, Vector3(-14, 0, 0)], [1.4, Vector3.ZERO]], "L": [[0, Vector3.ZERO], [0.6, Vector3(-62, 6, 0)], [1.4, Vector3(-20, 6, 0)]], "R": [[0, Vector3.ZERO], [0.6, Vector3(-62, -6, 0)], [1.4, Vector3(-20, -6, 0)]]},
+	&"stand_fidget": {"base": &"idle", "length": 4.0, "lift": [[0, 0.0]], "body": [[0, Vector3(3, 0, 5)], [0.8, Vector3(3, 0, -5)], [1.6, Vector3(3, 0, 5)], [2.4, Vector3(3, 0, -5)], [3.4, Vector3(6, 0, 0)]], "head": [[0, Vector3(4, 40, 0)], [0.9, Vector3(4, 40, 0)], [1.5, Vector3(4, -40, 0)], [2.4, Vector3(4, -40, 0)], [3.2, Vector3(20, 0, 0)]], "L": [[0, Vector3(-66, 44, 0)]], "R": [[0, Vector3(-70, -44, 0)]]},
 }
 ## What ACTING clips hold: [scene, position in the hand, degrees]. The hand's +Z points up while the arm is held forward.
 const HELD := {
+	"folder": ["res://scenes/props/folder.tscn", Vector3(0, 0.2, 0.3), Vector3(-8, 0, 0)],
+	"key": ["res://scenes/props/room_key.tscn", Vector3(0, -0.1, 0.09), Vector3.ZERO],
+	"bedsheet": ["res://scenes/props/bedsheet.tscn", Vector3(0, 0.05, 0), Vector3.ZERO],
+	"pouch": ["res://scenes/props/medical_pouch.tscn", Vector3(0.1, -0.1, 0.09), Vector3(90, 0, 0)],
+	"plate": ["res://scenes/props/plate.tscn", Vector3(0, 0.22, 0.44), Vector3.ZERO],
+	"cups": ["res://scenes/props/iced_drinks.tscn", Vector3(0, 0.33, 0.45), Vector3.ZERO],
+	"mic": ["res://scenes/props/microphone.tscn", Vector3(0, -0.05, 0.1), Vector3(65, 0, 0)],
+	"brochures": ["res://scenes/props/brochures.tscn", Vector3(0, 0.16, 0.36), Vector3.ZERO],
+	"brochure": ["res://scenes/props/brochure.tscn", Vector3(0, -0.12, 0.05), Vector3(90, 0, 0)],
 	"pen": ["res://scenes/props/pen.tscn", Vector3(0, -0.09, 0.03), Vector3(115, 0, 0)],
 	"bottle": ["res://scenes/props/water_bottle.tscn", Vector3(0, -0.08, -0.08), Vector3(90, 0, 0)],
 	"umbrella": ["res://scenes/props/umbrella_open.tscn", Vector3(0, -0.05, 0.1), Vector3(90, 0, 0)],
@@ -325,16 +431,15 @@ static func attach(model: Node3D) -> AnimationPlayer:
 		for k in sit.track_get_key_count(i):
 			sit.track_set_key_value(i, k, hips[limb])
 	var clap: Animation = idle.duplicate(true)  # idle breathing, a clap every CLAP_BEAT
+	var sit_clap: Animation = sit.duplicate(true)
 	for limb: Node3D in arms:
-		var i := clap.find_track(NodePath(str(model.get_path_to(limb)) + ":rotation"), Animation.TYPE_VALUE)
-		while clap.track_get_key_count(i) > 0:
-			clap.track_remove_key(i, 0)
-		var beat := 0.0
-		while beat < IDLE_LENGTH:
-			clap.track_insert_key(i, beat, arms[limb][0])
-			clap.track_insert_key(i, beat + CLAP_HIT, arms[limb][1])
-			beat += CLAP_BEAT
-		clap.track_insert_key(i, IDLE_LENGTH, arms[limb][0])
+		var at := [IDLE_LENGTH]
+		var swing := [arms[limb][0]]
+		for k in roundi(IDLE_LENGTH / CLAP_BEAT):
+			at.append_array([k * CLAP_BEAT, k * CLAP_BEAT + CLAP_HIT])
+			swing.append_array(arms[limb])
+		for clip: Animation in [clap, sit_clap]:
+			_rekey(clip, model, limb, "rotation", at, swing)
 	var lean_clip: Animation = idle.duplicate(true)  # out of breath, leaning on something at the model's -X side
 	for hp: Node3D in heads:
 		var body := hp.get_parent() as Node3D
@@ -437,6 +542,7 @@ static func attach(model: Node3D) -> AnimationPlayer:
 	lib.add_animation(&"idle", idle)
 	lib.add_animation(&"sit", sit)
 	lib.add_animation(&"clap", clap)
+	lib.add_animation(&"sit_clap", sit_clap)
 	lib.add_animation(&"walk", walk)
 	var player := AnimationPlayer.new()
 	player.name = "CharacterAnimation"
@@ -480,10 +586,10 @@ static func sit(player: AnimationPlayer) -> void:
 		_play(player, &"sit")
 
 ## Clapping in time (speed reset so a whole circle claps in sync). set_walking(false) stops it.
-static func clap(player: AnimationPlayer) -> void:
+static func clap(player: AnimationPlayer, seated := false) -> void:
 	if player:
 		player.speed_scale = 1.0
-		_play(player, &"clap")
+		_play(player, &"sit_clap" if seated else &"clap")
 
 ## Out of breath, leaning on something at the model's -X side. set_walking stops it.
 static func lean(player: AnimationPlayer) -> void:

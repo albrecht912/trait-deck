@@ -21,6 +21,22 @@ agent_radius = 0.3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o58tt"]
 
+[sub_resource type="StandardMaterial3D" id="mat_front_wall"]
+albedo_color = Color(1, 0.953, 0.867, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_front_wall"]
+material = SubResource("mat_front_wall")
+size = Vector3(10, 2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="mat_front_sage"]
+albedo_color = Color(0.612, 0.796, 0.526, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_front_sage"]
+material = SubResource("mat_front_sage")
+size = Vector3(10, 0.9, 0.12)
+
 [node name="MahallahRoom" type="Node3D" unique_id=987672149]
 script = ExtResource("1_hfpep")
 camera_mode = "Interior"
@@ -29,6 +45,16 @@ walk_bounds = AABB(-4.85, -5, -1.87, 9.75, 20, 5.75)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=195414911]
 transform = Transform3D(0.88781536, 0.3801703, -0.25933456, 0, 0.56352603, 0.8260983, 0.4601998, -0.73342276, 0.5003071, 0, 0, 0)
 shadow_enabled = true
+
+[node name="FrontWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4)
+cast_shadow = 0
+mesh = SubResource("mesh_front_wall")
+
+[node name="FrontWallSage" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 4)
+cast_shadow = 0
+mesh = SubResource("mesh_front_sage")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1599216928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2231355, 0.20477223, 3.2305145)

@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.9686, 0.9451, 0.8824, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="m0"]
+material = SubResource("mat0")
+size = Vector3(0.2, 0.02, 0.27)
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.3098, 0.702, 0.6627, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="m1"]
+material = SubResource("mat1")
+size = Vector3(0.2, 0.02, 0.27)
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.9608, 0.7451, 0.2275, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="m2"]
+material = SubResource("mat2")
+size = Vector3(0.2, 0.02, 0.27)
+
+[sub_resource type="BoxMesh" id="m3"]
+material = SubResource("mat0")
+size = Vector3(0.2, 0.02, 0.27)
+
+[sub_resource type="BoxMesh" id="m4"]
+material = SubResource("mat0")
+size = Vector3(0.2, 0.02, 0.27)
+
+[sub_resource type="BoxMesh" id="m5"]
+material = SubResource("mat1")
+size = Vector3(0.2, 0.02, 0.27)
+
+[sub_resource type="BoxMesh" id="m6"]
+material = SubResource("mat2")
+size = Vector3(0.2, 0.02, 0.27)
+
+[sub_resource type="BoxMesh" id="m7"]
+material = SubResource("mat0")
+size = Vector3(0.2, 0.02, 0.27)
+
+[node name="Brochures" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9976, 0, -0.0698, 0, 1, 0, 0.0698, 0, 0.9976, -0.004, 0, -0.004)
+mesh = SubResource("m0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9986, 0, -0.0523, 0, 1, 0, 0.0523, 0, 0.9986, 0, 0.02, 0.004)
+mesh = SubResource("m1")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9994, 0, -0.0349, 0, 1, 0, 0.0349, 0, 0.9994, 0.004, 0.04, 0)
+mesh = SubResource("m2")
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9998, 0, -0.0175, 0, 1, 0, 0.0175, 0, 0.9998, -0.004, 0.06, -0.004)
+mesh = SubResource("m3")
+
+[node name="Part4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.004)
+mesh = SubResource("m4")
+
+[node name="Part5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9998, 0, 0.0175, 0, 1, 0, -0.0175, 0, 0.9998, 0.004, 0.1, 0)
+mesh = SubResource("m5")
+
+[node name="Part6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9994, 0, 0.0349, 0, 1, 0, -0.0349, 0, 0.9994, -0.004, 0.12, -0.004)
+mesh = SubResource("m6")
+
+[node name="Part7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9986, 0, 0.0523, 0, 1, 0, -0.0523, 0, 0.9986, 0, 0.14, 0.004)
+mesh = SubResource("m7")

@@ -43,6 +43,8 @@ const NAV_CELL_SIZE := 0.1
 var room_bounds := AABB()
 ## Height of the tallest wall above the floor; the camera keeps the back wall's top out of frame.
 var wall_height := 0.0
+var _front: Array = []  # walls with a cut-away part: [mesh node, whole mesh, cut mesh]
+var _front_shown := false
 
 func _ready() -> void:
 	WindSway.apply(self)  # trees and bushes in the room glb sway in the wind
@@ -123,8 +125,20 @@ func _make_interior() -> void:
 			wall_height = maxf(wall_height, a.end.y - room_bounds.position.y)
 			_cut_front(m, room_bounds.end.z - 1.0)
 
+## In close-ups inside the room the cut-away wall is back, so faces don't have the dark backdrop behind them.
+func _process(_delta: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	var whole: bool = cam != null and cam.get("active_mode") == "Shot" and cam.global_position.z < room_bounds.end.z - 0.5
+	if whole == _front_shown:
+		return
+	_front_shown = whole
+	for wall: Array in _front:
+		var m: MeshInstance3D = wall[0]
+		m.mesh = wall[1] if whole else wall[2]
+		m.visible = m.mesh.get_surface_count() > 0
+
 ## Drops the triangles of a wall mesh that lie past z_cut (the camera side).
-static func _cut_front(m: MeshInstance3D, z_cut: float) -> void:
+func _cut_front(m: MeshInstance3D, z_cut: float) -> void:
 	var src := m.mesh
 	var out := ArrayMesh.new()
 	for s in src.get_surface_count():
@@ -143,10 +157,9 @@ static func _cut_front(m: MeshInstance3D, z_cut: float) -> void:
 		arr[Mesh.ARRAY_INDEX] = kept
 		out.add_surface_from_arrays(src.surface_get_primitive_type(s), arr)
 		out.surface_set_material(out.get_surface_count() - 1, src.surface_get_material(s))
-	if out.get_surface_count() == 0:
-		m.visible = false  # the whole wall was on the camera side (rooms that model the front wall separately)
-		return
+	_front.append([m, src, out])
 	m.mesh = out
+	m.visible = out.get_surface_count() > 0  # none left: the whole wall was on the camera side (rooms that model the front wall separately)
 
 ## ==========================================
 ## ACTIVE WAYPOINT TRIGGER

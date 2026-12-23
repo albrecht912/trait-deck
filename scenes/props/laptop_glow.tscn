@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="LaptopGlow" type="Node3D"]
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.15)
+light_color = Color(0.45, 0.68, 1, 1)
+light_energy = 0.35
+omni_range = 1.7
