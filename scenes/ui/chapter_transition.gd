@@ -10,9 +10,9 @@ func _ready() -> void:
 	visible = false
 
 ## Fades to black and shows the title; returns once the screen is fully covered and the title has held.
-func cover(title: String, hold := 1.5) -> void:
+func cover(title: String, hold := 1.5, colour := Palette.ESPRESSO) -> void:
 	_title.text = title
-	_black.color.a = 0.0
+	_black.color = Color(colour, 0.0)
 	_title.modulate.a = 0.0
 	visible = true
 	var t := create_tween()

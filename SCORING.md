@@ -121,7 +121,7 @@ proximity_to_value(avg_m) = 1 + 4 × clamp((FAR_M − avg_m) / (FAR_M − NEAR_M
     FAR_M  = 8.0 m  → 1  (kept away)
 ```
 
-This is in [telemetry_tracker.gd:20](telemetry_tracker.gd:20), with the constants on lines 6–8. Rooms with a crowd: mo_office, cafe, icc_inside, shas_foyer, mosque_walkway and kulliyyah_courtyard. A room that is visited again logs again, and icc_inside is visited five times.
+This is in [telemetry_tracker.gd:20](telemetry_tracker.gd:20), with the constants on lines 6–8. Rooms with a crowd: mo_office, cafe, icc_inside, shas_foyer, mosque_walkway, kulliyyah_courtyard and behind_masjid_courtyard. A room that is visited again logs again, and icc_inside is visited five times.
 
 **To tweak:** `NEAR_M`, `FAR_M`, or where the `Crowd` markers sit. A crowd next to the waypoint pulls every player close, whatever their personality.
 

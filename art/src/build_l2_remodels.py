@@ -433,59 +433,125 @@ def m_rain_corridor(C, O):
     box("TunnelBank", (12.0, 6.0, 5.6), (0, 13.6, 0), "grass", C, bevel=0.4)
     surroundings(O, -10, 10, -5.5, 16, 33, skyline=False)
 
+def gang_chairs_y(C, name, x, z0, z1, face, m="stone", frame="ink"):
+    """Row of linked chairs along Godot Z from z0 to z1, sitters facing `face` (+1: +X, -1: -X)."""
+    n = int(round((z1 - z0) / 0.62)); step = (z1 - z0) / n
+    box(name + "Beam", (0.1, z1 - z0, 0.08), (x, -(z0 + z1) / 2, 0.3), frame, C, bevel=0.02)
+    for k in range(n):
+        y = -(z0 + (k + 0.5) * step)
+        box(f"{name}Seat{k}", (0.5, 0.52, 0.07), (x, y, 0.42), m, C, bevel=0.03)
+        box(f"{name}Back{k}", (0.06, 0.52, 0.5), (x - face * 0.25, y, 0.48), m, C, bevel=0.03, rot=(0, -10 * face, 0))
+    for k, z in enumerate((z0 + 0.15, (z0 + z1) / 2, z1 - 0.15)):
+        box(f"{name}Leg{k}", (0.45, 0.06, 0.42), (x, -z, 0), frame, C, bevel=0.01)
+
+def glass_partition(C, name, x, z0, z1):
+    """Half-height oak partition along Godot Z with glass above and a white cap."""
+    y, d = -(z0 + z1) / 2, z1 - z0
+    box(name, (0.14, d, 1.05), (x, y, 0), "oak", C, bevel=0.03)
+    box(name + "Glass", (0.06, d - 0.1, 0.85), (x, y, 1.05), "glass", C, bevel=0.01)
+    box(name + "Cap", (0.14, d, 0.07), (x, y, 1.9), "warmwhite", C, bevel=0.02)
+    box(name + "Post", (0.16, 0.16, 1.97), (x, -z1 + 0.08, 0), "warmwhite", C, bevel=0.02)
+
 def m_iium_clinic(C, O):
-    """IIUM Sejahtera Clinic waiting room: oak-panelled reception with a teal wall and marble counter,
-    white dispensary counter with shelves, grey metal gang chairs, blue chairs on a mint wall,
-    consultation doors, posters, clock, a treatment bed behind a curtain rail."""
+    """IIUM Sejahtera Clinic waiting room (annotated plan 2026-12-23): registration and dispensary walled off
+    along the back, the consultation door left of them, chairs down the left wall and in three rows
+    across the floor, plants between, and a magazine shelf at the front."""
     floor_tiles(C, -9, 9, -9, 5, 0.0, "warmwhite", "grout", step=0.8)
     walls4(C, -9, 9, -9, 5, 4.0, "warmwhite")
     box("MintWall", (0.06, 14.0, 3.8), (8.97, 2.0, 0), "sage", C, bevel=0.02)
-    # reception: oak panel wall + sign band, teal inset, marble counter
-    box("OakWall", (7.0, 0.12, 3.6), (-1.5, 8.93, 0), "oak", C, bevel=0.03)
-    box("SignBand", (6.0, 0.08, 0.5), (-1.5, 8.86, 3.0), "warmwhite", C, bevel=0.02)
-    ball("Emblem", 0.3, (-4.5, 8.85, 3.25), "gold", C, scale=(1, 0.15, 1), u=12, v=6)
-    box("TealInset", (3.0, 0.1, 2.0), (-1.8, 8.88, 0.9), "teal", C, bevel=0.02)
-    x, y = g(-1.5, -7.6)
-    box("Counter", (5.0, 0.8, 1.05), (x, y, 0), "oak", C, bevel=0.04)
-    box("CounterTop", (5.1, 0.95, 0.07), (x, y, 1.05), "warmwhite", C, bevel=0.02)
-    box("Marble", (1.8, 0.1, 1.0), (x + 1.4, y - 0.42, 0.05), "warmwhite", C, bevel=0.02)
-    for i in range(3):
-        box(f"MarbleVein{i}", (0.8, 0.03, 0.04), (x + 1.2 + 0.2 * i, y - 0.48, 0.3 + 0.25 * i), "stone", C, bevel=0, chunk=False, rot=(0, 25 - 20 * i, 0))
-    box("Monitor", (0.5, 0.06, 0.35), (x + 1.8, y + 0.1, 1.15), "ink", C, bevel=0.02)
-    box("FrostedDoor", (1.0, 0.08, 2.4), (3.0, 8.9, 0), "glass", C, bevel=0.02)
-    # dispensary: white counter, shelves with medicine boxes, queue screen above
-    x, y = g(5.6, -7.8)
-    box("Dispensary", (3.2, 0.8, 1.05), (x, y, 0), "warmwhite", C, bevel=0.05)
-    for i in range(3):
-        box(f"Shelf{i}", (3.0, 0.35, 0.05), (x, 8.75, 1.3 + i * 0.5), "warmwhite", C, bevel=0.01)
-        for j in range(6):
-            box(f"Med{i}{j}", (0.25, 0.25, 0.22), (x - 1.25 + j * 0.5, 8.75, 1.35 + i * 0.5), ("peach", "denim", "leaf", "rose")[(i + j) % 4], C, bevel=0.02, chunk=False)
-    box("QueueScreen", (0.9, 0.1, 0.5), (3.5, 8.88, 2.8), "ink", C, bevel=0.03)
-    box("QueueScreenGlow", (0.76, 0.05, 0.34), (3.5, 8.82, 2.88), "leaf", C, bevel=0.01)
-    # left wall: consultation doors, posters, clock
-    for k, gz in enumerate((-4.6, -1.0, 2.6)):
-        door(C, f"ConsultDoor{k}", -8.93, -gz, w=1.1, h=2.2, along="y", panels=False)
-        box(f"DoorPlate{k}", (0.04, 0.4, 0.15), (-8.92, -gz, 2.4), "teal", C, bevel=0.01)
-    for k, (gz, c) in enumerate([(-6.6, "peach"), (0.8, "lilac")]):
-        box(f"Poster{k}", (0.04, 0.9, 1.2), (-8.94, -gz, 1.3), c, C, bevel=0.02)
-    cyl("Clock", 0.3, 0.06, (-8.9, 4.4, 2.6), "warmwhite", C, bevel=0.02, rot=(0, 90, 0), verts=20)
-    # seating: two rows of grey gang chairs facing the counter, blue chairs on the mint wall
-    for r, gz in enumerate((-2.2, -0.6)):
-        for s in (-1, 1):
-            gang_chairs(C, f"Gang{r}{s}", *g(s * 2.3, gz), n=4)
-    for k in range(6):
-        x, y = g(8.4, -4.0 + k * 1.1)
-        box(f"BlueSeat{k}", (0.5, 0.5, 0.08), (x, y, 0.42), "denim", C, bevel=0.04)
-        box(f"BlueBack{k}", (0.08, 0.5, 0.55), (x + 0.24, y, 0.45), "denim", C, bevel=0.03)
-    box("BlueRail", (0.45, 6.4, 0.08), (8.45, 1.25, 0.34), "ink", C, bevel=0.02)
-    # treatment bed behind a curtain rail
-    x, y = g(-6.8, -6.8)
-    box("BedFrame", (1.0, 2.0, 0.55), (x, y, 0), "stone", C, bevel=0.04)
-    box("BedMattress", (0.95, 1.95, 0.15), (x, y, 0.55), "warmwhite", C, bevel=0.06)
-    box("BedPillow", (0.6, 0.35, 0.12), (x, y + 0.7, 0.7), "warmwhite", C, bevel=0.05)
-    box("CurtainRail", (2.2, 0.05, 0.05), (x, y - 1.2, 2.4), "stone", C, bevel=0.01)
-    box("Curtain", (1.2, 0.06, 1.9), (x + 0.5, y - 1.2, 0.45), "sage", C, bevel=0.04)
-    planter(C, "PlantL", -8.3, 8.4, w=0.6, d=0.6)
+    for n, sz, lc in [("Back", (18, 0.1, 0.16), (0, 8.96, -0.03)), ("L", (0.1, 14, 0.16), (-8.96, 2, -0.03)), ("R", (0.1, 14, 0.16), (8.94, 2, -0.03))]:
+        box(f"Skirt{n}", sz, lc, "stone", C, bevel=0.01, chunk=False)
+    # consultation door, where the doctor waits
+    door(C, "ConsultDoor", -3.6, 8.93, w=1.2, h=2.3, panels=True)
+    box("ConsultSign", (1.9, 0.06, 0.4), (-3.6, 8.95, 2.5), "teal", C, bevel=0.02)
+    # registration: oak wall, teal inset, counter across the front
+    box("OakWall", (5.2, 0.12, 3.6), (1.1, 8.93, 0), "oak", C, bevel=0.03)
+    box("SignBand", (3.6, 0.08, 0.5), (1.1, 8.86, 2.75), "warmwhite", C, bevel=0.02)
+    box("TealInset", (3.0, 0.1, 1.5), (1.1, 8.88, 0.9), "teal", C, bevel=0.02)
+    glass_partition(C, "RegSide", -1.6, -9.0, -3.9)
+    x, y = g(1.0, -4.2)
+    box("Counter", (5.1, 0.6, 1.05), (x, y, 0), "oak", C, bevel=0.04)
+    box("CounterTop", (5.2, 0.75, 0.07), (x, y, 1.05), "warmwhite", C, bevel=0.02)
+    box("Marble", (2.2, 0.08, 0.9), (x, y - 0.31, 0.08), "warmwhite", C, bevel=0.02)
+    for k, dx in enumerate((-1.3, 1.3)):
+        box(f"Monitor{k}", (0.5, 0.06, 0.35), (x + dx, y + 0.1, 1.2), "ink", C, bevel=0.02)
+        box(f"MonitorFoot{k}", (0.1, 0.1, 0.12), (x + dx, y + 0.1, 1.1), "ink", C, bevel=0.01)
+        box(f"DeskChair{k}", (0.5, 0.5, 0.1), (x + dx, y + 1.1, 0.45), "denim", C, bevel=0.04)
+        box(f"DeskChairBack{k}", (0.5, 0.08, 0.5), (x + dx, y + 1.36, 0.55), "denim", C, bevel=0.04)
+        cyl(f"DeskChairLeg{k}", 0.05, 0.45, (x + dx, y + 1.1, 0), "ink", C, bevel=0, verts=8)
+    for k in range(3):
+        box(f"Files{k}", (0.22, 0.3, 0.05), (x - 0.25 + k * 0.02, y, 1.12 + k * 0.05), ("peach", "denim", "gold")[k], C, bevel=0.01, chunk=False)
+    box("Cabinet", (1.6, 0.5, 1.2), (-0.6, 8.55, 0), "warmwhite", C, bevel=0.03)
+    # dispensary: its own glass side, white counter, medicine shelves
+    glass_partition(C, "DispSide", 3.85, -9.0, -3.9)
+    x, y = g(6.5, -4.2)
+    box("Dispensary", (4.9, 0.6, 1.05), (x, y, 0), "warmwhite", C, bevel=0.05)
+    box("DispensaryTop", (5.0, 0.75, 0.07), (x, y, 1.05), "teal", C, bevel=0.02)
+    box("CrossH", (0.5, 0.04, 0.16), (x, y - 0.32, 0.5), "leaf", C, bevel=0.01, chunk=False)
+    box("CrossV", (0.16, 0.05, 0.5), (x, y - 0.32, 0.33), "leaf", C, bevel=0.01, chunk=False)
+    box("DispSign", (2.6, 0.08, 0.5), (x, 8.9, 2.75), "warmwhite", C, bevel=0.02)
+    for s in (-1, 1):
+        box(f"ShelfEnd{s}", (0.06, 0.4, 2.4), (x + s * 2.2, 8.75, 0.1), "warmwhite", C, bevel=0.01)
+    for i in range(4):
+        box(f"Shelf{i}", (4.4, 0.4, 0.05), (x, 8.75, 0.6 + i * 0.5), "warmwhite", C, bevel=0.01)
+        for j in range(8):
+            box(f"Med{i}{j}", (0.3, 0.25, 0.24), (x - 1.85 + j * 0.53, 8.72, 0.65 + i * 0.5), ("peach", "denim", "leaf", "rose")[(i + j) % 4], C, bevel=0.02, chunk=False)
+    # queue number screen on the post between the two counters
+    box("QueuePole", (0.08, 0.08, 0.5), (3.85, 3.98, 1.95), "ink", C, bevel=0.01)
+    box("QueueScreen", (1.0, 0.1, 0.55), (3.85, 3.9, 2.35), "ink", C, bevel=0.03)
+    box("QueueScreenGlow", (0.86, 0.05, 0.39), (3.85, 3.84, 2.43), "leaf", C, bevel=0.01)
+    # left wall: two blue rows between plants, posters and a clock over them
+    gang_chairs_y(C, "WallRowA", -8.45, -7.2, -2.4, 1, m="denim")
+    gang_chairs_y(C, "WallRowB", -8.45, -0.7, 3.6, 1, m="denim")
+    for k, gz in enumerate((-8.2, -1.55, 4.4)):
+        planter(C, f"PlantL{k}", -8.4, -gz, w=0.75, d=0.75)
+    for k, (gz, c) in enumerate([(-6.0, "peach"), (-3.8, "teal"), (0.4, "lilac"), (2.6, "gold")]):
+        box(f"Poster{k}", (0.04, 1.0, 1.2), (-8.96, -gz, 1.4), c, C, bevel=0.02)
+        for i in range(3):
+            box(f"PosterLine{k}{i}", (0.02, 0.7 - 0.15 * i, 0.08), (-8.93, -gz, 2.2 - i * 0.22), "warmwhite", C, bevel=0, chunk=False)
+    cyl("Clock", 0.3, 0.06, (-8.95, 1.55, 2.6), "warmwhite", C, bevel=0.02, rot=(0, 90, 0), verts=20)
+    for k, gz in enumerate((-6.5, 1.5)):
+        box(f"WallLamp{k}", (0.12, 1.4, 0.14), (-8.92, -gz, 3.2), "warmwhite", C, bevel=0.04)
+    # three rows across the floor, facing the consultation side
+    for k, gx in enumerate((-0.2, 2.85, 5.9)):
+        gang_chairs_y(C, f"Row{k}", gx, -2.1, 2.9, -1)
+    # front: plant, magazine shelf (the oral salts rest on it), plant
+    for k, (gx, gz) in enumerate([(0.0, 4.35), (7.7, 4.35)]):
+        planter(C, f"PlantF{k}", gx, -gz, w=0.8, d=0.75)
+    x, y = g(3.65, 4.5)
+    box("MagShelf", (5.3, 0.55, 0.85), (x, y, 0), "oak", C, bevel=0.04)
+    box("MagShelf-colonly", (5.3, 0.55, 0.9), (x, y, 0), "oak", C, bevel=0)
+    box("MagShelfTop", (5.4, 0.62, 0.05), (x, y, 0.85), "walnut", C, bevel=0.02)
+    for k in range(7):  # magazines fanned out on top; the right end stays clear
+        box(f"Mag{k}", (0.3, 0.4, 0.03), (x - 2.35 + k * 0.52, y + 0.02 * (k % 2), 0.9), ("rose", "denim", "gold", "teal", "lilac", "peach", "leaf")[k], C, bevel=0.005, chunk=False, rot=(0, 0, (-12, 6, 14, -5, 9, -14, 4)[k]))
+        box(f"MagTitle{k}", (0.22, 0.07, 0.01), (x - 2.35 + k * 0.52, y + 0.1, 0.93), "warmwhite", C, bevel=0, chunk=False, rot=(0, 0, (-12, 6, 14, -5, 9, -14, 4)[k]))
+        box(f"MagFront{k}", (0.42, 0.04, 0.5), (x - 2.2 + k * 0.72, y + 0.3, 0.25), ("teal", "gold", "rose", "lilac", "denim", "leaf", "peach")[k], C, bevel=0.01, chunk=False)
+
+def build_clinic_bed():
+    """Treatment bed, drip stand and folding screen for Act III-2, shown after the fade. Origin: the floor under
+    whoever sits on the edge, facing -Y (Godot +Z); mattress top at chair height."""
+    _use_scene()
+    C = coll("EX_clinic_bed")
+    box("BedFrame", (2.4, 0.95, 0.12), (-0.1, 0.33, 0.24), "stone", C, bevel=0.03)
+    for sx in (-1.2, 1.0):
+        for sy in (-0.05, 0.7):
+            cyl("BedLeg", 0.035, 0.24, (sx, sy, 0), "ink", C, bevel=0, verts=8)
+    box("Mattress", (2.35, 0.92, 0.13), (-0.1, 0.33, 0.36), "warmwhite", C, bevel=0.05)
+    box("Pillow", (0.4, 0.62, 0.13), (-1.0, 0.38, 0.48), "warmwhite", C, bevel=0.06)
+    box("Blanket", (0.8, 0.96, 0.05), (0.65, 0.33, 0.45), "glass", C, bevel=0.04)
+    for sx in (-1.3, 1.1):
+        box("BedEnd", (0.05, 0.9, 0.75), (sx, 0.33, 0.1), "sage", C, bevel=0.03)
+    cyl("DripPole", 0.02, 1.85, (-1.55, 0.45, 0), "stone", C, bevel=0, verts=8)
+    cyl("DripFoot", 0.2, 0.05, (-1.55, 0.45, 0), "ink", C, bevel=0.01, verts=12)
+    box("DripArm", (0.3, 0.03, 0.03), (-1.55, 0.45, 1.83), "stone", C, bevel=0)
+    box("DripBag", (0.17, 0.07, 0.28), (-1.43, 0.45, 1.5), "glass", C, bevel=0.03)
+    for k in range(4):
+        x = -1.5 + k * 0.76
+        box("ScreenPanel", (0.72, 0.03, 1.65), (x, 1.0 + 0.05 * (k % 2), 0.2), "sage", C, bevel=0.02, rot=(0, 0, (8, -8)[k % 2]))
+        cyl("ScreenPost", 0.025, 1.9, (x - 0.38, 1.03, 0), "warmwhite", C, bevel=0, verts=8)
+    cyl("ScreenPost", 0.025, 1.9, (1.16, 1.03, 0), "warmwhite", C, bevel=0, verts=8)
+    export(C, "assets/props/clinic_bed.glb")
+    return tris(C)
 
 # ---------------------------------------------------------------- remodels (old rooms, floor top 0.1)
 def m_mo_office(C, O):

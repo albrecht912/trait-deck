@@ -1,47 +1,303 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c8k5gvrslmchm"]
 
-[ext_resource type="Script" path="res://scenes/mahallah_room.gd" id="room_gd"]
-[ext_resource type="PackedScene" path="res://assets/rooms/behind_masjid_courtyard.glb" id="visual"]
-[ext_resource type="PackedScene" path="res://assets/arrow.glb" id="arrow"]
-[ext_resource type="Script" path="res://scenes/floor_snap.gd" id="snap_fs"]
-[ext_resource type="PackedScene" path="res://assets/characters/crowd_cluster.glb" id="crowd_cc"]
+[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="arrow"]
+[ext_resource type="PackedScene" uid="uid://bwpe8rfjiyk50" path="res://assets/characters/stray_kitten.glb" id="kitten"]
+[ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="opt"]
+[ext_resource type="PackedScene" uid="uid://dswsadqk7kqr4" path="res://assets/props/tidy_backpack.glb" id="pack"]
+[ext_resource type="Script" uid="uid://crv4q6nbih7yi" path="res://scenes/mahallah_room.gd" id="room_gd"]
+[ext_resource type="Script" uid="uid://ca2yhit33xmww" path="res://scenes/seated_student.gd" id="student"]
+[ext_resource type="PackedScene" uid="uid://cy4wdlyvjspxe" path="res://assets/rooms/behind_masjid_courtyard.glb" id="visual"]
 
 [sub_resource type="NavigationMesh" id="nav"]
+vertices = PackedVector3Array(1, 0.5, -3.3999996, 1.9000001, 0.5, -3.3999996, 2.2000003, 0.5, -3.6, 2.2000003, 0.5, -5.7, 2.7000003, 0.5, -5.8999996, 2.7000003, 0.5, -7.3999996, -2.8, 0.5, -7.3999996, -2.8, 0.5, -5.8999996, -2.3, 0.5, -5.7, -1.3999999, 0.5, -2.2999997, 0.60000014, 0.5, -2.3999996, 0.60000014, 0.5, -2.8999996, -1.7999998, 0.5, -2.6999998, -2.3, 0.5, -2.6999998, -1.7999998, 0.5, -1.0999999, -2.3999999, 0.5, -1.0999999, -2.1999998, 0.5, -0.8999996, -1.7999998, 0.5, 4, -2.1, 0.5, 3.8000002, -2.3, 0.5, 4, -2.8, 0.5, 4, -2.8, 0.5, 4.200001, -2.5, 0.5, 4.6000004, -1.4999999, 0.5, 4.6000004, -1.1999999, 0.5, 4.1000004, 2.4, 0.5, -1.0999999, 2.7000003, 0.5, -1.0999999, 2.7000003, 0.5, -1.7999997, 1.9000001, 0.5, -1.9999995, 1.7000003, 0.5, -1.7999997, 1.6000004, 0.5, -0.7999997, 2.2000003, 0.5, -0.7999997, 1.1000004, 0.5, -1.7999997, -2.1999998, 0.5, 1.5, -1.6999999, 0.5, 1.5, 1.2000003, 0.5, 0.3000002, 1.2000003, 0.5, -0.39999962, -1.2999998, 0.5, 1.8000002, -1.3999999, 0.5, -1.3999996, -1.0999999, 0.5, 4, -0.79999995, 0.5, 4.1000004, -0.6999998, 0.5, 3.6000004, 2.2000003, 0.5, 2.7000008, 1.6000004, 0.5, 0.70000076, -0.6999998, 0.5, 2.9000006, 0.8000002, 0.5, 4.1000004, 1.2000003, 0.5, 4.1000004, -0.49999976, 0.5, 4.6000004, 2.2000003, 0.5, 0.70000076, 1.5, 0.5, 4.6000004, 2.5, 0.5, 4.6000004, 2.7000003, 0.5, 4.3, 2.7000003, 0.5, 2.9000006, -1.2999998, 0.5, 2.5, 0.50000024, 0.5, 4.6000004, -2.1999998, 2, -1.9999995, -1.9999999, 2, -1.7999997, -1.9999999, 2, -2.1, -2.8, 0.5, -1.4999995, -2.8, 0.5, -1.0999999, 1.9000001, 2, -0.099999905, 1.9000001, 2, 0.10000038, 2.1000004, 2, 0.10000038, 2.1000004, 2, -0.099999905, -2.6, 2, 3.1000004, -2.6, 2, 3.3000002, -2.3999999, 2, 3.3000002, -2.3999999, 2, 3.1000004, -1.5999999, 2, 3.1000004, -1.5999999, 2, 3.3000002, -1.3999999, 2, 3.3000002, -1.3999999, 2, 3.1000004)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 5, 4), PackedInt32Array(8, 7, 6), PackedInt32Array(10, 9, 11), PackedInt32Array(11, 9, 12), PackedInt32Array(3, 0, 5), PackedInt32Array(5, 0, 8), PackedInt32Array(5, 8, 6), PackedInt32Array(12, 13, 11), PackedInt32Array(11, 13, 0), PackedInt32Array(0, 13, 8), PackedInt32Array(16, 15, 14), PackedInt32Array(19, 18, 17), PackedInt32Array(21, 20, 19), PackedInt32Array(21, 19, 22), PackedInt32Array(22, 19, 17), PackedInt32Array(22, 17, 23), PackedInt32Array(23, 17, 24), PackedInt32Array(26, 25, 27), PackedInt32Array(27, 25, 28), PackedInt32Array(28, 25, 29), PackedInt32Array(31, 30, 25), PackedInt32Array(25, 30, 29), PackedInt32Array(29, 30, 32), PackedInt32Array(33, 16, 34), PackedInt32Array(34, 16, 14), PackedInt32Array(36, 35, 10), PackedInt32Array(10, 35, 14), PackedInt32Array(14, 35, 34), PackedInt32Array(34, 35, 37), PackedInt32Array(38, 9, 10), PackedInt32Array(40, 24, 39), PackedInt32Array(39, 24, 17), PackedInt32Array(30, 36, 32), PackedInt32Array(32, 36, 10), PackedInt32Array(40, 39, 41), PackedInt32Array(43, 42, 35), PackedInt32Array(35, 42, 45), PackedInt32Array(35, 45, 44), PackedInt32Array(35, 44, 37), PackedInt32Array(42, 46, 45), PackedInt32Array(14, 38, 10), PackedInt32Array(47, 40, 41), PackedInt32Array(43, 48, 42), PackedInt32Array(50, 49, 51), PackedInt32Array(51, 49, 46), PackedInt32Array(51, 46, 52), PackedInt32Array(52, 46, 42), PackedInt32Array(44, 53, 37), PackedInt32Array(54, 47, 45), PackedInt32Array(45, 47, 41), PackedInt32Array(45, 41, 44), PackedInt32Array(15, 59, 58)]
 cell_size = 0.1
 agent_radius = 0.3
-vertices = PackedVector3Array(-5.7, 3.25, -6.2, -5.7, 3.25, -5.2, -2.9, 3.25, -5.2, -2.9, 3.25, -6.2, -4.02, 4, -6.2, -1.9000001, 3.25, -6.2, -1.9000001, 3.25, -5.6, 0.9000001, 3.25, -5.6, 0.9000001, 3.25, -6.2, 0.34000015, 3.5, -6.2, 2, 3.25, -6.2, 2, 3.25, -5.2, 4.8, 3.25, -5.2, 4.8, 3.25, -6.2, 3.6800003, 4, -6.2, 5.4000006, 0.5, -6.2, 5.4000006, 0.5, -5.2, 5.6000004, 0.5, -5.4, 6.7, 0.5, -5.4, 6.7, 0.5, -6.2, -6.3, 0.5, -4.8, -6.3, 0.5, -6, -6.7, 0.5, -5.7, -6.7, 0.5, 3.6999998, -6.46, 0.5, -1.4000006, -6.4333334, 1, -1.9666672, -6.7, 0.5, -3.9375, -6.7, 1, -2.7625, -6.7, 0.5, -1.5875001, -3.6, 0.5, -4.6, -3.1, 0.5, -5, -3.1, 0.5, -5.5, -5.5, 0.5, -5.5, -5.5, 0.5, -4.8, -3.3, 0.5, -2.8999999, -3.3, 0.5, -3.6, -3.6, 0.5, -3.8999999, -6.1, 0.5, -4.6, -6.357143, 0.5, -1.0428576, -6.2714286, 1, -2.228572, -2.9, 0.5, -2.5, -3, 0.5, 3.6999998, -2.9545455, 0.5, 0.8818178, -2.9363637, 1, -0.24545479, 1.6000004, 0.5, -4.6, 1.4000006, 0.5, -5.1, 0.9000001, 0.5, -5, -0.2999997, 0.5, -4.1, -0.6999998, 0.5, -3.7, -0.7999997, 0.5, -2.8, -1.6999998, 0.5, -5.9, -1.6999998, 0.5, -5.6, -1.2999997, 0.5, -5.2, -0.6999998, 0.5, -5.1, 0.7000003, 0.5, -5.2, 0.7000003, 0.5, -5.9, 6.7, 0.5, -2.2999997, 6.2, 0.5, -2.2999997, 6.2, 0.5, -1.5999999, 6.7, 0.5, 3.6999998, 6, 0.5, -1.4000001, 4.8, 0.5, -4.6, 4.6000004, 0.5, -4.8, 2.1999998, 0.5, -4.8, 5.4000006, 0.5, -1.5999999, -1, 0.5, -2.6, -1.5999999, 0.5, -2.6, -1.5, 0.5, 3.6999998, -0.2999997, 0.5, -4.6, 5.4000006, 0.5, -4.8, 0.25714302, 1, 3.6999998, 1.4285717, 0.5, 3.6999998, 2.0062122, 1, 0.10337353, 1.3923044, 0.5, 1.3068752, 2.0061646, 0.5, -0.50057554, 3.1941748, 0.5, -0.49178553, 2.6002178, 1, 0.10776806, 3.8083239, 0.5, 1.3044543, 3.1942225, 1, 0.092163086, 3.8082275, 0.5, 0.09655762, 2.0062609, 1, 0.70732164, 4.6000004, 0.5, -5.5, 2.1999998, 0.5, -5.5, 6, 3.25, -4.8, 6, 3.25, -2, 6.7, 3.25, -2, 6.7, 3.25, -4.8, 6.7, 3.75, -3.12, 6.2, 0.5, -4.6, 6.2, 0.5, -3.8999999, 6.7, 0.5, -3.8999999, 6.7, 0.5, -4.6, -2.9, 2, -4.3, -2.9, 2, -4.1, -2.6999998, 2, -4.1, -2.6999998, 2, -4.3, -2.1, 0.5, -4.1, -2.1, 0.5, -3.8999999, -1.9000001, 0.5, -3.8999999, -1.9000001, 0.5, -4.1, -1.5999999, 2, -3.5, -1.4000001, 2, -3.2, -1.4000001, 2, -3.5, -2.1999998, 0.5, -2.4, -2.0727272, 1, -1.2909093, -1.8181815, 0.5, 0.9272728)
-polygons = [PackedInt32Array(15, 17, 16), PackedInt32Array(18, 17, 19), PackedInt32Array(19, 17, 15), PackedInt32Array(21, 20, 22), PackedInt32Array(22, 20, 26), PackedInt32Array(28, 24, 23), PackedInt32Array(30, 29, 31), PackedInt32Array(31, 29, 33), PackedInt32Array(31, 33, 32), PackedInt32Array(35, 34, 36), PackedInt32Array(36, 34, 33), PackedInt32Array(33, 34, 37), PackedInt32Array(24, 38, 23), PackedInt32Array(34, 42, 41), PackedInt32Array(34, 41, 23), PackedInt32Array(34, 23, 38), PackedInt32Array(36, 33, 29), PackedInt32Array(45, 44, 46), PackedInt32Array(46, 44, 47), PackedInt32Array(47, 44, 48), PackedInt32Array(48, 44, 49), PackedInt32Array(51, 50, 52), PackedInt32Array(52, 50, 53), PackedInt32Array(53, 50, 54), PackedInt32Array(54, 50, 55), PackedInt32Array(57, 56, 58), PackedInt32Array(58, 56, 59), PackedInt32Array(60, 58, 59), PackedInt32Array(62, 61, 63), PackedInt32Array(63, 61, 44), PackedInt32Array(44, 61, 64), PackedInt32Array(59, 64, 60), PackedInt32Array(65, 67, 66), PackedInt32Array(68, 53, 54), PackedInt32Array(54, 46, 68), PackedInt32Array(68, 46, 47), PackedInt32Array(61, 69, 64), PackedInt32Array(59, 77, 64), PackedInt32Array(64, 75, 44), PackedInt32Array(44, 74, 49), PackedInt32Array(49, 74, 65), PackedInt32Array(65, 73, 67), PackedInt32Array(71, 77, 59), PackedInt32Array(77, 79, 64), PackedInt32Array(75, 74, 44), PackedInt32Array(64, 79, 75), PackedInt32Array(74, 73, 65), PackedInt32Array(73, 77, 71), PackedInt32Array(63, 82, 62), PackedInt32Array(62, 82, 81), PackedInt32Array(91, 90, 88), PackedInt32Array(88, 90, 89), PackedInt32Array(99, 98, 96), PackedInt32Array(96, 98, 97), PackedInt32Array(105, 66, 67), PackedInt32Array(42, 105, 41), PackedInt32Array(41, 105, 67)]
 
 [sub_resource type="BoxShape3D" id="wp_shape"]
 
-[node name="BehindMasjidCourtyard" type="Node3D"]
+[node name="BehindMasjidCourtyard" type="Node3D" unique_id=518674477]
 script = ExtResource("room_gd")
-walk_bounds = AABB(-7, -5, -6.5, 14, 20, 10.5)
+camera_mode = "Follow"
+custom_camera_position = Vector3(0, 4.4, 3.6)
+custom_camera_rotation = Vector3(-24, 0, 0)
+walk_bounds = AABB(-3.1, -5, -7.7, 6.1, 20, 12.6)
 
-[node name="SpawnPoint" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0, 0, 3.0)
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=191580078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0, 4.1)
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2063051338]
 navigation_mesh = SubResource("nav")
 
-[node name="VisualMap" parent="NavigationRegion3D" instance=ExtResource("visual")]
+[node name="VisualMap" parent="NavigationRegion3D" unique_id=195438023 instance=ExtResource("visual")]
 
-[node name="ActiveWaypoint" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 0.5, -3.6)
+[node name="ActiveWaypoint" type="Node3D" parent="." unique_id=1256323077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -5.4)
 
-[node name="Area3D" type="Area3D" parent="ActiveWaypoint"]
+[node name="Area3D" type="Area3D" parent="ActiveWaypoint" unique_id=1410006383]
 collision_layer = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ActiveWaypoint/Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ActiveWaypoint/Area3D" unique_id=1333034480]
 shape = SubResource("wp_shape")
 
-[node name="arrow" parent="ActiveWaypoint" instance=ExtResource("arrow")]
-transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 0.722363, 0)
+[node name="arrow" parent="ActiveWaypoint" unique_id=184200424 instance=ExtResource("arrow")]
+transform = Transform3D(0.275, 0, 0, 0, 0.275, 0, 0, 0, 0.275, 0, 1.45, -0.9)
 
-[node name="Crowd" type="Marker3D" parent="." groups=["crowd"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 0, -4.0)
+[node name="Crowd" type="Marker3D" parent="." unique_id=684267892 groups=["crowd"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2.9)
 
-[node name="CrowdVisual" parent="Crowd" instance=ExtResource("crowd_cc")]
-script = ExtResource("snap_fs")
+[node name="GroupLeft0" type="Node3D" parent="." unique_id=1246454549]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -7.21, 0, -1.7)
+script = ExtResource("student")
+seated = false
+pose = "stand_grin"
+
+[node name="GroupLeft1" type="Node3D" parent="." unique_id=793184442]
+transform = Transform3D(0.0349, 0, -0.9994, 0, 1, 0, 0.9994, 0, 0.0349, -6.65, 0, -2.53)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+pose = "stand_nod"
+
+[node name="GroupLeft2" type="Node3D" parent="." unique_id=1969242950]
+transform = Transform3D(0.9613, 0, -0.2756, 0, 1, 0, 0.2756, 0, 0.9613, -7.27, 0, -3.32)
+script = ExtResource("student")
+seated = false
+
+[node name="GroupLeft3" type="Node3D" parent="." unique_id=781155394]
+transform = Transform3D(0.5592, 0, 0.829, 0, 1, 0, -0.829, 0, 0.5592, -8.2, 0, -2.98)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+pose = "stand_ask"
+
+[node name="GroupLeft4" type="Node3D" parent="." unique_id=1211425413]
+transform = Transform3D(-0.6157, 0, 0.788, 0, 1, 0, -0.788, 0, -0.6157, -8.17, 0, -1.98)
+script = ExtResource("student")
+seated = false
+pose = "stand_nod"
+
+[node name="Browser0" type="Node3D" parent="." unique_id=1618131443]
+transform = Transform3D(-0.6691, 0, -0.7431, 0, 1, 0, 0.7431, 0, -0.6691, -2.1, 0, -1.95)
+script = ExtResource("student")
+seated = false
+pose = "stand_ponder"
+
+[node name="Pair0" type="Node3D" parent="." unique_id=1137693177]
+transform = Transform3D(-0.1219, 0, 0.9925, 0, 1, 0, -0.9925, 0, -0.1219, 1.52, 0, -2.62)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+pose = "stand_nod"
+
+[node name="Pair1" type="Node3D" parent="." unique_id=392259890]
+transform = Transform3D(0.225, 0, -0.9744, 0, 1, 0, 0.9744, 0, 0.225, 2.2, 0, -2.78)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+pose = "stand_ask"
+
+[node name="Browser1" type="Node3D" parent="." unique_id=445186838]
+transform = Transform3D(0.3746, 0, 0.9272, 0, 1, 0, -0.9272, 0, 0.3746, 2, 0, 0)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+pose = "stand_nod"
+
+[node name="GroupFront0" type="Node3D" parent="." unique_id=1251948525]
+transform = Transform3D(-0.5, 0, -0.866, 0, 1, 0, 0.866, 0, -0.5, -1.48, 0, 3.2)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+
+[node name="GroupFront1" type="Node3D" parent="." unique_id=39950697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2.3)
+script = ExtResource("student")
+seated = false
+pose = "stand_ask"
+
+[node name="GroupFront2" type="Node3D" parent="." unique_id=1838211631]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, -2.52, 0, 3.2)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+pose = "stand_grin"
+
+[node name="GroupRight0" type="Node3D" parent="." unique_id=72362024]
+transform = Transform3D(-0.866, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866, 7.27, 0, 0.86)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+pose = "stand_nod"
+
+[node name="GroupRight1" type="Node3D" parent="." unique_id=1184531285]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.25, 0, 0.3)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+
+[node name="GroupRight2" type="Node3D" parent="." unique_id=1150071240]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 7.27, 0, -0.26)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+pose = "stand_ask"
+
+[node name="BoothRepCats" type="Node3D" parent="." unique_id=1645463326]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.9, 0, 0.9)
+script = ExtResource("student")
+character = "patient_f"
+seated = false
+pose = "stand_nod"
+
+[node name="BoothCats" parent="." unique_id=736405546 instance=ExtResource("opt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0, 0.9)
+interact_id = "abu_hurairah_booth"
+line = "Abu Hurairah Club: \"We look after the campus strays. Come along on a feeding round!\"|The kitten on the table looks very well fed."
+
+[node name="Label3D" parent="BoothCats" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.7, 0)
+pixel_size = 0.0065
+outline_size = 20
+
+[node name="LabelCats" type="Label3D" parent="." unique_id=212852212]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.53, 2, 0.9)
+pixel_size = 0.0036
+modulate = Color(0.29, 0.231, 0.2, 1)
+text = "Abu Hurairah
+Club"
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="LabelCatsSide" type="Label3D" parent="." unique_id=1215467985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 2, 2.57)
+pixel_size = 0.0036
+modulate = Color(0.29, 0.231, 0.2, 1)
+text = "Abu Hurairah
+Club"
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="BoothRepSilat" type="Node3D" parent="." unique_id=1776163542]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.95, 0, -3.9)
+script = ExtResource("student")
+character = "crowd_student_c"
+seated = false
+
+[node name="BoothSilat" parent="." unique_id=1901056067 instance=ExtResource("opt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0, -3.9)
+interact_id = "silat_booth"
+line = "Seni Silat Gayong Club: \"Never tried silat? Beginners are welcome. Everything starts with the stance.\""
+
+[node name="Label3D" parent="BoothSilat" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.7, 0)
+pixel_size = 0.0065
+outline_size = 20
+
+[node name="LabelSilat" type="Label3D" parent="." unique_id=1365002555]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.58, 2, -3.9)
+pixel_size = 0.0036
+modulate = Color(1, 0.976, 0.925, 1)
+text = "Seni Silat
+Gayong Club"
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="LabelSilatSide" type="Label3D" parent="." unique_id=225511591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 2, -2.23)
+pixel_size = 0.0036
+modulate = Color(1, 0.976, 0.925, 1)
+text = "Seni Silat
+Gayong Club"
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="BoothRepDebate" type="Node3D" parent="." unique_id=1760803867]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.9, 0, 0.9)
+script = ExtResource("student")
+character = "crowd_student_b"
+seated = false
+pose = "stand_explain"
+
+[node name="BoothDebate" parent="." unique_id=1662039942 instance=ExtResource("opt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, 0.9)
+interact_id = "debate_booth"
+line = "Debate & Toastmasters: \"Nervous about public speaking? So were we. Try one minute, on anything you like.\""
+
+[node name="Label3D" parent="BoothDebate" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 2.7, 0)
+pixel_size = 0.0065
+outline_size = 20
+
+[node name="LabelDebate" type="Label3D" parent="." unique_id=374062505]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.53, 2, 0.9)
+pixel_size = 0.0036
+modulate = Color(1, 0.976, 0.925, 1)
+text = "Debate &
+Toastmasters"
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="LabelDebateSide" type="Label3D" parent="." unique_id=2016596773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2, 2.57)
+pixel_size = 0.0036
+modulate = Color(1, 0.976, 0.925, 1)
+text = "Debate &
+Toastmasters"
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="BoothRepAdventure" type="Node3D" parent="." unique_id=1670847631]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.85, 0, -3.85)
+script = ExtResource("student")
+seated = false
+pose = "stand_grin"
+
+[node name="BoothAdventure" parent="." unique_id=545145816 instance=ExtResource("opt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -3.85)
+interact_id = "adventure_booth"
+line = "Adventure & Recreational Club: \"Hiking, camping, fresh air. You bring good shoes, we bring the map.\""
+
+[node name="Label3D" parent="BoothAdventure" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 2.7, 0)
+pixel_size = 0.0065
+outline_size = 20
+
+[node name="LabelAdventure" type="Label3D" parent="." unique_id=775640494]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.48, 2, -3.85)
+pixel_size = 0.0031
+modulate = Color(0.29, 0.231, 0.2, 1)
+text = "Adventure &
+Recreational Club"
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="LabelAdventureSide" type="Label3D" parent="." unique_id=2001507650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 2, -2.18)
+pixel_size = 0.0031
+modulate = Color(0.29, 0.231, 0.2, 1)
+text = "Adventure &
+Recreational Club"
+font_size = 64
+outline_size = 0
+line_spacing = -14.0
+
+[node name="BoothKitten" parent="." unique_id=687747596 instance=ExtResource("kitten")]
+transform = Transform3D(0.4, 0, 0.6928, 0, 0.8, 0, -0.6928, 0, 0.4, -3.75, 0.81, 1.15)
+
+[node name="BoothBackpack" parent="." unique_id=1489372486 instance=ExtResource("pack")]
+transform = Transform3D(0, 0, -0.8, 0, 0.8, 0, 0.8, 0, 0, 3.95, 0.81, -3.1)
 
 [connection signal="body_entered" from="ActiveWaypoint/Area3D" to="." method="_on_area_3d_body_entered"]
+
+[editable path="BoothCats"]
+[editable path="BoothSilat"]
+[editable path="BoothDebate"]
+[editable path="BoothAdventure"]

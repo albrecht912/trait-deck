@@ -132,7 +132,9 @@ func _load_scenario(step: int) -> void:
 		print("[TraitDeck] Story finished at step=%d." % step)
 		success.play()
 		await _reflect_on_act()
+		await chapter_transition.cover("", 0.0, Color("ffd9a0"))  # the screen warms into the results
 		_on_assessment_completed()
+		chapter_transition.reveal()
 		return
 
 	# --- Step A: Resolve scene path ---
@@ -179,7 +181,7 @@ func _load_scenario(step: int) -> void:
 	_assessing = false
 	_spawn_cast(new_room, story.get("cast", {}))
 	if story.has("rows"):
-		new_room.get_node("PrayerRows").fill(story["rows"]["fill"], story["rows"].get("empty", []))
+		new_room.get_node("PrayerRows").fill(story["rows"]["fill"], story["rows"].get("empty", []), story["rows"].get("stand", ""))
 	var formal: bool = story.get("dress", "") == "formal"
 	DressCode.apply(new_room, formal)
 	DressCode.apply(player, formal)
@@ -265,9 +267,13 @@ func _load_scenario(step: int) -> void:
 	_process_environmental_updates()
 	ambience.set_room(target_scene_path, story.get("mood", ""))
 	_update_hud(story, chapter_title)
+	if opening.size() > 2:  # drifting as the scene opens
+		camera_3d.pan(new_room.to_global(opening[2]), new_room.to_global(opening[3]), opening[4])
 	if fade:
 		await chapter_transition.reveal()
 	await _cutscene(_lines(story, "intro"))
+	if opening and not story.get("auto", false):  # free to walk: down behind the player
+		camera_3d.release()
 	await _run_offers(story, "intro")
 	_say_arrival(story)
 
@@ -349,10 +355,14 @@ func _npc_say(speaker: String, text: String) -> Signal:
 	get_tree().root.add_child(bubble)
 	return bubble.finished
 
+## The story ends on the sunset, not on "Find Haris": the HUD stays off once they are found.
+func _last_scene() -> bool:
+	return _assessing and current_step == steps.size() - 1
+
 func _end_cutscene(ui: CutsceneUI) -> void:
 	ui.queue_free()
 	lighting.set_cutscene(false)
-	hud.visible = true
+	hud.visible = not _last_scene()
 
 ## The step's cutscene lines that apply right now: "has:<item>" / "not:<item>" check the bag,
 ## "card:<id>,<id>" the card just played.
@@ -625,6 +635,18 @@ func _walk_path(room: Node3D, w: Array, left: Array) -> void:
 		lighting.flash(3.0)
 		left[0] -= 1
 		return
+	if w[0] == "Fade":  # ["Fade", "out"]: the colour drains, then black; ["Fade", "in"]: back, the colour returning last
+		if w[1] == "out":
+			hud.visible = false
+			lighting.grey = true
+			await get_tree().create_timer(1.2).timeout
+			await chapter_transition.cover("")
+		else:
+			await chapter_transition.reveal()
+			lighting.grey = false
+			hud.visible = true
+		left[0] -= 1
+		return
 	if w[0] == "Reply":  # ["Reply"]: the card's RESPONSES bubbles, here instead of before the moves
 		for line: Array in _lines({"reply": Story.RESPONSES.get(_played_card_id, [])}, "reply"):
 			await _npc_say(line[0], line[1])
@@ -640,6 +662,21 @@ func _walk_path(room: Node3D, w: Array, left: Array) -> void:
 			camera_3d.start_shot(room.to_global(w[1]), room.to_global(w[2]), 58.0, roll)
 		else:
 			camera_3d.shot(room.to_global(w[1]), room.to_global(w[2]), 45.0 if w.size() < 4 else 58.0, roll)
+		left[0] -= 1
+		return
+	if w[0] == "Pan":  # ["Pan", camera position, look-at point, seconds]: drifts there, nobody waits
+		camera_3d.pan(room.to_global(w[1]), room.to_global(w[2]), w[3])
+		left[0] -= 1
+		return
+	if w[0] == "Turn":  # ["Turn", who, yaw, seconds]: turns round on the spot, keeping their pose
+		n = player if w[1] == "Player" else room.find_child(w[1], true, false)
+		var turn := n.create_tween()
+		turn.tween_property(n, "rotation:y", lerp_angle(n.rotation.y, deg_to_rad(w[2]), 1.0), w[3]).set_trans(Tween.TRANS_SINE)
+		await turn.finished
+		left[0] -= 1
+		return
+	if w[0] == "Rows":  # ["Rows", clip]: everyone in the room's PrayerRows
+		room.get_node("PrayerRows").pose(w[1])
 		left[0] -= 1
 		return
 	if w[0] == "Lines":  # ["Lines", i]: the step's "during" cutscene i
@@ -769,6 +806,7 @@ func _on_player_reached_waypoint() -> void:
 	print("[TraitDeck] Waypoint reached — entering assessment phase for item_id=%d." % current_item_id)
 
 	TelemetryTracker.end_room()
+	hud.visible = not _last_scene()
 
 	# --- Lock player movement ---
 	if player:
@@ -866,7 +904,7 @@ func _advance_to_next_scenario() -> void:
 			await _npc_say(line[0], line[1])
 	await _run_gate(steps[current_step], "card")
 	await _play_claps(current_room_slot.get_child(0), steps[current_step].get("claps", {}).get(_played_card_id, []))
-	await _play_moves(current_room_slot.get_child(0), moves)
+	await _play_moves(current_room_slot.get_child(0), moves + steps[current_step].get("closing", []))
 	if not steps[current_step].has("line") and not steps[current_step].get("shots", {}).has("start") \
 			and not steps[current_step].get("hold_shot", false):  # in close-up to the end
 		camera_3d.release()
@@ -1007,5 +1045,6 @@ func _process_environmental_updates() -> void:
 		var sky := world_environment.environment.sky
 		if sky and sky.sky_material is ShaderMaterial:
 			(sky.sky_material as ShaderMaterial).set_shader_parameter("overcast", 1.0 if mood == "storm" else 0.0)
+			(sky.sky_material as ShaderMaterial).set_shader_parameter("sunset", 1.0 if mood == "sunset" else 0.0)
 	WindSway.set_strength(3.0 if mood == "storm" else 1.0)  # monsoon gusts bend the trees harder
 	lighting.set_scores(_scores(), mood)

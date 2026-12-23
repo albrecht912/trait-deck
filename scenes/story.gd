@@ -11,7 +11,7 @@ class_name Story
 ##   title  chapter card shown on a fade ("Act ..." titles also mark act boundaries
 ##          for the end-of-act reflection)
 ##   beat   HUD clock card: [time, weekday, date, objective, arrival monologue]
-##   mood   lighting/ambience override: act1, golden, storm, bright
+##   mood   lighting/ambience override: act1, golden, storm, bright, sunset
 ##   auto   true = scripted scene: no walking, the waypoint beat starts right after "intro"
 ##   cast   extra characters: {"NodeName": [model in assets/characters, offset from the
 ##          waypoint, optional yaw in degrees, optional "floor" / "sit" to start sat on the carpet / a chair,
@@ -25,10 +25,11 @@ class_name Story
 ##   queue  "auto" steps: line ahead of the player that is served and leaves before the cards:
 ##          {"models": [character, ...], "front": first place, "exit": where they walk off to}
 ##   dress  "formal": everyone in white long sleeves, black trousers/skirt and a black tie
-##   rows   {"fill": share 0-1, "empty": [Vector2(x, z) seats kept free]} seats freshmen in the room's PrayerRows
+##   rows   {"fill": share 0-1, "empty": [Vector2(x, z) seats kept free], "stand": clip, on their feet instead} seats freshmen in the room's PrayerRows
 ##   arrive walk phases as in "moves", played on reaching the waypoint before "pre"
 ##   shots  {"arrive" or card id: [camera position, look-at point]} close-up for that moment (released after the moves);
-##          "start" opens the step in close-up and the camera never pulls back;
+##          "start" opens the step in close-up and the camera never pulls back on an "auto" step (otherwise it does after "intro");
+##          three more entries on "start" drift it: [..., camera position, look-at point, seconds];
 ##          a third entry "cut" jumps there (wider lens) instead of gliding
 ##   hold_shot  true: the last close-up stays until the scene has faded out
 ##   fade   blink to black and back on load even without a title
@@ -50,6 +51,10 @@ class_name Story
 ##          before the moves; a fourth "cut" on a "Shot" jumps there (wider lens); ["Go", who, [points]] sets off without anyone waiting (not the player);
 ##          a fifth number on a "Shot" tilts the horizon; ["Tip", who, head direction, face direction, position, seconds] tips a body over
 ##          (0 seconds: just puts them there); ["Drop", node] lets go of what a "gait" carries; ["Shake"] jolts the camera with lightning
+##          ["Fade", "out"] drains the colour and fades to black, ["Fade", "in"] comes back;
+##          ["Pan", camera position, look-at point, seconds] drifts the close-up there, nobody waits; ["Rows", clip] poses everyone in "rows";
+##          ["Turn", who, yaw, seconds] turns them round on the spot, keeping their pose
+##   closing  phases as in "moves" played after any card's own moves
 ##   during cutscenes played from inside "arrive" by ["Lines", i]: [[line, ...], ...]
 ##   line   a queue already standing in the room: {"who": [names, front first], "exit": [points the
 ##          served walk out along]}; it moves up on ["Queue", ...] and again as the scene fades out
@@ -142,6 +147,11 @@ const RESPONSES := {
 	1175: [["Haris", "Not planning on dying soon."]],
 }
 
+## Act III-3 prayer hall: you at (-1.2, -0.1), Haris at (-2.05, -0.1) on your left, both facing the front (-Z)
+const BAIAH_BOTH := ["Shot", Vector3(-1.62, 1.25, -1.85), Vector3(-1.62, 0.88, -0.1), "cut"]
+const BAIAH_CARDS := ["Shot", Vector3(-1.62, 1.4, -2.4), Vector3(-1.62, 1.18, -0.1), "cut"]
+const BAIAH_YOU := ["Shot", Vector3(-2.15, 1.2, -1.3), Vector3(-1.3, 0.85, -0.1), "cut"]
+const BAIAH_HARIS := ["Shot", Vector3(-1.1, 1.2, -1.3), Vector3(-1.95, 0.85, -0.1), "cut"]
 ## Act II-3 walkway, cards A, B and the cat food: you set the dish down, the kitten comes and eats, you watch.
 const FEED_KITTEN := [
 	[["Player", [], "pose:kneel_reach", 153.0], ["Wait", 0.6]],
@@ -162,6 +172,14 @@ const COURT_LOST := ["Shot", Vector3(4.7, 1.3, -1.9), Vector3(3.35, 0.85, -3.6),
 const COURT_HARIS := ["Shot", Vector3(2.2, 1.15, -4.5), Vector3(2.0, 0.75, -2.7), "cut"]
 const COURT_YOU := ["Shot", Vector3(0.9, 1.6, -5.2), Vector3(2.9, 0.8, -3.05), "cut"]
 const COURT_ALL := ["Shot", Vector3(5.6, 1.6, -1.5), Vector3(2.75, 0.8, -3.1), "cut"]
+
+## Act III-2 clinic angles. The doctor stands / Haris sits at (-3.2, -7) facing yaw -20, you face them from 1.25 m;
+## later you sit beside Haris on the bed.
+const CLINIC_SIDE := ["Shot", Vector3(-5.81, 1.70, -7.15), Vector3(-3.31, 0.70, -6.40), "cut"]
+const CLINIC_THEM := ["Shot", Vector3(-2.64, 1.20, -5.31), Vector3(-3.15, 0.88, -6.98), "cut"]
+const CLINIC_YOU := ["Shot", Vector3(-2.08, 1.65, -6.70), Vector3(-3.63, 0.75, -5.83), "cut"]
+const CLINIC_CARDS := ["Shot", Vector3(-6.11, 1.70, -5.72), Vector3(-3.18, 1.15, -6.46), "cut"]
+const CLINIC_BED := ["Shot", Vector3(-3.68, 1.15, -4.51), Vector3(-2.82, 0.78, -6.86), "cut"]
 
 ## Act II-2 foyer, cards A and B: he steps out of the gap and walks round to the back of the line,
 ## then you and Haris close it up.
@@ -814,36 +832,135 @@ const STEPS: Array[Dictionary] = [
 		"room": "res://scenes/iium_clinic.tscn", "item": 116,
 		"title": "The Waiting Room & The Truth",
 		"beat": ["21:15", "Thu", "24 Sep", "Talk to the doctor", ""],
-		"cast": {"Doctor": ["facilitator_m", Vector3(0.9, 0, -0.6)], "Haris": ["haris", Vector3(-1.0, 0, -1.0)]},
+		"talk": "Doctor", "hold_shot": true, "hide": ["Haris"],
+		"spawn": [Vector3(-3.6, 0, 4.1), 180.0],
+		"cast": {"Doctor": ["doctor", Vector3.ZERO, -20.0, "pose:stand_chart"], "Haris": ["haris", Vector3.ZERO, -20.0, "sit"]},
 		"intro": [
 			["", "The hum of air-conditioning replaces the roar of the rain. A tired-looking doctor stands near the consultation door."],
 		],
-		"pre": [
-			["DOCTOR", "Assalamualaikum. Are you the roommate who called it in? Haris is stable now—severe dehydration, low electrolytes, and exhaustion piled up over the week. Good thing you didn't leave him out there. You can head in and see him now."],
-			["", "When you step in, Haris is sitting upright on the edge of the clinic bed, looking apologetic."],
+		"arrive": [
+			[CLINIC_SIDE, ["Player", [Vector3(-3.63, 0, -5.83)], "pose:stand_wring", 160.0]],
+			[["Doctor", [], "pose:stand_explain", -20.0], ["Lines", 0]],
+			[CLINIC_THEM, ["Lines", 1]],
+			[CLINIC_YOU, ["Player", [], "pose:stand_relief", 160.0], ["Lines", 2]],
+			[CLINIC_THEM, ["Doctor", [], "pose:stand_usher", -20.0], ["Lines", 3]],
+			[["Fade", "out"]],
+			[["Show", "Doctor", false], ["Show", "ClinicBed"], ["Show", "Haris"], ["Haris", [], "pose:sit_sorry", -20.0],
+				["Player", [], "stop", 160.0], CLINIC_SIDE],
+			[["Fade", "in"]],
+			[["Wait", 0.8]],
+			[CLINIC_THEM, ["Haris", [], "pose:sit_sheepish", -20.0], ["Lines", 4]],
+			[CLINIC_CARDS],
+		],
+		"during": [
+			[["DOCTOR", "Assalamualaikum. Are you the roommate who called it in?"]],
+			[["DOCTOR", "Haris is stable now—severe dehydration, low electrolytes, and exhaustion piled up over the week."]],
+			[["DOCTOR", "Good thing you didn't leave him out there."]],
+			[["DOCTOR", "You can head in and see him now."]],
+			[["HARIS", "So... uh. Surprise? Guess I wasn't as invincible as I thought."]],
+			[["HARIS", "Back in secondary school, the moment people found out about my condition, everything changed."]],
+			[["HARIS", "Nobody invited me to play futsal, nobody let me carry anything, and everyone looked at me like I was made of glass."]],
+			[["HARIS", "When I got into IIUM and realized nobody from my old school was coming here... I thought I could finally just be a normal guy."]],
+			[["HARIS", "I wanted to be the reliable friend for once, instead of the burden."]],
+			[["YOU", "You're not a burden. You're a strong person."]],
+			[["YOU", "We have each other backs don't we? Now let's go, my friend."]],
+		],
+		"moves": {
+			1161: [  # A: a mock telling-off; he laughs weakly and rubs his eyes
+				[CLINIC_YOU, ["Player", [], "pose:stand_scold", 160.0], ["Wait", 3.0]],
+				[CLINIC_THEM, ["Haris", [], "pose:sit_laugh", -20.0], ["Reply"]],
+			],
+			1162: [  # B: you step in, a hand out to his shoulder; he breathes out and his shoulders drop
+				[CLINIC_YOU, ["Player", [Vector3(-3.58, 0, -5.97)], "pose:stand_comfort", 160.0], ["Wait", 2.4]],
+				[["Shot", Vector3(-2.20, 1.20, -5.36), Vector3(-3.20, 0.85, -7.00), "cut"], ["Haris", [], "pose:sit_exhale", -20.0], ["Reply"]],
+			],
+			1163: [  # C: counted off on your fingers; a clumsy salute
+				[CLINIC_YOU, ["Player", [], "pose:stand_count", 160.0], ["Wait", 3.2]],
+				[CLINIC_THEM, ["Haris", [], "pose:sit_salute", -20.0], ["Reply"]],
+			],
+			1164: [  # D: your hands still shaking; he goes quiet
+				[CLINIC_YOU, ["Player", [], "pose:stand_shaky", 160.0], ["Wait", 3.4]],
+				[CLINIC_THEM, ["Haris", [], "pose:sit_soften", -20.0], ["Reply"]],
+			],
+		},
+		"closing": [  # Haris opens up, you sit with him, then you leave together
+			[CLINIC_SIDE, ["Player", [Vector3(-2.63, 0, -5.99), Vector3(-2.37, 0, -6.70)], "sit", -20.0], ["Haris", [], "pose:sit_confess", -20.0]],
+			[["Shot", Vector3(-4.04, 1.20, -5.71), Vector3(-3.20, 0.82, -7.00), "cut"], ["Player", [], "pose:sit_watch", -20.0], ["Lines", 5]],
+			[["Shot", Vector3(-3.96, 2.50, -4.62), Vector3(-2.80, 0.55, -6.85), "cut", -5.0], ["Lines", 6]],
+			[["Shot", Vector3(-3.49, 0.75, -5.77), Vector3(-3.20, 0.95, -7.00), "cut"], ["Lines", 7]],
+			[["Shot", Vector3(-3.45, 1.00, -5.28), Vector3(-3.06, 0.95, -6.95), ""], ["Haris", [], "pose:sit_open", -20.0], ["Lines", 8]],
+			[["Shot", Vector3(-2.97, 1.10, -4.84), Vector3(-2.80, 0.85, -6.85), "cut"], ["Player", [], "pose:sit_pat", -20.0], ["Lines", 9]],
+			[CLINIC_BED, ["Haris", [], "pose:sit_nod", -20.0], ["Player", [], "pose:sit_ask", -20.0], ["Lines", 10]],
+			[["Shot", Vector3(-3.3, 1.5, -0.4), Vector3(-3.1, 0.8, -6.0), "cut"], ["Player", [Vector3(-2.86, 0, -5.60), Vector3(-2.7, 0, -3.0)], "stop", 0.0],
+				["Seq", [["Wait", 0.4], ["Haris", [Vector3(-3.61, 0, -5.87), Vector3(-3.6, 0, -3.2)], "stop", 10.0]]]],
 		],
 	},
 	{
 		"room": "res://scenes/shas_prayer_hall.tscn", "item": 117, "auto": true,
 		"title": "Standing Together at the Bai'ah", "mood": "bright",
-		"beat": ["09:00", "Fri", "25 Sep", "Recite the Bai'ah pledge", ""],
-		"cast": {"Haris": ["haris", Vector3(1.0, 0, 0.4)]},
-		"pre": [
-			["", "Morning sunlight pours through the high arched windows of SHAS Mosque. Rows of new students in crisp white baju Melayu stand shoulder to shoulder."],
-			["", "Right next to you, Haris raises his hand alongside yours, pale but smiling steadily, and your voices blend into the calm hall as you recite the Bai'ah pledge together."],
+		"beat": ["15:00", "Fri", "25 Sep", "Recite the Bai'ah pledge", ""],
+		"spawn": [Vector3(-1.2, 0, -0.1), 180.0], "dress": "formal", "hold_shot": true,
+		"rows": {"fill": 1.0, "empty": [Vector2(-1.2, -0.1), Vector2(-2.05, -0.1), Vector2(-1.2, -2.1), Vector2(-2.05, -2.1)], "stand": "pledge"},
+		"cast": {"Haris": ["haris", Vector3(-0.85, 0, 0), 180.0], "Facilitator": ["facilitator_m", Vector3(1.2, 0, -5.5), 0.0, "pose:pledge"]},
+		"shots": {"start": [Vector3(0, 2.6, 4.4), Vector3(-0.3, 1.0, -4.0)]},
+		"arrive": [  # the hall mid-pledge, Haris's hand going up beside yours, a slow pan over both of you, hands down
+			[["Shot", Vector3(0, 2.6, 4.4), Vector3(-0.3, 1.0, -4.0), "cut"], ["Pan", Vector3(0, 1.9, 2.6), Vector3(-0.3, 1.0, -4.0), 6.0], ["Player", [], "pose:pledge", 180.0], ["Lines", 0]],
+			[["Shot", Vector3(0.6, 1.3, -1.3), Vector3(-3.2, 0.75, 0.0), "cut"], ["Lines", 1]],
+			[BAIAH_BOTH, ["Haris", [], "pose:pledge_raise", 180.0], ["Lines", 2]],
+			[["Haris", [], "pose:pledge", 180.0], ["Shot", Vector3(-0.7, 1.15, -1.45), Vector3(-1.15, 0.9, -0.1), "cut"],
+				["Pan", Vector3(-2.5, 1.15, -1.45), Vector3(-2.1, 0.9, -0.1), 6.0], ["Lines", 3], ["Wait", 6.0]],
+			[BAIAH_BOTH, ["Rows", "pledge_lower"], ["Facilitator", [], "pose:pledge_lower", 0.0], ["Player", [], "pose:pledge_lower", 180.0], ["Haris", [], "pose:pledge_lower", 180.0], ["Wait", 1.7]],
+			[BAIAH_CARDS, ["Player", [], "stop", 215.0], ["Haris", [], "stop", 145.0]],
 		],
+		"during": [
+			[["", "Afternoon sunlight pours through the high arched windows of SHAS Mosque."]],
+			[["", "Rows of new students in crisp white baju Melayu and formal attire stand shoulder to shoulder."]],
+			[["", "Right next to you, Haris raises his hand alongside yours, pale but smiling steadily."]],
+			[["", "Your voices blend into the calm hall as you recite the Bai'ah pledge together."]],
+		],
+		"moves": {
+			1171: [  # A: a little jump, fists up; he grins ear to ear
+				[BAIAH_YOU, ["Player", [], "pose:stand_cheer", 215.0], ["Wait", 2.8]],
+				[BAIAH_HARIS, ["Haris", [], "pose:stand_grin", 145.0], ["Reply"]],
+			],
+			1172: [  # B: hand on your heart; he nudges your shoulder
+				[BAIAH_YOU, ["Player", [], "pose:stand_relief", 215.0], ["Wait", 2.6]],
+				[BAIAH_BOTH, ["Haris", [], "pose:stand_nudge", 170.0], ["Player", [], "pose:stand_nudged", 190.0], ["Reply"]],
+			],
+			1173: [  # C: you look up around the hall, hand on your chin; he nods it over
+				[BAIAH_YOU, ["Player", [], "pose:stand_wonder", 200.0], ["Wait", 3.4]],
+				[BAIAH_HARIS, ["Haris", [], "pose:stand_ponder", 145.0], ["Reply"]],
+			],
+			1174: [  # D: a long breath out, shifting on sore feet; he chuckles
+				[BAIAH_YOU, ["Player", [], "pose:stand_weary", 200.0], ["Wait", 3.8]],
+				[BAIAH_HARIS, ["Haris", [], "pose:stand_chuckle", 145.0], ["Reply"]],
+			],
+			1175: [  # ORS: a look around, then the packet slipped into his hand; he swallows a laugh and pockets it
+				[BAIAH_BOTH, ["Player", [], "pose:stand_slip", 235.0], ["Haris", [], "stop", 125.0], ["Wait", 2.2]],
+				[BAIAH_HARIS, ["Player", [], "stop", 215.0], ["Seq", [["Haris", [], "pose:stand_smother", 135.0], ["Wait", 2.4], ["Haris", [], "pose:stand_chuckle", 140.0]]], ["Reply"]],
+			],
+		},
 	},
 	{
 		"room": "res://scenes/behind_masjid_courtyard.tscn", "item": 0,
-		"title": "Beyond Ta'aruf Week", "mood": "bright",
-		"beat": ["16:00", "Fri", "25 Sep", "Find Haris", ""],
-		"cast": {"Haris": ["haris", Vector3(0, 0, -0.9)]},
+		"title": "Beyond Ta'aruf Week", "mood": "sunset", "dress": "formal",  # straight from the Bai'ah
+		"beat": ["16:00", "Fri", "25 Sep", "Find Haris", ""], "hold_shot": true,
+		"spawn": [Vector3(-0.15, 0, 4.1), 180.0],
+		"cast": {"Haris": ["haris", Vector3(0, 0, -0.9), 205.0, "pose:stand_pockets"]},
+		"shots": {"start": [Vector3(0, 8.5, 10.0), Vector3(0, 5.0, -10.0), Vector3(0, 4.2, 9.2), Vector3(0, 0.8, -5.0), 6.0]},
 		"intro": [
 			["", "Warm late-afternoon gold fills the courtyard. The week's rush has finally settled into a peaceful hum."],
 		],
-		"post": [
-			["", "When you reach Haris, he turns around with his hands in his pockets and an easy grin."],
-			["HARIS", "What should we makan tonight?"],
+		"arrive": [  # over your shoulder as he turns; close on his grin; then up into the sunset
+			[["Shot", Vector3(1.7, 1.45, -3.2), Vector3(0.75, 0.9, -6.0), "cut"], ["Player", [Vector3(0.3, 0, -5.1)], "stop", 150.0]],
+			[["Turn", "Haris", 330.0, 1.1], ["Lines", 0]],
+			[["Shot", Vector3(1.8, 1.0, -4.5), Vector3(0.95, 0.8, -6.3), "cut"], ["Lines", 1]],
+			[["Shot", Vector3(-1.8, 1.2, -4.6), Vector3(0.65, 0.85, -5.75), "cut"], ["Player", [], "pose:stand_nod", 150.0], ["Wait", 1.6]],
+			[["Pan", Vector3(0, 6.5, 6.0), Vector3(0, 12.0, -14.0), 5.0], ["Wait", 5.2]],
+		],
+		"during": [
+			[["", "When you reach Haris, he turns around with his hands in his pockets and an easy grin."]],
+			[["HARIS", "What should we makan tonight?"]],
 		],
 	},
 ]

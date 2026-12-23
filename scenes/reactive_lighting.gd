@@ -19,6 +19,7 @@ const MOOD_LIGHT := {
 	"act1":   [Color(0.62, 0.72, 0.9), 0.7],
 	"golden": [Color(1.0, 0.8, 0.55), 1.1],
 	"storm":  [Color(0.35, 0.42, 0.55), 0.35],
+	"sunset": [Color(1.0, 0.78, 0.52), 1.5],
 	"bright": [Color(1.0, 0.93, 0.78), 1.6],
 }
 
@@ -53,6 +54,7 @@ var _mood := ""
 
 var _cutscene := false
 var _crisis := false
+var grey := false  # drains the colour (story "Fade")
 var _relief_left := 0.0
 var _flash := 0.0
 var _next_strike := 0.0
@@ -278,7 +280,7 @@ func _process(delta: float) -> void:
 			g["light"].light_energy = lerpf(g["light"].light_energy, target, k)
 
 	if env:
-		env.adjustment_saturation = lerpf(env.adjustment_saturation, _target_saturation, k)
+		env.adjustment_saturation = lerpf(env.adjustment_saturation, 0.0 if grey else _target_saturation, k)
 		env.adjustment_contrast = lerpf(env.adjustment_contrast, _target_contrast, k)
 		env.ambient_light_color = env.ambient_light_color.lerp(_target_ambient, k)
 		env.ambient_light_energy = lerpf(env.ambient_light_energy, _base_ambient_energy * _ambient_mult * (CUTSCENE_DIM if _cutscene else 1.0), k)

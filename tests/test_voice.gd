@@ -29,7 +29,7 @@ func _initialize() -> void:
 	var steps: Array = load("res://scenes/story.gd").STEPS
 	var n := 0
 	for st in steps:
-		for key in ["intro", "pre", "after_qte", "post"]:
+		for key in ["intro", "pre", "post"]:
 			n += st.get(key, []).size()
 	check("story has lines to voice", n > 0)
 	check("TTS setting is on", ProjectSettings.get_setting("audio/general/text_to_speech", false))

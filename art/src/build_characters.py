@@ -15,6 +15,12 @@ CHARACTERS = {
     "crowd_student_a":       dict(shirt="teal", legs="navy", hair="short", hc="hair", extras=["lanyard"]),
     "crowd_student_b":       dict(shirt="teal", legs="skirt_navy", hair="tudung", hc="sage", extras=["lanyard"]),
     "crowd_student_c":       dict(shirt="teal", legs="navy", hair="spiky", hc="ink", extras=["lanyard", "glasses"]),
+    "doctor":                dict(shirt="warmwhite", legs="navy", hair="short", hc="ink", extras=["coat", "glasses"]),
+    "clinic_staff_m":        dict(shirt="sage", legs="sage", hair="short", hc="hair", extras=["lanyard"]),
+    "clinic_staff_f":        dict(shirt="sage", legs="skirt_navy", hair="tudung", hc="teal", extras=["lanyard"]),
+    "pharmacist":            dict(shirt="warmwhite", legs="skirt_navy", hair="tudung", hc="lilac", extras=["coat"]),
+    "patient_m":             dict(shirt="gold", legs="walnut", hair="kopiah", hc="ink"),
+    "patient_f":             dict(shirt="lilac", legs="skirt_denim", hair="tudung", hc="rose"),
 }
 
 def build_character(P, spec, root):
@@ -29,7 +35,7 @@ def build_character(P, spec, root):
     box("Torso", (0.46 * belly, 0.32 * belly, 0.44), (0, 0, 0.3), spec["shirt"], P, bevel=0.1, seg=4, chunk=False, parent=root)
     for s in (-1, 1):
         cyl(f"Sleeve{s}", 0.085, 0.14, (s * 0.25 * belly, 0, 0.6), spec["shirt"], P, bevel=0.03, verts=12, rot=(0, s * 155, 0), parent=root)
-        cyl(f"Arm{s}", 0.06, 0.26, (s * 0.29 * belly, 0, 0.56), sk, P, bevel=0.02, verts=10, rot=(0, s * 165, 0), parent=root)
+        cyl(f"Arm{s}", 0.06, 0.26, (s * 0.29 * belly, 0, 0.56), spec["shirt"] if "coat" in spec.get("extras", []) else sk, P, bevel=0.02, verts=10, rot=(0, s * 165, 0), parent=root)
         ball(f"Hand{s}", 0.075, (s * 0.355 * belly, 0, 0.3), sk, P, u=12, v=8, parent=root)
     hz = 1.06
     h = spec["hair"]
@@ -77,6 +83,14 @@ def build_character(P, spec, root):
     if "apron" in ex:
         box("Apron", (0.4, 0.04, 0.5), (0, -0.17 * belly, 0.24), "peach", P, bevel=0.02, chunk=False, parent=root)
         box("ApronPocket", (0.2, 0.02, 0.09), (0, -0.19 * belly, 0.34), "terracotta", P, bevel=0.01, chunk=False, parent=root)
+    if "coat" in ex:  # white coat over a teal shirt, stethoscope round the neck
+        box("CoatTail", (0.5, 0.36, 0.2), (0, 0, 0.17), "warmwhite", P, bevel=0.05, parent=root)
+        box("Shirt", (0.13, 0.02, 0.24), (0, -0.158, 0.46), "teal", P, bevel=0.005, chunk=False, parent=root)
+        box("CoatSeam", (0.012, 0.02, 0.28), (0, -0.178, 0.18), "stone", P, bevel=0, chunk=False, parent=root)
+        for s in (-1, 1):
+            box(f"Tube{s}", (0.028, 0.02, 0.24), (s * 0.1, -0.168, 0.48), "ink", P, bevel=0.005, chunk=False, rot=(0, s * -10, 0), parent=root)
+        cyl("Chestpiece", 0.04, 0.025, (0.075, -0.17, 0.46), "stone", P, bevel=0.005, rot=(90, 0, 0), verts=12, parent=root)
+        box("Pocket", (0.11, 0.02, 0.1), (-0.13, -0.17, 0.36), "stone", P, bevel=0.005, chunk=False, parent=root)
     if "moustache" in ex:
         ball("Moustache", 0.07, (0, -0.33, hz - 0.13), "stone", P, scale=(1.6, 0.6, 0.5), u=12, v=8, parent=root)
     if "backpack" in ex:
@@ -159,11 +173,15 @@ def build_stray_kitten():
     export(P, "assets/characters/stray_kitten.glb")
     return tris(P)
 
-def build_characters():
+def build_characters(only=None):
     _use_scene(); out = {}
     for cid, spec in CHARACTERS.items():
+        if only and cid not in only:
+            continue
         P = coll("EX_" + cid); root = empty("Model", P); build_character(P, spec, root); add_pivots(P, root)
         export(P, f"assets/characters/{cid}.glb"); out[cid] = tris(P)
+    if only:
+        return out
     out["stray_kitten"] = build_stray_kitten()
     P = build_protagonist(); add_pivots(P, next(o for o in P.objects if o.name.startswith("Model")))
     export(P, "assets/characters/protagonist.glb"); out["protagonist"] = tris(P)

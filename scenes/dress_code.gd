@@ -11,6 +11,8 @@ static func apply(root: Node, formal: bool) -> void:
 		var part := m.name.rstrip("-_.0123456789")  # Arm-1_007, Leg1, Torso_001 -> Arm, Leg, Torso
 		if not PARTS.has(part):
 			continue
+		if formal and m.find_parent("BoothRep*"):
+			continue  # club stalls: they weren't at the ceremony
 		var tie := m.get_node_or_null("Tie")
 		if not formal:
 			m.material_override = null
