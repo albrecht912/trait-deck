@@ -27,6 +27,7 @@ InventoryManager="*res://inventory_manager.gd"
 TelemetryTracker="*res://telemetry_tracker.gd"
 Voice="*res://voice.gd"
 Settings="*res://settings.gd"
+Music="*res://music.gd"
 
 [display]
 

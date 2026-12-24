@@ -10,6 +10,7 @@ uniform vec3 storm_top : source_color = vec3(0.30, 0.36, 0.46);
 uniform vec3 storm_horizon : source_color = vec3(0.52, 0.57, 0.64);
 uniform float cloud_cover : hint_range(0.0, 1.0) = 0.45;
 uniform float overcast : hint_range(0.0, 1.0) = 0.0;
+uniform float night : hint_range(0.0, 1.0) = 0.0;  // 0.75 = dusk, 1 = dark (ReactiveLighting.MOOD_LIGHT)
 uniform float sunset : hint_range(0.0, 1.0) = 0.0;  // late-afternoon gold (the epilogue)
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -48,5 +49,5 @@ void sky() {
 	} else {
 		col = mix(hor, ground_color * mix(1.0, 0.6, overcast), smoothstep(0.0, -0.08, d.y));
 	}
-	COLOR = col;
+	COLOR = mix(col, col * vec3(0.14, 0.15, 0.32) + vec3(0.10, 0.05, 0.08) * (1.0 - abs(d.y)), night);
 }

@@ -52,6 +52,7 @@ func _ready() -> void:
 	box.add_child(_heading("Audio"))
 	box.add_child(_slider_row("Master volume", "master", 0.0, 1.0, true))
 	box.add_child(_slider_row("Dialogue & narration", "voice", 0.0, 1.0, true))
+	box.add_child(_slider_row("Music", "music", 0.0, 1.0, true))
 	box.add_child(_slider_row("Ambient sounds", "ambience", 0.0, 1.0, true))
 
 	box.add_child(_heading("Display"))
@@ -61,7 +62,7 @@ func _ready() -> void:
 	_resolution = res_row.get_child(1)
 	box.add_child(res_row)
 	box.add_child(_option_row("Anti-aliasing", "anti_aliasing", Settings.AA_MODES.map(func(m: Array) -> String: return m[0])))
-	box.add_child(_toggle_row("Post-processing (glow)", "post_processing"))
+	box.add_child(_toggle_row("Post-processing (glow, corner shading)", "post_processing"))
 	box.add_child(_slider_row("Brightness", "brightness", 0.5, 1.5, false))
 	_sync_resolution()
 

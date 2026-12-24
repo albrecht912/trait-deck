@@ -260,9 +260,10 @@ func _load_scenario(step: int) -> void:
 		_fetch_cards(item_id)
 
 	# --- Step K: lighting, HUD and the chapter card come off ---
-	lighting.begin_room(new_room, player)
+	lighting.begin_room(new_room, player, story.get("mood", ""))
 	_process_environmental_updates()
 	ambience.set_room(target_scene_path, story.get("mood", ""))
+	Music.set_room(target_scene_path, story.get("mood", ""))
 	_update_hud(story, chapter_title)
 	if opening.size() > 2:  # drifting as the scene opens
 		camera_3d.pan(new_room.to_global(opening[2]), new_room.to_global(opening[3]), opening[4])
@@ -1059,16 +1060,21 @@ func _set_indoor_backdrop(indoor: bool) -> void:
 	if world_environment and world_environment.environment:
 		var env := world_environment.environment
 		env.background_mode = Environment.BG_COLOR if indoor else Environment.BG_SKY
-		env.background_color = Palette.ESPRESSO
+		env.background_color = Color(0.035, 0.032, 0.035)  # near black, so the lit room stands out
 
 func _process_environmental_updates() -> void:
 	var mood: String = steps[current_step].get("mood", "") if current_step < steps.size() else ""
 	if world_environment and world_environment.environment:
-		world_environment.environment.fog_enabled = mood == "storm"
-		world_environment.environment.fog_density = 0.04
+		var haze: Array = ReactiveLighting.MOOD_LIGHT.get(mood, {}).get("haze", [])
+		world_environment.environment.fog_enabled = not haze.is_empty()
+		if haze:
+			world_environment.environment.fog_light_color = haze[0]
+			world_environment.environment.fog_density = haze[1]
+			world_environment.environment.fog_sky_affect = 1.0 if mood == "storm" else 0.0
 		var sky := world_environment.environment.sky
 		if sky and sky.sky_material is ShaderMaterial:
 			(sky.sky_material as ShaderMaterial).set_shader_parameter("overcast", 1.0 if mood == "storm" else 0.0)
 			(sky.sky_material as ShaderMaterial).set_shader_parameter("sunset", 1.0 if mood == "sunset" else 0.0)
+			(sky.sky_material as ShaderMaterial).set_shader_parameter("night", ReactiveLighting.MOOD_LIGHT.get(mood, {}).get("night", 0.0))
 	WindSway.set_strength(3.0 if mood == "storm" else 1.0)  # monsoon gusts bend the trees harder
 	lighting.set_scores(_scores(), mood)

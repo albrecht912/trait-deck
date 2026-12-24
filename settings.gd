@@ -17,7 +17,7 @@ const AA_MODES := [
 	["MSAA 8× + SMAA", Viewport.MSAA_8X, Viewport.SCREEN_SPACE_AA_SMAA],
 ]
 const DEFAULTS := {
-	"master": 1.0, "voice": 1.0, "ambience": 1.0,
+	"master": 1.0, "voice": 1.0, "ambience": 1.0, "music": 1.0,
 	"window_mode": 0, "resolution": 2, "anti_aliasing": 4, "post_processing": true, "brightness": 1.0,
 }
 
@@ -40,7 +40,7 @@ func get_value(key: String) -> Variant:
 func set_value(key: String, value: Variant) -> void:
 	values[key] = value
 	match key:
-		"master", "voice", "ambience":
+		"master", "voice", "ambience", "music":
 			apply_audio()
 		"window_mode", "resolution":
 			apply_window()
@@ -75,7 +75,7 @@ func apply_all() -> void:
 	apply_environment()
 
 func apply_audio() -> void:
-	for pair in [["Master", "master"], ["Voice", "voice"], ["Ambience", "ambience"]]:
+	for pair in [["Master", "master"], ["Voice", "voice"], ["Ambience", "ambience"], ["Music", "music"]]:
 		var bus := AudioServer.get_bus_index(pair[0])
 		if bus >= 0:
 			var v: float = values[pair[1]]
@@ -116,5 +116,6 @@ func apply_environment() -> void:
 	if env == null:
 		return
 	env.glow_enabled = values["post_processing"]
+	env.ssao_enabled = values["post_processing"]
 	env.adjustment_enabled = true  # reactive lighting also drives saturation/contrast here
 	env.adjustment_brightness = values["brightness"]

@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="shade"]
+albedo_color = Color(1, 0.93, 0.8, 1)
+
+[sub_resource type="CylinderMesh" id="shade_mesh"]
+material = SubResource("shade")
+top_radius = 0.2
+bottom_radius = 0.13
+height = 0.36
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="bracket"]
+albedo_color = Color(0.46, 0.32, 0.22, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="bracket_mesh"]
+material = SubResource("bracket")
+size = Vector3(0.16, 0.42, 0.07)
+
+[sub_resource type="CylinderMesh" id="cup_mesh"]
+material = SubResource("bracket")
+top_radius = 0.14
+bottom_radius = 0.06
+height = 0.1
+radial_segments = 20
+
+[node name="Sconce" type="Node3D"]
+
+[node name="Bracket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.035)
+mesh = SubResource("bracket_mesh")
+
+[node name="Cup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.22)
+mesh = SubResource("cup_mesh")
+
+[node name="SconceShade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.22)
+mesh = SubResource("shade_mesh")

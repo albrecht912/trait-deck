@@ -26,6 +26,7 @@ var menu_open := false
 var _blink: Tween
 
 func _ready() -> void:
+	Music.play("menu")
 	start_button.pressed.connect(_on_start_button_pressed)
 	settings_button.pressed.connect(_on_settings_button_pressed)
 	quit_button.pressed.connect(_on_quit_button_pressed)
