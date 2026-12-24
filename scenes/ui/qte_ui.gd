@@ -11,8 +11,8 @@ signal _resolved(result: Dictionary)
 const SEQUENCES := {
 	"rain_collapse": {
 		"qtes": [
-			{"id": "catch_haris", "prompt": "Haris is falling!", "action": "CATCH HIM", "window": 1.5},
-			{"id": "check_vitals", "prompt": "He's barely breathing. Check his pulse, then his bag for a medical card!", "action": "CHECK HIS BAG", "window": 3.0, "c": true},
+			{"id": "catch_haris", "prompt": "Haris is falling!", "action": "CATCH HIM", "window": 2.5},
+			{"id": "check_vitals", "prompt": "He's barely breathing. Check his pulse, then his bag for a medical card!", "action": "CHECK HIS BAG", "window": 4.0, "c": true},
 		],
 		"prep_items": ["umbrella"],  # electrolyte sachet left out: it is meant to be used up on Tuesday
 	},
@@ -84,16 +84,16 @@ func run_sequence(sequence_name: String, stage := Callable()) -> void:
 		var r: Dictionary = await run(q["prompt"], q["action"], q["window"])
 		var meta := {"qte": q["id"], "success": r["success"], "reaction_sec": r["reaction_sec"], "window": q["window"]}
 		print("[TraitDeck] QTE %s: %s" % [q["id"], meta])
-		DatabaseManager.log_event("Negative Emotionality", "qte_reaction", reaction_to_n(r["reaction_sec"], q["window"], r["success"]), 1.0, meta)
+		DatabaseManager.log_event("Negative Emotionality", "qte_reaction", reaction_to_n(r["reaction_sec"], q["window"], r["success"]), 0.5, meta)
 		if q.get("c", false):
-			DatabaseManager.log_event("Conscientiousness", "qte_action", 5.0 if r["success"] else 1.0, 1.0, meta)
+			DatabaseManager.log_event("Conscientiousness", "qte_action", 5.0 if r["success"] else 1.0, 0.0, meta)  # record only: quick reflexes aren't conscientiousness
 		if stage:
 			await stage.call(q["id"], "hit" if r["success"] else "miss")
 
-	# Preparation payoff: share of the crisis items the player could have found that they carried.
+	# Preparation payoff: share of the crisis items the player could have found that they picked up (used ones count).
 	var available: Array = seq["prep_items"].filter(func(id): return TelemetryTracker.available["collectible"].has(id))
 	if not available.is_empty():
-		var held: Array = available.filter(func(id): return InventoryManager.has(id))
+		var held: Array = available.filter(func(id): return InventoryManager.was_found(id))
 		print("[TraitDeck] Crisis preparation: %d/%d items carried" % [held.size(), available.size()])
-		DatabaseManager.log_event("Conscientiousness", "crisis_preparation", TelemetryTracker.ratio_to_value(held.size(), available.size()), 1.0,
+		DatabaseManager.log_event("Conscientiousness", "crisis_preparation", TelemetryTracker.ratio_to_value(held.size(), available.size()), 0.5,
 			{"held": held, "available": available})

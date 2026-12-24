@@ -82,10 +82,6 @@ func apply_audio() -> void:
 			AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(v, 0.0001)))
 			AudioServer.set_bus_mute(bus, v <= 0.001)
 
-## Linear gain a line on the Voice bus ends up at; the OS speech fallback bypasses the buses.
-func voice_gain() -> float:
-	return values["master"] * values["voice"]
-
 func apply_window() -> void:
 	if DisplayServer.get_name() == "headless":
 		return

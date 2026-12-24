@@ -60,7 +60,7 @@ func end_room() -> void:
 			avg += s
 		avg /= samples.size()
 		print("[TraitDeck] Crowd proximity in %s: avg %.2f m over %d samples -> E %.2f" % [room.name, avg, samples.size(), proximity_to_value(avg)])
-		DatabaseManager.log_event("Extraversion", "crowd_proximity", proximity_to_value(avg), 1.0,
+		DatabaseManager.log_event("Extraversion", "crowd_proximity", proximity_to_value(avg), 0.2,  # about 7 rooms log one, and it partly measures where the crowd stands
 			{"room": room.name, "avg_m": avg, "samples": samples.size()})
 	samples.clear()
 	if is_instance_valid(room) and not tidy_scored.has(room.name):
@@ -73,7 +73,7 @@ func end_room() -> void:
 		if total > 0:
 			tidy_scored[room.name] = true
 			print("[TraitDeck] Tidy in %s: %d/%d -> C %.2f" % [room.name, done, total, ratio_to_value(done, total)])
-			DatabaseManager.log_event("Conscientiousness", "room_tidy", ratio_to_value(done, total), 1.0,
+			DatabaseManager.log_event("Conscientiousness", "room_tidy", ratio_to_value(done, total), 2.0,
 				{"room": room.name, "done": done, "total": total})
 
 func mark_interacted(kind: String, id: String) -> bool:
@@ -93,7 +93,7 @@ func finish() -> void:
 	var found: int = interacted["poi"].size() + found_coll
 	var total: int = available["poi"].size() + available["collectible"].size()
 	if total > 0:
-		DatabaseManager.log_event("Open-Mindedness", "exploration_ratio", ratio_to_value(found, total), 1.0,
+		DatabaseManager.log_event("Open-Mindedness", "exploration_ratio", ratio_to_value(found, total), 2.0,
 			{"found": found, "available": total})
 	var npcs: int = available["npc"].size()
 	if npcs > 0:

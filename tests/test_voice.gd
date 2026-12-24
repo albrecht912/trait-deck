@@ -18,7 +18,7 @@ func _initialize() -> void:
 	check("narration and player keys", v.line_id("", "x").begins_with("narrator_") and v.line_id("YOU", "x").begins_with("you_"))
 	check("no recording -> empty path", v.recording_path("HARIS", "never recorded line") == "")
 
-	# Headless has no TTS and no recordings: lines are skipped, never left hanging.
+	# Lines without a recording are skipped, never left hanging.
 	v.speak("HARIS", "Hello.")
 	v.queue("", "Narration.")
 	check("unvoiceable lines don't block", not v.is_speaking())
@@ -44,6 +44,5 @@ func _initialize() -> void:
 		for key in ["intro", "pre", "post"]:
 			n += st.get(key, []).size()
 	check("story has lines to voice", n > 0)
-	check("TTS setting is on", ProjectSettings.get_setting("audio/general/text_to_speech", false))
 
 	quit(1 if failed else 0)

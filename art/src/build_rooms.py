@@ -135,47 +135,6 @@ def up_cafe():
     surroundings(O, -11.5, 11.5, -11.5, 11.5, 2)
     return finish("cafe", C, O)
 
-def up_icc_inside():
-    C, O = coll("EX_icc_inside"), coll("EX_icc_inside_outside")
-    objs = import_old(C, "ICC_inside.glb")
-    restyle(objs, [("floorbase", "tile"), ("floortop", "oak"), ("railing", "walnut"), ("seatbase", "stone"), ("chairs", "rose")])
-    for s, n in ((-1, "L"), (1, "R")):
-        box(f"HallWall{n}", (0.3, 30, 14), (s * 10.15, 0, 0), "cream", C, bevel=0.06)
-        box(f"HallWain{n}", (0.06, 30, 1.2), (s * 9.98, 0, 7.1), "sage", C, bevel=0.02)
-        for k, y in enumerate((-8, -2, 4, 10)):
-            box(f"Banner{n}{k}", (0.06, 1.2, 3.2), (s * 9.95, y, 9.0), ("teal", "gold", "rose", "denim")[k], C, bevel=0.02)
-            cyl(f"BannerRod{n}{k}", 0.04, 1.5, (s * 9.92, y, 12.3), "walnut", C, bevel=0, rot=(90, 0, 0), verts=8)
-    box("HallBack", (20.6, 0.3, 14), (0, 15.15, 0), "cream", C, bevel=0.06)
-    box("Stage", (12, 4, 1.0), (0, -12.5, 0), "walnut", C, bevel=0.06)
-    box("StageTop", (12.2, 4.2, 0.1), (0, -12.5, 1.0), "oak", C, bevel=0.03)
-    box("StageBackdrop", (12, 0.2, 6), (0, -14.7, 1.0), "teal", C, bevel=0.05)
-    box("StageBackdropTrim", (12.4, 0.25, 0.4), (0, -14.7, 7.0), "gold", C, bevel=0.05)
-    cyl("Podium", 0.4, 1.1, (3.5, -11.5, 1.1), "walnut", C, bevel=0.05, verts=12)
-    for y in (-6, 0, 6, 12):
-        bunting(C, f"Bunting{y}", (-10, y), (10, y), 13.0, n=16, sag=0.6)
-    surroundings(O, -10.5, 10.5, -15.5, 15.5, 3)
-    return finish("icc_inside", C, O)
-
-def up_icc_outside():
-    C, O = coll("EX_icc_outside"), coll("EX_icc_outside_outside")
-    objs = import_old(C, "ICC_outside.glb")
-    restyle(objs, [("floor", "stone"), ("pillars", "cream"), ("door", "glass"), ("wall", "cream")])
-    grout(C, "Pavers", -25, 16, -10, 10, 0.02, step=1.5, m="cream")
-    for o in objs:
-        if o.name.lower().startswith("pillars"):
-            band(C, o, "PillarBase", 0.0, 0.6, 0.06, "terracotta")
-    box("FacadeTrim", (0.8, 20.4, 0.5), (16, 0, 10.4), "terracotta", C, bevel=0.08)
-    box("FacadeBand", (0.6, 20.2, 0.3), (15.95, 0, 5.5), "teal", C, bevel=0.05)
-    box("ColonnadeRoof", (33, 2.6, 0.5), (-5, 9, 11), "terracotta", C, bevel=0.1)
-    bunting(C, "BuntingCol", (-21, 8.2), (11, 8.2), 6.5, n=24, sag=0.8)
-    for k, x in enumerate((-18, -10, -2, 6)):
-        planter(C, f"Planter{k}", x, -10.8)
-    for k, x in enumerate((-12, 0)):
-        cyl(f"LampPost{k}", 0.08, 3.6, (x, -9.2, 0), "ink", C, bevel=0, verts=8)
-        ball(f"LampGlobe{k}", 0.25, (x, -9.2, 3.75), "warmwhite", C, u=12, v=8)
-    surroundings(O, -25.5, 16.5, -10.5, 10.5, 4, open_side="e")
-    return finish("icc_outside", C, O)
-
 def up_musolla():
     C, O = coll("EX_musolla"), coll("EX_musolla_outside")
     objs = import_old(C, "musolla.glb")
@@ -201,31 +160,7 @@ def up_musolla():
     surroundings(O, -10.5, 10.5, -10.5, 10.5, 5)
     return finish("musolla", C, O)
 
-def up_sports_centre():
-    C, O = coll("EX_sports_centre"), coll("EX_sports_centre_outside")
-    objs = import_old(C, "sports_centre.glb")
-    old_trees = [o for o in objs if o.type == 'MESH' and o.name.lower().startswith("tree")]
-    objs = [o for o in objs if o not in old_trees]
-    for k, o in enumerate(old_trees):  # swap the old cone trees for palette trees at the same spots
-        bb = [o.matrix_world @ mathutils.Vector(c) for c in o.bound_box]
-        tree(f"SCTree{k}", sum(v.x for v in bb) / 8, sum(v.y for v in bb) / 8, 2.8, C)
-        bpy.data.objects.remove(o, do_unlink=True)
-    restyle(objs, [("grass", "grass"), ("track", "terracotta"), ("soccer", "leaf"), ("stands", "denim")], bevel=0.1)
-    for s in (-1, 1):  # goals at the field ends
-        x = s * 34.5
-        for y in (-3.6, 3.6):
-            cyl(f"GoalPost{s}{y}", 0.12, 2.4, (x, y, 0.1), "warmwhite", C, bevel=0.03, verts=10)
-        cyl(f"GoalBar{s}", 0.12, 7.4, (x, 0, 2.5), "warmwhite", C, bevel=0.03, rot=(90, 0, 0), verts=10)
-    for k, x in enumerate(range(-36, 37, 8)):  # flags along the stands
-        cyl(f"FlagPole{k}", 0.06, 4.0, (x, -36.6, 14.5), "ink", C, bevel=0, verts=6)
-        box(f"Flag{k}", (1.2, 0.05, 0.7), (x + 0.6, -36.6, 17.6), ("teal", "gold", "rose", "denim", "peach")[k % 5], C, bevel=0.02)
-    for k, (x, y, r) in enumerate([(-40, 70, 22), (5, 78, 28), (45, 68, 20)]):  # rolling hills behind the camera side
-        ball(f"Hill{k}", r, (x, y, -r * 0.55), "sage" if k % 2 else "leaf", O, scale=(1.6, 1, 1), u=24, v=12)
-    surroundings(O, -63.5, 61.5, -58, 42, 6, margin=3, skyline=False)
-    return finish("sports_centre", C, O)
-
-UPGRADES = {"mo_office": up_mo_office, "cafe": up_cafe, "icc_inside": up_icc_inside, "icc_outside": up_icc_outside,
-            "musolla": up_musolla, "sports_centre": up_sports_centre}
+UPGRADES = {"mo_office": up_mo_office, "cafe": up_cafe, "musolla": up_musolla}
 
 def build_upgrades(only=None):
     _use_scene(); out = {}

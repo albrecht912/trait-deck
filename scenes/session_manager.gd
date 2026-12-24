@@ -75,8 +75,8 @@ const QUIZ_SCRIPT := preload("res://scenes/ui/quiz_ui.gd")
 var _chapter_name := ""
 ## Act being played (a Story step "title" starting "Act"); reflected on when the next act starts or the game ends.
 var _act_title := ""
-## Weight of each end-of-act reflection answer against in-game Negative Emotionality evidence (DRAFT).
-const CHAPTER_EVAL_WEIGHT := 1.0
+## Weight of each end-of-act reflection answer against in-game Negative Emotionality evidence.
+const CHAPTER_EVAL_WEIGHT := 0.5
 
 ## ==========================================
 ## LIFECYCLE

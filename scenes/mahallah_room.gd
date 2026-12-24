@@ -33,8 +33,6 @@ const NAV_CELL_SIZE := 0.1
 ## Walkable area for tools/bake_navmeshes.gd (x/z only). The room models include ground far
 ## outside the walls; without this the bake lets the player walk out of the room.
 @export var walk_bounds := AABB()
-## false = the walkable area was drawn by hand (icc_inside's balcony aisle); tools/bake_navmeshes.gd leaves it alone.
-@export var bake_navmesh := true
 
 ## Open-air "Interior" room (cafe): keep the sky and the ground around the floor.
 @export var outdoor := false
