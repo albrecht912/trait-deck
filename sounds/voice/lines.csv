@@ -3,36 +3,36 @@ narrator_ee5920bb,narrator,step 1 mo_office during,yes,This is the story of a st
 narrator_acfcd352,narrator,step 1 mo_office during,yes,Everyone here already has friends. You have a folder.
 narrator_c3b92502,narrator,step 1 mo_office during,yes,"Ahead of you, three freshmen are laughing. They took a wrong turn inside IIUM and arrived, very confidently, at the wrong mahallah."
 narrator_2c51541c,narrator,step 1 mo_office during,yes,"The three of them join the line. You follow, because that is how lines work."
-you_ee628f98,you,step 1 mo_office arrival monologue,no,Nobody from my school. Just me.
+you_ee628f98,you,step 1 mo_office arrival monologue,yes,Nobody from my school. Just me.
 narrator_72bbd7c2,narrator,step 1 mo_office choice 101,yes,One of the three looks your way. A social opportunity. How dreadful.
 narrator_94367f80,narrator,step 2 mo_office during,yes,"The facilitator checks your slip and slides over a brass key. You exist, officially."
-facilitator_92b1d6a2,facilitator,step 2 mo_office during,no,"Room 304, third floor. Alone ah? Where you from?"
+facilitator_92b1d6a2,facilitator,step 2 mo_office during,yes,"Room 304, third floor. Alone ah? Where you from?"
 narrator_ea875431,narrator,step 2 mo_office choice 102,yes,"""Alone ah? Where you from?"""
 narrator_ae8aeb80,narrator,step 3 mahallah_room during,yes,"You open the door, one awkward hello loaded and ready."
 narrator_09af8f3f,narrator,step 3 mahallah_room during,yes,You won't need it. Your roommate is losing a fight with a bedsheet.
 narrator_1154ac6c,narrator,step 3 mahallah_room during,yes,"He surfaces, sees you, and bursts out laughing."
-haris_caef9c10,haris,step 3 mahallah_room during,no,"Assalamualaikum! Five seconds, this bedsheet is winning. I'm Haris. KICT."
-you_f7a1779f,you,step 3 mahallah_room during,no,Waalaikumussalam. KICT too.
-haris_540adc7d,haris,step 3 mahallah_room during,no,No way! Did you come with anyone from school?
-you_1f7156cd,you,step 3 mahallah_room during,no,No. Just me.
-haris_00a5c0f0,haris,step 3 mahallah_room during,no,"Same! My whole batch went down south. So it's you and me against Gombak, bro."
+haris_caef9c10,haris,step 3 mahallah_room during,yes,"Assalamualaikum! Five seconds, this bedsheet is winning. I'm Haris. KICT."
+you_f7a1779f,you,step 3 mahallah_room during,yes,Waalaikumussalam. KICT too.
+haris_540adc7d,haris,step 3 mahallah_room during,yes,No way! Did you come with anyone from school?
+you_1f7156cd,you,step 3 mahallah_room during,yes,No. Just me.
+haris_00a5c0f0,haris,step 3 mahallah_room during,yes,"Same! My whole batch went down south. So it's you and me against Gombak, bro."
 narrator_d2c5b34f,narrator,step 3 mahallah_room during,yes,You turn to ask about the wall socket. Haris is hiding a small black medical pouch under a stack of folded clothes.
 narrator_670268f8,narrator,step 3 mahallah_room during,yes,He sees you looking. The wardrobe shuts. The smile arrives slightly too fast.
-haris_f1078ae4,haris,step 3 mahallah_room during,no,"My mom overpacked. Panadol, plasters, enough minyak angin for a battalion."
+haris_f1078ae4,haris,step 3 mahallah_room during,yes,"My mom overpacked. Panadol, plasters, enough minyak angin for a battalion."
 narrator_ba3cf546,narrator,step 3 mahallah_room choice 103,yes,"""So, be honest. Excited for Ta'aruf Week?"""
 narrator_daaedb14,narrator,step 4 mahallah_room during,yes,"Your Wi-Fi isn't working yet, naturally. You share Haris's laptop."
 narrator_f1edb2d7,narrator,step 4 mahallah_room during,yes,English test. Arabic test. Fardhu Ain test. Welcome to university. Please prove you belong here.
-haris_8e18aa45,haris,step 4 mahallah_room during,no,"Relax, bro. If we fail Arabic, we learn it together. At least nobody suffers alone."
+haris_8e18aa45,haris,step 4 mahallah_room during,yes,"Relax, bro. If we fail Arabic, we learn it together. At least nobody suffers alone."
 narrator_063c613f,narrator,step 4 mahallah_room choice 104,yes,Three tests tomorrow. Your chest has decided to start panicking early.
 narrator_de7c5fe2,narrator,step 5 cafe during,yes,"At the stall, Haris swallows a small white tablet. You weren't meant to see that."
 narrator_078d37a4,narrator,step 5 cafe during,yes,"He notices you, taps his temple and grins."
-haris_f9bc6c3d,haris,step 5 cafe during,no,"Vitamin C, bro. Can't catch the flu during orientation."
-you_7af83f03,you,step 5 cafe during,no,"Hey, mind if we join you? We're new here!"
-senior_5849636b,senior,step 5 cafe during,no,"Of course, sit lah! Welcome to IIUM!"
+haris_f9bc6c3d,haris,step 5 cafe during,yes,"Vitamin C, bro. Can't catch the flu during orientation."
+you_7af83f03,you,step 5 cafe during,yes,"Hey, mind if we join you? We're new here!"
+senior_5849636b,senior,step 5 cafe during,yes,"Of course, sit lah! Welcome to IIUM!"
 narrator_b249800a,narrator,step 5 cafe during,yes,You trade jokes with total strangers until the food is gone. Nobody was harmed.
 narrator_fa2c11e5,narrator,step 5 cafe during,yes,"You get the corner table. Just the two of you, and talking turns out to be easy."
 narrator_4e04299e,narrator,step 5 cafe during,yes,You find a quiet bench under the trees and wave Haris over. The mosquitoes also accept.
-haris_784dec38,haris,step 5 cafe during,no,"Back in school, people put me in a box the moment they met me. It's nice, starting fresh."
+haris_784dec38,haris,step 5 cafe during,yes,"Back in school, people put me in a box the moment they met me. It's nice, starting fresh."
 narrator_d6176f98,narrator,step 5 cafe during,yes,"For a second, he looks tired. Not sleepy. Tired. Then he laughs and steals your keropok."
 narrator_ca29ee05,narrator,step 5 cafe during,yes,"Haris stands there, holding two drinks."
 narrator_08216cfe,narrator,step 5 cafe during,yes,You eat alone in Room 304. It's quiet. It's exactly what you wanted. Isn't it?
@@ -55,64 +55,64 @@ narrator_060d38bf,narrator,step 7 musolla during,yes,It was a good rhythm. You'l
 narrator_e28aed76,narrator,step 7 musolla choice 107,yes,Nobody has an idea. Except you. How awkward.
 narrator_0e27fb54,narrator,step 8 left_side_mosque during,yes,You've never been in a crowd this big. Your shoulders attempt to hide inside your neck.
 narrator_532b93a2,narrator,step 8 left_side_mosque during,yes,"Halfway across, Haris stops. He leans on a tree, hard, like it's the only thing holding him up."
-you_d0d63751,you,step 8 left_side_mosque during,no,Haris? You okay?
+you_d0d63751,you,step 8 left_side_mosque during,yes,Haris? You okay?
 narrator_6657299d,narrator,step 8 left_side_mosque during,yes,He waves you off. His other hand doesn't let go of the bark.
-haris_1ce18196,haris,step 8 left_side_mosque during,no,"Yeah, yeah. Heat hits different on an empty stomach, bro. Come on, before STADD locks the doors."
-you_60f23887,you,step 8 left_side_mosque arrival monologue,no,Thousands of people. All in white.
+haris_1ce18196,haris,step 8 left_side_mosque during,yes,"Yeah, yeah. Heat hits different on an empty stomach, bro. Come on, before STADD locks the doors."
+you_60f23887,you,step 8 left_side_mosque arrival monologue,yes,Thousands of people. All in white.
 narrator_55a99524,narrator,step 9 shas_prayer_hall during,yes,"Inside, you claim a spot near the pillars. Prime real estate."
 narrator_5060c365,narrator,step 9 shas_prayer_hall during,yes,A facilitator hurries down the aisle behind a stack of brochures. Presumably there's a person back there.
-facilitator_c913f1eb,facilitator,step 9 shas_prayer_hall during,no,Anyone got energy to help hand these out?
+facilitator_c913f1eb,facilitator,step 9 shas_prayer_hall during,yes,Anyone got energy to help hand these out?
 narrator_66f8cde3,narrator,step 9 shas_prayer_hall choice 108,yes,"""Anyone got energy to help hand these out?"""
 narrator_e9875a7c,narrator,step 10 shas_prayer_hall during,yes,"You come back from the washroom to find a stranger in your spot, right beside your bag. An empire, lost in a minute."
 narrator_23a54de2,narrator,step 10 shas_prayer_hall during,yes,"Two seats down, Haris shrugs. Some guard he turned out to be."
 narrator_fe194683,narrator,step 10 shas_prayer_hall during,yes,"Haris gives you a small, sorry wave. The back row feels further than it looked."
 narrator_4c62b4ca,narrator,step 10 shas_prayer_hall during,yes,The stranger never notices. You notice enough for both of you.
-you_a2c7e9d4,you,step 10 shas_prayer_hall arrival monologue,no,I was gone for one minute.
+you_a2c7e9d4,you,step 10 shas_prayer_hall arrival monologue,yes,I was gone for one minute.
 narrator_d1a3334e,narrator,step 10 shas_prayer_hall choice 109,yes,He's in your spot. Your bag is right there. Your heart is louder than it should be.
-haris_cef5c656,haris,step 11 shas_foyer pre,no,(whispering) Uh... did he just cut in front of us?
+haris_cef5c656,haris,step 11 shas_foyer pre,yes,(whispering) Uh... did he just cut in front of us?
 narrator_8f87c31b,narrator,step 11 shas_foyer post,yes,"Nobody says anything. Haris shuffles half a step back, and you feel every bit of it."
 narrator_cfdce981,narrator,step 11 shas_foyer during,yes,"Midday. The queue has moved one step, and everyone is very proud of it. Haris wipes his forehead again."
-haris_d048d848,haris,step 11 shas_foyer during,no,"Eh bro, I'm melting. Hopefully it's our turn soon..."
+haris_d048d848,haris,step 11 shas_foyer during,yes,"Eh bro, I'm melting. Hopefully it's our turn soon..."
 narrator_c48baf29,narrator,step 11 shas_foyer during,yes,"A senior steps into the gap in front of you, eyes on his phone. Bold. Very bold."
-queue_cutter_90771ae0,queue_cutter,step 11 shas_foyer during,no,"Just a second, bro. Quick thing."
-you_177401fe,you,step 11 shas_foyer arrival monologue,no,This line hasn't moved in ages.
+queue_cutter_90771ae0,queue_cutter,step 11 shas_foyer during,yes,"Just a second, bro. Quick thing."
+you_177401fe,you,step 11 shas_foyer arrival monologue,yes,This line hasn't moved in ages.
 narrator_b600936b,narrator,step 11 shas_foyer choice 110,yes,"Everyone saw it. Nobody has said a word. Beside you, Haris is wilting in the heat."
 narrator_f5c0406d,narrator,step 12 kulliyyah_hall during,yes,The safety briefing is almost over. So is everyone's will to live.
-presenter_e3a95a43,presenter,step 12 kulliyyah_hall during,no,Save the OSEM emergency hotline somewhere easy to find. Never assume someone else has it.
+presenter_e3a95a43,presenter,step 12 kulliyyah_hall during,yes,Save the OSEM emergency hotline somewhere easy to find. Never assume someone else has it.
 narrator_a7455e55,narrator,step 12 kulliyyah_hall choice 111,yes,The OSEM hotline is on the screen. I'm sure it's not important. Why would it be important?
 narrator_e1b96c77,narrator,step 13 mosque_walkway intro,yes,"Outside, something meows. Barely."
-haris_4bbfbdb4,haris,step 13 mosque_walkway intro,no,"Wait, do you hear that? Under the railing. Poor thing looks starving."
+haris_4bbfbdb4,haris,step 13 mosque_walkway intro,yes,"Wait, do you hear that? Under the railing. Poor thing looks starving."
 narrator_6632ef7e,narrator,step 13 mosque_walkway pre,yes,A thin ginger kitten blinks up at you. It has no idea you have a schedule.
-you_922e8c42,you,step 13 mosque_walkway arrival monologue,no,Was that a meow?
+you_922e8c42,you,step 13 mosque_walkway arrival monologue,yes,Was that a meow?
 narrator_2876e3d0,narrator,step 13 mosque_walkway choice 112,yes,"It's all ribs, and it's looking at you. Your next session starts soon."
 narrator_8a1327a4,narrator,step 14 kulliyyah_hall during,yes,Hours of briefings. You have been briefed on being briefed.
 narrator_93561c1d,narrator,step 14 kulliyyah_hall during,yes,Haris reaches for his pen. His hand is shaking.
-haris_61f73a57,haris,step 14 kulliyyah_hall during,no,"Man, these chairs are brutal. Maybe I just didn't sleep enough."
+haris_61f73a57,haris,step 14 kulliyyah_hall during,yes,"Man, these chairs are brutal. Maybe I just didn't sleep enough."
 narrator_111e8046,narrator,step 14 kulliyyah_hall choice 113,yes,He says he's fine. He says it without looking at you. His hand is still shaking.
 narrator_d6ff1ad3,narrator,step 15 kulliyyah_courtyard during,yes,A freshman holds a phone up to the sky. The sky has no signal either.
 narrator_87160b50,narrator,step 15 kulliyyah_courtyard during,yes,"Beside you, Haris slips an empty blister pack into his pocket. Empty. You wish you hadn't seen that."
-lost_freshman_ab7ea113,lost_freshman,step 15 kulliyyah_courtyard during,no,"Excuse me, salam! Where's the IRK briefing room? I've circled this place twice already..."
+lost_freshman_ab7ea113,lost_freshman,step 15 kulliyyah_courtyard during,yes,"Excuse me, salam! Where's the IRK briefing room? I've circled this place twice already..."
 narrator_a8ab7523,narrator,step 15 kulliyyah_courtyard choice 114,yes,"""Where's the IRK briefing room?"""
 narrator_0ae499f4,narrator,step 16 rain_corridor intro,yes,The storm comes in fast. No jokes this time.
 narrator_07791bfd,narrator,step 16 rain_corridor during,yes,"Haris is breathing hard, one hand on his chest."
-haris_2a34bfea,haris,step 16 rain_corridor during,no,Bro... slow down a bit... my vision's going fuzzy...
+haris_2a34bfea,haris,step 16 rain_corridor during,yes,Bro... slow down a bit... my vision's going fuzzy...
 narrator_eca90ffb,narrator,step 16 rain_corridor during,yes,You dial OSEM from your notes. You shout your location over the thunder and pray they heard it.
 narrator_7f4c63f7,narrator,step 16 rain_corridor during,yes,You dial the number on the board. You shout your location over the thunder and pray they heard it.
 narrator_67a7a5cf,narrator,step 16 rain_corridor during,yes,A siren. Red and blue light on the wet walls. You don't let go of his hand.
-you_0eb9793c,you,step 16 rain_corridor arrival monologue,no,He's barely said a word all day.
+you_0eb9793c,you,step 16 rain_corridor arrival monologue,yes,He's barely said a word all day.
 narrator_374a9164,narrator,step 16 rain_corridor choice 115,yes,"When Haris collapsed, what hit you hardest?"
 narrator_a80f77e0,narrator,step 17 iium_clinic intro,yes,"After all that rain, the clinic is horribly quiet. A doctor is waiting for you."
-doctor_a5afc873,doctor,step 17 iium_clinic during,no,Assalamualaikum. Are you the roommate who called it in?
-doctor_aea45b00,doctor,step 17 iium_clinic during,no,"Haris is stable. Severe dehydration, low electrolytes, and a week of exhaustion."
-doctor_63aad3df,doctor,step 17 iium_clinic during,no,Good thing you didn't leave him out there.
-doctor_f9a53b7c,doctor,step 17 iium_clinic during,no,You can see him now.
-haris_271a7fb6,haris,step 17 iium_clinic during,no,So... uh. Surprise? Guess I'm not as invincible as I thought.
-haris_e25e40a6,haris,step 17 iium_clinic during,no,"Back in school, everything changed once people found out about my condition."
-haris_fbbb7d75,haris,step 17 iium_clinic during,no,No more futsal. Nobody let me carry anything. They looked at me like I was made of glass.
-haris_9e27fbcd,haris,step 17 iium_clinic during,no,"Then I got into IIUM, and nobody from school was coming. I thought I could just be a normal guy."
-haris_37ae8b4e,haris,step 17 iium_clinic during,no,"For once, I wanted to be the friend people rely on. Not the burden."
-you_d9f7e70b,you,step 17 iium_clinic during,no,"You're not a burden, bro. You're strong."
-you_182b70d6,you,step 17 iium_clinic during,no,"We've got each other's backs, don't we? Come, let's go."
+doctor_a5afc873,doctor,step 17 iium_clinic during,yes,Assalamualaikum. Are you the roommate who called it in?
+doctor_aea45b00,doctor,step 17 iium_clinic during,yes,"Haris is stable. Severe dehydration, low electrolytes, and a week of exhaustion."
+doctor_63aad3df,doctor,step 17 iium_clinic during,yes,Good thing you didn't leave him out there.
+doctor_f9a53b7c,doctor,step 17 iium_clinic during,yes,You can see him now.
+haris_271a7fb6,haris,step 17 iium_clinic during,yes,So... uh. Surprise? Guess I'm not as invincible as I thought.
+haris_e25e40a6,haris,step 17 iium_clinic during,yes,"Back in school, everything changed once people found out about my condition."
+haris_fbbb7d75,haris,step 17 iium_clinic during,yes,No more futsal. Nobody let me carry anything. They looked at me like I was made of glass.
+haris_9e27fbcd,haris,step 17 iium_clinic during,yes,"Then I got into IIUM, and nobody from school was coming. I thought I could just be a normal guy."
+haris_37ae8b4e,haris,step 17 iium_clinic during,yes,"For once, I wanted to be the friend people rely on. Not the burden."
+you_d9f7e70b,you,step 17 iium_clinic during,yes,"You're not a burden, bro. You're strong."
+you_182b70d6,you,step 17 iium_clinic during,yes,"We've got each other's backs, don't we? Come, let's go."
 narrator_4a16462a,narrator,step 17 iium_clinic choice 116,yes,"Haris is sitting up, trying to smile. You've never been so glad to see someone do it badly."
 narrator_c6cc60ed,narrator,step 18 shas_prayer_hall during,yes,"Friday. Rows of white, shoulder to shoulder."
 narrator_9123dc90,narrator,step 18 shas_prayer_hall during,yes,On Monday this crowd scared you.
@@ -121,7 +121,86 @@ narrator_378ff59d,narrator,step 18 shas_prayer_hall during,yes,"You recite the B
 narrator_117fa6b4,narrator,step 18 shas_prayer_hall choice 117,yes,The pledge is over. The space beside you isn't empty.
 narrator_b77566ac,narrator,step 19 behind_masjid_courtyard intro,yes,The week is over. You arrived with a folder. Look at you now.
 narrator_cf36f350,narrator,step 19 behind_masjid_courtyard during,yes,"Haris turns around, hands in his pockets, grinning."
-haris_20ce650a,haris,step 19 behind_masjid_courtyard during,no,What should we makan tonight?
+haris_20ce650a,haris,step 19 behind_masjid_courtyard during,yes,What should we makan tonight?
+freshman1_c2a94561,freshman1,reply card 1013,yes,"Finally, someone else! We almost checked in there, bro."
+freshman2_29dea80b,freshman2,reply card 1013,yes,"Welcome to the club, bro. Maybe we'll see you at the briefing!"
+facilitator_4be0fb7b,facilitator,reply card 1021,yes,"Wah, steady! Tiring lah, honestly. But you'll meet good people. Drink water, don't skip meals. Block C, third floor."
+facilitator_bb4ae409,facilitator,reply card 1022,yes,"Yep, stairs on your right. 304 is the second door from the pantry. Settle in well!"
+facilitator_675f8395,facilitator,reply card 1023,yes,"Must be tired. Block C, third floor. Go rest before the online briefing."
+facilitator_7ad6ebab,facilitator,reply card 1024,yes,"Er, 304 is up the stairs on your right! Don't get lost!"
+haris_e180284e,haris,reply card 1031,yes,"Same, man. First day always feels huge. Once we get through a few talks, it'll be fun."
+haris_fea8c727,haris,reply card 1032,yes,"Ooh, I got the responsible one! You're in charge of keeping me out of the wrong lecture hall."
+haris_d890bb37,haris,reply card 1033,yes,"Ayyy! Lone wolves pack together, bro."
+haris_e8a84b6b,haris,reply card 1034,yes,"Yeah, I get it. Crowds drain me too. Stick with me, okay? We don't have to talk to everyone."
+haris_46057d0b,haris,reply card 1041,yes,"Whoa, look at that handwriting. Send me a photo later? I would've forgotten my IC."
+haris_858ee6ab,haris,reply card 1042,yes,"Deal! Warning though, my Arabic is just shukran and ahlan wa sahlan."
+haris_364e3d7b,haris,reply card 1043,yes,"Hey, don't spiral yet. You'll do fine. Worst case, we laugh about it at dinner."
+haris_52b261d1,haris,reply card 1044,yes,"Healthy mindset, honestly. Come, let's go find food."
+circle_f87c915b,circle,reply card 1061,yes,"Waalaikumussalam! Same here, bro. Sit with us after this!"
+circlestudent_50408a05,circlestudent,reply card 1062,yes,"Me! Left after the blue ramp, NOT the red stairs. I learned the hard way."
+circle_258c57fe,circle,reply card 1071,yes,"Okay, let's hear it! One, two, three!"
+haris_96f3cb83,haris,reply card 1072,yes,"Wait, that's catchy. Guys, listen to his idea!"
+circle_398ff73f,circle,reply card 1073,yes,Honestly? Fair. Beats awkward silence.
+facilitator_25a84d55,facilitator,reply card 1074,yes,"No worries, let's borrow last year's chant!"
+stranger_57cf5536,stranger,reply card 1091,yes,"Oh! Sorry bro, didn't see your bag there. All yours."
+stranger_dd7a16f1,stranger,reply card 1092,yes,"Oh man, my bad! Let me shift over. There's room for both of us."
+queuecutter_7cb67d49,queuecutter,reply card 1101,yes,"Oh... my bad, bro. Didn't realise the line went that far back. Go ahead."
+haris_b23187bd,haris,reply card 1101,yes,Smooth lah. You didn't even raise your voice.
+queuecutter_17b3017b,queuecutter,reply card 1102,yes,"Alright, alright, fair enough. I'm going."
+haris_2f101a06,haris,reply card 1102,yes,Whoa. Remind me never to cut in front of you.
+haris_c293111f,haris,reply card 1103,yes,"Yeah... thanks, bro. Not worth making a scene."
+haris_0775b73b,haris,reply card 1123,yes,Yeah... maybe you're right. Come on.
+haris_ff8517f6,haris,reply card 1131,yes,"Okay, okay, fine. You sound like my older brother. Thanks, bro."
+haris_9934862c,haris,reply card 1132,yes,Appreciate it. I'll survive this slot.
+haris_d3317e99,haris,reply card 1133,yes,Nothing big... just not used to all this moving around. I'll sort it out tonight.
+haris_e4684139,haris,reply card 1135,yes,"Eh... you kept that? Thanks, man. Didn't think anyone noticed."
+lostfreshman_bc2e4f6e,lostfreshman,reply card 1141,yes,"Wallahi, thank you! I was about to panic."
+lostfreshman_bc57039f,lostfreshman,reply card 1142,yes,"Fountain, right, Level 2, blue signs. Got it! Thanks, bro!"
+lostfreshman_8fc2775f,lostfreshman,reply card 1143,yes,"Oh, okay... thanks anyway."
+lostfreshman_3d508a46,lostfreshman,reply card 1144,yes,"Oh, lifesaver! Thank you so much! May Allah ease your week, bro!"
+haris_4b95e549,haris,reply card 1161,yes,"Alright, deal. Guess I'm stuck with you checking on me now, huh?"
+haris_acbcdf31,haris,reply card 1162,yes,"Wallahi, I needed to hear that. I kept thinking I was slowing you down."
+haris_f3af639a,haris,reply card 1163,yes,"Yes boss. One bottle, three meals, zero passing out in the rain. Scout's honour."
+haris_944c454b,haris,reply card 1164,yes,"Sorry for putting you through that, bro. I'm really glad it was you."
+haris_75764b0e,haris,reply card 1171,yes,"Can't believe it, man. From that awkward first day in 304 to this. What a week!"
+haris_b5065fbd,haris,reply card 1172,yes,"Same here, bro. Seriously, thanks for having my back."
+haris_e74457f1,haris,reply card 1173,yes,Right? Hopefully fewer storms... and better stories.
+haris_a0c7e496,haris,reply card 1174,yes,Agreed. No more briefings. Just sleep and food.
+haris_c400fba2,haris,reply card 1175,yes,Not planning on dying soon.
+mahallah_noticeboard_834eb0b3,mahallah_noticeboard,press E mo_office,yes,"The Ta'aruf Week schedule, and a block map faded beyond all usefulness."
+international_student_e470fda3,international_student,press E mo_office,yes,Excuse me... where's registration for Block C?
+chatting_freshmen_4fc55005,chatting_freshmen,press E mo_office,yes,"Bro, you're from Kelantan too? Your slang gave it away!"
+chatting_freshmen_bc8ef475,chatting_freshmen,press E mo_office,yes,Which block did you get? I heard Block C has the best view.
+chatting_freshmen_a25deefe,chatting_freshmen,press E mo_office,yes,Should've come at eight. This queue is so long already.
+compartment_whiteboard_462177c0,compartment_whiteboard,press E mahallah_room,yes,Blank. If only I had a marker.
+compartment_whiteboard_7bc07afe,compartment_whiteboard,press E mahallah_room,yes,You write your name. The territory is yours. All one square metre of it.
+compartment_whiteboard_aa48fef0,compartment_whiteboard,press E mahallah_room,yes,You leave the board blank for now.
+pakcik_drink_stall_8065d3dc,pakcik_drink_stall,press E cafe,yes,"Teh o' limau ais, anak? First week, ya? Don't worry, everyone's new here."
+dining_freshmen_14c93e13,dining_freshmen,press E cafe,yes,A table of freshmen digging into their dinner.
+dining_freshmen_55d1a545,dining_freshmen,press E cafe,yes,"Hey! Surviving Day 1, mostly! The nasi goreng kampung's good, right?"
+dining_freshmen_14f6df20,dining_freshmen,press E cafe,yes,You smile and keep walking. A flawless escape from people who only said hello.
+dining_freshmen_2_d352d7d8,dining_freshmen_2,press E cafe,yes,We're in Block C too! Want to study together for the placement tests?
+dining_freshmen_2_a1b80d99,dining_freshmen_2,press E cafe,yes,"Bro, try the sambal. Trust me."
+dining_freshmen_2_77f2f8dd,dining_freshmen_2,press E cafe,yes,Has anyone found CELPAD yet?
+dining_freshmen_3_1ae7eee5,dining_freshmen_3,press E cafe,yes,This teh tarik is the best thing that's happened all week.
+dining_freshmen_3_b3e73d17,dining_freshmen_3,press E cafe,yes,"My roommate snores like a motorbike, I swear."
+dining_freshmen_3_bf10202a,dining_freshmen_3,press E cafe,yes,You guys going to usrah on Sunday?
+charger_student_74da9f82,charger_student,press E musolla,yes,"You: ""Sorry, I don't have a spare either. Try the kiosk?"""
+charger_student_8ca241e1,charger_student,press E musolla,yes,"Wait, seriously?! You're a lifesaver, bro! I'm on 3% and my parents are waiting for my call!"
+charger_student_287c8373,charger_student,press E musolla,yes,"The freshman sighs and keeps jiggling the plug. You keep the adapter, and the knowledge of it."
+plaza_freshmen_619f9289,plaza_freshmen,press E left_side_mosque,yes,They're working out which row their mahallah sits in.
+foyer_facilitator_84318ac3,foyer_facilitator,press E shas_foyer,yes,"Assalamualaikum! The line starts by the pillars. Queue properly, ya."
+prayer_times_board_a650caea,prayer_times_board,press E shas_foyer,yes,Today's prayer times and the Ta'aruf Week schedule.
+stray_kitten_75513f34,stray_kitten,press E mosque_walkway,yes,Mew... It's shivering.
+walkway_sign_e49c66a8,walkway_sign,press E mosque_walkway,yes,"""Please keep the walkway clean. No shoes beyond this line."""
+kulliyyah_directory_728b2ff9,kulliyyah_directory,press E kulliyyah_courtyard,yes,IRK briefing room: Level 2. Follow the blue signs.
+old_noticeboard_054cd5b7,old_noticeboard,press E rain_corridor,yes,OSEM EMERGENCY HOTLINE. You read the number twice.
+clinic_queue_screen_93f2f2d0,clinic_queue_screen,press E iium_clinic,yes,Now serving: 042. Please take a number.
+abu_hurairah_booth_348ed9af,abu_hurairah_booth,press E behind_masjid_courtyard,yes,"Abu Hurairah Club: ""We look after the campus strays. Come feed them with us!"""
+abu_hurairah_booth_88f3d10e,abu_hurairah_booth,press E behind_masjid_courtyard,yes,The kitten on the table looks very well fed.
+silat_booth_f02136e9,silat_booth,press E behind_masjid_courtyard,yes,"Seni Silat Gayong Club: ""Never tried silat? Beginners welcome. It all starts with the stance."""
+debate_booth_357ac8ca,debate_booth,press E behind_masjid_courtyard,yes,"Debate & Toastmasters: ""Scared of public speaking? So were we. Try one minute, any topic."""
+adventure_booth_a3af990e,adventure_booth,press E behind_masjid_courtyard,yes,"Adventure & Recreational Club: ""Hiking, camping, fresh air. You bring the shoes, we bring the map."""
 narrator_79522a12,narrator,choice 103 Haris line (Extraversion:high),yes,"Haris grins: ""You talk to everyone, bro. I'm just going to follow you around."""
 narrator_9198963b,narrator,choice 103 Haris line (Extraversion:low),yes,"Haris nudges you: ""It's okay to just listen tonight. I'll do the talking."""
 narrator_2306df82,narrator,choice 103 Haris line (Negative Emotionality:high),yes,"Haris lowers his voice: ""Nervous? Me too, honestly."""

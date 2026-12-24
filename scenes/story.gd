@@ -85,7 +85,7 @@ class_name Story
 ## "card:<id>,<id>" on the card just played.
 ## ==========================================
 
-## NPC replies to a played card, shown as speech bubbles over the speaker (no voice), after the
+## NPC replies to a played card, shown as speech bubbles over the speaker (spoken quietly), after the
 ## card slides away and before the step's "post" cutscene. Keyed by card_id in data/seed.json
 ## (item id * 10 + option: a=1, b=2, c=3, d=4; a bag card is the last number). Each line is
 ## [speaker, text], where speaker is the node name of the NPC in the current room or the step's

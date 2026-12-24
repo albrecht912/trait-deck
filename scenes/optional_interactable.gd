@@ -72,5 +72,6 @@ func interact(player) -> void:
 		answered = shown
 	$Label3D.text = answered if answered != "" else _next_line()
 	$Label3D.visible = true
-	await get_tree().create_timer(4.0).timeout
+	var spoken: float = Voice.murmur(interact_id, $Label3D.text)
+	await get_tree().create_timer(maxf(4.0, spoken + 0.3)).timeout
 	$Label3D.visible = false
