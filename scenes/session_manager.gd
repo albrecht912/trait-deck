@@ -309,6 +309,10 @@ func _fetch_cards(item_id: int) -> void:
 	DatabaseManager.db.query(cards_sql)
 	_current_card_rows = DatabaseManager.db.query_result.filter(
 		func(r): return r["requires_item"] == null or InventoryManager.has(r["requires_item"]))
+	for row in _current_card_rows:  # its strongest trait (highest value, then first listed), for the card's corner colour
+		DatabaseManager.db.query_with_bindings("SELECT domain_id FROM CARD_EFFECT WHERE card_id = ? ORDER BY value DESC, rowid LIMIT 1;", [row["card_id"]])
+		for effect in DatabaseManager.db.query_result:
+			row["top_trait"] = effect["domain_id"]
 	_current_card_rows.shuffle()  # the doc lists the anxious option last; shuffle so order can't cue it
 	print("[TraitDeck] Cached %d card options for item_id=%d." % [_current_card_rows.size(), item_id])
 
@@ -888,8 +892,7 @@ func _on_player_reached_waypoint() -> void:
 	# --- Slide the QuestionCard in with cached question data ---
 	if question_card:
 		var haris: String = TraitProfile.haris_line(current_item_id, _scores())
-		var number := steps.slice(0, current_step + 1).filter(func(st): return st.get("item", 0) != 0).size()
-		question_card.slide_in_from_right(_current_question_text + ("\n\n" + haris if haris != "" else ""), number)
+		question_card.slide_in_from_right(_current_question_text + ("\n\n" + haris if haris != "" else ""))
 		Voice.speak("", _current_question_text)
 		Voice.queue("", haris)
 
@@ -917,6 +920,7 @@ func _submit_answer(card_id: int) -> void:
 func _advance_to_next_scenario() -> void:
 	if question_card and not steps[current_step].get("quiz"):
 		question_card.slide_out_to_left()
+		hand.hide_pile()
 		await question_card.slide_out_finished
 	answer_ui.visible = false
 	await _run_offers(steps[current_step], "card")

@@ -171,8 +171,8 @@ func _make_card(id: String) -> Control:
 		icon.texture = load(path)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.position = Vector2(18, 26)
-	icon.size = Vector2(60, 82)
+	icon.position = Vector2(12, 31)
+	icon.size = Vector2(72, 72)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(icon)
 	_deck.add_child(card)

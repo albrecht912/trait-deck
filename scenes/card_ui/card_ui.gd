@@ -24,15 +24,8 @@ var card_db_id: int = -1
 # Original sibling index in Hand — used to restore slot order on cancel.
 var hand_index: int = -1
 
-## ==========================================
-## LIKERT VALUE (drives both corner labels)
-## ==========================================
-
-var likert_value: int = -1 :
-	set(value):
-		likert_value = value
-		if is_node_ready():
-			_update_likert_labels()
+# domain_id of this card's strongest trait: picks its corner colour.
+var top_trait: int = 0
 
 ## ==========================================
 ## DRAG TRACKING
@@ -55,6 +48,7 @@ var drop_zone: Area2D = null
 
 var angle_x_max: float = deg_to_rad(15.0)
 var angle_y_max: float = deg_to_rad(15.0)
+var _tilt := Vector2.ZERO  # current x_rot, y_rot
 
 ## ==========================================
 ## SHADOW PARAMETERS
@@ -62,13 +56,6 @@ var angle_y_max: float = deg_to_rad(15.0)
 
 var max_offset_shadow: float    = 20.0
 var base_shadow_y_offset: float = 10.0
-
-## ==========================================
-## LABEL PARALLAX TRACKING
-## ==========================================
-
-# Stores the resting local position of each text label so they can snap back.
-var base_label_positions: Dictionary = {}
 
 ## ==========================================
 ## HOVER / ROTATION TWEEN HANDLES
@@ -84,10 +71,9 @@ var tween_rot: Tween
 @onready var card_texture: TextureRect  = $CardBackground
 @onready var card_shadow: TextureRect   = $Shadow
 
-# Labels are children of CardBackground.
-@onready var answer_label: Label        = $CardBackground/AnswerLabel
-@onready var likert_top_left: Label     = $CardBackground/LikertValTopLeft
-@onready var likert_bottom_right: Label = $CardBackground/LikertValBottomRight
+# The frame and the text are drawn together in Face, and CardBackground shows that picture,
+# so the text tilts and dissolves with the card.
+@onready var face: SubViewport          = $Face
 @onready var click: AudioStreamPlayer = $Sounds/click
 @onready var fizz: AudioStreamPlayer = $Sounds/fizz
 
@@ -102,12 +88,9 @@ func _ready() -> void:
 	if card_shadow.material:
 		card_shadow.material = card_shadow.material.duplicate()
 
-	# --- Capture resting positions of all text labels for parallax reset ---
-	base_label_positions["answer"]       = answer_label.position
-	base_label_positions["likert_tl"]    = likert_top_left.position
-	base_label_positions["likert_br"]    = likert_bottom_right.position
 
-	_update_likert_labels()
+	$Face/Frame.texture = TraitFrame.card(top_trait)
+	card_texture.texture = face.get_texture()
 	drag_state = DragState.IDLE
 
 ## ==========================================
@@ -171,7 +154,7 @@ func _gui_input(event: InputEvent) -> void:
 		return
 
 	# --- Compute perspective tilt from local mouse position ---
-	var mouse_pos: Vector2 = get_local_mouse_position()
+	var mouse_pos: Vector2 = event.position  # already local to the card
 
 	var lerp_val_x: float = remap(mouse_pos.x, 0.0, size.x, 0.0, 1.0)
 	var lerp_val_y: float = remap(mouse_pos.y, 0.0, size.y, 0.0, 1.0)
@@ -180,15 +163,6 @@ func _gui_input(event: InputEvent) -> void:
 	var rot_y: float = rad_to_deg(lerp_angle(angle_y_max, -angle_y_max, lerp_val_y))
 
 	_set_tilt(rot_y, rot_x)
-
-	# --- 3D parallax emulation: shift all text labels opposite to the tilt ---
-	var text_offset_x: float = rot_y * 0.4
-	var text_offset_y: float = -rot_x * 0.4
-	var parallax_offset: Vector2 = Vector2(text_offset_x, text_offset_y)
-
-	answer_label.position      = base_label_positions["answer"]    + parallax_offset
-	likert_top_left.position   = base_label_positions["likert_tl"] + parallax_offset
-	likert_bottom_right.position = base_label_positions["likert_br"] + parallax_offset
 
 func _input(event: InputEvent) -> void:
 	# Track mouse movement globally while dragging.
@@ -211,26 +185,22 @@ func _on_mouse_entered() -> void:
 	if tween_hover and tween_hover.is_running():
 		tween_hover.kill()
 
+	z_index = 1  # in front of its neighbours in the fan
 	tween_hover = create_tween()
 	tween_hover.set_ease(Tween.EASE_OUT)
 	tween_hover.set_trans(Tween.TRANS_ELASTIC)
 	tween_hover.tween_property(self, "scale", Vector2(1.2, 1.2), 0.5)
 
 func _on_mouse_exited() -> void:
+	if drag_state == DragState.IDLE:
+		z_index = 0
 	_kill_hover_tweens()
 
-	# --- Reset shader tilt rotation and label parallax ---
-	if card_texture and card_texture.material:
-		tween_rot = create_tween()
-		tween_rot.set_ease(Tween.EASE_OUT)
-		tween_rot.set_trans(Tween.TRANS_BACK)
-		tween_rot.set_parallel(true)
-		tween_rot.tween_property(card_texture.material, "shader_parameter/x_rot", 0.0, 0.5)
-		tween_rot.tween_property(card_texture.material, "shader_parameter/y_rot", 0.0, 0.5)
-		# Return all text labels to their resting positions.
-		tween_rot.tween_property(answer_label,        "position", base_label_positions["answer"],    0.5)
-		tween_rot.tween_property(likert_top_left,     "position", base_label_positions["likert_tl"], 0.5)
-		tween_rot.tween_property(likert_bottom_right, "position", base_label_positions["likert_br"], 0.5)
+	# --- Tilt back to flat, card and shadow together ---
+	tween_rot = create_tween()
+	tween_rot.set_ease(Tween.EASE_OUT)
+	tween_rot.set_trans(Tween.TRANS_BACK)
+	tween_rot.tween_method(func(t: Vector2): _set_tilt(t.x, t.y), _tilt, Vector2.ZERO, 0.5)
 
 	# --- Reset card scale ---
 	tween_hover = create_tween()
@@ -243,6 +213,7 @@ func _on_mouse_exited() -> void:
 ## ==========================================
 
 func _begin_drag() -> void:
+	z_index = 1
 	original_global_position = global_position
 	_drag_offset = global_position - get_global_mouse_position()
 	top_level = true
@@ -251,7 +222,6 @@ func _begin_drag() -> void:
 	_kill_hover_tweens()
 	scale = Vector2.ONE
 	_set_tilt(0.0, 0.0)
-	_reset_label_positions()
 
 	# Juice A: Squash-and-stretch pickup spring — card elastically pops up on lift.
 	DampedOscillator.animate(self, "scale", 250.0, 12.0, 18.0, 1.15)
@@ -276,14 +246,13 @@ func _place_card() -> void:
 	rotation = 0.0
 	scale = Vector2.ONE
 	_set_tilt(0.0, 0.0)
-	_reset_label_positions()
 
 func _cancel_drag() -> void:
+	z_index = 0
 	top_level = false
 	global_position = original_global_position
 	drag_state = DragState.IDLE
 	scale = Vector2.ONE
-	_reset_label_positions()
 
 	# Juice C: Snap-back bounce — card settles into its slot with a rubber-band spring.
 	DampedOscillator.animate(self, "scale", 300.0, 8.0, 20.0, 1.0)
@@ -365,21 +334,13 @@ func _is_over_drop_zone() -> bool:
 ## ==========================================
 
 func _set_tilt(x_rot: float, y_rot: float) -> void:
+	_tilt = Vector2(x_rot, y_rot)
 	if card_texture and card_texture.material:
 		card_texture.material.set_shader_parameter("x_rot", x_rot)
 		card_texture.material.set_shader_parameter("y_rot", y_rot)
 	if card_shadow and card_shadow.material:
 		card_shadow.material.set_shader_parameter("x_rot", x_rot)
 		card_shadow.material.set_shader_parameter("y_rot", y_rot)
-
-## ==========================================
-## LABEL POSITION HELPERS
-## ==========================================
-
-func _reset_label_positions() -> void:
-	answer_label.position        = base_label_positions["answer"]
-	likert_top_left.position     = base_label_positions["likert_tl"]
-	likert_bottom_right.position = base_label_positions["likert_br"]
 
 ## ==========================================
 ## TWEEN CLEANUP HELPER
@@ -392,31 +353,21 @@ func _kill_hover_tweens() -> void:
 		tween_rot.kill()
 
 ## ==========================================
-## LIKERT LABEL HELPER
-## ==========================================
-
-func _update_likert_labels() -> void:
-	var display_text: String = str(likert_value) if likert_value >= 0 else ""
-	if likert_top_left:
-		likert_top_left.text = display_text
-	if likert_bottom_right:
-		likert_bottom_right.text = display_text
-
-## ==========================================
 ## DATABASE HELPER
 ## ==========================================
 
 func set_dialogue_text(new_text: String) -> void:
-	var label: Label = answer_label if answer_label else get_node("CardBackground/AnswerLabel")
+	var label: Label = $Face/Frame/AnswerLabel
 	label.text = new_text
 	fit_text.call_deferred(label)
 
 ## Shrinks the font until long card text, and its longest word, fits the card face (the label clips otherwise).
-static func fit_text(label: Label) -> void:
+static func fit_text(label: Label, largest: int = 0) -> void:
 	if label.size.x <= 0.0:
 		return
 	label.remove_theme_font_size_override("font_size")
-	var fs := label.get_theme_font_size("font_size")
+	var fs := largest if largest > 0 else label.get_theme_font_size("font_size")
+	label.add_theme_font_size_override("font_size", fs)
 	while fs > 11 and (label.get_line_count() > label.get_visible_line_count() or _longest_word(label, fs) > label.size.x):
 		fs -= 1
 		label.add_theme_font_size_override("font_size", fs)

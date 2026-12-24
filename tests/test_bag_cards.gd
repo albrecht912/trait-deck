@@ -23,6 +23,7 @@ func _initialize() -> void:
 	await create_timer(0.5).timeout
 	var hud = main.get_node("GameHUD")
 	var hand = main.get_node("AnswerUI/Hand")
+	check("the card pile hides with the answers", not main.get_node("AnswerUI/CardDrawpile").is_visible_in_tree())
 	main.get_node("AnswerUI").visible = true
 	for it in inv.items.duplicate():
 		inv.consume(it)
@@ -39,6 +40,7 @@ func _initialize() -> void:
 	var from: Dictionary = hud.lend_items(["cat_treats"])
 	check("lent item leaves the bag, the other stays", Array(hud._ids) == ["wet_wipes"] and from.has("cat_treats"))
 	hand.populate_hand_with_choices(rows, from)
+	check("the pile starts off the left edge", hand.pile.position.x + hand.pile.size.x < 0.0)
 	var bag_card
 	for c in hand.get_children():
 		if _is_card(c) and c.card_db_id == 2:
@@ -64,6 +66,29 @@ func _initialize() -> void:
 		and bag_card.mouse_filter == Control.MOUSE_FILTER_STOP and not bag_card.top_level)
 	var settled: Array = hand.get_children().filter(func(c): return _is_card(c) and c.drag_state == IDLE)
 	check("all three cards are in the fan", settled.size() == 3)
+	bag_card._on_mouse_entered()
+	check("a hovered card comes to the front", bag_card.z_index > 0)
+	bag_card._set_tilt(10.0, -8.0)
+	bag_card._on_mouse_exited()
+	await create_timer(0.7).timeout
+	check("and drops back when the mouse leaves", bag_card.z_index == 0)
+	check("card and shadow tilt back together", [bag_card.card_texture, bag_card.card_shadow].all(func(t):
+		return is_zero_approx(t.material.get_shader_parameter("x_rot")) and is_zero_approx(t.material.get_shader_parameter("y_rot"))))
+	for id in inv.ITEMS:
+		if not ResourceLoader.exists("res://assets/ui/icons/%s.svg" % id):
+			check("%s has an icon" % id, false)
+	var sm = main.get_node("SessionManager")
+	var tops := {}
+	for item in [101, 112]:
+		sm._fetch_cards(item)
+		for row in sm._current_card_rows:
+			tops[row["card_id"]] = row["top_trait"]
+	check("a card shows its highest trait", tops[1011] == 5 and tops[1013] == 1)
+	check("a tie goes to the trait listed first", tops[1124] == 2)
+	check("the pile has slid into place", is_equal_approx(hand.pile.position.x, hand.PILE_POSITION.x))
+	hand.hide_pile()
+	await create_timer(0.5).timeout
+	check("and slides back out", hand.pile.position.x + hand.pile.size.x < 0.0)
 	hud.lend_items([])
 	check("after the choice the item is back in the bag", hud._ids.size() == 2)
 	quit(1 if failed else 0)

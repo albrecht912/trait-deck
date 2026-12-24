@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://bxy4ikbifr7mf" path="res://game_theme.tres" id="1_dc4i4"]
 [ext_resource type="Script" uid="uid://c2qs7d6wt8wie" path="res://scenes/title_screen.gd" id="2_3yumr"]
 [ext_resource type="Shader" uid="uid://dkgtklshkoxd8" path="res://shaders/fake_3d.gdshader" id="2_e54dn"]
-[ext_resource type="Texture2D" uid="uid://bxov87g2wlbba" path="res://assets/CardFront.svg" id="3_3yumr"]
+[ext_resource type="Texture2D" path="res://assets/CardBack.svg" id="3_3yumr"]
 [ext_resource type="Texture2D" uid="uid://bmwmwo01wdehg" path="res://assets/CardShadow.svg" id="4_cs5ya"]
 [ext_resource type="Texture2D" uid="uid://ciu20vhrfhott" path="res://assets/TitleLogo.png" id="5_mykxm"]
 [ext_resource type="AudioStream" uid="uid://d32vj4ku1hpq5" path="res://sounds/click.mp3" id="7_3yumr"]
@@ -89,7 +89,6 @@ texture = SubResource("gt_bg")
 expand_mode = 1
 
 [node name="TitleCard" type="TextureRect" parent="."]
-material = SubResource("ShaderMaterial_u26n3")
 layout_mode = 0
 offset_left = 1385.0
 offset_top = 425.0
@@ -100,16 +99,7 @@ scale = Vector2(2.7, 2.7)
 pivot_offset = Vector2(75, 105)
 mouse_filter = 2
 texture = ExtResource("3_3yumr")
-
-[node name="Label" type="Label" parent="TitleCard"]
-
-theme_override_colors/font_color = Color(1, 0.9765, 0.9255, 1)
-layout_mode = 0
-offset_left = 28.0
-offset_top = 27.0
-offset_right = 109.0
-offset_bottom = 50.0
-text = "TraitDeck"
+expand_mode = 1
 
 [node name="TitleCardShadow" type="TextureRect" parent="TitleCard"]
 show_behind_parent = true
