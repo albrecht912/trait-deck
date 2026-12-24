@@ -73,7 +73,11 @@ func _initialize() -> void:
 	root.add_child(player)
 	player.global_position = room.get_node("SpawnPoint").global_position
 	rl.set_scores(scores(), "")
+	rl.grey = true
+	run(rl, 6.0)
+	check("a story fade drains the colour", env.adjustment_saturation < 0.02)
 	rl.begin_room(room, player)
+	check("the next room is back in colour", not rl.grey and env.adjustment_saturation > 0.5)
 	var room_sun: DirectionalLight3D = room.get_node("DirectionalLight3D")
 	check("room's own sun hands over", not room_sun.visible and sun.global_basis.is_equal_approx(room_sun.global_basis))
 	check("wall lamps found", rl._lamps.size() >= 6)

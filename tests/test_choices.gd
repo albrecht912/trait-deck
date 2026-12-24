@@ -58,7 +58,8 @@ func _initialize() -> void:
 	await process_frame
 	board.interact(fake)
 	await process_frame
-	check("without the item: no prompt, just the line", _by_script("res://scenes/ui/item_popup.gd") == null and board.get_node("Label3D").text == "No marker.")
+	check("without the item: no prompt, just the line", _by_script("res://scenes/ui/item_popup.gd") == null and _by_script("res://scenes/ui/speech_bubble.gd").text == "No marker.")
+	_by_script("res://scenes/ui/speech_bubble.gd").free()
 	inv.add("highlighter_pen")
 	board.interact(fake)
 	await process_frame
@@ -69,13 +70,14 @@ func _initialize() -> void:
 	await process_frame
 	check("leave it: item kept, nothing logged or locked", inv.has("highlighter_pen") and not tt.poi_choices.has("test_board")
 		and dm.get_domain_score("Conscientiousness") == 3.0)
+	_by_script("res://scenes/ui/speech_bubble.gd").free()
 	board.interact(fake)
 	await process_frame
 	popup = _by_script("res://scenes/ui/item_popup.gd")
 	check("coming back opens the prompt again", popup != null)
 	popup.choose(true)
 	await process_frame
-	check("yes: line shown, item used up, effect logged", board.get_node("Label3D").text == "Written." and not inv.has("highlighter_pen")
+	check("yes: line shown, item used up, effect logged", _by_script("res://scenes/ui/speech_bubble.gd").text == "Written." and not inv.has("highlighter_pen")
 		and dm.get_domain_score("Conscientiousness") == 4.0)
 	board.interact(fake)
 	await process_frame

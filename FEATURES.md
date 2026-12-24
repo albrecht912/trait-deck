@@ -138,6 +138,9 @@ Things already built where the final say is yours. Tick them off here (or tell m
 - [ ] Narrator recordings (2026-12-24): all 93 lines generated with CosyVoice 3 are in the game. Listen in play, especially to "Ta'aruf", "keropok", "mahallah" and "OSEM". Every speaker now has a recorded voice
 - [ ] Presenter (voice "The Narrator"), senior and queue cutter (voice "Aqil") recordings (2026-12-24): 1 line each, in the game
 - [ ] Facilitator and lost freshman recordings (2026-12-24): 3 lines (voice "Yeap") are in the game
+- [ ] Press-E lines (people, boards, booths) now use the same speech bubble as card replies, always the same size on screen (2026-12-25). E, Space, Enter or a click closes one early. By the left wall of a room a bubble can cover part of the clock panel
+- [ ] Fixed: refusing to share at the cafe (Choice 5, card D) left every later scene black and white (2026-12-25). Colour now returns with the next room
+- [ ] Prayer hall facilitator is now a woman, to match her voice (2026-12-25, Act II-1, Choice 8). Card B now says "Pass me a few, sister", and she and the player stand further apart when the brochures change hands. The office facilitator uses the same voice but is still a man (you asked for boys only there)
 - [ ] Player recordings (2026-12-24): all 12 lines (voice "Kerizz") are in the game. Listen to "Thousands of people. All in white.", which may sound like a question
 - [ ] Doctor recordings (2026-12-24): all 4 lines (voice "Aqil") are in the game. Listen in the clinic scene
 - [ ] Haris recordings (2026-12-24): all 19 lines generated from your own "Me" voice are in the game. Listen in play, especially to the collapse and the clinic confession

@@ -5,7 +5,7 @@ extends CanvasLayer
 ## SpeechBubble.gd
 ## One line of NPC dialogue in a bubble that follows the speaker on screen, above their head.
 ## Spoken quietly (Voice.murmur). Closes after a reading-time delay or once the line is spoken,
-## or sooner on E / Space / Enter / click. Usage: set target + speaker + text, add to the tree, await finished (see SessionManager._npc_say).
+## or sooner on E / Space / Enter / click. Usage: SpeechBubble.say(node, speaker, text), then await its finished signal if you need to.
 ## ==========================================
 
 signal finished
@@ -25,6 +25,15 @@ var _closing := false
 var _box := PanelContainer.new()
 var _label := Label.new()
 var _tail := Polygon2D.new()
+
+static func say(over: Node3D, who: String, what: String) -> SpeechBubble:
+	var bubble := SpeechBubble.new()
+	bubble.target = over
+	bubble.speaker = who
+	bubble.text = what
+	bubble.finished.connect(bubble.queue_free, CONNECT_ONE_SHOT)
+	over.get_tree().root.add_child(bubble)
+	return bubble
 
 func _ready() -> void:
 	layer = 40  # under cutscenes (50) and pause (100)

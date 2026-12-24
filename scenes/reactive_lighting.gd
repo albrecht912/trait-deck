@@ -147,6 +147,9 @@ func begin_room(room: Node3D, player: Node3D) -> void:
 	_visited.clear()
 	_walkable.clear()
 	_ambient_mult = EXPLORE_START
+	if grey:  # the last scene ended on a "Fade" out: the new one starts in colour
+		grey = false
+		env.adjustment_saturation = _target_saturation
 
 	# Older rooms bring their own fixed sun; hand its direction to the reactive sun instead.
 	_room_sun = room.get_node_or_null("DirectionalLight3D") as DirectionalLight3D

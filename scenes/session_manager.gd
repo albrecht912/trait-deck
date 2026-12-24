@@ -348,13 +348,7 @@ func _npc_say(speaker: String, text: String) -> Signal:
 	if npc == null:
 		push_warning("[TraitDeck] No NPC named '%s' in this room for the reply: %s" % [speaker, text])
 		return get_tree().process_frame
-	var bubble := SpeechBubble.new()
-	bubble.target = npc
-	bubble.speaker = speaker
-	bubble.text = text
-	bubble.finished.connect(bubble.queue_free, CONNECT_ONE_SHOT)
-	get_tree().root.add_child(bubble)
-	return bubble.finished
+	return SpeechBubble.say(npc, speaker, text).finished
 
 ## The story ends on the sunset, not on "Find Haris": the HUD stays off once they are found.
 func _last_scene() -> bool:
