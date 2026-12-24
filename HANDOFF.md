@@ -26,11 +26,11 @@ Written 2026-12-22 when the user moved from Opus 5.5 to Opus 5.6. It merges what
   - A headless `--import` while the editor is open corrupted `.godot/uid_cache.bin` once. The fix was to delete it, reimport once and reload the editor.
   - After any Godot run, if `git status` shows the sqlite DLL changed or deleted, run `git checkout -- "addons/godot-sqlite/bin/~libgdsqlite.windows.template_debug.x86_64.dll"`.
 - **Blender:** the room art lives in `art/src/batch.blend` (plus `hero_room304.blend`). The Assets chat rebuilt rooms from the command line (`art/src/build_*.py`) and also used the Blender MCP. If the user has Blender open on the same `.blend`, tell them to reload it before saving, or it overwrites your rebuild.
-- **Background voice lines:** speech bubbles and press-E lines (79, 2026-12-25) play through `Voice.murmur()`, 10 dB under the main dialogue (`BACKGROUND_DB`), and are cut off by it. Their id's speaker is the NPC's node name or the `interact_id`. No text-to-speech fallback: a changed line is silent until it is re-recorded. Extra voices in VoiceStudio start with "TD"; they need the OmniVoice engine (`engine=omnivoice` on `POST /generate`), CosyVoice refuses designed voices. For male students use "TD Student M" (a clone, steady); the designed "TD Student" drifts high. Yeap is a girl.
+- **Background voice lines:** speech bubbles and press-E lines (79, 2026-12-25) play through `Voice.murmur()`, 10 dB under the main dialogue (`BACKGROUND_DB`), and are cut off by it. Their id's speaker is the NPC's node name or the `interact_id`. There is no text-to-speech: any changed line, main or background, is silent until it is re-recorded. Extra voices in VoiceStudio start with "TD"; they need the OmniVoice engine (`engine=omnivoice` on `POST /generate`), CosyVoice refuses designed voices. For male students use "TD Student M" (a clone, steady); the designed "TD Student" drifts high. Yeap is a girl.
 - **Onboarding (2026-12-25):** `scenes/ui/onboarding.gd` holds the study info, three consent ticks, demographics, optional follow-up contact and the participant code. The code is generated when the pages open and shown on the last one. Nothing is stored until Begin, and no `CONTACT` row is written if the follow-up is declined. Bump `CONSENT_VERSION` when the text changes. The Malay text is in `onboarding_ms.gd`, keyed by the English, in its own translation domain; stored answers stay in English and the version gets `-ms`.
 - **Cards (2026-12-25):** the card face and text render in a SubViewport (`Face` in `card_ui.tscn`) so they tilt together. The card pile lives in `AnswerUI` and `hand.gd` slides it in and out.
 - **Music:** `music.gd` (autoload "Music") crossfades the six tracks in `sounds/music/` and drops 8 dB while anyone speaks. Each story step names its track with `"music"` in `scenes/story.gd`; a step without one (musolla, plaza, prayer hall, foyer, storm, Bai'ah) is silent. Every participant hears the same music whatever they choose, so keep it independent of choices and scores.
-- **Main voice lines:** all 134 are recorded (2026-12-24, VoiceStudio + CosyVoice 3 clones). Voices: narrator and presenter "The Narrator", Haris "Me" (the user's own), player "Kerizz", doctor, senior and queue cutter "Aqil", facilitator and lost freshman "Yeap". For new clips, write IIUM as "eye-eye-you-em" and KICT as "K I C T" in the text sent to the voice.
+- **Main voice lines:** all 142 are recorded (2026-12-24, the last eight 2026-12-25, VoiceStudio + CosyVoice 3 clones). Voices: narrator and presenter "The Narrator", Haris "Me" (the user's own), player "Kerizz", doctor, senior and queue cutter "Aqil", facilitator and lost freshman "Yeap". For new clips, write IIUM as "eye-eye-you-em" and KICT as "K I C T" in the text sent to the voice.
 - **Choice card face (2026-12-25):** drawn in code by `scenes/card_ui/trait_frame.gd` from the card's strongest `CARD_EFFECT` trait (corner colour only; the trait symbols, star/gear/wave/feather/moon, are only on the results screen, `TraitFrame.badge`); `assets/ui/card_action.svg` is only the editor placeholder. Don't put symbols or trait names on the cards: they would hint at what is scored.
 - **Lighting (2026-12-25):** every step in `scenes/story.gd` needs a `mood`, a key of `MOOD_LIGHT` in `scenes/reactive_lighting.gd` (sun, fill, ceiling, lamps, night). Lamps are found by mesh name; fixtures are `scenes/wall_sconce.tscn` and `scenes/tube_light.tscn`. Don't put "wall" in a fixture's mesh name: rooms cut away wall meshes near the camera.
 - **Ponytail plugin:** the user switched it off more than once in MAIN, but a resume hook can turn it back on. Follow what the user says most recently.
@@ -82,7 +82,7 @@ Godot executable: `/c/Program Files/Godot/Godot.exe`. Reference photos: `G:\Pict
 
 ### L2 scene-by-scene layout (the Assets chat's main job, ongoing)
 
-The user annotates a plan per scene, and Claude lays the room out to match and scripts the scene. Done, merged into `main`, and waiting for the user's review:
+The user annotates a plan per scene, and Claude lays the room out to match and scripts the scene. Done, merged into `main`, and signed off on 2026-12-25 after the user's full playthrough:
 
 | Scene | Room | Choices | Commit |
 |---|---|---|---|
@@ -106,7 +106,7 @@ Act II-2, the Queue Cutter (`shas_foyer`, choice 10), was built on 2026-12-22, a
 - Heads are about 0.4 m in radius, so put over-the-shoulder cameras well to the side.
 - `mahallah_room` has a front wall that `mahallah_room.gd` shows in full only while a shot is inside the room.
 
-**Next:** every scene has had its first layout pass. What is left is the user's review (**Waiting on you** in FEATURES.md) and the gaps below.
+**Next:** every scene has had its first layout pass. The user signed them off on 2026-12-25 and will report changes as they spot them. What is left is the gaps below.
 
 Known gaps:
 - There's only one model for female students (in tudung).
@@ -114,7 +114,7 @@ Known gaps:
 
 ### Features (the MAIN chat)
 
-**Done, waiting for the user's review:**
+**Done, signed off 2026-12-25** (audio too; the few open Assets items are in FEATURES.md):
 - Phases 0–6: WASD, onboarding/consent/demographics, end-of-act reflection, UI theme, interiors camera, the new storyline, voice.
 - L1 story synced to doc section 4 (`9a90c31`).
 - L3 lighting.
@@ -139,16 +139,16 @@ Known gaps:
 ### DEBUG chat (2026-11-24, finished)
 
 - Fixed the player being dropped behind the ICC seats on room change (the player clamp, §4).
-- `icc_inside` is no longer used by the story.
+- Unused rooms, first-version models, removed items and old card art were deleted on 2026-12-25 (`git log --diff-filter=D` finds them). `assets/cafe.glb`, `mo_office.glb` and `musolla.glb` look unused but `art/src/build_rooms.py` reads them.
 - Nothing open.
 
 ## 6. Open questions and review items for the user
 
 The full list is in FEATURES.md → **Waiting on you**. The big ones:
-- **Text:** onboarding text still has `[RESEARCHER: …]` placeholders. Reflection questions, archetype text and item descriptions are drafts.
-- **Scoring:** Agreeableness and Open-Mindedness card values are almost all 4–5, so neither can score low (SCORING.md §6). `CHAPTER_EVAL_WEIGHT` and the QTE timing are untuned.
+- **Text:** onboarding text still has `[RESEARCHER: …]` placeholders. The rest of the text is signed off (2026-12-25), including the credit line.
+- **Scoring:** the event weights and QTE timing were approved on 2026-12-25 (SCORING.md §2). Agreeableness and Conscientiousness card values run high; the plan is per-trait cut-offs from pilot data (SCORING.md §6).
 - **Study validity:** the "explore brightens the room" and "interactables glow" lighting may nudge the Open-Mindedness telemetry. Switches for both are documented.
-- **By hand:** nobody has done a full human playthrough. The automated run reaches the results screen.
+- **By hand:** the user has played it start to finish and signed off the check list (2026-12-25).
 
 ## 7. How to start
 

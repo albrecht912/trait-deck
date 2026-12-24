@@ -15,10 +15,6 @@ run/main_scene="uid://cg6v2h1lajcdm"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="uid://bm7q5bo5veh7q"
 
-[audio]
-
-general/text_to_speech=true
-
 [autoload]
 
 DatabaseManager="*uid://fjwhnb67d1j2"

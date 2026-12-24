@@ -710,7 +710,7 @@
   {
    "card_id": 1011,
    "domain_id": 5,
-   "value": 4
+   "value": 3
   },
   {
    "card_id": 1011,
@@ -725,12 +725,12 @@
   {
    "card_id": 1012,
    "domain_id": 3,
-   "value": 5
+   "value": 4
   },
   {
    "card_id": 1012,
    "domain_id": 4,
-   "value": 3
+   "value": 4
   },
   {
    "card_id": 1013,
@@ -765,7 +765,7 @@
   {
    "card_id": 1021,
    "domain_id": 2,
-   "value": 4
+   "value": 3
   },
   {
    "card_id": 1021,
@@ -785,7 +785,7 @@
   {
    "card_id": 1022,
    "domain_id": 3,
-   "value": 4
+   "value": 3
   },
   {
    "card_id": 1023,
@@ -920,12 +920,12 @@
   {
    "card_id": 1051,
    "domain_id": 2,
-   "value": 4
+   "value": 3
   },
   {
    "card_id": 1051,
    "domain_id": 5,
-   "value": 4
+   "value": 3
   },
   {
    "card_id": 1052,
@@ -935,7 +935,7 @@
   {
    "card_id": 1052,
    "domain_id": 2,
-   "value": 4
+   "value": 3
   },
   {
    "card_id": 1053,
@@ -975,7 +975,7 @@
   {
    "card_id": 1061,
    "domain_id": 2,
-   "value": 4
+   "value": 3
   },
   {
    "card_id": 1062,
@@ -990,7 +990,7 @@
   {
    "card_id": 1062,
    "domain_id": 5,
-   "value": 5
+   "value": 3
   },
   {
    "card_id": 1063,
@@ -1275,12 +1275,12 @@
   {
    "card_id": 1122,
    "domain_id": 3,
-   "value": 1
+   "value": 2
   },
   {
    "card_id": 1123,
    "domain_id": 2,
-   "value": 2
+   "value": 1
   },
   {
    "card_id": 1123,
@@ -1340,7 +1340,7 @@
   {
    "card_id": 1133,
    "domain_id": 5,
-   "value": 4
+   "value": 3
   },
   {
    "card_id": 1134,
@@ -1541,6 +1541,11 @@
    "card_id": 1174,
    "domain_id": 4,
    "value": 3
+  },
+  {
+   "card_id": 1174,
+   "domain_id": 5,
+   "value": 2
   },
   {
    "card_id": 1175,

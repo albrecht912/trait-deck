@@ -1009,7 +1009,7 @@ const STEPS: Array[Dictionary] = [
 				],
 				"during": [  # slow motion: he keeps going over while the bar runs
 					[["Shot", Vector3(0.3, 0.55, -4.7), Vector3(0.3, 0.42, -2.4), "", 17.0],
-						["Tip", "Haris", Vector3(0.85, 1, 0), Vector3.FORWARD, Vector3(-0.4, 0, -2.4), 1.6]],
+						["Tip", "Haris", Vector3(0.85, 1, 0), Vector3.FORWARD, Vector3(-0.4, 0, -2.4), 2.6]],
 				],
 				"hit": [
 					[["Tip", "Player", Vector3.UP, Vector3.LEFT, Vector3(0.95, 0, -2.4), 0.12], ["Player", [], "pose:stand_catch", -90.0],

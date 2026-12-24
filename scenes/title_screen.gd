@@ -7,10 +7,12 @@ extends Control
 const ONBOARDING_PATH: String = "res://scenes/ui/onboarding.tscn"
 const MAIN_SCENE_PATH: String = "res://scenes/main_scene.tscn"
 const DEV_CHAPTERS := preload("res://scenes/ui/dev_chapters.gd")
+const CREDITS := preload("res://scenes/ui/credits_menu.gd")
 const LOGO_MENU_Y := 110.0
 
 @onready var start_button: Button = $Menu/Items/StartButton
 @onready var settings_button: Button = $Menu/Items/SettingsButton
+@onready var credits_button: Button = $Menu/Items/CreditsButton
 @onready var quit_button: Button = $Menu/Items/QuitButton
 ## Debug builds only (editor runs, debug exports): pick a chapter, skipping consent/demographics; session saved as "DEV".
 @onready var dev_button: Button = $Menu/Items/DevButton
@@ -29,11 +31,12 @@ func _ready() -> void:
 	Music.play("title")
 	start_button.pressed.connect(_on_start_button_pressed)
 	settings_button.pressed.connect(_on_settings_button_pressed)
+	credits_button.pressed.connect(_on_credits_button_pressed)
 	quit_button.pressed.connect(_on_quit_button_pressed)
 	dev_button.visible = OS.is_debug_build()
 	dev_button.pressed.connect(_on_dev_button_pressed)
-	$Menu/Rail.size.y = 338.0 + (108.0 if dev_button.visible else 0.0)
-	for b: Button in [start_button, settings_button, quit_button, dev_button]:
+	$Menu/Rail.size.y = 446.0 + (92.0 if dev_button.visible else 0.0)
+	for b: Button in [start_button, settings_button, credits_button, quit_button, dev_button]:
 		b.focus_entered.connect(_move_highlight.bind(b))
 		b.mouse_entered.connect(b.grab_focus)
 	_blink = create_tween().set_loops()
@@ -94,6 +97,14 @@ func _on_settings_button_pressed() -> void:
 	click.play()
 	await SettingsMenu.open(self)
 	settings_button.grab_focus()
+
+func _on_credits_button_pressed() -> void:
+	click.play()
+	var credits := CREDITS.new()
+	add_child(credits)
+	await credits.closed
+	credits.queue_free()
+	credits_button.grab_focus()
 
 func _on_quit_button_pressed() -> void:
 	click.play()

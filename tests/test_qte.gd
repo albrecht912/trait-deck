@@ -38,7 +38,7 @@ func _initialize() -> void:
 	dm.db.query("INSERT INTO SESSION (student_name) VALUES ('test_qte');")
 	dm.active_session_id = dm.db.get_last_insert_rowid()
 	root.get_node("TelemetryTracker").available["collectible"]["umbrella"] = true
-	root.get_node("InventoryManager").items.append("umbrella")
+	root.get_node("InventoryManager").found.append("umbrella")  # picked up, then used (not held any more)
 	var acted := []
 	await qte.run_sequence("rain_collapse", func(id: String, moment: String) -> void: acted.append(id + " " + moment))
 	check("each QTE is acted out in order", acted == ["catch_haris before", "catch_haris during", "catch_haris miss",
@@ -47,7 +47,12 @@ func _initialize() -> void:
 	check("the storm step has moves for every moment", qte_script.SEQUENCES["rain_collapse"]["qtes"].all(func(q):
 		return staged[q["id"]].has_all(["before", "during", "hit", "miss"])))
 	check("two misses -> N 5", dm.get_domain_score("Negative Emotionality") == 5.0)
-	check("missed check (1) + full preparation (5) -> C 3", dm.get_domain_score("Conscientiousness") == 3.0)
+	check("a used umbrella counts as prepared, the missed check doesn't count -> C 5", dm.get_domain_score("Conscientiousness") == 5.0)
+	dm.db.query_with_bindings("SELECT event_type, weight FROM TELEMETRY_LOG WHERE session_id = ?;", [dm.active_session_id])
+	var weights := {}
+	for row in dm.db.query_result:
+		weights[row["event_type"]] = float(row["weight"])
+	check("QTE weights", weights.get("qte_reaction") == 0.5 and weights.get("qte_action") == 0.0 and weights.get("crisis_preparation") == 0.5)
 	root.get_node("TelemetryTracker").reset()
 	root.get_node("InventoryManager").clear()
 

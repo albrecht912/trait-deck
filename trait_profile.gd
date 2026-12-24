@@ -11,16 +11,18 @@ const LOW := 2.33
 const ARCHETYPES := {
 	"Extraversion:high": "The Spark of the Mahallah",
 	"Extraversion:low": "The Quiet Observer",
-	"Agreeableness:high": "The Gentle Brother",
-	"Agreeableness:low": "The Straight Shooter",
-	"Conscientiousness:high": "The Dependable Anchor",
-	"Conscientiousness:low": "The Free Spirit",
-	"Negative Emotionality:high": "The Feeling Heart",
-	"Negative Emotionality:low": "The Steady Hand",
+	"Agreeableness:high": "The Gentle Soul",
+	"Agreeableness:low": "The Straight Talker",
+	"Conscientiousness:high": "The One With a Plan",
+	"Conscientiousness:low": "The Improviser",
+	"Negative Emotionality:high": "The Brave Worrier",
+	"Negative Emotionality:low": "The Calm in the Storm",
 	"Open-Mindedness:high": "The Curious Wanderer",
-	"Open-Mindedness:low": "The Grounded Traditionalist",
+	"Open-Mindedness:low": "The Loyal Regular",
 }
-const BALANCED_TITLE := "The Steady Newcomer"
+const BALANCED_TITLE := "The All-Rounder"
+## Opens the summary when no trait stands out.
+const BALANCED_SENTENCE := "No single trait ran your week. You read each situation and adjusted, which is a skill of its own."
 
 const TRAIT_SENTENCES := {
 	"Extraversion": {
@@ -30,23 +32,23 @@ const TRAIT_SENTENCES := {
 	},
 	"Agreeableness": {
 		"high": "You kept making room for other people, even when nobody asked you to.",
-		"mid": "You were kind, but not at any price. That's harder than it sounds.",
-		"low": "You said what you meant, and let other people sort out how they felt about it.",
+		"mid": "You were kind, but you knew where to stop. That's harder than it sounds.",
+		"low": "You said what you meant. Nobody had to guess, whether they wanted to know or not.",
 	},
 	"Conscientiousness": {
 		"high": "You double-checked everything. I made jokes about it. I take them back.",
 		"mid": "You kept track of what mattered. The rest was, let's say, flexible.",
-		"low": "You had no plan, and you told no one. Somehow the week still happened.",
+		"low": "You never had a plan, and you never pretended to. Somehow the week still happened.",
 	},
 	"Negative Emotionality": {
 		"high": "You were scared for a lot of it. You kept showing up anyway.",
-		"mid": "Some days shook you. None of them kept you down.",
-		"low": "When everything shook, you didn't. Somebody needed that.",
+		"mid": "Some of it got to you. You took a breath and carried on.",
+		"low": "When everyone else panicked, you didn't. Somebody needed that.",
 	},
 	"Open-Mindedness": {
 		"high": "You stayed curious, even about the things nobody told you to look at.",
-		"mid": "You looked around when something caught your eye, then got back on the path.",
-		"low": "You stuck with what you knew. It got you here.",
+		"mid": "You wandered off when something caught your eye, and you always found your way back.",
+		"low": "You found what worked and stuck with it. The path was there for a reason.",
 	},
 }
 
@@ -109,15 +111,23 @@ static func dominant(scores: Dictionary) -> String:
 static func archetype(scores: Dictionary) -> String:
 	return ARCHETYPES.get(dominant(scores), BALANCED_TITLE)
 
+## Three short paragraphs: why they got their title, what they did, then their other traits.
 ## choices: card_ids the player chose this session.
 static func summary(scores: Dictionary, choices: Array) -> String:
-	var parts: Array[String] = []
+	var lead := dominant(scores).get_slice(":", 0)
+	var moments: Array[String] = []
 	for card_id in MOMENTS:
 		if choices.has(card_id):
-			parts.append(MOMENTS[card_id])
+			moments.append(MOMENTS[card_id])
+	var others: Array[String] = []
 	for d in DOMAINS:
-		parts.append(TRAIT_SENTENCES[d][band(scores.get(d, 3.0))])
-	return " ".join(parts)
+		if d != lead:
+			others.append(TRAIT_SENTENCES[d][band(scores.get(d, 3.0))])
+	var parts: Array[String] = [BALANCED_SENTENCE if lead == "" else TRAIT_SENTENCES[lead][band(scores[lead])]]
+	if not moments.is_empty():
+		parts.append(" ".join(moments))
+	parts.append(" ".join(others))
+	return "\n\n".join(parts)
 
 static func haris_line(item_id: int, scores: Dictionary) -> String:
 	return HARIS_LINES.get(item_id, {}).get(dominant(scores), "")

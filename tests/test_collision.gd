@@ -61,11 +61,6 @@ func _initialize() -> void:
 				unreachable.append(n.name)
 		check(tag + ": interactables reachable " + str(unreachable), unreachable.is_empty())
 
-		if not room.bake_navmesh:
-			print("   %s: hand-drawn walkable area, prop check skipped (see FEATURES L2)" % tag)
-			room.free()
-			await physics_frame
-			continue
 		var b: AABB = room.walk_bounds.grow(0.05)
 		var nav: NavigationMesh = room.get_node("NavigationRegion3D").navigation_mesh
 		check(tag + ": can't walk out of the room", Array(nav.get_vertices()).all(func(v: Vector3) -> bool:

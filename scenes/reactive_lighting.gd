@@ -251,7 +251,7 @@ static func walkable_cells(nav: NavigationMesh, floor_y: float) -> Dictionary:
 			pts.append(Vector2(verts[vi].x, verts[vi].z))
 			y += verts[vi].y / poly.size()
 		if absf(y - floor_y) > 1.0:
-			continue  # another level (icc_inside's seating block)
+			continue  # another level
 		var lo := pts[0]
 		var hi := pts[0]
 		for p in pts:

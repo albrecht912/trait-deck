@@ -12,10 +12,6 @@ func _initialize() -> void:
 		rooms[st["room"]] = true
 	for path: String in rooms:
 		var room: BaseRoom = load(path).instantiate()
-		if not room.bake_navmesh:
-			print("%s: hand-drawn walkable area, skipped" % path.get_file())
-			room.free()
-			continue
 		room.camera_mode = ""  # skip the interior cut-away so the front wall still blocks
 		root.add_child(room)   # in the tree: pickups join their "collectible" group in _ready
 		var nav := room.bake_walkable_area()

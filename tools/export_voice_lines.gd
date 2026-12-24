@@ -24,6 +24,11 @@ func _initialize() -> void:
 		for scene: Array in st.get("during", []):
 			for l in scene:
 				add.call(l[0], l[1], "step %d %s during" % [i + 1, room])
+		for offer: Dictionary in st.get("offers", []):
+			for l in offer.get("yes_lines", []) + offer.get("no_lines", []):
+				add.call(l[0], l[1], "step %d %s item offer" % [i + 1, room])
+		for l in st.get("gate", {}).get("lines", []):
+			add.call(l[0], l[1], "step %d %s gate" % [i + 1, room])
 		var beat: Array = st.get("beat", [])
 		if beat.size() > 4:
 			add.call("YOU", beat[4], "step %d %s arrival monologue" % [i + 1, room])

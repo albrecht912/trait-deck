@@ -12,12 +12,9 @@ const FADE_SEC := 1.5
 const ROOMS := {
 	"mo_office": {"chatter": -8.0},
 	"mahallah_room": {"birds": -22.0},
-	"icc_outside": {"wind": -14.0, "birds": -10.0},
 	"cafe": {"chatter": -6.0},
-	"icc_inside": {"chatter": -10.0},
 	"shas_foyer": {"chatter": -5.0},
 	"mosque_walkway": {"wind": -12.0, "birds": -10.0},
-	"sports_centre": {"birds": -12.0, "chatter": -14.0, "wind": -18.0},
 	"musolla": {"chatter": -14.0},
 	"kulliyyah_courtyard": {"wind": -14.0, "birds": -12.0, "chatter": -16.0},
 	"rain_corridor": {"rain": -4.0, "wind": -10.0},

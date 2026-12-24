@@ -45,6 +45,9 @@ func _initialize() -> void:
 	tt.finish()
 	dm.db.query_with_bindings("SELECT COUNT(*) AS n FROM TELEMETRY_LOG WHERE event_type = 'optional_npc_ratio' AND session_id = ?;", [dm.active_session_id])
 	check("optional_npc_ratio logged", int(dm.db.query_result[0]["n"]) == 1)
+	# 5 at weight 0.2 (crowd) + 5 at weight 1 (NPC)
+	dm.db.query_with_bindings("SELECT SUM(weight) AS w FROM TELEMETRY_LOG WHERE session_id = ?;", [dm.active_session_id])
+	check("crowd counts 0.2, NPCs 1", is_equal_approx(float(dm.db.query_result[0]["w"]), 1.2))
 	tt.reset()
 
 	# Room tidying: 1 of 2 tasks done -> Conscientiousness 3, scored once per room.
@@ -63,8 +66,9 @@ func _initialize() -> void:
 	check("tidy 1/2 gives Conscientiousness 3", dm.get_domain_score("Conscientiousness") == 3.0)
 	tt.begin_room(tidy_room, player)
 	tt.end_room()
-	dm.db.query_with_bindings("SELECT COUNT(*) AS n FROM TELEMETRY_LOG WHERE event_type = 'room_tidy' AND session_id = ?;", [dm.active_session_id])
+	dm.db.query_with_bindings("SELECT COUNT(*) AS n, MAX(weight) AS w FROM TELEMETRY_LOG WHERE event_type = 'room_tidy' AND session_id = ?;", [dm.active_session_id])
 	check("room tidiness scored only once", int(dm.db.query_result[0]["n"]) == 1)
+	check("tidying counts double", float(dm.db.query_result[0]["w"]) == 2.0)
 	tt.reset()
 
 	quit(1 if failed else 0)
