@@ -241,7 +241,7 @@ const SEAT_BACK := ["Shot", Vector3(0.9, 1.7, -0.6), Vector3(-1.0, 0.5, 1.7), "c
 const STEPS: Array[Dictionary] = [
 	# ---------------- ACT I: SETUP ----------------
 	{  # the three freshmen talk by the waypoint; two people already queue where the next step's line stands
-		"room": "res://scenes/mo_office.tscn", "item": 101, "talk": "Freshman1",
+		"room": "res://scenes/mo_office.tscn", "item": 101, "music": "campus", "talk": "Freshman1",
 		"title": "Act I\nArrival in Solitude", "mood": "office",
 		"beat": ["09:00", "Fri", "18 Sep", "Register at the Mahallah Office", "Nobody from my school. Just me."],
 		"spawn": [Vector3(-1.2, 0.1, 3.4), 150.0],
@@ -292,7 +292,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/mo_office.tscn", "item": 102, "mood": "office", "auto": true,
+		"room": "res://scenes/mo_office.tscn", "item": 102, "music": "campus", "mood": "office", "auto": true,
 		# the freshmen are served one by one and leave by the exit doors; the player shuffles up to the counter
 		"spawn": [Vector3(-2.15, 0.1, 3.9), 180.0],
 		"hide": ["Crowd"],
@@ -326,7 +326,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/mahallah_room.tscn", "item": 103,
+		"room": "res://scenes/mahallah_room.tscn", "item": 103, "music": "campus",
 		"title": "Room 304 & The Hidden Pillbox", "mood": "dorm",
 		"beat": ["13:00", "Fri", "18 Sep", "Settle in, then rest until the 14:45 briefing", ""],
 		"spawn": [Vector3(0.1, 0.1, 3.0), 160.0],
@@ -378,7 +378,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{  # side by side at your desk, Haris (4.35) at your right on a spare stool, his laptop between you
-		"room": "res://scenes/mahallah_room.tscn", "item": 104, "auto": true,
+		"room": "res://scenes/mahallah_room.tscn", "item": 104, "music": "campus", "auto": true,
 		"title": "Surviving the Online Briefings", "mood": "dorm_late",
 		"beat": ["14:45", "Fri", "18 Sep", "Watch the briefings with Haris", ""],
 		"spawn": [Vector3(3.3, 0.1, 2.2), 180.0, "sit"],
@@ -408,7 +408,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/cafe.tscn", "item": 105,
+		"room": "res://scenes/cafe.tscn", "item": 105, "music": "cafe",
 		"title": "First Dinner at the Mahallah Cafe", "mood": "dusk",
 		"beat": ["19:30", "Fri", "18 Sep", "Meet Haris at the drink stall", ""],
 		"spawn": [Vector3(-2.6, 0.1, 8.8), 180.0],
@@ -773,7 +773,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/kulliyyah_hall.tscn", "mood": "auditorium", "item": 111,
+		"room": "res://scenes/kulliyyah_hall.tscn", "mood": "auditorium", "item": 111, "music": "gentle",
 		"title": "The Starving Kitten", "auto": true,  # seated throughout: fourth row, second and third chairs from the aisle
 		"beat": ["14:30", "Mon", "21 Sep", "Attend the safety briefing", ""],
 		"spawn": [Vector3(2.8, 0, 0.05), 180.0, "sit"],
@@ -819,7 +819,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/mosque_walkway.tscn", "mood": "afternoon", "item": 112, "fade": true,
+		"room": "res://scenes/mosque_walkway.tscn", "mood": "afternoon", "item": 112, "music": "gentle", "fade": true,
 		"beat": ["16:00", "Mon", "21 Sep", "Look under the railing", "Was that a meow?"],
 		"dress": "formal",
 		"spawn": [Vector3(-3.4, 0, 2.6), 135.0],
@@ -867,7 +867,7 @@ const STEPS: Array[Dictionary] = [
 			"back": [["Player", Vector3(3.1, 0, 0.1), "pose:kneel", 153.0], ["Haris", Vector3(4.1, 0, -0.15), "pose:kneel", -132.0]]},
 	},
 	{
-		"room": "res://scenes/kulliyyah_hall.tscn", "mood": "auditorium_dim", "item": 113, "auto": true,
+		"room": "res://scenes/kulliyyah_hall.tscn", "mood": "auditorium_dim", "item": 113, "music": "uneasy", "auto": true,
 		"title": "Marathon Briefings & Silent Tremors",  # cutscene only: same seats as the safety briefing
 		"beat": ["15:30", "Tue", "22 Sep", "Sit through the briefings", ""],
 		"spawn": [Vector3(2.8, 0, 0.05), 180.0, "sit"],
@@ -924,7 +924,7 @@ const STEPS: Array[Dictionary] = [
 		},
 	},
 	{
-		"room": "res://scenes/kulliyyah_courtyard.tscn", "mood": "late_morning", "item": 114,
+		"room": "res://scenes/kulliyyah_courtyard.tscn", "mood": "late_morning", "item": 114, "music": "uneasy",
 		"title": "The Lost Student & Empty Blister Pack",
 		"beat": ["10:30", "Wed", "23 Sep", "Get to your next session", ""],
 		"talk": "LostFreshman", "follow": "Haris", "hold_shot": true,
@@ -1063,7 +1063,7 @@ const STEPS: Array[Dictionary] = [
 		],
 	},
 	{
-		"room": "res://scenes/iium_clinic.tscn", "mood": "clinic", "item": 116,
+		"room": "res://scenes/iium_clinic.tscn", "mood": "clinic", "item": 116, "music": "clinic",
 		"title": "The Waiting Room & The Truth",
 		"beat": ["21:15", "Thu", "24 Sep", "Talk to the doctor", ""],
 		"talk": "Doctor", "hold_shot": true, "hide": ["Haris"],
@@ -1176,7 +1176,7 @@ const STEPS: Array[Dictionary] = [
 		},
 	},
 	{
-		"room": "res://scenes/behind_masjid_courtyard.tscn", "item": 0,
+		"room": "res://scenes/behind_masjid_courtyard.tscn", "item": 0, "music": "title",
 		"title": "Beyond Ta'aruf Week", "mood": "sunset", "dress": "formal",  # straight from the Bai'ah
 		"beat": ["16:00", "Fri", "25 Sep", "Find Haris", ""], "hold_shot": true,
 		"spawn": [Vector3(-0.15, 0, 4.1), 180.0],

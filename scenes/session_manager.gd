@@ -263,7 +263,7 @@ func _load_scenario(step: int) -> void:
 	lighting.begin_room(new_room, player, story.get("mood", ""))
 	_process_environmental_updates()
 	ambience.set_room(target_scene_path, story.get("mood", ""))
-	Music.set_room(target_scene_path, story.get("mood", ""))
+	Music.play(story.get("music", ""))
 	_update_hud(story, chapter_title)
 	if opening.size() > 2:  # drifting as the scene opens
 		camera_3d.pan(new_room.to_global(opening[2]), new_room.to_global(opening[3]), opening[4])

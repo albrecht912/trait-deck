@@ -12,31 +12,30 @@ func _initialize() -> void:
 	await process_frame
 	var m = root.get_node("Music")
 	var v = root.get_node("Voice")
-	for track in m.TRACKS:  # stand-in sound for any track without a file yet
-		if not m.players.has(track):
-			m.add_track(track, load("res://sounds/voice/narrator_f1edb2d7.ogg").duplicate())
+	check("every track has its file", m.TRACKS.keys().all(func(t): return m.players.has(t)))
 	check("tracks loop on the Music bus", m.players.values().all(func(p): return p.stream.loop and p.bus == &"Music") and AudioServer.get_bus_index("Music") > 0)
-	check("cafe has the story track", m.track_for("res://scenes/cafe.tscn", "golden") == "story")
-	check("the storm is silent", m.track_for("res://scenes/cafe.tscn", "storm") == "")
-	check("silent rooms are real scenes", m.SILENT_ROOMS.all(func(r): return ResourceLoader.exists("res://scenes/%s.tscn" % r)))
-	check("prayer hall is silent", m.track_for("res://scenes/shas_prayer_hall.tscn", "bright") == "")
+	var steps: Array = load("res://scenes/story.gd").STEPS
+	check("every step names a real track or none", steps.all(func(st): return not st.has("music") or m.TRACKS.has(st["music"])))
+	check("every track is used", m.TRACKS.keys().all(func(t): return steps.any(func(st): return st.get("music", "") == t)))
+	var quiet := ["musolla", "left_side_mosque", "shas_prayer_hall", "shas_foyer", "rain_corridor"]
+	check("no music in the prayer places or the storm", steps.all(func(st): return st.has("music") != quiet.has(st["room"].get_file().get_basename())))
 
 	var title: Node = load("res://scenes/title_screen.tscn").instantiate()
 	root.add_child(title)
-	check("title screen starts the menu track", m.current == "menu")
+	check("title screen starts the title track", m.current == "title")
 	title.free()
 	m._process(m.FADE_SEC)
-	check("menu fades in", is_equal_approx(m.players["menu"].volume_db, m.TRACKS["menu"][1]) and not m.players["menu"].stream_paused)
-	m.set_room("res://scenes/cafe.tscn", "")
+	check("title fades in", is_equal_approx(m.players["title"].volume_db, m.TRACKS["title"][1]) and not m.players["title"].stream_paused)
+	m.play("cafe")
 	m._process(m.FADE_SEC)
-	check("crossfades to the story track", m.players["menu"].stream_paused and is_equal_approx(m.players["story"].volume_db, m.TRACKS["story"][1]))
+	check("crossfades to the cafe track", m.players["title"].stream_paused and is_equal_approx(m.players["cafe"].volume_db, m.TRACKS["cafe"][1]))
 	v._busy = true
 	m._process(m.DUCK_SEC)
-	check("lower while someone speaks", is_equal_approx(m.players["story"].volume_db, m.TRACKS["story"][1] + m.DUCK_DB))
+	check("lower while someone speaks", is_equal_approx(m.players["cafe"].volume_db, m.TRACKS["cafe"][1] + m.DUCK_DB))
 	v._busy = false
 	m._process(m.DUCK_SEC)
-	check("comes back up", is_equal_approx(m.players["story"].volume_db, m.TRACKS["story"][1]))
-	m.set_room("res://scenes/rain_corridor.tscn", "storm")
+	check("comes back up", is_equal_approx(m.players["cafe"].volume_db, m.TRACKS["cafe"][1]))
+	m.play("")
 	m._process(m.FADE_SEC)
 	check("fades to silence", m.players.values().all(func(p): return p.stream_paused))
 

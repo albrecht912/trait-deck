@@ -2,18 +2,21 @@ extends Node
 
 ## Background music (autoload "Music"). One track at a time; changes crossfade, and a track that
 ## fades out picks up where it left off. Sits lower while anyone is speaking.
+## Story steps name theirs with "music" (scenes/story.gd); a step without one is silent.
 ## Every player hears the same music whatever they choose, so it can't sway the assessment.
 
 const FADE_SEC := 2.5
 const DUCK_DB := -8.0
 const DUCK_SEC := 0.6
-## name: [file, volume in dB]. A track with no file is silent; set the volume when one is added.
+## name: [file, volume in dB]. Volumes bring each to about -28 LUFS (title -24).
 const TRACKS := {
-	"menu": ["res://sounds/music/menu.ogg", -8.0],
-	"story": ["res://sounds/music/story.ogg", -8.0],
+	"title": ["res://sounds/music/title.ogg", -2.0],
+	"campus": ["res://sounds/music/campus.ogg", 0.0],
+	"cafe": ["res://sounds/music/cafe.ogg", 0.0],
+	"gentle": ["res://sounds/music/gentle.ogg", -6.0],
+	"uneasy": ["res://sounds/music/uneasy.ogg", -2.0],
+	"clinic": ["res://sounds/music/clinic.ogg", 0.0],
 }
-## No music in and around the mosque or in the storm: only the ambience there.
-const SILENT_ROOMS := ["musolla", "left_side_mosque", "shas_prayer_hall", "shas_foyer", "rain_corridor"]
 
 var current := ""
 var players := {}
@@ -42,12 +45,6 @@ func add_track(track: String, stream: AudioStreamOggVorbis) -> void:
 ## Fades to a track; "" fades to silence.
 func play(track: String) -> void:
 	current = track
-
-func track_for(scene_path: String, mood: String) -> String:
-	return "" if mood == "storm" or SILENT_ROOMS.has(scene_path.get_file().get_basename()) else "story"
-
-func set_room(scene_path: String, mood: String) -> void:
-	play(track_for(scene_path, mood))
 
 func _process(delta: float) -> void:
 	_duck = move_toward(_duck, 1.0 if Voice.is_speaking() else 0.0, delta / DUCK_SEC)
