@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 210">
-  <!-- TraitDeck Inventory card frame: inventory accent, same 150x210 layout and corner-badge positions as CardBG.svg -->
-  <rect x="1" y="1" width="148" height="208" rx="18" fill="#B89851"/>
-  <rect x="6" y="6" width="138" height="198" rx="14" fill="#FFF9EC"/>
-  <rect x="10" y="10" width="130" height="190" rx="11" fill="none" stroke="#856B32" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round"/>
-  <rect x="22" y="32" width="106" height="146" rx="12" fill="#F9EDD2"/>
-  <path d="M75 15 L77.2 20.8 L83 23 L77.2 25.2 L75 31 L72.8 25.2 L67 23 L72.8 20.8 Z" fill="#856B32"/>
-  <circle cx="17.4" cy="17.4" r="11" fill="#B89851" stroke="#856B32" stroke-width="1.5"/>
-  <circle cx="134" cy="194" r="11" fill="#B89851" stroke="#856B32" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="210" viewBox="0 0 150 210">
+  <!-- TraitDeck item card: the choice card's face (scenes/card_ui/trait_frame.gd) with plain gold corners, since items are not traits. -->
+  <rect x="1" y="1" width="148" height="208" rx="8" fill="#FFF9EC" stroke="#51411F" stroke-width="2"/>
+  <rect x="7" y="7" width="136" height="196" rx="44" fill="#FFF9EC" stroke="#51411F" stroke-width="1.8"/>
+  <g fill="#B89851"><g transform="matrix(1 0 0 1 0 0)"><path d="M5 7.5Q5 5 7.5 5H39A47.5 47.5 0 0 0 5 39Z"/></g><g transform="matrix(1 0 0 -1 0 210)"><path d="M5 7.5Q5 5 7.5 5H39A47.5 47.5 0 0 0 5 39Z"/></g><g transform="matrix(-1 0 0 1 150 0)"><path d="M5 7.5Q5 5 7.5 5H39A47.5 47.5 0 0 0 5 39Z"/></g><g transform="matrix(-1 0 0 -1 150 210)"><path d="M5 7.5Q5 5 7.5 5H39A47.5 47.5 0 0 0 5 39Z"/></g></g>
 </svg>

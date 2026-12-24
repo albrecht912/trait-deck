@@ -71,7 +71,7 @@ Card types each get one accent: Dialogue = mint, Action = peach, Inventory = but
 - **Collision:** never the render mesh. Use Godot primitive shapes in the `.tscn`, or a `-col` suffixed box hull in the glb for room walls and floors.
 - **Export:** `.glb`, with modifiers applied, +Y up, and only the selected collection. Keep editable sources in `art/src/<id>.blend`.
 - **Naming/folders:** `assets/rooms/<room>.glb`, `assets/props/<prop>.glb`, `assets/collectibles/<item_id>.glb` (ids exactly as in `inventory_manager.gd`), `assets/characters/<id>.glb`, `assets/ui/*.svg`. Do not overwrite the old flat `assets/*.glb` until their replacements are approved.
-- **UI art:** SVG with rounded corners (radius 24 px at 1080p) and a 6 px soft drop shadow, in the same style as the existing `CardBG/CardFront.svg`. All text stays code-native (font: `art/FOT-RodinBokutoh Pro EB.otf` via `game_theme.tres`).
+- **UI art:** SVG with rounded corners (radius 24 px at 1080p) and a 6 px soft drop shadow, in the same style as the existing `CardBG/CardBack.svg`. All text stays code-native (font: `art/FOT-RodinBokutoh Pro EB.otf` via `game_theme.tres`).
 - **Collectible glint:** a single shared spatial shader (rim pulse plus a sparkle whose strength rises with player proximity), driven by the existing `unmarked_collectible.gd`. No waypoint arrow.
 
 ### Known placement issues to fix during room upgrades

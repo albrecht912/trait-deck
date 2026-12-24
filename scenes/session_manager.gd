@@ -892,8 +892,7 @@ func _on_player_reached_waypoint() -> void:
 	# --- Slide the QuestionCard in with cached question data ---
 	if question_card:
 		var haris: String = TraitProfile.haris_line(current_item_id, _scores())
-		var number := steps.slice(0, current_step + 1).filter(func(st): return st.get("item", 0) != 0).size()
-		question_card.slide_in_from_right(_current_question_text + ("\n\n" + haris if haris != "" else ""), number)
+		question_card.slide_in_from_right(_current_question_text + ("\n\n" + haris if haris != "" else ""))
 		Voice.speak("", _current_question_text)
 		Voice.queue("", haris)
 
@@ -921,6 +920,7 @@ func _submit_answer(card_id: int) -> void:
 func _advance_to_next_scenario() -> void:
 	if question_card and not steps[current_step].get("quiz"):
 		question_card.slide_out_to_left()
+		hand.hide_pile()
 		await question_card.slide_out_finished
 	answer_ui.visible = false
 	await _run_offers(steps[current_step], "card")

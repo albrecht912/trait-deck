@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 150 210">
+  <!-- TraitDeck card back: COCOA card, WHEAT double frame with notched corners, the logo's lightbulb. Drawn at 4x for the title screen. -->
+  <rect x="0.6" y="0.6" width="148.8" height="208.8" rx="8" fill="#51411F" stroke="#29210F" stroke-width="1.2"/>
+  <g fill="none" stroke="#D9C18C" stroke-width="1.1" stroke-linejoin="round"><g transform="matrix(1 0 0 1 0 0)"><path d="M75 9H20A11 11 0 0 1 9 20V105M75 12.2H22.8A14.2 14.2 0 0 1 12.2 22.8V105"/><path stroke-width="0.8" d="M10.4 6.6Q11 10 14.4 10.6Q11 11.2 10.4 14.6Q9.8 11.2 6.4 10.6Q9.8 10 10.4 6.6Z"/></g><g transform="matrix(1 0 0 -1 0 210)"><path d="M75 9H20A11 11 0 0 1 9 20V105M75 12.2H22.8A14.2 14.2 0 0 1 12.2 22.8V105"/><path stroke-width="0.8" d="M10.4 6.6Q11 10 14.4 10.6Q11 11.2 10.4 14.6Q9.8 11.2 6.4 10.6Q9.8 10 10.4 6.6Z"/></g><g transform="matrix(-1 0 0 1 150 0)"><path d="M75 9H20A11 11 0 0 1 9 20V105M75 12.2H22.8A14.2 14.2 0 0 1 12.2 22.8V105"/><path stroke-width="0.8" d="M10.4 6.6Q11 10 14.4 10.6Q11 11.2 10.4 14.6Q9.8 11.2 6.4 10.6Q9.8 10 10.4 6.6Z"/></g><g transform="matrix(-1 0 0 -1 150 210)"><path d="M75 9H20A11 11 0 0 1 9 20V105M75 12.2H22.8A14.2 14.2 0 0 1 12.2 22.8V105"/><path stroke-width="0.8" d="M10.4 6.6Q11 10 14.4 10.6Q11 11.2 10.4 14.6Q9.8 11.2 6.4 10.6Q9.8 10 10.4 6.6Z"/></g></g>
+  <g transform="translate(46.2 62.5) scale(0.085)">
+    <path fill="#FFF9EC" stroke="#D9C18C" stroke-width="14" d="M338 197C490 197 577 290 577 400C577 510 500 540 458 590C436 625 440 690 432 697C400 735 275 735 242 697C237 650 238 610 214 575C175 530 100 490 100 400C100 290 186 197 338 197Z"/>
+    <circle cx="336" cy="399" r="94" fill="#EEDCB5" stroke="#B89851" stroke-width="34"/>
+    <path fill="none" stroke="#FFF9EC" stroke-width="19" stroke-linecap="round" d="M252 752Q337 800 422 752M258 790Q337 834 416 790M276 828Q337 862 398 828"/>
+  </g>
+</svg>

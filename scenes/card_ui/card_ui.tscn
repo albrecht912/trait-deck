@@ -47,15 +47,22 @@ pivot_offset = Vector2(75, 105)
 theme = ExtResource("1_5x102")
 script = ExtResource("2_e1hm3")
 
-[node name="CardBackground" type="TextureRect" parent="." unique_id=1157856669]
-material = SubResource("ShaderMaterial_opj8w")
-layout_mode = 0
-offset_right = 149.99304
-offset_bottom = 210.00127
-texture_filter = 4
-texture = ExtResource("3_ci03s")
+[node name="Face" type="SubViewport" parent="."]
+transparent_bg = true
+disable_3d = true
+gui_disable_input = true
+size = Vector2i(300, 420)
+size_2d_override = Vector2i(150, 210)
+size_2d_override_stretch = true
 
-[node name="AnswerLabel" type="Label" parent="CardBackground" unique_id=1937504643]
+[node name="Frame" type="TextureRect" parent="Face"]
+texture_filter = 4
+offset_right = 150.0
+offset_bottom = 210.0
+texture = ExtResource("3_ci03s")
+expand_mode = 1
+
+[node name="AnswerLabel" type="Label" parent="Face/Frame" unique_id=1937504643]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.11717293
@@ -66,11 +73,19 @@ offset_top = -0.00017929077
 offset_bottom = -0.00018310547
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_5x102")
 theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 clip_text = true
+
+[node name="CardBackground" type="TextureRect" parent="." unique_id=1157856669]
+material = SubResource("ShaderMaterial_opj8w")
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 210.0
+expand_mode = 1
 
 [node name="Shadow" type="TextureRect" parent="." unique_id=878228372]
 modulate = Color(0.1608, 0.1294, 0.05882, 1)
@@ -78,10 +93,9 @@ self_modulate = Color(1, 1, 1, 0.7254902)
 show_behind_parent = true
 material = SubResource("ShaderMaterial_qeblu")
 layout_mode = 0
-offset_left = 0.0005564471
-offset_top = 14.002983
-offset_right = 150.00055
-offset_bottom = 224.00424
+offset_top = 14.0
+offset_right = 150.0
+offset_bottom = 224.0
 texture = ExtResource("4_js3ux")
 
 [node name="DropPointDetector" type="Area2D" parent="." unique_id=313377560]

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="200" viewBox="0 0 660 200">
+  <!-- TraitDeck question box: the frame and lightbulb of CardBack.svg in the choice cards' light colours. -->
+  <rect x="1" y="1" width="658" height="198" rx="12" fill="#FFF9EC" stroke="#51411F" stroke-width="2"/>
+  <g fill="none" stroke="#B89851" stroke-width="1.6" stroke-linejoin="round"><g transform="matrix(1 0 0 1 0 0)"><path d="M330 13.5H30A16.5 16.5 0 0 1 13.5 30V100M330 18.3H34.2A21.3 21.3 0 0 1 18.3 34.2V100"/><path stroke-width="1.2" transform="scale(1.5)" d="M10.4 6.6Q11 10 14.4 10.6Q11 11.2 10.4 14.6Q9.8 11.2 6.4 10.6Q9.8 10 10.4 6.6Z"/></g><g transform="matrix(1 0 0 -1 0 200)"><path d="M330 13.5H30A16.5 16.5 0 0 1 13.5 30V100M330 18.3H34.2A21.3 21.3 0 0 1 18.3 34.2V100"/><path stroke-width="1.2" transform="scale(1.5)" d="M10.4 6.6Q11 10 14.4 10.6Q11 11.2 10.4 14.6Q9.8 11.2 6.4 10.6Q9.8 10 10.4 6.6Z"/></g><g transform="matrix(-1 0 0 1 660 0)"><path d="M330 13.5H30A16.5 16.5 0 0 1 13.5 30V100M330 18.3H34.2A21.3 21.3 0 0 1 18.3 34.2V100"/><path stroke-width="1.2" transform="scale(1.5)" d="M10.4 6.6Q11 10 14.4 10.6Q11 11.2 10.4 14.6Q9.8 11.2 6.4 10.6Q9.8 10 10.4 6.6Z"/></g><g transform="matrix(-1 0 0 -1 660 200)"><path d="M330 13.5H30A16.5 16.5 0 0 1 13.5 30V100M330 18.3H34.2A21.3 21.3 0 0 1 18.3 34.2V100"/><path stroke-width="1.2" transform="scale(1.5)" d="M10.4 6.6Q11 10 14.4 10.6Q11 11.2 10.4 14.6Q9.8 11.2 6.4 10.6Q9.8 10 10.4 6.6Z"/></g></g>
+  <rect x="298" y="10" width="64" height="12" fill="#FFF9EC"/>
+  <g transform="translate(310.5 -3.5) scale(0.058)">
+    <path fill="#FFF9EC" stroke="#51411F" stroke-width="30" d="M338 197C490 197 577 290 577 400C577 510 500 540 458 590C436 625 440 690 432 697C400 735 275 735 242 697C237 650 238 610 214 575C175 530 100 490 100 400C100 290 186 197 338 197Z"/>
+    <circle cx="336" cy="399" r="94" fill="#EEDCB5" stroke="#B89851" stroke-width="40"/>
+    <path fill="none" stroke="#51411F" stroke-width="26" stroke-linecap="round" d="M256 768Q337 812 418 768M274 822Q337 856 400 822"/>
+  </g>
+</svg>

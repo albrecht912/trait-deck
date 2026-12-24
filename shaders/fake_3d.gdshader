@@ -10,6 +10,7 @@ uniform bool cull_back = true;
 uniform float y_rot : hint_range(-180, 180) = 0.0;
 uniform float x_rot : hint_range(-180, 180) = 0.0;
 uniform float inset : hint_range(0, 1) = 0.0;
+uniform vec2 rect_size = vec2(150.0, 210.0); // size on screen, so the texture can be any resolution
 
 // --- Dissolve Uniforms ---
 // Godot 4 hint update: hint_albedo changed to hint_default_black
@@ -44,7 +45,7 @@ void vertex(){
     p.xy *= v * inv_rot_mat[2].z;
     o = v * inv_rot_mat[2].xy;
 
-    VERTEX += (UV - 0.5) / TEXTURE_PIXEL_SIZE * t * (1.0 - inset);
+    VERTEX += (UV - 0.5) * rect_size * t * (1.0 - inset);
 }
 
 void fragment(){

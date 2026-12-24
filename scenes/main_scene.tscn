@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://6e5ltlm3bvys" path="res://scenes/results_ui.tscn" id="5_gubc5"]
 [ext_resource type="Shader" uid="uid://dkgtklshkoxd8" path="res://shaders/fake_3d.gdshader" id="6_c16ls"]
 [ext_resource type="Shader" path="res://shaders/cozy_sky.gdshader" id="20_sky"]
-[ext_resource type="Texture2D" uid="uid://bxov87g2wlbba" path="res://assets/CardFront.svg" id="7_18nlu"]
+[ext_resource type="Texture2D" path="res://assets/CardBack.svg" id="7_18nlu"]
 [ext_resource type="Texture2D" uid="uid://bmwmwo01wdehg" path="res://assets/CardShadow.svg" id="8_18nlu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="21_hud"]
 [ext_resource type="AudioStream" uid="uid://bfbcn25skrbll" path="res://sounds/swipe.wav" id="13_4w45t"]
@@ -88,12 +88,28 @@ script = ExtResource("1_gubc5")
 [node name="Marker3D" type="Marker3D" parent="Waypoints" unique_id=1699326965]
 
 [node name="AnswerUI" type="CanvasLayer" parent="." unique_id=1685859080 groups=["ui_layer"]]
+visible = false
+
+[node name="CardDrawpile" type="TextureRect" parent="AnswerUI" unique_id=1410437921]
+offset_left = 50.0
+offset_top = 778.0
+offset_right = 200.0
+offset_bottom = 988.0013
+pivot_offset = Vector2(75, 105)
+theme = ExtResource("2_gubc5")
+texture = ExtResource("7_18nlu")
+expand_mode = 1
+
+[node name="CardShadow" type="TextureRect" parent="AnswerUI/CardDrawpile" unique_id=57208311]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_6wevv")
+layout_mode = 0
+offset_top = 11.0
+offset_right = 150.0
+offset_bottom = 221.00122
+texture = ExtResource("8_18nlu")
 
 [node name="QuestionCard" parent="AnswerUI" unique_id=411470493 instance=ExtResource("2_c1pb6")]
-offset_left = 760.0
-offset_top = 145.0
-offset_right = 1160.0
-offset_bottom = 354.99976
 
 [node name="Hand" type="Control" parent="AnswerUI" unique_id=60214265]
 custom_minimum_size = Vector2(1200, 210)
@@ -125,34 +141,6 @@ visible = false
 
 [node name="SessionManager" type="Node" parent="." unique_id=799919880]
 script = ExtResource("4_pu3yx")
-
-[node name="CardDrawpile" type="TextureRect" parent="." unique_id=1410437921]
-material = SubResource("ShaderMaterial_6wevv")
-offset_left = 50.0
-offset_top = 778.0
-offset_right = 200.0
-offset_bottom = 988.0013
-pivot_offset = Vector2(75, 105)
-theme = ExtResource("2_gubc5")
-texture = ExtResource("7_18nlu")
-
-[node name="Label" type="Label" parent="CardDrawpile" unique_id=604342322]
-theme_override_colors/font_color = Color(1, 0.9765, 0.9255, 1)
-layout_mode = 0
-offset_left = 28.0
-offset_top = 27.0
-offset_right = 109.0
-offset_bottom = 50.0
-text = "TraitDeck"
-
-[node name="CardShadow" type="TextureRect" parent="CardDrawpile" unique_id=57208311]
-show_behind_parent = true
-material = SubResource("ShaderMaterial_6wevv")
-layout_mode = 0
-offset_top = 11.0
-offset_right = 150.0
-offset_bottom = 221.00122
-texture = ExtResource("8_18nlu")
 
 [node name="Sounds" type="Node" parent="." unique_id=1035473548]
 

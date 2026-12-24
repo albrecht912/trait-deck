@@ -22,8 +22,9 @@ signal card_answer_submitted(card: CardUI)
 
 const CARD_SCENE: PackedScene = preload("res://scenes/card_ui/card_ui.tscn")
 
-# The screen-space origin of the CardDrawpile asset (bottom-left corner).
+# The screen-space origin of AnswerUI/CardDrawpile (bottom-left corner).
 const PILE_POSITION: Vector2 = Vector2(49.0, 778.0)
+const PILE_HIDDEN_X: float = -170.0  # just off the left edge
 
 # Fixed card footprint — must match CardUI custom_minimum_size.
 const CARD_WIDTH: float  = 150.0
@@ -50,6 +51,7 @@ const BAG_GAP: float = 0.35      # between two bag cards
 ## NODE REFERENCES
 ## ==========================================
 
+@onready var pile: Control = $"../CardDrawpile"
 @onready var drop_zone: Area2D = get_parent().get_node_or_null("DropZone") as Area2D
 
 ## ==========================================
@@ -74,6 +76,10 @@ func populate_hand_with_choices(cards_data_array: Array, bag_from: Dictionary = 
 	if total_cards == 0:
 		print("[TraitDeck] Warning: populate_hand_with_choices called with empty array.")
 		return
+
+	# The pile arrives just before the first card leaves it.
+	pile.position.x = PILE_HIDDEN_X
+	_slide_pile(PILE_POSITION.x, Tween.EASE_OUT)
 
 	# 2. Pre-calculate the fan layout targets for every slot so we can feed
 	#    them into the deal tweens without running the layout loop twice.
@@ -150,6 +156,13 @@ func populate_hand_with_choices(cards_data_array: Array, bag_from: Dictionary = 
 		deal_tween.set_parallel(false)
 		deal_tween.tween_callback(_settle.bind(card, final_pos, rot_rad))
 
+## Sends the pile back off the left edge once an answer is in.
+func hide_pile() -> void:
+	_slide_pile(PILE_HIDDEN_X, Tween.EASE_IN)
+
+func _slide_pile(x: float, easing: Tween.EaseType) -> void:
+	pile.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(easing).tween_property(pile, "position:x", x, DEAL_BASE_DELAY)
+
 ## Hands a dealt card back to the fan layout and makes it playable.
 func _settle(card: CardUI, final_pos: Vector2, rot_rad: float) -> void:
 	# Re-attach to the Hand container layout.
@@ -183,8 +196,8 @@ func _deal_from_bag(card: CardUI, item: String, from: Vector2, delay: float,
 		icon.texture = load(path)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.position = Vector2(18, 26)
-		icon.size = Vector2(60, 82)
+		icon.position = Vector2(12, 31)
+		icon.size = Vector2(72, 72)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ghost.add_child(icon)
 	add_child(ghost)
