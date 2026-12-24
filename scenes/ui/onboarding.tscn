@@ -16,6 +16,10 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.851, 0.7569, 0.549, 1)
 
+[sub_resource type="StyleBoxEmpty" id="sb_body"]
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
 [node name="Onboarding" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -69,12 +73,23 @@ theme_override_constants/margin_bottom = 36
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Step" type="Label" parent="Root/Center/Panel/Margin/Box"]
+[node name="Top" type="HBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+layout_mode = 2
+
+[node name="Step" type="Label" parent="Root/Center/Panel/Margin/Box/Top"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
 text = "Step 1 of 5"
 theme_override_colors/font_color = Color(0.5216, 0.4196, 0.1961, 1)
+
+[node name="Language" type="Button" parent="Root/Center/Panel/Margin/Box/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Bahasa Melayu"
 
 [node name="Title" type="Label" parent="Root/Center/Panel/Margin/Box"]
 unique_name_in_owner = true
@@ -94,8 +109,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_constants/line_separation = 6
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 26
+theme_override_styles/normal = SubResource("sb_body")
 bbcode_enabled = true
 fit_content = true
 text = "..."
@@ -104,6 +121,7 @@ text = "..."
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+theme_override_constants/separation = 14
 
 [node name="ConsentCheck" type="CheckBox" parent="Root/Center/Panel/Margin/Box/ConsentForm"]
 unique_name_in_owner = true
@@ -114,7 +132,30 @@ theme_override_colors/font_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_colors/font_focus_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_font_sizes/font_size = 26
-text = "I have read the information above and agree to take part."
+text = "I have read about this study and I agree to take part."
+
+[node name="DataCheck" type="CheckBox" parent="Root/Center/Panel/Margin/Box/ConsentForm"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_focus_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "I agree to my answers and how I play being recorded for this study."
+autowrap_mode = 3
+
+[node name="AgeCheck" type="CheckBox" parent="Root/Center/Panel/Margin/Box/ConsentForm"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_focus_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "I am 18 years old or above."
 
 [node name="DemoForm" type="GridContainer" parent="Root/Center/Panel/Margin/Box"]
 unique_name_in_owner = true
@@ -192,6 +233,18 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
 
+[node name="FollowUp" type="CheckBox" parent="Root/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_focus_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.3176, 0.2549, 0.1216, 1)
+theme_override_font_sizes/font_size = 26
+text = "Yes, you may contact me about the follow-up (optional)."
+
 [node name="ContactForm" type="GridContainer" parent="Root/Center/Panel/Margin/Box"]
 unique_name_in_owner = true
 visible = false
@@ -204,7 +257,7 @@ columns = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_font_sizes/font_size = 26
-text = "Email"
+text = "Email address"
 
 [node name="Email" type="LineEdit" parent="Root/Center/Panel/Margin/Box/ContactForm"]
 unique_name_in_owner = true
@@ -218,7 +271,7 @@ placeholder_text = "name@example.com"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 theme_override_font_sizes/font_size = 26
-text = "Phone"
+text = "Phone number"
 
 [node name="Phone" type="LineEdit" parent="Root/Center/Panel/Margin/Box/ContactForm"]
 unique_name_in_owner = true

@@ -33,11 +33,37 @@ func _initialize() -> void:
 	check("MY phone accepted", ob.is_valid_phone("012-345 6789") and ob.is_valid_phone("+60123456789"))
 	check("short phone rejected", not ob.is_valid_phone("12345"))
 
+	var tags := RegEx.create_from_string("\\{\\w+\\}")
+	for i in ob.PAGES.size():
+		var pair: Array = [ob.PAGES[i].body, ob.MS.BODIES[i]].map(func(s): return tags.search_all(s).map(func(m): return m.get_string().replace("_ms", "")))
+		pair.map(func(a): a.sort())
+		check("Malay page %d has the same blanks to fill" % (i + 1), pair[0] == pair[1])
+	ob.set_malay(true)
+	var missing := []
+	for n in ob.find_children("*", "Control", true, false):
+		var texts := []
+		if n is OptionButton:
+			for i in n.item_count:
+				texts.append(n.get_item_text(i))
+		elif n is LineEdit:
+			texts.append(n.placeholder_text)
+		elif (n is Label and n.name != "Step") or n is Button:
+			texts.append(n.text)
+		missing.append_array(texts.filter(func(s): return s != "" and s != "Kulliyyah" and not s.contains("(") and not ob.MS.TEXT.has(s)))
+	check("every label, button and option has Malay text %s" % [missing], missing.is_empty())
+	check("Malay page shown", ob.get_node("%Body").text.begins_with("[b]Secara ringkas") and ob.get_node("%Step").text == "Langkah 1 daripada 5")
+	check("the rest of the game stays English", root.tr("Back") == "Back")
+	ob.set_malay(false)
+	check("back to English", ob.get_node("%Body").text.begins_with("[b]In short") and ob.tr("Back") == "Back")
 	check("starts on page 0", ob.page == 0)
+	check("first page offers the main menu", ob.get_node("%Back").visible and ob.get_node("%Back").text == "Main Menu")
 	ob.next()
 	check("consent page blocks Next until ticked", ob.page == 1 and ob.get_node("%Next").disabled and ob.next() != "")
 	ob.get_node("%ConsentCheck").button_pressed = true
-	check("ticking consent enables Next", not ob.get_node("%Next").disabled)
+	ob.get_node("%DataCheck").button_pressed = true
+	check("two of three ticks are not enough", ob.get_node("%Next").disabled)
+	ob.get_node("%AgeCheck").button_pressed = true
+	check("ticking all three enables Next", not ob.get_node("%Next").disabled)
 	ob.next()
 	check("reaches demographics", ob.page == 2)
 
@@ -47,12 +73,19 @@ func _initialize() -> void:
 		ob.get_node(n).select(1)
 	check("missing one demographic rejected", ob.next() != "")
 	ob.get_node("%Nationality").select(1)
-	ob.get_node("%Age").text = "5"
-	check("out-of-range age rejected", ob.next() != "")
+	ob.get_node("%Age").text = "17"
+	check("under 18 rejected", ob.next() != "")
+	for n in ["%Gender", "%Kulliyyah", "%Year", "%Nationality"]:
+		var o: OptionButton = ob.get_node(n)
+		check("%s can be skipped" % n, o.get_item_text(o.item_count - 1) == "Prefer not to say")
 	ob.get_node("%Age").text = "19"
 	check("complete demographics accepted", ob.next() == "" and ob.page == 3)
 
-	check("empty contact rejected", ob.next() != "")
+	check("follow-up starts unticked, fields hidden", not ob.get_node("%FollowUp").button_pressed and not ob.get_node("%ContactForm").visible)
+	check("contact can be skipped", ob.contact_error() == "")
+	ob.get_node("%FollowUp").button_pressed = true
+	check("ticking follow-up shows the fields", ob.get_node("%ContactForm").visible)
+	check("empty contact rejected once follow-up is ticked", ob.next() != "")
 	ob.get_node("%Email").text = "not-an-email"
 	check("bad email blocks contact page", ob.next() != "")
 	ob.get_node("%Email").text = "player@example.com"
@@ -63,18 +96,30 @@ func _initialize() -> void:
 	check("Back goes to previous page and keeps answers", ob.page == 3 and ob.get_node("%Email").text == "player@example.com")
 	ob.next()
 
+	var shown: String = ob._code
+	check("the last page shows the participant code", ob.get_node("%Body").text.contains(shown) and not ob.get_node("%Body").text.contains("{"))
 	check("nothing stored before Begin", _count(dm, "PARTICIPANT") == 0 and _count(dm, "CONTACT") == 0)
 	ob.next()
 	check("Begin stores one participant and one contact", _count(dm, "PARTICIPANT") == 1 and _count(dm, "CONTACT") == 1)
 	dm.db.query("SELECT * FROM PARTICIPANT;")
 	var p: Dictionary = dm.db.query_result[0]
 	check("demographics stored", int(p.age) == 19 and p.gender == "Male" and p.nationality == "Malaysian" and p.consent_version == ob.CONSENT_VERSION)
+	check("the stored code is the one shown", p.participant_code == shown)
 	check("participant code format", RegEx.create_from_string("^TD-[A-Z2-9]{6}$").search(p.participant_code) != null)
 	check("contact details not in PARTICIPANT row", not p.has("email") and not p.has("phone"))
 	dm.db.query("SELECT * FROM CONTACT;")
 	var c: Dictionary = dm.db.query_result[0]
 	check("contact stored and linked", int(c.participant_id) == int(p.participant_id) and c.email == "player@example.com" and c.phone == "0123456789")
 	check("DatabaseManager remembers participant", dm.participant_id == int(p.participant_id) and dm.participant_code == p.participant_code)
+
+	ob.get_node("%FollowUp").button_pressed = false
+	ob._code = dm.new_participant_code()
+	ob.set_malay(true)
+	ob._finish()
+	dm.db.query("SELECT * FROM PARTICIPANT ORDER BY participant_id DESC;")
+	var ms: Dictionary = dm.db.query_result[0]
+	check("Malay consent is recorded, answers stay in English", ms.consent_version == ob.CONSENT_VERSION + "-ms" and ms.gender == "Male")
+	check("no contact row without follow-up consent", _count(dm, "PARTICIPANT") == 2 and _count(dm, "CONTACT") == 1)
 
 	ob.queue_free()
 	dm.db.close_db()
