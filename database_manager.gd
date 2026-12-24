@@ -143,8 +143,8 @@ var dev_start_step := 0
 
 const CODE_CHARS := "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no 0/O/1/I, easy to read out
 
-## Writes consent, demographics and contact in one transaction. Returns the new participant_id.
-func create_participant(consent_version: String, demo: Dictionary, email: String, phone: String) -> int:
+## A random code nobody has yet.
+func new_participant_code() -> String:
 	var code := ""
 	while true:
 		code = "TD-"
@@ -153,14 +153,21 @@ func create_participant(consent_version: String, demo: Dictionary, email: String
 		db.query_with_bindings("SELECT 1 FROM PARTICIPANT WHERE participant_code = ?;", [code])
 		if db.query_result.is_empty():
 			break
+	return code
+
+## Writes consent, demographics and contact in one transaction. Returns the new participant_id.
+## No CONTACT row is written when both email and phone are empty (follow-up declined).
+func create_participant(consent_version: String, demo: Dictionary, email: String, phone: String,
+		code: String = new_participant_code()) -> int:
 	db.query("BEGIN;")
 	db.query_with_bindings(
 		"INSERT INTO PARTICIPANT (participant_code, consent_version, age, gender, kulliyyah, year_of_study, nationality) VALUES (?, ?, ?, ?, ?, ?, ?);",
 		[code, consent_version, demo.get("age"), demo.get("gender"), demo.get("kulliyyah"),
 		 demo.get("year_of_study"), demo.get("nationality")])
 	var id: int = db.get_last_insert_rowid()
-	db.query_with_bindings("INSERT INTO CONTACT (participant_id, email, phone) VALUES (?, ?, ?);",
-		[id, email if email != "" else null, phone if phone != "" else null])
+	if email != "" or phone != "":
+		db.query_with_bindings("INSERT INTO CONTACT (participant_id, email, phone) VALUES (?, ?, ?);",
+			[id, email if email != "" else null, phone if phone != "" else null])
 	db.query("COMMIT;")
 	participant_id = id
 	participant_code = code

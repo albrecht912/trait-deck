@@ -1,6 +1,6 @@
 # TraitDeck — Feature Tracker
 
-Updated by Claude after each work session. Last update: 2026-12-23.
+Updated by Claude after each work session. Last update: 2026-12-25.
 
 **Legend**
 - ✅ Done: implemented, tested and committed, nothing left for you
@@ -31,7 +31,7 @@ Things already built where the final say is yours. Tick them off here (or tell m
 
 **Text (you're writing the story; these will change)**
 - [ ] **Script rewrite (Google Doc section 5), in the game since 2026-12-23. Review it in play.** Every line, card, reply, item, objective and background line, plus the trait value of every option. Story fixes: wrong turn inside IIUM instead of the Gombak roundabout, pouch under folded clothes, nasi goreng kampung. "Keep the wipes" and "save the umbrella" now score too. The trait values are recommendations: check them with your supervisor or against the BFI-2. Haris's extra trait-based lines and the results summary (`trait_profile.gd`) were rewritten to match on 2026-12-23 and added to the end of section 5. The ICC line is still the old text. The question card and long words on cards now shrink to fit.
-- [ ] Onboarding pages: study info, consent, "Before You Begin" (`PAGES` in `scenes/ui/onboarding.gd`). Placeholders: `[RESEARCHER: duration]`, `[RESEARCHER: name and email]`, `[RESEARCHER: confirm age requirement]`. Wording should match your ethics approval
+- [ ] Onboarding pages: study info, consent, "Before You Begin" (`PAGES` in `scenes/ui/onboarding.gd`). Reworded 2026-12-25 around the PDPA principles (notice, choice, retention, access). Fill in `DETAILS` at the top of that file: name and email, duration, how long data is kept. Malay version since 2026-12-25 (`scenes/ui/onboarding_ms.gd`, "Bahasa Melayu" button at the top right): have a fluent speaker check it, and fill in `keep_until_ms` too. Age is now 18 or above on both the consent page and the age box; confirm it. Wording should match your ethics approval
 - [ ] Reflection questions and their 1 / 5 labels (`QUESTIONS` in `scenes/ui/chapter_eval.gd`)
 - [ ] The whole flow now lives in `scenes/story.gd` (`STEPS`): room, choice, act title, mood, HUD clock/objective/monologue, and the cutscene lines (`intro`, `pre`, `after_qte`, `post`). The cutscene lines are drafted from your Google Doc. Please read them through
 - [ ] Choice situation text (`context_text` in `data/seed.json` ITEM 101–117). I wrote these short versions from the doc's scene descriptions
@@ -50,7 +50,8 @@ Things already built where the final say is yours. Tick them off here (or tell m
 
 **Decisions**
 - [ ] Demographic fields and options match your ethics form (`GENDERS`, `KULLIYYAHS`, `YEARS`, `NATIONALITIES` in `onboarding.gd`)
-- [ ] Contact details: currently at least one of email/phone is required
+- [ ] Contact details: optional since 2026-12-25, behind their own unticked box; at least one of email/phone once ticked. People who skip it can't be invited to the follow-up, so check this suits the study
+- [ ] The privacy page promises these, so make sure you can keep them: delete data when asked and at the end of the period, explain the scoring afterwards, share nothing outside the research team
 - [x] Card order: shuffled for every choice (your call). Each card_choice log records the order shown (`shown` in `metadata_json`)
 - [ ] Cutscenes are dialogue with letterbox bars over the room. Since 2026-12-19 the laid-out scenes also act out each card (walks, sitting, claps, close-up camera shots; story keys `moves`, `arrive`, `shots`, `claps`, `midway`)
 - [ ] Sports centre room is no longer used (the new story has no scene there); icc_outside is no longer used either (Act II opens on `left_side_mosque`)
