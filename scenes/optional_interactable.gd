@@ -37,7 +37,6 @@ func _ready() -> void:
 		add_child(model)
 		FloorSnap.snap(self, model)
 		set_meta("anim", CharacterAnimator.attach(model))  # story "moves" can walk and pose it
-	$Label3D.text = line.get_slice("|", 0)
 
 ## "line" may hold several lines split by "|" (filler chatter): each Talk shows the next one.
 func _next_line() -> String:
@@ -70,7 +69,4 @@ func interact(player) -> void:
 		if yes:
 			InventoryManager.consume(requires_item)
 		answered = shown
-	$Label3D.text = answered if answered != "" else _next_line()
-	$Label3D.visible = true
-	await get_tree().create_timer(4.0).timeout
-	$Label3D.visible = false
+	SpeechBubble.say(self, interact_id, answered if answered != "" else _next_line())

@@ -32,6 +32,21 @@ func _initialize() -> void:
 			for it in seed["ITEM"]:
 				if int(it["item_id"]) == st["item"]:
 					add.call("", it["context_text"], "step %d %s choice %d" % [i + 1, room, st["item"]])
+	# Background lines: speech bubbles (speaker = node name) and press-E lines (speaker = interact_id).
+	var replies: Dictionary = load("res://scenes/story.gd").RESPONSES
+	for card_id in replies:
+		for l: Array in replies[card_id]:
+			add.call(l[0], l[1], "reply card %d" % card_id)
+	var rooms := {}
+	for st: Dictionary in steps:
+		rooms[st["room"]] = true
+	for path: String in rooms:
+		var room: Node = load(path).instantiate()
+		for n in room.find_children("*", "Area3D", true, false):
+			if "interact_id" in n:
+				for text: String in Array(n.line.split("|")) + [n.yes_line, n.no_line]:
+					add.call(n.interact_id, text, "press E %s" % path.get_file().get_basename())
+		room.free()
 	var haris: Dictionary = load("res://trait_profile.gd").HARIS_LINES
 	for item_id in haris:
 		for trait_key in haris[item_id]:

@@ -25,6 +25,18 @@ func _initialize() -> void:
 	v.stop()
 	check("stop clears", not v.is_speaking())
 
+	# Bubbles and press-E lines play quieter than main dialogue, which cuts them off.
+	check("unrecorded background line is silent", v.murmur("HARIS", "never recorded line") == 0.0)
+	var f := FileAccess.open("res://sounds/voice/lines.csv", FileAccess.READ)
+	var rec: PackedStringArray = f.get_csv_line()
+	while rec[3] != "yes":
+		rec = f.get_csv_line()
+	v.speak(rec[1], rec[4])
+	check("background line has a length", v.murmur(rec[1], rec[4]) > 0.0)
+	check("background line is quieter", v._background.playing and v._background.volume_db < v._player.volume_db - 5.0)
+	v.stop()
+	check("stop also ends the background line", not v._background.playing)
+
 	# Export covers every story line.
 	var steps: Array = load("res://scenes/story.gd").STEPS
 	var n := 0

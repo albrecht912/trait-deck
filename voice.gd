@@ -14,11 +14,14 @@ const EXTENSIONS := ["ogg", "wav", "mp3"]
 ## Placeholder TTS: each speaker gets a fixed voice/pitch so characters sound distinct.
 const TTS_PITCH := {"narrator": 1.0, "you": 1.05, "haris": 0.9}
 const TTS_RATE := 1.05
+## Speech bubbles and press-E lines sit this far under the main dialogue.
+const BACKGROUND_DB := -10.0
 
 var enabled := true
 var volume := 0.9  ## 0–1, recordings and TTS
 
 var _player := AudioStreamPlayer.new()
+var _background := AudioStreamPlayer.new()
 var _queue: Array = []  ## [[speaker, text], ...] waiting after the current line
 var _busy := false
 var _tts_voices: PackedStringArray = []
@@ -27,6 +30,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_player.bus = &"Voice"
 	add_child(_player)
+	_background.bus = &"Voice"
+	add_child(_background)
 	_player.finished.connect(_next)
 	if _tts_ok():
 		_tts_voices = DisplayServer.tts_get_voices_for_language("en")
@@ -70,7 +75,23 @@ func queue(speaker: String, text: String) -> void:
 	if not _busy:
 		_next()
 
+## Plays a bubble or press-E line quietly; main dialogue cuts it off. Returns its length in seconds,
+## or 0 if it isn't recorded: these lines have no text-to-speech fallback.
+func murmur(speaker: String, text: String) -> float:
+	_background.stop()
+	var path := recording_path(speaker, text)
+	if not enabled or path == "":
+		return 0.0
+	_background.stream = load(path)
+	_background.volume_db = linear_to_db(volume) + BACKGROUND_DB
+	_background.play()
+	return _background.stream.get_length()
+
+func stop_murmur() -> void:
+	_background.stop()
+
 func stop() -> void:
+	_background.stop()
 	_queue.clear()
 	_busy = false
 	_player.stop()
@@ -80,6 +101,7 @@ func stop() -> void:
 ## Holds the current line while the game is paused, and carries on afterwards.
 func set_paused(on: bool) -> void:
 	_player.stream_paused = on
+	_background.stream_paused = on
 	if _tts_ok():
 		if on:
 			DisplayServer.tts_pause()

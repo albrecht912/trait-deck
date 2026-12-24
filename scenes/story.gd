@@ -85,7 +85,7 @@ class_name Story
 ## "card:<id>,<id>" on the card just played.
 ## ==========================================
 
-## NPC replies to a played card, shown as speech bubbles over the speaker (no voice), after the
+## NPC replies to a played card, shown as speech bubbles over the speaker (spoken quietly), after the
 ## card slides away and before the step's "post" cutscene. Keyed by card_id in data/seed.json
 ## (item id * 10 + option: a=1, b=2, c=3, d=4; a bag card is the last number). Each line is
 ## [speaker, text], where speaker is the node name of the NPC in the current room or the step's
@@ -589,7 +589,7 @@ const STEPS: Array[Dictionary] = [
 		"spawn": [Vector3(0, 0, 4.2), 180.0],
 		"dress": "formal",
 		"rows": {"fill": 0.5, "empty": [Vector2(-1.2, -0.1), Vector2(-1.9, -0.1)]},
-		"cast": {"Haris": ["haris", Vector3(0.45, 0, 4.65), 180.0], "Facilitator": ["facilitator_m", Vector3(1.3, 0, -5.5), 0.0, "gait:_stack"]},
+		"cast": {"Haris": ["haris", Vector3(0.45, 0, 4.65), 180.0], "Facilitator": ["facilitator_f", Vector3(1.3, 0, -5.5), 0.0, "gait:_stack"]},
 		"hold_shot": true,
 		"opening": [[["Wait", 3.2]]],
 		"follow": "Haris",
@@ -603,7 +603,7 @@ const STEPS: Array[Dictionary] = [
 		],
 		"moves": {
 			1081: [  # A: take half the stack, hand them out down the aisle row by row
-				[HALL_BOTH, ["Player", [Vector3(-0.45, 0, -0.3)], "pose:stand_take", 90.0], ["Facilitator", [], "pose:stand_handout", -80.0]],
+				[HALL_BOTH, ["Player", [Vector3(-0.65, 0, -0.3)], "pose:stand_take", 90.0], ["Facilitator", [], "pose:stand_handout", -80.0]],
 				[["Wait", 0.6]],
 				[["Gait", "Player", "_stack"], ["Facilitator", [], "pose:stand_nod", -80.0]],
 				[["Shot", Vector3(1.0, 1.7, 0.3), Vector3(-0.8, 0.6, 2.3), "cut"], ["Player", [Vector3(-0.35, 0, 1.9)], "pose:stand_handout", -90.0], ["Go", "Facilitator", [Vector3(0.6, 0, -0.5), Vector3(0.6, 0, -4.5)]]],
@@ -615,7 +615,7 @@ const STEPS: Array[Dictionary] = [
 				[["Player", [], "pose:stand_handout", 90.0], ["Wait", 0.9]],
 			],
 			1082: [  # B: take a few sitting down and pass them round your spot
-				[["Shot", Vector3(-1.6, 1.15, -1.6), Vector3(-0.8, 0.7, -0.15), "cut"], ["Facilitator", [Vector3(-0.55, 0, -0.35)], "pose:stand_handout", -90.0], ["Player", [], "pose:sit_reach", 110.0]],
+				[["Shot", Vector3(-1.6, 1.15, -1.6), Vector3(-0.8, 0.7, -0.15), "cut"], ["Facilitator", [Vector3(-0.2, 0, -0.35)], "pose:stand_handout", -90.0], ["Player", [], "pose:sit_reach", 110.0]],
 				[["Wait", 0.9]],
 				[HALL_BOTH, ["Go", "Facilitator", [Vector3(0.1, 0, 0.6), Vector3(0.1, 0, 4.6)]], ["Player", [], "pose:sit_handout", 0.0]],
 				[["Wait", 1.2]],
@@ -628,7 +628,7 @@ const STEPS: Array[Dictionary] = [
 				[["Wait", 2.4]],
 				[["Haris", [], "pose:sit_soften", 150.0], ["Player", [], "pose:sit_nod", 200.0], ["Wait", 2.0]],
 			],
-			1084: [  # D: head down over your phone while he moves on
+			1084: [  # D: head down over your phone while she moves on
 				[["Shot", Vector3(-1.75, 1.0, -1.35), Vector3(-1.0, 0.65, 0.1), "cut"], ["Player", [], "pose:sit_phone", 180.0], ["Facilitator", [], "pose:stand_weary", -80.0]],
 				[["Wait", 1.0]],
 				[["Facilitator", [Vector3(0.1, 0, 4.6)], "exit", 0.0], ["Pan", Vector3(-1.6, 0.95, -1.1), Vector3(-1.2, 0.6, -0.1), 3.0]],

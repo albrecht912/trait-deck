@@ -4,8 +4,8 @@ extends CanvasLayer
 ## ==========================================
 ## SpeechBubble.gd
 ## One line of NPC dialogue in a bubble that follows the speaker on screen, above their head.
-## No voice. Closes after a reading-time delay, or sooner on E / Space / Enter / click.
-## Usage: set target + text, add to the tree, await finished (see SessionManager._npc_say).
+## Spoken quietly (Voice.murmur). Closes after a reading-time delay or once the line is spoken,
+## or sooner on E / Space / Enter / click. Usage: SpeechBubble.say(node, speaker, text), then await its finished signal if you need to.
 ## ==========================================
 
 signal finished
@@ -17,6 +17,7 @@ const TAIL := 14.0       # tail height in pixels
 const MAX_W := 420.0
 
 var target: Node3D
+var speaker := ""
 var text := ""
 
 var _left := 0.0
@@ -24,6 +25,15 @@ var _closing := false
 var _box := PanelContainer.new()
 var _label := Label.new()
 var _tail := Polygon2D.new()
+
+static func say(over: Node3D, who: String, what: String) -> SpeechBubble:
+	var bubble := SpeechBubble.new()
+	bubble.target = over
+	bubble.speaker = who
+	bubble.text = what
+	bubble.finished.connect(bubble.queue_free, CONNECT_ONE_SHOT)
+	over.get_tree().root.add_child(bubble)
+	return bubble
 
 func _ready() -> void:
 	layer = 40  # under cutscenes (50) and pause (100)
@@ -52,7 +62,7 @@ func _ready() -> void:
 	_tail.color = Palette.CREAM
 	root.add_child(_tail)
 
-	_left = SECS_BASE + text.length() * SECS_PER_CHAR
+	_left = maxf(SECS_BASE + text.length() * SECS_PER_CHAR, Voice.murmur(speaker, text) + 0.3)
 	root.modulate.a = 0.0
 	create_tween().tween_property(root, "modulate:a", 1.0, 0.2)
 	_follow()
@@ -73,6 +83,7 @@ func close() -> void:
 	if _closing:
 		return
 	_closing = true
+	Voice.stop_murmur()
 	var t := create_tween()
 	t.tween_property(get_child(0), "modulate:a", 0.0, 0.15)
 	t.finished.connect(finished.emit)
