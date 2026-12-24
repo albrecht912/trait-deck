@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bgjr60w2ku03n" path="res://scenes/floor_snap.gd" id="snap_fs"]
 [ext_resource type="PackedScene" path="res://assets/characters/crowd_student_a.glb" id="chr_a"]
 [ext_resource type="PackedScene" path="res://assets/characters/crowd_student_c.glb" id="chr_c"]
+[ext_resource type="PackedScene" path="res://scenes/tube_light.tscn" id="light_fixture"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_vi2ji"]
 cell_size = 0.1
@@ -99,5 +100,29 @@ script = ExtResource("snap_fs")
 [node name="Friend3" parent="ChattingGroup" instance=ExtResource("chr_a")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1.4)
 script = ExtResource("snap_fs")
+
+[node name="LightFixture0" parent="." instance=ExtResource("light_fixture")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10, 3.4, -7.5)
+
+[node name="LightFixture1" parent="." instance=ExtResource("light_fixture")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10, 3.4, -0.5)
+
+[node name="LightFixture2" parent="." instance=ExtResource("light_fixture")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10, 3.4, 5)
+
+[node name="LightFixture3" parent="." instance=ExtResource("light_fixture")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 10, 3.4, -5)
+
+[node name="LightFixture4" parent="." instance=ExtResource("light_fixture")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 10, 3.4, 1.5)
+
+[node name="LightFixture5" parent="." instance=ExtResource("light_fixture")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 10, 3.4, 5.8)
+
+[node name="LightFixture6" parent="." instance=ExtResource("light_fixture")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4, 3.7, -10)
+
+[node name="LightFixture7" parent="." instance=ExtResource("light_fixture")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 4, 3.7, -10)
 
 [connection signal="body_entered" from="ActiveWaypoint/Area3D" to="." method="_on_area_3d_body_entered"]

@@ -47,13 +47,13 @@ func _initialize() -> void:
 	rl.set_scores(scores(5.0), "storm")
 	rl._next_strike = 999.0
 	run(rl, 6.0)
-	check("story mood overrides the trait sun", absf(sun.light_energy - RL.MOOD_LIGHT["storm"][1]) < 0.02)
+	check("story mood overrides the trait sun", absf(sun.light_energy - RL.MOOD_LIGHT["storm"]["sun"][1]) < 0.02)
 	rl.set_scores(scores(), "")
 	run(rl, 6.0)
 	var calm: float = sun.light_energy
 	rl.set_cutscene(true)
 	run(rl, 6.0)
-	check("cutscene dims the world", sun.light_energy < calm * 0.8)
+	check("cutscene dims the world", absf(sun.light_energy - calm * RL.CUTSCENE_DIM) < 0.02)
 	rl.set_cutscene(false)
 	rl.set_crisis(true)
 	run(rl, 6.0)
@@ -94,6 +94,14 @@ func _initialize() -> void:
 	player.global_position = lamp_pos
 	run(rl, 4.0)
 	check("lamps glow as you walk up", lamp.light_energy > far_glow + 0.3)
+	# Every step has a light of its own, and a new room starts in it instead of easing over.
+	for st: Dictionary in load("res://scenes/story.gd").STEPS:
+		check("light for %s exists" % st["beat"][0], RL.MOOD_LIGHT.has(st.get("mood", "")))
+	rl.begin_room(room, player, "night_hall")
+	rl.set_scores(scores(), "night_hall")
+	check("a new room starts in its own light", is_equal_approx(rl._energy, RL.MOOD_LIGHT["night_hall"]["sun"][1]))
+	check("an indoor room is lit from above, not by the sun", rl._ceiling != null and rl._ceiling.shadow_enabled and not sun.shadow_enabled)
+	check("windows are dark at night", room.find_child("SlideGlass0", true, false).get_active_material(0).albedo_color.v < 0.3)
 	room.free()
 	rl._process(0.05)
 	check("survives the room being swapped out", true)

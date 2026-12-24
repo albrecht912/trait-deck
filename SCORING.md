@@ -155,13 +155,22 @@ contrast     = lerp(0.95, 1.1, tC)
 ambient tint = cool grey (0.72, 0.76, 0.85) → warm (0.92, 0.78, 0.64)  by tA
 ```
 
-These targets are recomputed on every room load and after every card, and the light eases towards them (`EASE` = 1.5, about 1.5 s to settle). On steps with a story `mood`, `MOOD_LIGHT` sets the sun instead; saturation, contrast and the ambient tint still follow the traits.
+These targets are recomputed on every room load and after every card, and the light eases towards them (`EASE` = 1.5, about 1.5 s to settle). Every story step also has a light for its place and time (its `mood`, a key of `MOOD_LIGHT`). That sets the sun and the ambient light; the traits then tint it: the ambient tint counts for 30 %, and the trait sun for the step's `traits` share (0 on the steps whose light belongs to the story, 30–40 % on the others):
 
-**Story moments** (multipliers on the sun):
+```
+sun colour = step's colour → trait colour           by share
+sun energy = step's energy × lerp(1, trait energy, share)
+```
+
+Indoors the main light is one soft ceiling light (`ceiling` in `MOOD_LIGHT`), tinted by the same formula; the sun only fills in, without shadows.
+
+Saturation and contrast follow the traits on every step. A new room starts in its own light at once; only changes within a room ease.
+
+**Story moments** (multipliers on the sun and the ceiling light):
 
 | Moment | Effect | Constant |
 |---|---|---|
-| Cutscene playing | sun and ambient × 0.7 | `CUTSCENE_DIM` |
+| Cutscene playing | sun, ceiling light and ambient × 0.88 | `CUTSCENE_DIM` |
 | QTE (crisis) | sun × 0.6 with a ±12 % heartbeat at 1.2 Hz, colour 70 % towards cold blue, one flash at the start | `CRISIS_DIM`, `CRISIS_COLOUR` |
 | After the QTE | warm glow fading over 5 s (up to +25 % energy) | `RELIEF_SEC`, `RELIEF_COLOUR` |
 | Storm mood | a lightning double strike every 6–14 s | `LIGHTNING_EVERY` |
@@ -169,12 +178,12 @@ These targets are recomputed on every room load and after every card, and the li
 **The player in the room:**
 
 ```
-room ambient = base × lerp(0.8, 1.0, explored)        explored = floor cells visited / floor cells   (EXPLORE_START, EXPLORE_CELL = 1.5 m)
-lamp glow    = 1.4 within 2.5 m → resting 0.15 at 8 m (0.6 at rest in the storm or a cutscene)        (LAMP_NEAR / LAMP_FAR)
+room ambient = step's fill × lerp(0.8, 1.0, explored)        explored = floor cells visited / floor cells   (EXPLORE_START, EXPLORE_CELL = 1.5 m)
+lamp glow    = the step's resting glow (`lamps` in `MOOD_LIGHT`) at 8 m → +0.4 within 2.5 m; without one, 0.15 → 1.4        (LAMP_NEAR / LAMP_FAR)
 interactable = 0.6 within 1.6 m → off beyond 4 m                                                       (GLOW_NEAR / GLOW_FAR)
 ```
 
-Lamps are room meshes whose name contains shade, globe, walllamp, lantern or bulb (`LAMP_NAME`).
+Lamps are room meshes whose name contains shade, globe, walllamp, lantern, bulb or tubelight (`LAMP_NAME`).
 
 ## 5. A real run, for scale
 

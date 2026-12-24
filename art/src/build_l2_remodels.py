@@ -655,14 +655,9 @@ def m_cafe(C, O):
         slat_planter(C, "Planter" + side, *g(gx, -4.2), 1.0, 3.0)
     # the last three: the dining-freshmen table, the corner table (Act I-4 cards A/B), one more full table
     for k, (gx, gz, top) in enumerate([(-5.6, -3.2, "gold"), (-5.6, -0.6, "rose"), (5.4, 2.0, "gold"),
-                                       (8.0, 0.4, "rose"), (-3.8, 3.4, "teal"), (-4.95, 1.45, "peach"),
-                                       (-4.85, 5.5, "leaf"), (5.65, 4.4, "teal")]):
+                                       (8.0, 0.4, "rose"), (-4.9, 3.4, "teal"), (-4.95, 1.45, "peach"),
+                                       (-4.85, 5.5, "leaf"), (5.4, 4.4, "teal")]):
         fiber_table(C, f"Table{k}", *g(gx, gz), top=top)
-    x, y = g(5.6, 6.4)  # blue plastic chairs + grey table in the front corner
-    box("PlasticTable", (1.4, 0.8, 0.72), (x, y, 0), "stone", C, bevel=0.03)
-    for k, (sx, sy) in enumerate([(-0.5, -0.6), (0.5, -0.6), (-0.5, 0.6), (0.5, 0.6)]):
-        box(f"PlasticChair{k}", (0.45, 0.45, 0.45), (x + sx, y + sy, 0), "denim", C, bevel=0.06)
-        box(f"PlasticChairBack{k}", (0.45, 0.06, 0.5), (x + sx, y + sy + (0.22 if sy > 0 else -0.22), 0.45), "denim", C, bevel=0.03)
     # food stalls along the back wall, Pak Cik's drink stall, snack kiosk cart (cat treats)
     for k, (gx, accent) in enumerate([(-6.5, "rose"), (-1.5, "gold"), (3.5, "peach")]):
         stall(C, f"Stall{k}", *g(gx, -8.6), w=4.2, accent=accent)
@@ -673,6 +668,7 @@ def m_cafe(C, O):
         box(f"DrinkStall{k}", (w, d, 1.05), (x, y, 0), "oak", C, bevel=0.04)
         box(f"DrinkStallTop{k}", (w + 0.1, d + 0.1, 0.06), (x, y, 1.05), "warmwhite", C, bevel=0.02)
     x, y = g(-0.15, -1.5)
+    box("DrinkStall-colonly", (5.1, 0.8, 1.11), (x, y, 0), "oak", C, bevel=0)  # the cat treats sit on its front right corner
     for i, c in enumerate(("peach", "rose", "gold")):
         cyl(f"DrinkJug{i}", 0.17, 0.5, (x - 0.9 + i * 0.9, y, 1.11), "glass", C, bevel=0.04, verts=12)
         cyl(f"DrinkJugFill{i}", 0.14, 0.3, (x - 0.9 + i * 0.9, y, 1.13), c, C, bevel=0.03, verts=12)

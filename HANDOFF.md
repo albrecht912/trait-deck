@@ -27,7 +27,9 @@ Written 2026-12-22 when the user moved from Opus 5.5 to Opus 5.6. It merges what
   - After any Godot run, if `git status` shows the sqlite DLL changed or deleted, run `git checkout -- "addons/godot-sqlite/bin/~libgdsqlite.windows.template_debug.x86_64.dll"`.
 - **Blender:** the room art lives in `art/src/batch.blend` (plus `hero_room304.blend`). The Assets chat rebuilt rooms from the command line (`art/src/build_*.py`) and also used the Blender MCP. If the user has Blender open on the same `.blend`, tell them to reload it before saving, or it overwrites your rebuild.
 - **Background voice lines:** speech bubbles and press-E lines (79, 2026-12-25) play through `Voice.murmur()`, 10 dB under the main dialogue (`BACKGROUND_DB`), and are cut off by it. Their id's speaker is the NPC's node name or the `interact_id`. No text-to-speech fallback: a changed line is silent until it is re-recorded. Extra voices in VoiceStudio start with "TD"; they need the OmniVoice engine (`engine=omnivoice` on `POST /generate`), CosyVoice refuses designed voices. For male students use "TD Student M" (a clone, steady); the designed "TD Student" drifts high. Yeap is a girl.
+- **Music:** `music.gd` (autoload "Music") crossfades the six tracks in `sounds/music/` and drops 8 dB while anyone speaks. Each story step names its track with `"music"` in `scenes/story.gd`; a step without one (musolla, plaza, prayer hall, foyer, storm, Bai'ah) is silent. Every participant hears the same music whatever they choose, so keep it independent of choices and scores.
 - **Main voice lines:** all 134 are recorded (2026-12-24, VoiceStudio + CosyVoice 3 clones). Voices: narrator and presenter "The Narrator", Haris "Me" (the user's own), player "Kerizz", doctor, senior and queue cutter "Aqil", facilitator and lost freshman "Yeap". For new clips, write IIUM as "eye-eye-you-em" and KICT as "K I C T" in the text sent to the voice.
+- **Lighting (2026-12-25):** every step in `scenes/story.gd` needs a `mood`, a key of `MOOD_LIGHT` in `scenes/reactive_lighting.gd` (sun, fill, ceiling, lamps, night). Lamps are found by mesh name; fixtures are `scenes/wall_sconce.tscn` and `scenes/tube_light.tscn`. Don't put "wall" in a fixture's mesh name: rooms cut away wall meshes near the camera.
 - **Ponytail plugin:** the user switched it off more than once in MAIN, but a resume hook can turn it back on. Follow what the user says most recently.
 - **The user's working style:**
   - For level work, the user sends an annotated screenshot or plan per scene, with marked spawn spots, objectives, rows and paths.
@@ -45,10 +47,10 @@ Written 2026-12-22 when the user moved from Opus 5.5 to Opus 5.6. It merges what
 | `inventory_manager.gd` | Items, names, descriptions. Every collectible is used by a card, a POI or an offer |
 | `scenes/ui/` | `game_hud` (clock card, monologue, pixel portrait, item deck), `hand` (card fan + L9 bag-card flight), `quiz_ui` (dark-screen question panel + four answer bars), `item_popup`, `cutscene_ui`, `speech_bubble`, `qte_ui`, `chapter_eval`, `onboarding`, `settings_menu`, `palette.gd` + `game_theme.tres` |
 | `scenes/optional_interactable.gd` | POIs, including two-way item prompts. "Leave It" doesn't lock the prompt; handing the item over does |
-| `scenes/reactive_lighting.gd`, `scenes/ambience.gd`, `voice.gd`, `settings.gd` | Lighting by trait and mood, per-room ambience, voice playback, settings |
+| `scenes/reactive_lighting.gd`, `scenes/ambience.gd`, `voice.gd`, `music.gd`, `settings.gd` | Lighting by trait and mood, per-room ambience, voice playback, music, settings |
 | `tools/bake_navmeshes.gd` | **Re-run after moving anything in a room.** It carves props out of the walkable area. Don't use the editor's Bake button |
 | `art/src/` | Blender build scripts (`build_l2_rooms.py`, `build_l2_remodels.py`, `l2_rooms_spec.py`, `build_characters.py`…) |
-| `tests/` | 20 headless suites (`extends SceneTree`, PASS/FAIL lines, exit code). Run: `Godot.exe --headless --path . -s res://tests/<name>.gd` |
+| `tests/` | 21 headless suites (`extends SceneTree`, PASS/FAIL lines, exit code). Run: `Godot.exe --headless --path . -s res://tests/<name>.gd` |
 | `SCORING.md` | Every scoring formula and weight, and where to change it |
 | `FEATURES.md` | The tracker: phases, "Waiting on you", the Later list (L1–L11), locations |
 | `docs/l2_review/`, `docs/batch_review/`, `docs/hero_review/` | Render snapshots for the user to review |

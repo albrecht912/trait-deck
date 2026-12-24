@@ -109,7 +109,7 @@ func set_paused(on: bool) -> void:
 			DisplayServer.tts_resume()
 
 func is_speaking() -> bool:
-	return _busy
+	return _busy or _background.playing
 
 func _next() -> void:
 	_busy = false

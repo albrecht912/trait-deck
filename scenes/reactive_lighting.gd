@@ -14,17 +14,39 @@ extends Node
 ## The trait formulas are written out in SCORING.md §4.
 ## ==========================================
 
-## Story moods: [sun colour, sun energy]. Override the trait sun on steps with a "mood".
+## The light of each step's place and time, by the step's "mood" (see Story). The balance follows
+## Animal Crossing: New Horizons: indoors one soft pool of light that fades towards the walls, outdoors
+## a clear sun with coloured shadows and a little haze, at night blue everywhere but by the lamps.
+##   sun      [colour, energy, height in degrees, compass angle (0 = from the camera side, 90 = from the right)]
+##            indoors it only fills in, without shadows
+##   fill     [ambient colour, energy]
+##   traits   how far the trait sun (SCORING.md §4) tints the main light: 0 = the story's light only
+##   ceiling  [colour, energy, optional pool size in place of CEILING_EDGE] of the pool of light over an indoor room: its main light, with the shadows
+##   lamps    [colour, resting energy] of the wall and pillar lights
+##   haze     [colour, density] of the air, outdoors
+##   night    0..1: how dark the sky and the windows are
 const MOOD_LIGHT := {
-	"act1":   [Color(0.62, 0.72, 0.9), 0.7],
-	"golden": [Color(1.0, 0.8, 0.55), 1.1],
-	"storm":  [Color(0.35, 0.42, 0.55), 0.35],
-	"sunset": [Color(1.0, 0.78, 0.52), 1.5],
-	"bright": [Color(1.0, 0.93, 0.78), 1.6],
+	"office":         {"sun": [Color(0.8, 0.88, 1.0), 0.12, 60.0, -35.0], "fill": [Color(0.6, 0.68, 0.84), 0.36], "ceiling": [Color(0.94, 0.96, 1.0), 0.62], "lamps": [Color(0.86, 0.94, 1.0), 0.45]},
+	"dorm":           {"sun": [Color(1.0, 0.95, 0.84), 0.15, 60.0, -35.0], "fill": [Color(0.68, 0.7, 0.8), 0.42], "ceiling": [Color(1.0, 0.94, 0.82), 0.75], "lamps": [Color(1.0, 0.82, 0.55), 0.12]},
+	"dorm_late":      {"sun": [Color(1.0, 0.89, 0.72), 0.12, 50.0, -50.0], "fill": [Color(0.68, 0.64, 0.74), 0.4], "ceiling": [Color(1.0, 0.86, 0.66), 0.68], "lamps": [Color(1.0, 0.82, 0.55), 0.15]},
+	"dusk":           {"sun": [Color(0.45, 0.48, 0.95), 0.12, 45.0, -60.0], "fill": [Color(0.34, 0.36, 0.72), 0.6], "ceiling": [Color(1.0, 0.62, 0.32), 0.7, 0.42], "lamps": [Color(1.0, 0.64, 0.3), 1.2], "night": 0.85},
+	"night_hall":     {"sun": [Color(0.8, 0.76, 0.95), 0.08, 60.0, -20.0], "fill": [Color(0.5, 0.48, 0.64), 0.42], "ceiling": [Color(1.0, 0.86, 0.68), 0.72], "lamps": [Color(1.0, 0.76, 0.46), 0.8], "night": 1.0},
+	"early":          {"sun": [Color(1.0, 0.88, 0.66), 1.1, 34.0, 55.0], "fill": [Color(0.68, 0.74, 0.84), 0.6], "haze": [Color(0.86, 0.9, 1.0), 0.0015], "traits": 0.4},
+	"hall_morning":   {"sun": [Color(1.0, 0.89, 0.72), 0.12, 46.0, 45.0], "fill": [Color(0.66, 0.62, 0.7), 0.42], "ceiling": [Color(1.0, 0.89, 0.72), 0.75], "lamps": [Color(1.0, 0.8, 0.5), 0.6], "traits": 0.4},
+	"hall_noon":      {"sun": [Color(1.0, 0.97, 0.9), 0.18, 62.0, -20.0], "fill": [Color(0.72, 0.72, 0.78), 0.46], "ceiling": [Color(1.0, 0.95, 0.84), 0.8], "lamps": [Color(1.0, 0.84, 0.58), 0.3], "traits": 0.4},
+	"noon":           {"sun": [Color(1.0, 0.95, 0.8), 1.1, 58.0, -40.0], "fill": [Color(0.7, 0.75, 0.84), 0.6], "haze": [Color(0.8, 0.9, 1.0), 0.001], "traits": 0.4},
+	"auditorium":     {"sun": [Color(1.0, 0.9, 0.76), 0.1, 60.0, -20.0], "fill": [Color(0.54, 0.48, 0.58), 0.46], "ceiling": [Color(1.0, 0.86, 0.64), 0.7], "lamps": [Color(1.0, 0.76, 0.44), 0.8], "traits": 0.3},
+	"auditorium_dim": {"sun": [Color(0.84, 0.88, 1.0), 0.12, 60.0, -20.0], "fill": [Color(0.52, 0.54, 0.7), 0.62], "ceiling": [Color(0.96, 0.9, 0.84), 0.8], "lamps": [Color(1.0, 0.76, 0.44), 0.6], "traits": 0.3},
+	"afternoon":      {"sun": [Color(1.0, 0.88, 0.62), 1.1, 42.0, -50.0], "fill": [Color(0.68, 0.72, 0.82), 0.58], "haze": [Color(0.86, 0.92, 1.0), 0.001], "traits": 0.4},
+	"late_morning":   {"sun": [Color(1.0, 0.93, 0.74), 1.0, 50.0, 40.0], "fill": [Color(0.68, 0.74, 0.82), 0.56], "haze": [Color(0.82, 0.92, 1.0), 0.0012], "traits": 0.4},
+	"storm":          {"sun": [Color(0.35, 0.42, 0.55), 0.35, 60.0, -30.0], "fill": [Color(0.5, 0.58, 0.78), 0.6], "haze": [Color(0.46, 0.52, 0.64), 0.03], "lamps": [Color(1.0, 0.84, 0.58), 1.4]},
+	"clinic":         {"sun": [Color(0.88, 0.97, 1.0), 0.1, 60.0, -15.0], "fill": [Color(0.46, 0.56, 0.7), 0.36], "ceiling": [Color(0.94, 1.0, 0.98), 0.58], "lamps": [Color(0.84, 0.97, 1.0), 0.5], "night": 1.0, "traits": 0.3},
+	"bright":         {"sun": [Color(1.0, 0.9, 0.68), 0.2, 50.0, -40.0], "fill": [Color(0.8, 0.7, 0.64), 0.5], "ceiling": [Color(1.0, 0.88, 0.66), 0.95], "lamps": [Color(1.0, 0.8, 0.5), 0.8]},
+	"sunset":         {"sun": [Color(1.0, 0.68, 0.38), 1.25, 32.0, 32.0], "fill": [Color(0.72, 0.58, 0.68), 0.55], "haze": [Color(1.0, 0.72, 0.5), 0.0015]},
 }
 
 const EASE := 1.5            ## higher = faster; ~1.5 s to settle on a new target
-const CUTSCENE_DIM := 0.7    ## sun multiplier while a cutscene plays
+const CUTSCENE_DIM := 0.88    ## sun multiplier while a cutscene plays
 const CRISIS_DIM := 0.6      ## sun multiplier during a QTE
 const CRISIS_COLOUR := Color(0.75, 0.82, 1.0)
 const RELIEF_COLOUR := Color(1.0, 0.85, 0.65)
@@ -32,8 +54,14 @@ const RELIEF_SEC := 5.0
 const LIGHTNING_EVERY := Vector2(6.0, 14.0)  ## seconds between strikes in the storm
 const EXPLORE_START := 0.8   ## ambient multiplier on entering a room; 1.0 once its floor is covered
 const EXPLORE_CELL := 1.5    ## metres; the floor is split into cells this size
-const LAMP_NAME := "(?i)(shade|globe|walllamp|lantern|bulb)"
+const LAMP_NAME := "(?i)(shade|globe|walllamp|lantern|bulb|tubelight)"
 const LAMP_COLOUR := Color(1.0, 0.82, 0.55)
+const LAMP_CROWD := 2.0      ## metres: lamps this close together (strings of bulbs) share one lamp's light
+const CEILING_HIGH := 1.1    ## the ceiling light hangs this many room widths up (there is no ceiling to hit)...
+const CEILING_LEAN := Vector2(-0.3, 0.3)  ## ...and this far to the left and front, so shadows fall away from the camera
+const CEILING_EDGE := 0.62   ## where the pool ends, in room diagonals from its centre
+const WINDOW_NAME := "(?i)^(slideglass|winglass)"  ## glass to the outside, dark at night
+const WINDOW_NIGHT := Color(0.09, 0.11, 0.22)
 const LAMP_NEAR := 2.5       ## metres: full glow
 const LAMP_FAR := 8.0        ## metres: resting glow
 const GLOW_NEAR := 1.6       ## interactable light: full at the E range...
@@ -48,6 +76,7 @@ var _target_energy := 1.0
 var _target_saturation := 1.15
 var _target_contrast := 1.0
 var _target_ambient := Color(0.8, 0.75, 0.7)
+var _target_fill := 1.0
 var _colour := Color.WHITE
 var _energy := 1.0
 var _mood := ""
@@ -63,11 +92,15 @@ var _t := 0.0
 var _player: Node3D
 var _default_sun_basis := Basis()
 var _room_sun: DirectionalLight3D
-var _lamps: Array = []         # [{light: OmniLight3D, mat: StandardMaterial3D or null}]
+var _lamps: Array = []         # [{light: OmniLight3D, mat: StandardMaterial3D or null, share: float}]
 var _glows: Array = []         # [{light: OmniLight3D, node: Node3D}]
 var _walkable := {}            # Vector2i cell -> true
 var _visited := {}
 var _ambient_mult := 1.0
+var _new_room := false
+var _ceiling: SpotLight3D       # an indoor room's main light, or null
+var _target_ceiling := [Color.WHITE, 0.0]
+var _lamp_rest := -1.0         # the look's resting lamp glow; -1 = the default
 var _base_ambient_energy := 1.0
 
 func setup(p_sun: DirectionalLight3D, p_env: Environment) -> void:
@@ -105,15 +138,31 @@ static func trait_targets(scores: Dictionary) -> Dictionary:
 func set_scores(scores: Dictionary, mood: String) -> void:
 	var t := trait_targets(scores)
 	_mood = mood
+	_target_colour = t["sun_colour"]
+	_target_energy = t["sun_energy"]
+	_target_ambient = t["ambient"]
+	_target_fill = 1.0
 	if MOOD_LIGHT.has(mood):
-		_target_colour = MOOD_LIGHT[mood][0]
-		_target_energy = MOOD_LIGHT[mood][1]
-	else:
-		_target_colour = t["sun_colour"]
-		_target_energy = t["sun_energy"]
+		var look: Dictionary = MOOD_LIGHT[mood]
+		var share: float = look.get("traits", 0.0)
+		_target_colour = look["sun"][0].lerp(_target_colour, share)
+		_target_energy = look["sun"][1] * lerpf(1.0, _target_energy, share)
+		if look.has("ceiling"):
+			_target_ceiling = [look["ceiling"][0].lerp(t["sun_colour"], share), look["ceiling"][1] * lerpf(1.0, t["sun_energy"], share)]
+		_target_ambient = look["fill"][0].lerp(_target_ambient, 0.3)
+		_target_fill = look["fill"][1]
 	_target_saturation = t["saturation"]
 	_target_contrast = t["contrast"]
-	_target_ambient = t["ambient"]
+	if _new_room:  # a new place starts in its own light; only changes within it are eased
+		_new_room = false
+		_colour = _target_colour
+		_energy = _target_energy
+		if _ceiling:
+			_ceiling.light_color = _target_ceiling[0]
+			_ceiling.light_energy = _target_ceiling[1]
+		if env:
+			env.ambient_light_color = _target_ambient
+			env.ambient_light_energy = _base_ambient_energy * _ambient_mult * _target_fill
 	print("[TraitDeck] Lighting → mood=%s | color=%s | energy=%.2f"
 		% [mood if mood != "" else "traits", _target_colour, _target_energy])
 
@@ -140,8 +189,10 @@ func flash(strength := 2.0) -> void:
 ## ==========================================
 
 ## Call once the room is in the tree and the player is at the spawn point.
-func begin_room(room: Node3D, player: Node3D) -> void:
+func begin_room(room: Node3D, player: Node3D, mood := "") -> void:
+	var look: Dictionary = MOOD_LIGHT.get(mood, {})
 	_player = player
+	_new_room = true
 	_lamps.clear()
 	_glows.clear()
 	_visited.clear()
@@ -158,19 +209,29 @@ func begin_room(room: Node3D, player: Node3D) -> void:
 		_room_sun.visible = false
 	else:
 		sun.global_basis = _default_sun_basis
+	if look:
+		sun.global_basis = Basis.from_euler(Vector3(deg_to_rad(-look["sun"][2]), deg_to_rad(look["sun"][3]), 0.0))
+	sun.shadow_enabled = not look.has("ceiling")
+	_ceiling = _add_ceiling(room, look["ceiling"][2] if look["ceiling"].size() > 2 else CEILING_EDGE) if look.has("ceiling") else null
+	_darken_windows(room, look.get("night", 0.0))
+	var lamp_colour: Color = look["lamps"][0] if look.has("lamps") else LAMP_COLOUR
+	_lamp_rest = look["lamps"][1] if look.has("lamps") else -1.0
 
 	var name_re := RegEx.create_from_string(LAMP_NAME)
 	for m: MeshInstance3D in room.find_children("*", "MeshInstance3D", true, false):
 		if name_re.search(m.name) == null or not m.is_visible_in_tree():
 			continue
-		var light := _omni(room, (m.global_transform * m.get_aabb()).get_center(), LAMP_COLOUR, 5.0)
+		var light := _omni(room, (m.global_transform * m.get_aabb()).get_center(), lamp_colour, 5.0)
 		var mat := m.get_active_material(0)
 		if mat is StandardMaterial3D:
 			mat = mat.duplicate()
 			mat.emission_enabled = true
-			mat.emission = LAMP_COLOUR
+			mat.emission = lamp_colour
 			m.material_override = mat
-		_lamps.append({"light": light, "mat": mat if mat is StandardMaterial3D else null})
+		_lamps.append({"light": light, "mat": mat if mat is StandardMaterial3D else null, "share": 1.0})
+	for lamp in _lamps:
+		lamp["share"] = 1.0 / _lamps.filter(func(o: Dictionary) -> bool:
+			return o["light"].global_position.distance_to(lamp["light"].global_position) < LAMP_CROWD).size()
 	for n: Node3D in get_tree().get_nodes_in_group("interactable"):
 		if room.is_ancestor_of(n):
 			_glows.append({"light": _omni(room, n.global_position + Vector3.UP * 0.9, Palette.CREAM, 2.2), "node": n})
@@ -210,6 +271,36 @@ func explored() -> float:
 	if _walkable.is_empty():
 		return 1.0
 	return float(_visited.size()) / _walkable.size()
+
+## One big soft light high over the room, brightest in the middle.
+func _add_ceiling(room: Node3D, edge: float) -> SpotLight3D:
+	var b: AABB = room.room_bounds
+	var floor_mid := b.get_center()
+	var wide := maxf(b.size.x, b.size.z)
+	var high := wide * CEILING_HIGH
+	var spot := SpotLight3D.new()
+	spot.shadow_enabled = true
+	spot.shadow_blur = 2.0
+	spot.light_specular = 0.2
+	spot.spot_range = high * 3.0
+	spot.spot_attenuation = 0.0
+	spot.spot_angle = rad_to_deg(atan(Vector2(b.size.x, b.size.z).length() * edge / high))
+	room.add_child(spot)
+	spot.global_position = floor_mid + Vector3(CEILING_LEAN.x * wide, high, CEILING_LEAN.y * wide)
+	spot.look_at(floor_mid)
+	return spot
+
+func _darken_windows(room: Node3D, night: float) -> void:
+	if night <= 0.0:
+		return
+	var name_re := RegEx.create_from_string(WINDOW_NAME)
+	for m: MeshInstance3D in room.find_children("*", "MeshInstance3D", true, false):
+		var mat := m.get_active_material(0) as StandardMaterial3D
+		if mat and name_re.search(m.name):
+			mat = mat.duplicate()
+			mat.albedo_texture = null
+			mat.albedo_color = Color(0.6, 0.8, 0.92).lerp(WINDOW_NIGHT, night)
+			m.material_override = mat
 
 func _omni(room: Node3D, at: Vector3, colour: Color, reach: float) -> OmniLight3D:
 	var light := OmniLight3D.new()
@@ -257,6 +348,9 @@ func _process(delta: float) -> void:
 	_energy = lerpf(_energy, _target_energy * mult, k)
 	sun.light_color = _colour
 	sun.light_energy = _energy + _flash
+	if _ceiling and is_instance_valid(_ceiling):
+		_ceiling.light_color = _ceiling.light_color.lerp(_target_ceiling[0], k)
+		_ceiling.light_energy = lerpf(_ceiling.light_energy, _target_ceiling[1] * mult, k)
 
 	# Layer 3: exploration brightens the room; lamps and interactables glow by distance.
 	if _player and is_instance_valid(_player):
@@ -270,10 +364,10 @@ func _process(delta: float) -> void:
 			if not is_instance_valid(lamp["light"]) or not lamp["light"].is_inside_tree():
 				continue  # the room was swapped out (removed now, freed later); begin_room() refills these
 			var near := 1.0 - clampf((p.distance_to(lamp["light"].global_position) - LAMP_NEAR) / (LAMP_FAR - LAMP_NEAR), 0.0, 1.0)
-			var glow := lerpf(0.15 + 0.45 * dark, 1.4, near)
-			lamp["light"].light_energy = lerpf(lamp["light"].light_energy, glow, k)
+			var glow := lerpf(0.15 + 0.45 * dark, 1.4, near) if _lamp_rest < 0.0 else _lamp_rest + 0.4 * near
+			lamp["light"].light_energy = lerpf(lamp["light"].light_energy, glow * lamp["share"], k)
 			if lamp["mat"]:
-				lamp["mat"].emission_energy_multiplier = lamp["light"].light_energy * 1.5
+				lamp["mat"].emission_energy_multiplier = lamp["light"].light_energy / lamp["share"] * 1.5
 		for g in _glows:
 			if not is_instance_valid(g["light"]) or not g["light"].is_inside_tree():
 				continue
@@ -286,4 +380,4 @@ func _process(delta: float) -> void:
 		env.adjustment_saturation = lerpf(env.adjustment_saturation, 0.0 if grey else _target_saturation, k)
 		env.adjustment_contrast = lerpf(env.adjustment_contrast, _target_contrast, k)
 		env.ambient_light_color = env.ambient_light_color.lerp(_target_ambient, k)
-		env.ambient_light_energy = lerpf(env.ambient_light_energy, _base_ambient_energy * _ambient_mult * (CUTSCENE_DIM if _cutscene else 1.0), k)
+		env.ambient_light_energy = lerpf(env.ambient_light_energy, _base_ambient_energy * _ambient_mult * _target_fill * (CUTSCENE_DIM if _cutscene else 1.0), k)
