@@ -309,6 +309,10 @@ func _fetch_cards(item_id: int) -> void:
 	DatabaseManager.db.query(cards_sql)
 	_current_card_rows = DatabaseManager.db.query_result.filter(
 		func(r): return r["requires_item"] == null or InventoryManager.has(r["requires_item"]))
+	for row in _current_card_rows:  # its strongest trait (highest value, then first listed), for the card's corner colour
+		DatabaseManager.db.query_with_bindings("SELECT domain_id FROM CARD_EFFECT WHERE card_id = ? ORDER BY value DESC, rowid LIMIT 1;", [row["card_id"]])
+		for effect in DatabaseManager.db.query_result:
+			row["top_trait"] = effect["domain_id"]
 	_current_card_rows.shuffle()  # the doc lists the anxious option last; shuffle so order can't cue it
 	print("[TraitDeck] Cached %d card options for item_id=%d." % [_current_card_rows.size(), item_id])
 

@@ -52,6 +52,7 @@ material = SubResource("ShaderMaterial_opj8w")
 layout_mode = 0
 offset_right = 149.99304
 offset_bottom = 210.00127
+texture_filter = 4
 texture = ExtResource("3_ci03s")
 
 [node name="AnswerLabel" type="Label" parent="CardBackground" unique_id=1937504643]
@@ -67,37 +68,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 2
 clip_text = true
-
-[node name="LikertValTopLeft" type="Label" parent="CardBackground" unique_id=1477299215]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.059974562
-anchor_top = 0.042869646
-anchor_right = 0.172999
-anchor_bottom = 0.12382202
-offset_top = -5.4359436e-05
-offset_bottom = -5.340576e-05
-theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="LikertValBottomRight" type="Label" parent="CardBackground" unique_id=1116713205]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.833668
-anchor_top = 0.8809397
-anchor_right = 0.947
-anchor_bottom = 0.9620001
-offset_left = 16.95366
-offset_top = 16.998886
-offset_right = 16.907516
-offset_bottom = 16.976212
-rotation = 3.1415927
-theme_override_colors/font_color = Color(0.3176, 0.2549, 0.1216, 1)
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Shadow" type="TextureRect" parent="." unique_id=878228372]
 modulate = Color(0.1608, 0.1294, 0.05882, 1)

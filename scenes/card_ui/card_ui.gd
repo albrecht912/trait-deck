@@ -24,15 +24,8 @@ var card_db_id: int = -1
 # Original sibling index in Hand — used to restore slot order on cancel.
 var hand_index: int = -1
 
-## ==========================================
-## LIKERT VALUE (drives both corner labels)
-## ==========================================
-
-var likert_value: int = -1 :
-	set(value):
-		likert_value = value
-		if is_node_ready():
-			_update_likert_labels()
+# domain_id of this card's strongest trait: picks its corner colour.
+var top_trait: int = 0
 
 ## ==========================================
 ## DRAG TRACKING
@@ -67,7 +60,7 @@ var base_shadow_y_offset: float = 10.0
 ## LABEL PARALLAX TRACKING
 ## ==========================================
 
-# Stores the resting local position of each text label so they can snap back.
+# Stores the resting local position of the text label so it can snap back.
 var base_label_positions: Dictionary = {}
 
 ## ==========================================
@@ -86,8 +79,6 @@ var tween_rot: Tween
 
 # Labels are children of CardBackground.
 @onready var answer_label: Label        = $CardBackground/AnswerLabel
-@onready var likert_top_left: Label     = $CardBackground/LikertValTopLeft
-@onready var likert_bottom_right: Label = $CardBackground/LikertValBottomRight
 @onready var click: AudioStreamPlayer = $Sounds/click
 @onready var fizz: AudioStreamPlayer = $Sounds/fizz
 
@@ -104,10 +95,8 @@ func _ready() -> void:
 
 	# --- Capture resting positions of all text labels for parallax reset ---
 	base_label_positions["answer"]       = answer_label.position
-	base_label_positions["likert_tl"]    = likert_top_left.position
-	base_label_positions["likert_br"]    = likert_bottom_right.position
 
-	_update_likert_labels()
+	card_texture.texture = TraitFrame.card(top_trait)
 	drag_state = DragState.IDLE
 
 ## ==========================================
@@ -187,8 +176,6 @@ func _gui_input(event: InputEvent) -> void:
 	var parallax_offset: Vector2 = Vector2(text_offset_x, text_offset_y)
 
 	answer_label.position      = base_label_positions["answer"]    + parallax_offset
-	likert_top_left.position   = base_label_positions["likert_tl"] + parallax_offset
-	likert_bottom_right.position = base_label_positions["likert_br"] + parallax_offset
 
 func _input(event: InputEvent) -> void:
 	# Track mouse movement globally while dragging.
@@ -229,8 +216,6 @@ func _on_mouse_exited() -> void:
 		tween_rot.tween_property(card_texture.material, "shader_parameter/y_rot", 0.0, 0.5)
 		# Return all text labels to their resting positions.
 		tween_rot.tween_property(answer_label,        "position", base_label_positions["answer"],    0.5)
-		tween_rot.tween_property(likert_top_left,     "position", base_label_positions["likert_tl"], 0.5)
-		tween_rot.tween_property(likert_bottom_right, "position", base_label_positions["likert_br"], 0.5)
 
 	# --- Reset card scale ---
 	tween_hover = create_tween()
@@ -378,8 +363,6 @@ func _set_tilt(x_rot: float, y_rot: float) -> void:
 
 func _reset_label_positions() -> void:
 	answer_label.position        = base_label_positions["answer"]
-	likert_top_left.position     = base_label_positions["likert_tl"]
-	likert_bottom_right.position = base_label_positions["likert_br"]
 
 ## ==========================================
 ## TWEEN CLEANUP HELPER
@@ -390,17 +373,6 @@ func _kill_hover_tweens() -> void:
 		tween_hover.kill()
 	if tween_rot and tween_rot.is_running():
 		tween_rot.kill()
-
-## ==========================================
-## LIKERT LABEL HELPER
-## ==========================================
-
-func _update_likert_labels() -> void:
-	var display_text: String = str(likert_value) if likert_value >= 0 else ""
-	if likert_top_left:
-		likert_top_left.text = display_text
-	if likert_bottom_right:
-		likert_bottom_right.text = display_text
 
 ## ==========================================
 ## DATABASE HELPER

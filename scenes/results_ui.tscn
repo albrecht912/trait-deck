@@ -101,9 +101,9 @@ theme_override_styles/panel = SubResource("sb_scores")
 
 [node name="ScoresGrid" type="GridContainer" parent="CenterContainer/Panel/Margin/MainLayout/Scores"]
 layout_mode = 2
-theme_override_constants/h_separation = 40
+theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 8
-columns = 2
+columns = 3
 
 [node name="E_Title" type="Label" parent="CenterContainer/Panel/Margin/MainLayout/Scores/ScoresGrid"]
 layout_mode = 2

@@ -88,7 +88,7 @@ func populate_hand_with_choices(cards_data_array: Array, bag_from: Dictionary = 
 
 		# Bind database fields.
 		card.card_db_id   = data_packet["card_id"]
-		card.likert_value = i + 1  # corner number = slot in the shuffled hand, not the doc position
+		card.top_trait = data_packet.get("top_trait", 0)
 		card.set_dialogue_text(data_packet["dialogue_text"])
 		card.drop_zone  = drop_zone
 		card.hand_index = i

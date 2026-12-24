@@ -64,6 +64,14 @@ func _initialize() -> void:
 		and bag_card.mouse_filter == Control.MOUSE_FILTER_STOP and not bag_card.top_level)
 	var settled: Array = hand.get_children().filter(func(c): return _is_card(c) and c.drag_state == IDLE)
 	check("all three cards are in the fan", settled.size() == 3)
+	var sm = main.get_node("SessionManager")
+	var tops := {}
+	for item in [101, 112]:
+		sm._fetch_cards(item)
+		for row in sm._current_card_rows:
+			tops[row["card_id"]] = row["top_trait"]
+	check("a card shows its highest trait", tops[1011] == 5 and tops[1013] == 1)
+	check("a tie goes to the trait listed first", tops[1124] == 2)
 	hud.lend_items([])
 	check("after the choice the item is back in the bag", hud._ids.size() == 2)
 	quit(1 if failed else 0)
