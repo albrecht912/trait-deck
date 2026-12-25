@@ -77,7 +77,14 @@ func _initialize() -> void:
 	title.quit_button.grab_focus()
 	await create_timer(0.4).timeout
 	check("highlight follows focus", hl.position.y > start_y + 40.0)
-	check("dev skip shown in debug builds only", title.dev_button.visible == OS.is_debug_build())
+	check("dev mode starts hidden", not title.dev_button.visible)
+	for c in "rikxRiKo":
+		check("still hidden before the code is complete", not title.dev_button.visible)
+		var letter := InputEventKey.new()
+		letter.pressed = true
+		letter.unicode = c.unicode_at(0)
+		title._input(letter)
+	check("typing riko shows dev mode", title.dev_button.visible)
 	title.dev_button.pressed.emit()
 	await process_frame
 	var picker: Node = title.get_child(-1)

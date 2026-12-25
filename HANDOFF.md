@@ -46,14 +46,14 @@ Written 2026-12-22 when the user moved from Opus 5.5 to Opus 5.6. It merges what
 | `scenes/story.gd` | The whole game flow, `STEPS` in play order. The header documents every key: room, item, beat, mood, auto, cast, place, spawn, talk, hide, queue, dress, rows, arrive, shots, fade, follow, midway, props, gait, opening, moves, view, intro, offers, pre, qte, gate, after_qte, quiz, post. It also holds `RESPONSES` (NPC reply bubbles keyed by card id) |
 | `scenes/session_manager.gd` | Runs the steps: loads rooms, runs cutscenes, offers, gates, cast, moves, shots, the quiz, the hand, saving and telemetry |
 | `data/seed.json` | ITEM (choice context text) / CARD_OPTION / CARD_EFFECT. Upserted into SQLite on launch, never deleted. Card id = item × 10 + option (A=1…D=4); a bag card (needs a held item) takes the last number |
-| `database_manager.gd`, `telemetry_tracker.gd`, `trait_profile.gd` | Autoloads: the DB (`user://traitdeck_save.db`), stealth telemetry, scoring/archetypes/results text |
+| `database_manager.gd`, `telemetry_tracker.gd`, `trait_profile.gd` | Autoloads: the DB (`traitdeck_save.db`: beside the `.exe` in an exported game, `user://` in the editor; see `data_dir`; `participant_id` is the TD-XXXXXX code and keys `PARTICIPANT` and `PLAYER_RESPONSE`, and the view `PARTICIPANT_CHOICES` lists each choice in words), stealth telemetry, scoring/archetypes/results text |
 | `inventory_manager.gd` | Items, names, descriptions. Every collectible is used by a card, a POI or an offer |
 | `scenes/ui/` | `game_hud` (clock card, monologue, pixel portrait, item deck), `hand` (card fan + L9 bag-card flight), `quiz_ui` (dark-screen question panel + four answer bars), `item_popup`, `cutscene_ui`, `speech_bubble`, `qte_ui`, `chapter_eval`, `onboarding`, `settings_menu`, `palette.gd` + `game_theme.tres` |
 | `scenes/optional_interactable.gd` | POIs, including two-way item prompts. "Leave It" doesn't lock the prompt; handing the item over does |
 | `scenes/reactive_lighting.gd`, `scenes/ambience.gd`, `voice.gd`, `music.gd`, `settings.gd` | Lighting by trait and mood, per-room ambience, voice playback, music, settings |
 | `tools/bake_navmeshes.gd` | **Re-run after moving anything in a room.** It carves props out of the walkable area. Don't use the editor's Bake button |
 | `art/src/` | Blender build scripts (`build_l2_rooms.py`, `build_l2_remodels.py`, `l2_rooms_spec.py`, `build_characters.py`…) |
-| `tests/` | 21 headless suites (`extends SceneTree`, PASS/FAIL lines, exit code). Run: `Godot.exe --headless --path . -s res://tests/<name>.gd` |
+| `tests/` | 21 headless suites (`extends SceneTree`, PASS/FAIL lines, exit code). Run: `Godot.exe --headless --path . -s res://tests/<name>.gd`. Exception: `test_results.gd` takes a screenshot, so run it without `--headless` |
 | `SCORING.md` | Every scoring formula and weight, and where to change it |
 | `FEATURES.md` | The tracker: phases, "Waiting on you", the Later list (L1–L11), locations |
 | `docs/l2_review/`, `docs/batch_review/`, `docs/hero_review/` | Render snapshots for the user to review |
@@ -65,11 +65,11 @@ Godot executable: `/c/Program Files/Godot/Godot.exe`. Reference photos: `G:\Pict
 
 - **Quit crash:** a coroutine still waiting at quit must not hold script-class-typed locals or a `PackedScene`. Return a `Signal` to await instead, and keep popups untyped. `_cutscene()`, `ItemPopup.choice()` and the quiz all follow this. The same crash came from the "Tip" locals sitting inside `_walk_path`, so quitting during any scripted move crashed; they now live in `_tip()`. If a test exits 139 after all its checks pass, look for this first.
 - **Tests:**
-  - Run the suites one at a time, or give each its own `APPDATA` folder holding a copy of `Godot/app_userdata/TraitDeck/traitdeck_save.db` (checked with 4 at once). Most share `user://traitdeck_save.db`, so parallel runs lock each other out ("Out of bounds get index '0'" in `migrate`).
+  - Run the suites one at a time, or give each its own `APPDATA` folder holding a copy of `Godot/app_userdata/TraitDeck/traitdeck_save.db` (checked with 4 at once). Most share `user://traitdeck_save.db`, so parallel runs lock each other out ("Out of bounds get index '0'" at startup).
   - Lambdas capture arrays by reference. Set `done[0] = false`; don't rebind `done = [false]`.
   - Referencing `CardUI` by name at the top of a test can fail to compile before the main scene loads. Check the script path instead.
   - Headless frames aren't 1/60 s, so time loops with `Time.get_ticks_msec()`.
-- **Dev start:** title menu → DEV: CHAPTER SELECT, or set `DatabaseManager.dev_session = true` and `dev_start_step` before loading `main_scene` in a script.
+- **Dev start:** title menu → type `riko` → DEV: CHAPTER SELECT, or set `DatabaseManager.dev_session = true` and `dev_start_step` before loading `main_scene` in a script.
 - **Baking rewrites every room's `.tscn`.** Restore the ones you didn't change (`git checkout -- <room>`), if they had no other edits.
 - **Don't leave a coroutine awaiting a tween on a node the room swap frees:** it never resumes and crashes Godot on quit. Use `tween_callback` (see `_line_moves_up`).
 - **Navmesh:** collectibles and the ActiveWaypoint are excluded from the bake. POIs (even with hidden capsules) are baked, and `test_collision` requires that. Spawned cast actors aren't carved, so the player walks through them.

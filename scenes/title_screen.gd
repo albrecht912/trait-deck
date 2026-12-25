@@ -9,12 +9,13 @@ const MAIN_SCENE_PATH: String = "res://scenes/main_scene.tscn"
 const DEV_CHAPTERS := preload("res://scenes/ui/dev_chapters.gd")
 const CREDITS := preload("res://scenes/ui/credits_menu.gd")
 const LOGO_MENU_Y := 110.0
+const DEV_CODE := "riko"
 
 @onready var start_button: Button = $Menu/Items/StartButton
 @onready var settings_button: Button = $Menu/Items/SettingsButton
 @onready var credits_button: Button = $Menu/Items/CreditsButton
 @onready var quit_button: Button = $Menu/Items/QuitButton
-## Debug builds only (editor runs, debug exports): pick a chapter, skipping consent/demographics; session saved as "DEV".
+## Hidden until DEV_CODE is typed here: pick a chapter, skipping consent/demographics; session saved as "DEV".
 @onready var dev_button: Button = $Menu/Items/DevButton
 @onready var click: AudioStreamPlayer = $Sounds/click
 @onready var _logo: TextureRect = $TitleLogo
@@ -25,6 +26,7 @@ const LOGO_MENU_Y := 110.0
 @onready var _marker: Control = $Menu/Marker
 
 var menu_open := false
+var _typed := ""
 var _blink: Tween
 
 func _ready() -> void:
@@ -33,9 +35,9 @@ func _ready() -> void:
 	settings_button.pressed.connect(_on_settings_button_pressed)
 	credits_button.pressed.connect(_on_credits_button_pressed)
 	quit_button.pressed.connect(_on_quit_button_pressed)
-	dev_button.visible = OS.is_debug_build()
+	dev_button.hide()
 	dev_button.pressed.connect(_on_dev_button_pressed)
-	$Menu/Rail.size.y = 446.0 + (92.0 if dev_button.visible else 0.0)
+	$Menu/Rail.size.y = 446.0
 	for b: Button in [start_button, settings_button, credits_button, quit_button, dev_button]:
 		b.focus_entered.connect(_move_highlight.bind(b))
 		b.mouse_entered.connect(b.grab_focus)
@@ -44,6 +46,12 @@ func _ready() -> void:
 	_blink.tween_property($PressBand/PressLabel, "modulate:a", 1.0, 0.9)
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.unicode:
+		_typed = (_typed + char(event.unicode).to_lower()).right(DEV_CODE.length())
+		if _typed == DEV_CODE and not dev_button.visible:
+			dev_button.show()
+			$Menu/Rail.size.y += 92.0
+			click.play()
 	if menu_open or not event.is_pressed() or event.is_echo():
 		return
 	if event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:
