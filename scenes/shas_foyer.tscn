@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfi32rk2eyxxf"]
 
-[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="arrow"]
+[ext_resource type="PackedScene" path="res://scenes/waypoint_arrow.tscn" id="arrow"]
 [ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="coll"]
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="opt"]
 [ext_resource type="Script" uid="uid://crv4q6nbih7yi" path="res://scenes/mahallah_room.gd" id="room_gd"]

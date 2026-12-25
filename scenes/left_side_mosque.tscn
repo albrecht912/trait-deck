@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cauonfkcby3cr"]
 
-[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="arrow"]
+[ext_resource type="PackedScene" path="res://scenes/waypoint_arrow.tscn" id="arrow"]
 [ext_resource type="PackedScene" uid="uid://dul3dm07b78ma" path="res://assets/characters/crowd_cluster.glb" id="crowd_cc"]
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="opt"]
 [ext_resource type="Script" uid="uid://crv4q6nbih7yi" path="res://scenes/mahallah_room.gd" id="room_gd"]

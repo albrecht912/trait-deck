@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cg4xmndu5i3ck"]
 
-[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="arrow"]
+[ext_resource type="PackedScene" path="res://scenes/waypoint_arrow.tscn" id="arrow"]
 [ext_resource type="PackedScene" uid="uid://fnqvlktd43hd" path="res://assets/collectibles/cat_treats.glb" id="cat_food"]
 [ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="coll"]
 [ext_resource type="PackedScene" uid="uid://dul3dm07b78ma" path="res://assets/characters/crowd_cluster.glb" id="crowd_cc"]
