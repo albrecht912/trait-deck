@@ -87,8 +87,10 @@ This is not a test, and there is no right way to play. Choose what you would rea
 
 [b]How to play[/b]
 • [b]WASD[/b] or [b]arrow keys[/b]: walk around
-• [b]E[/b]: talk to people or look at things near you, when a prompt appears
-• [b]Cards[/b]: drag the card you choose to the middle of the screen, then click it to confirm. Right-click to put it back
+• [b]Enter[/b] or [b]Space[/b]: talk to people or look at things near you, when a prompt appears
+• [b]Cards[/b]: choose one with [b]WASD[/b] or the [b]arrow keys[/b], press [b]Enter[/b] to place it and [b]Enter[/b] again to confirm. [b]Backspace[/b] puts it back. You can also drag and click with the mouse
+• [b]I[/b]: look through the items you are carrying
+• [b]Controller[/b]: left stick or D-pad to move and choose, [b]Cross[/b] (A) to confirm, [b]Circle[/b] (B) to go back, [b]Triangle[/b] (Y) for your items, [b]Options[/b] (Menu) to pause
 • [b]Esc[/b]: pause
 • Your current goal is in the top left corner""",
 	},
@@ -164,6 +166,7 @@ func _ready() -> void:
 	for pair in [[_gender, GENDERS], [_kulliyyah, KULLIYYAHS], [_year, YEARS], [_nationality, NATIONALITIES]]:
 		for label in pair[1]:
 			pair[0].add_item(label)
+		KeyNav.close_list_on_back(pair[0])
 	_back.pressed.connect(func():
 		if page == 0:
 			get_tree().change_scene_to_file(TITLE_PATH)
@@ -173,9 +176,27 @@ func _ready() -> void:
 	_decline.pressed.connect(func(): get_tree().quit())
 	for box in _consent_checks:
 		box.toggled.connect(func(_on): _refresh_next())
-	_follow_up.toggled.connect(func(on): _contact_form.visible = on)
+	for field: LineEdit in [_age, _email, _phone]:
+		field.focus_entered.connect(field.edit)  # reached with the keys, it would otherwise wait for Enter
+		field.gui_input.connect(func(event: InputEvent) -> void:  # and while editing it keeps the up / down arrows
+			if (event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down")) and not (event is InputEventKey and event.unicode):
+				field.unedit())
+	_age.gui_input.connect(_step_age)
+	# Down from the end of a form goes to Next, never to "I Do Not Agree", which closes the game.
+	for last: Control in [_consent_checks[2], _nationality, _follow_up, _phone]:
+		last.focus_neighbor_bottom = last.get_path_to(_next)
+	_follow_up.toggled.connect(func(on):
+		_contact_form.visible = on
+		_follow_up.focus_neighbor_bottom = _follow_up.get_path_to(_email if on else _next))
 	(_body.get_parent() as ScrollContainer).get_v_scroll_bar().custom_minimum_size.x = 10  # too thin to notice otherwise
 	_show(0)
+
+## A controller can't type, so left and right on the D-pad count the age up and down.
+func _step_age(event: InputEvent) -> void:
+	if event is InputEventJoypadButton and (event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right")):
+		var step := 1 if event.is_action_pressed("ui_right") else -1
+		_age.text = str(clampi((int(_age.text) if _age.text.is_valid_int() else AGE_MIN - step) + step, AGE_MIN, AGE_MAX))
+		accept_event()
 
 func set_malay(on: bool) -> void:
 	malay = on
@@ -208,7 +229,32 @@ func _show(p: int) -> void:
 	_next.text = "Begin" if page == PAGES.size() - 1 else ("I Agree" if data.form == "consent" else "Next")
 	_error.text = ""
 	_refresh_next()
-	_next.grab_focus()
+	var first := {"consent": _consent_checks[0], "demo": _age, "contact": _follow_up}
+	(first.get(data.form, _next) as Control).grab_focus()
+
+var _scroll_by := 0.0
+
+## Holding up or down scrolls a long text page.
+func _process(delta: float) -> void:
+	if PAGES[page].form != "":
+		return
+	_scroll_by += Input.get_axis("ui_up", "ui_down") * 900.0 * delta
+	(_body.get_parent() as ScrollContainer).scroll_vertical += int(_scroll_by)
+	_scroll_by -= int(_scroll_by)
+
+## While the page can still scroll that way, up and down don't move between the buttons.
+func _input(event: InputEvent) -> void:
+	var bar: VScrollBar = (_body.get_parent() as ScrollContainer).get_v_scroll_bar()
+	if PAGES[page].form == "" and (event.is_action("ui_up") and bar.value > 0.0
+			or event.is_action("ui_down") and bar.value < bar.max_value - bar.page - 1.0):
+		get_viewport().set_input_as_handled()
+
+## Backspace, Esc or the controller's back button goes back a page.
+func _unhandled_input(event: InputEvent) -> void:
+	# In a text field Backspace is for deleting, even before the player starts typing.
+	if event.is_action_pressed("back") and not (event is InputEventKey and get_viewport().gui_get_focus_owner() is LineEdit):
+		get_viewport().set_input_as_handled()
+		_back.pressed.emit()
 
 func _refresh_next() -> void:
 	_next.disabled = PAGES[page].form == "consent" and not _consented()

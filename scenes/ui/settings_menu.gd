@@ -77,7 +77,7 @@ func _ready() -> void:
 	_back.grab_focus()
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("back"):
 		get_viewport().set_input_as_handled()  # Esc closes this, not the pause screen behind
 		_close()
 
@@ -117,7 +117,7 @@ func _slider_row(text: String, key: String, lo: float, hi: float, percent: bool)
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	s.custom_minimum_size.y = 32
-	for style in [["slider", Palette.SAND], ["grabber_area", Palette.CARAMEL], ["grabber_area_highlight", Palette.CARAMEL]]:
+	for style in [["slider", Palette.SAND], ["grabber_area", Palette.CARAMEL], ["grabber_area_highlight", Palette.COCOA]]:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = style[1]
 		sb.set_corner_radius_all(4)
@@ -151,6 +151,7 @@ func _option_row(text: String, key: String, labels: Array) -> HBoxContainer:
 		Settings.set_value(key, i)
 		if key == "window_mode":
 			_sync_resolution())
+	KeyNav.close_list_on_back(o)
 	row.add_child(o)
 	return row
 

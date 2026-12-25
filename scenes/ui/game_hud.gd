@@ -3,7 +3,7 @@ class_name GameHUD
 
 ## Cozy HUD: clock/chapter/objective card (top-left), typed monologue bubble beside a
 ## pixelated live portrait of the player (top-right), and the held-item deck
-## (bottom-right) that fans upward on hover with a name/description bubble.
+## (bottom-right) that fans upward on hover, or with the inventory button, with a name/description bubble.
 
 const INK := Palette.COCOA
 const CREAM := Palette.CREAM
@@ -40,12 +40,19 @@ var player: Node3D:
 		for v in p.find_children("*", "VisualInstance3D", true, false):
 			v.set_layer_mask_value(PORTRAIT_LAYER, true)
 
+## Set by SessionManager; holds the answer cards while the player is choosing.
+var hand: Node
+
 var _cards: Array[Control] = []
 var _ids: Array[String] = []
 ## Items whose card is out in the answer hand (L9); hidden from the deck until it comes back.
 var _lent: Array = []
 var _expanded := false
 var _hovered := -1
+var _by_key := false  ## opened with the inventory button, not by hovering
+var _use_mouse := true  ## false after the button was used, so a parked pointer doesn't reopen the fan
+var _key_badge := PanelContainer.new()
+var _key_label := Label.new()
 var _mono_tween: Tween
 var _fan_tween: Tween
 var _mono_tail := Polygon2D.new()
@@ -80,6 +87,15 @@ func _ready() -> void:
 		tail.color = CREAM
 	_mono.add_child(_mono_tail)
 	_bubble.add_child(_bubble_tail)
+	_key_badge.add_theme_stylebox_override("panel", _box(ACCENT, 16, Vector2(12, 1), false))
+	_key_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_key_badge.z_index = 20
+	_key_label.add_theme_color_override("font_color", CREAM)
+	_key_label.add_theme_font_size_override("font_size", 18)
+	_key_badge.add_child(_key_label)
+	_deck.add_child(_key_badge)
+	InputDevice.changed.connect(_name_button)
+	_name_button()
 	InventoryManager.items_changed.connect(_rebuild_deck)
 	InventoryManager.item_added.connect(func(id): say("Found: %s." % InventoryManager.ITEMS[id]))
 	_rebuild_deck()
@@ -104,10 +120,65 @@ func say(text: String, hold := 3.5) -> void:
 	_mono_tween.tween_property(_mono, "modulate:a", 0.0, 0.4)
 	_mono_tween.tween_callback(_mono.hide)
 
+## The button that opens the inventory, on a small tag at the foot of the deck.
+func _name_button() -> void:
+	_key_label.text = InputDevice.inventory_name()
+	_key_badge.reset_size()
+	_key_badge.position = Vector2((CARD_SIZE.x - _key_badge.size.x) * 0.5, CARD_SIZE.y - 14.0)
+
+func _input(event: InputEvent) -> void:
+	var step := KeyNav.direction(event)  # asked first, so a stick held from walking isn't a new push
+	if event is InputEventMouseMotion:
+		_use_mouse = _use_mouse or event.relative.length() > 4.0
+		if _use_mouse and _by_key:
+			_open_by_key(false)
+	elif event.is_action_pressed("inventory"):
+		if _by_key:
+			_open_by_key(false)
+		elif _can_browse():
+			if not _cards.is_empty():
+				_open_by_key(true)
+			elif player != null and player.input_enabled:
+				player.show_toast("No items yet")
+			else:
+				return
+		else:
+			return
+		get_viewport().set_input_as_handled()
+	elif _by_key:
+		# The fan rises from the top of the stack, so up is towards the first card.
+		if step != 0:
+			_hovered = clampi(_hovered + step, 0, _cards.size() - 1)
+			_layout(true)
+		elif event.is_action_pressed("back") or event.is_action_pressed("pause") or event.is_action_pressed("interact"):
+			_open_by_key(false)
+		if event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:
+			get_viewport().set_input_as_handled()  # nothing behind the inventory reacts
+
+## Only while walking or choosing a card, never over a quiz, popup or cutscene.
+func _can_browse() -> bool:
+	return visible and get_viewport().gui_get_focus_owner() == null \
+		and (player == null or player.input_enabled or (hand != null and hand.get_child_count() > 0))
+
+func _open_by_key(on: bool) -> void:
+	_by_key = on
+	_use_mouse = _use_mouse and not on
+	_expanded = on
+	_hovered = _cards.size() - 1 if on else -1
+	if player != null:
+		player.browsing = on
+	_layout(true)
+	_update_bubble()
+
 func _process(_delta: float) -> void:
 	_follow_player()
 	_mono_tail.position = Vector2(_mono.size.x - 2, 48)
+	if _by_key and not _can_browse():
+		_open_by_key(false)
 	if _cards.is_empty():
+		return
+	if not _use_mouse:
+		_update_bubble()
 		return
 	var mouse := _deck.get_global_mouse_position()
 	var hovered := -1
@@ -146,6 +217,8 @@ func _rebuild_deck() -> void:
 	shown.assign(InventoryManager.items.filter(func(id): return not _lent.has(id)))
 	if _ids == shown:
 		return
+	if _by_key:
+		_open_by_key(false)
 	_ids = shown
 	for c in _cards:
 		c.queue_free()
@@ -177,6 +250,7 @@ func _make_card(id: String) -> Control:
 	card.add_child(icon)
 	_deck.add_child(card)
 	_deck.move_child(_count, -1)
+	_deck.move_child(_key_badge, -1)
 	return card
 
 ## Takes these items' cards out of the deck (they're flying to the answer hand) and returns where

@@ -51,8 +51,10 @@ Ini bukan ujian, dan tiada cara bermain yang betul. Pilih apa yang anda benar-be
 
 [b]Cara bermain[/b]
 • [b]WASD[/b] atau [b]kekunci anak panah[/b]: berjalan
-• [b]E[/b]: bercakap atau melihat benda berdekatan, apabila arahan muncul
-• [b]Kad[/b]: seret kad pilihan anda ke tengah skrin, kemudian klik untuk sahkan. Klik kanan untuk meletakkannya semula
+• [b]Enter[/b] atau [b]Space[/b]: bercakap atau melihat benda berdekatan, apabila arahan muncul
+• [b]Kad[/b]: pilih kad dengan [b]WASD[/b] atau [b]kekunci anak panah[/b], tekan [b]Enter[/b] untuk meletakkannya di tengah dan [b]Enter[/b] sekali lagi untuk sahkan. [b]Backspace[/b] untuk memulangkannya. Anda juga boleh seret dan klik dengan tetikus
+• [b]I[/b]: lihat barang yang anda bawa
+• [b]Alat kawalan[/b]: batang kiri atau D-pad untuk bergerak dan memilih, [b]Cross[/b] (A) untuk sahkan, [b]Circle[/b] (B) untuk kembali, [b]Triangle[/b] (Y) untuk barang anda, [b]Options[/b] (Menu) untuk jeda
 • [b]Esc[/b]: jeda
 • Matlamat semasa anda ada di penjuru kiri atas""",
 ]

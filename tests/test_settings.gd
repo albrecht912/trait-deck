@@ -67,8 +67,8 @@ func _initialize() -> void:
 			menu = c
 	check("settings opens from pause", menu != null and menu.layer > pause.layer and menu.can_process())
 	if menu:
-		var esc := InputEventAction.new()
-		esc.action = "ui_cancel"
+		var esc := InputEventKey.new()
+		esc.keycode = KEY_ESCAPE
 		esc.pressed = true
 		root.push_input(esc)
 		await process_frame

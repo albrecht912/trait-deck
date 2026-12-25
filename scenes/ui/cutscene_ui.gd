@@ -67,7 +67,8 @@ func _ready() -> void:
 	_text.add_theme_font_size_override("normal_font_size", 30)
 	_text.add_theme_color_override("default_color", Palette.COCOA)
 	col.add_child(_text)
-	_hint.text = "E / Space / Click"
+	_name_button()
+	InputDevice.changed.connect(_name_button)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint.add_theme_font_size_override("font_size", 18)
 	_hint.add_theme_color_override("font_color", Palette.UMBER)
@@ -78,6 +79,9 @@ func _ready() -> void:
 		t.tween_property(n, "modulate:a", 1.0, 0.35)
 	await t.finished
 	advance()
+
+func _name_button() -> void:
+	_hint.text = InputDevice.accept_name() if InputDevice.current == InputDevice.PAD else "Enter / Space / Click"
 
 func _unhandled_input(event: InputEvent) -> void:
 	var pressed: bool = event.is_action_pressed("interact") or event.is_action_pressed("ui_accept") \

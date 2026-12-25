@@ -31,6 +31,9 @@ func _ready() -> void:
 
 	quit_button.pressed.connect(_on_quit_button_pressed)
 	save_button.pressed.connect(_on_save_pressed)
+	visibility_changed.connect(func() -> void:
+		if is_visible_in_tree():
+			save_button.grab_focus())
 
 	# Each trait's symbol, in front of its name (the numbers are domain_ids).
 	var symbols := {e_value: 1, n_value: 4, a_value: 2, c_value: 3, o_value: 5}

@@ -17,6 +17,9 @@ extends CharacterBody3D
 ## Set to false by SessionManager (and popups) so the player can't move or interact.
 var input_enabled := true
 
+## The inventory is open (GameHUD): stand still. Separate from input_enabled, which the story switches.
+var browsing := false
+
 ## How quickly velocity eases toward the input direction.
 const ACCEL := 12.0
 
@@ -90,7 +93,7 @@ func show_toast(text: String) -> void:
 ## ==========================================
 
 func _physics_process(delta: float) -> void:
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward") if input_enabled else Vector2.ZERO
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_backward") if input_enabled and not browsing else Vector2.ZERO
 	var dir := Vector3.ZERO
 	var cam := get_viewport().get_camera_3d()
 	if cam != null:
@@ -132,7 +135,7 @@ func _physics_process(delta: float) -> void:
 	if _toast_left > 0.0:
 		_prompt.text = _toast_text
 	elif _focus != null:
-		_prompt.text = "[E] " + _focus.interact_label()
+		_prompt.text = "[%s] " % InputDevice.accept_name() + _focus.interact_label()
 	_prompt.visible = _toast_left > 0.0 or _focus != null
 
 ## ==========================================
@@ -143,7 +146,7 @@ func _update_focus() -> void:
 	if _focus != null and not is_instance_valid(_focus):
 		_focus = null
 	var best: Node = null
-	if input_enabled:
+	if input_enabled and not browsing:
 		var best_d := INTERACT_RANGE
 		for n: Node3D in get_tree().get_nodes_in_group("interactable"):
 			var off := n.global_position - global_position
