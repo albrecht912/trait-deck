@@ -104,22 +104,47 @@ func _initialize() -> void:
 	dm.db.query("SELECT * FROM PARTICIPANT;")
 	var p: Dictionary = dm.db.query_result[0]
 	check("demographics stored", int(p.age) == 19 and p.gender == "Male" and p.nationality == "Malaysian" and p.consent_version == ob.CONSENT_VERSION)
-	check("the stored code is the one shown", p.participant_code == shown)
-	check("participant code format", RegEx.create_from_string("^TD-[A-Z2-9]{6}$").search(p.participant_code) != null)
+	check("the stored code is the one shown", p.participant_id == shown)
+	check("participant code format", RegEx.create_from_string("^TD-[A-Z2-9]{6}$").search(p.participant_id) != null)
 	check("contact details not in PARTICIPANT row", not p.has("email") and not p.has("phone"))
 	dm.db.query("SELECT * FROM CONTACT;")
 	var c: Dictionary = dm.db.query_result[0]
-	check("contact stored and linked", int(c.participant_id) == int(p.participant_id) and c.email == "player@example.com" and c.phone == "0123456789")
-	check("DatabaseManager remembers participant", dm.participant_id == int(p.participant_id) and dm.participant_code == p.participant_code)
+	check("contact stored and linked", c.participant_id == p.participant_id and c.email == "player@example.com" and c.phone == "0123456789")
+	check("DatabaseManager remembers participant", dm.participant_id == p.participant_id)
+
+	# Every choice hangs off the participant.
+	dm.db.query_with_bindings("INSERT INTO SESSION (student_name, participant_id) VALUES (?, ?);", [shown, shown])
+	var session: int = dm.db.get_last_insert_rowid()
+	for card in [1011, 1121]:
+		dm.db.query_with_bindings("INSERT INTO PLAYER_RESPONSE (participant_id, session_id, card_id) VALUES (?, ?, ?);", [shown, session, card])
+	dm.db.query_with_bindings("SELECT * FROM PARTICIPANT_CHOICES WHERE participant_id = ?;", [shown])
+	var rows: Array = dm.db.query_result
+	check("choices are listed by participant, in words", rows.size() == 2 and int(rows[0].choice_number) == 1 and int(rows[1].choice_number) == 12 and rows[1].chosen_card != "")
 
 	ob.get_node("%FollowUp").button_pressed = false
 	ob._code = dm.new_participant_code()
+	dm.dev_session = true
 	ob.set_malay(true)
 	ob._finish()
-	dm.db.query("SELECT * FROM PARTICIPANT ORDER BY participant_id DESC;")
+	dm.db.query("SELECT * FROM PARTICIPANT WHERE participant_id != '%s';" % shown)
 	var ms: Dictionary = dm.db.query_result[0]
 	check("Malay consent is recorded, answers stay in English", ms.consent_version == ob.CONSENT_VERSION + "-ms" and ms.gender == "Male")
 	check("no contact row without follow-up consent", _count(dm, "PARTICIPANT") == 2 and _count(dm, "CONTACT") == 1)
+
+	check("a real player after a dev run is not saved as DEV", not dm.dev_session)
+
+	dm.db.query("DELETE FROM PARTICIPANT WHERE participant_id = '%s';" % shown)
+	check("deleting a participant deletes their choices and contact", _count(dm, "PLAYER_RESPONSE") == 0 and _count(dm, "SESSION") == 0 and _count(dm, "CONTACT") == 0)
+
+	# A save with the old numeric key is kept under another name.
+	dm.db.query("INSERT INTO SESSION (student_name) VALUES ('old');")
+	dm.db.query("PRAGMA user_version = 3;")
+	dm.db.close_db()
+	dm.initialize_database(TEST_DB)
+	var kept: Array = Array(DirAccess.get_files_at("user://")).filter(func(f): return f.begins_with("test_onboarding_old_"))
+	check("an old save is set aside, not erased", kept.size() == 1 and _count(dm, "SESSION") == 0 and _count(dm, "ITEM") > 0)
+	for f in kept:
+		DirAccess.remove_absolute("user://" + f)
 
 	ob.queue_free()
 	dm.db.close_db()

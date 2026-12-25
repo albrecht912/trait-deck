@@ -95,7 +95,7 @@ func _ready() -> void:
 	if DatabaseManager.dev_session:
 		current_student_name = "DEV"
 	else:
-		current_student_name = DatabaseManager.participant_code if DatabaseManager.participant_id != -1 else "Guest"
+		current_student_name = DatabaseManager.participant_id if DatabaseManager.participant_id else "Guest"
 
 	_start_new_playthrough(current_student_name)
 
@@ -111,10 +111,14 @@ func _ready() -> void:
 ## 1. SESSION INITIALISATION
 ## ==========================================
 
+## Whose playthrough this is; null for DEV and Guest runs.
+func _participant() -> Variant:
+	return null if DatabaseManager.dev_session or DatabaseManager.participant_id == "" else DatabaseManager.participant_id
+
 func _start_new_playthrough(student_name: String) -> void:
 	DatabaseManager.db.query_with_bindings(
 		"INSERT INTO SESSION (student_name, current_scene, participant_id) VALUES (?, 1, ?);",
-		[student_name, DatabaseManager.participant_id if DatabaseManager.participant_id != -1 else null])
+		[student_name, _participant()])
 	active_session_id = DatabaseManager.db.get_last_insert_rowid()
 	DatabaseManager.active_session_id = active_session_id
 	print("[TraitDeck] Session started. active_session_id = %d" % active_session_id)
@@ -955,11 +959,8 @@ func _save_response(played_card_id: int) -> void:
 		push_error("[TraitDeck] Cannot save response: no active session.")
 		return
 
-	var sql: String = (
-		"INSERT INTO PLAYER_RESPONSE (session_id, card_id) VALUES (%d, %d);"
-		% [active_session_id, played_card_id]
-	)
-	DatabaseManager.db.query(sql)
+	DatabaseManager.db.query_with_bindings("INSERT INTO PLAYER_RESPONSE (participant_id, session_id, card_id) VALUES (?, ?, ?);",
+		[_participant(), active_session_id, played_card_id])
 	print("[TraitDeck] Saved response → session_id=%d, card_id=%d" % [active_session_id, played_card_id])
 
 	# --- Telemetry (query_result is overwritten by each query, so copy it) ---
@@ -1019,6 +1020,7 @@ func _on_assessment_completed() -> void:
 		choices.append(int(row["card_id"]))
 	var scores := _scores()
 	results_ui.display_profile(TraitProfile.archetype(scores), TraitProfile.summary(scores, choices))
+	DatabaseManager.save_result(current_student_name, scores, TraitProfile.archetype(scores))
 
 	answer_ui.visible  = false
 	hud.visible = false

@@ -2,7 +2,7 @@ extends Control
 
 signal restart_requested
 
-var save_dir := OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
+var save_dir: String = DatabaseManager.data_dir
 
 @onready var e_value: Label = %E_Value
 @onready var n_value: Label = %N_Value
@@ -54,7 +54,7 @@ func display_profile(archetype: String, summary: String) -> void:
 	summary_label.text = summary
 	save_button.text = "Save My Results"
 
-## Saves a picture of this screen, without the buttons, to the player's Pictures folder.
+## Saves a picture of this screen, without the buttons, to the game's folder.
 func _on_save_pressed() -> void:
 	click.play()
 	var buttons: Control = save_button.get_parent()
@@ -66,7 +66,7 @@ func _on_save_pressed() -> void:
 	save_button.disabled = false
 	var file := "TraitDeck Results %s.png" % Time.get_datetime_string_from_system().replace(":", "-")
 	var saved := image != null and image.save_png(save_dir.path_join(file)) == OK
-	save_button.text = "Saved to Pictures" if saved else "Couldn't Save"
+	save_button.text = "Results Saved" if saved else "Couldn't Save"
 
 func _on_restart_pressed() -> void:
 	click.play()
