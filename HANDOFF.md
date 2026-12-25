@@ -53,7 +53,7 @@ Written 2026-12-22 when the user moved from Opus 5.5 to Opus 5.6. It merges what
 | `scenes/reactive_lighting.gd`, `scenes/ambience.gd`, `voice.gd`, `music.gd`, `settings.gd` | Lighting by trait and mood, per-room ambience, voice playback, music, settings |
 | `tools/bake_navmeshes.gd` | **Re-run after moving anything in a room.** It carves props out of the walkable area. Don't use the editor's Bake button |
 | `art/src/` | Blender build scripts (`build_l2_rooms.py`, `build_l2_remodels.py`, `l2_rooms_spec.py`, `build_characters.py`…) |
-| `tests/` | 21 headless suites (`extends SceneTree`, PASS/FAIL lines, exit code). Run: `Godot.exe --headless --path . -s res://tests/<name>.gd` |
+| `tests/` | 21 headless suites (`extends SceneTree`, PASS/FAIL lines, exit code). Run: `Godot.exe --headless --path . -s res://tests/<name>.gd`. Exception: `test_results.gd` takes a screenshot, so run it without `--headless` |
 | `SCORING.md` | Every scoring formula and weight, and where to change it |
 | `FEATURES.md` | The tracker: phases, "Waiting on you", the Later list (L1–L11), locations |
 | `docs/l2_review/`, `docs/batch_review/`, `docs/hero_review/` | Render snapshots for the user to review |

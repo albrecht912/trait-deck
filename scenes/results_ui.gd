@@ -2,6 +2,8 @@ extends Control
 
 signal restart_requested
 
+var save_dir := OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
+
 @onready var e_value: Label = %E_Value
 @onready var n_value: Label = %N_Value
 @onready var a_value: Label = %A_Value
@@ -11,6 +13,7 @@ signal restart_requested
 @onready var archetype_label: Label = %Archetype
 @onready var summary_label: Label = %Summary
 
+@onready var save_button: Button = %SaveButton
 @onready var restart_button: Button = %RestartButton
 # 1. Grab a clean reference to the ReturnButton node path
 @onready var return_button: Button = %ReturnButton
@@ -27,6 +30,7 @@ func _ready() -> void:
 		return_button.pressed.connect(_on_return_button_pressed)
 
 	quit_button.pressed.connect(_on_quit_button_pressed)
+	save_button.pressed.connect(_on_save_pressed)
 
 	# Each trait's symbol, in front of its name (the numbers are domain_ids).
 	var symbols := {e_value: 1, n_value: 4, a_value: 2, c_value: 3, o_value: 5}
@@ -48,6 +52,21 @@ func display_scores(e: float, n: float, a: float, c: float, o: float) -> void:
 func display_profile(archetype: String, summary: String) -> void:
 	archetype_label.text = archetype
 	summary_label.text = summary
+	save_button.text = "Save My Results"
+
+## Saves a picture of this screen, without the buttons, to the player's Pictures folder.
+func _on_save_pressed() -> void:
+	click.play()
+	var buttons: Control = save_button.get_parent()
+	save_button.disabled = true
+	buttons.modulate.a = 0.0  # not hide(): that would shift the layout
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	buttons.modulate.a = 1.0
+	save_button.disabled = false
+	var file := "TraitDeck Results %s.png" % Time.get_datetime_string_from_system().replace(":", "-")
+	var saved := image != null and image.save_png(save_dir.path_join(file)) == OK
+	save_button.text = "Saved to Pictures" if saved else "Couldn't Save"
 
 func _on_restart_pressed() -> void:
 	click.play()
