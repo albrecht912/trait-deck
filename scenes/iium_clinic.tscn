@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b8sx3ctry70cr"]
 
-[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="arrow"]
+[ext_resource type="PackedScene" path="res://scenes/waypoint_arrow.tscn" id="arrow"]
 [ext_resource type="PackedScene" uid="uid://c2vc6fb4b26v7" path="res://assets/props/clinic_bed.glb" id="bed"]
 [ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="coll"]
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="opt"]

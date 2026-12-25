@@ -53,7 +53,7 @@ Written 2026-12-22 when the user moved from Opus 5.5 to Opus 5.6. It merges what
 | `scenes/reactive_lighting.gd`, `scenes/ambience.gd`, `voice.gd`, `music.gd`, `settings.gd` | Lighting by trait and mood, per-room ambience, voice playback, music, settings |
 | `tools/bake_navmeshes.gd` | **Re-run after moving anything in a room.** It carves props out of the walkable area. Don't use the editor's Bake button |
 | `art/src/` | Blender build scripts (`build_l2_rooms.py`, `build_l2_remodels.py`, `l2_rooms_spec.py`, `build_characters.py`…) |
-| `tests/` | 21 headless suites (`extends SceneTree`, PASS/FAIL lines, exit code). Run: `Godot.exe --headless --path . -s res://tests/<name>.gd`. Exception: `test_results.gd` takes a screenshot, so run it without `--headless` |
+| `tests/` | 25 headless suites (`extends SceneTree`, PASS/FAIL lines, exit code). Run: `Godot.exe --headless --path . -s res://tests/<name>.gd`. Exception: `test_results.gd` takes a screenshot, so run it without `--headless` |
 | `SCORING.md` | Every scoring formula and weight, and where to change it |
 | `FEATURES.md` | The tracker: phases, "Waiting on you", the Later list (L1–L11), locations |
 | `docs/l2_review/`, `docs/batch_review/`, `docs/hero_review/` | Render snapshots for the user to review |
@@ -63,6 +63,10 @@ Godot executable: `/c/Program Files/Godot/Godot.exe`. Reference photos: `G:\Pict
 
 ## 4. Gotchas learned the hard way
 
+- **Keyboard input:** focus moves with `ui_left/right/up/down` (arrows + WASD). "Back" is its own action, `back` (Backspace, Esc), and `pause` is Esc. Never put Backspace in `ui_cancel`: text fields read that first and stop editing instead of deleting. Screens that ask something (cards, quiz, reflection) start with nothing chosen on purpose; see `scenes/ui/key_nav.gd`. `test_keyboard.gd` plays through them.
+- **Controller input:** the `InputDevice` autoload (`input_device.gd`) knows whether keys, mouse or a controller was used last; ask it for button names, never write "Enter" in a hint. A held stick sends events non-stop, so screens that read directions themselves must use `KeyNav.direction()`, which counts one step per push. `test_controller.gd` uses simulated input.
+- **Inventory button:** action `inventory` (I, Triangle / Y). `GameHUD._input` takes all keys while the fan is open and sets `player.browsing`, which is separate from `input_enabled` because the story switches that one.
+- **Controller freeze:** Godot 4.5 to 4.7 hangs forever when some wireless pads (8BitDo, GameSir) disconnect: SDL's `SDL_PrivateJoystickForceRecentering` loops a `Uint8` up to 256 buttons (godotengine/godot#115667). Only 4.8 has the fix; no script can stop it. The user chose to stay on 4.6.1 (2026-12-25), so testers switch pads off.
 - **Quit crash:** a coroutine still waiting at quit must not hold script-class-typed locals or a `PackedScene`. Return a `Signal` to await instead, and keep popups untyped. `_cutscene()`, `ItemPopup.choice()` and the quiz all follow this. The same crash came from the "Tip" locals sitting inside `_walk_path`, so quitting during any scripted move crashed; they now live in `_tip()`. If a test exits 139 after all its checks pass, look for this first.
 - **Tests:**
   - Run the suites one at a time, or give each its own `APPDATA` folder holding a copy of `Godot/app_userdata/TraitDeck/traitdeck_save.db` (checked with 4 at once). Most share `user://traitdeck_save.db`, so parallel runs lock each other out ("Out of bounds get index '0'" at startup).

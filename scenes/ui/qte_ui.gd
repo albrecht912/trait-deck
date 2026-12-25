@@ -51,7 +51,7 @@ func run(prompt: String, action: String, window_sec: float) -> Dictionary:
 	_run_id += 1
 	var my_id := _run_id
 	_prompt.text = prompt
-	_button.text = action
+	_button.text = "[%s] " % InputDevice.accept_name() + action
 	_bar.max_value = window_sec
 	_bar.value = window_sec
 	_window = window_sec

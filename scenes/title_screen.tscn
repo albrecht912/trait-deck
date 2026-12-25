@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://dkgtklshkoxd8" path="res://shaders/fake_3d.gdshader" id="2_e54dn"]
 [ext_resource type="Texture2D" path="res://assets/CardBack.svg" id="3_3yumr"]
 [ext_resource type="Texture2D" uid="uid://bmwmwo01wdehg" path="res://assets/CardShadow.svg" id="4_cs5ya"]
+[ext_resource type="Texture2D" path="res://assets/dev_peek.png" id="10_peek"]
 [ext_resource type="Texture2D" uid="uid://ciu20vhrfhott" path="res://assets/TitleLogo.png" id="5_mykxm"]
 [ext_resource type="AudioStream" uid="uid://d32vj4ku1hpq5" path="res://sounds/click.mp3" id="7_3yumr"]
 
@@ -110,6 +111,18 @@ offset_right = 150.0
 offset_bottom = 221.00122
 mouse_filter = 2
 texture = ExtResource("4_cs5ya")
+
+[node name="DevPeek" type="TextureRect" parent="TitleCard"]
+visible = false
+show_behind_parent = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = -64.1
+offset_right = 138.0
+offset_bottom = 3.0
+mouse_filter = 2
+texture = ExtResource("10_peek")
+expand_mode = 1
 
 [node name="Frame" type="Control" parent="."]
 layout_mode = 1

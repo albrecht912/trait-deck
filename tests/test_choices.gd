@@ -168,6 +168,12 @@ func _initialize() -> void:
 	var wp: Vector3 = r.get_node("ActiveWaypoint").position
 	check("cast: adds the doctor beside the waypoint", r.has_node("Doctor") and is_equal_approx(r.get_node("Doctor").position.x, wp.x + 1.0))
 	check("cast: keeps the room's own Haris", r.get_node("Haris").position == before and r.find_children("Haris*", "", false, false).size() == 1)
+	# Room 304: the whiteboard hangs on the back of the locker, met on the way to the bed.
+	var hung: Node3D = r.get_node("CompartmentWhiteboard")
+	var walkway := Vector3(1.6, 0.2, 1.0)
+	check("whiteboard: in reach of the walkway, ahead of the messy books", hung.position.distance_to(walkway) < 1.6
+		and hung.position.distance_to(walkway) < r.get_node("TidyDeskBooks").position.distance_to(walkway))
+	check("whiteboard: well away from the bed that ends the scene", hung.position.distance_to(wp) > 2.0)
 	r.free()
 
 	# Quiz: the post-crisis reflection is black-screen multiple choice, not cards.

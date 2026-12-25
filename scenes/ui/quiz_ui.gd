@@ -49,6 +49,9 @@ func setup(question: String, rows: Array) -> void:
 		box.add_child(b)
 	create_tween().tween_property(bg, "modulate:a", 1.0, 1.8)  # "fades slowly to black"
 
+func _unhandled_input(event: InputEvent) -> void:
+	KeyNav.enter(event, find_child("Answer1", true, false))
+
 func _choose(card_id: int) -> void:
 	get_child(0).get_child(0).hide()
 	picked.emit(card_id)

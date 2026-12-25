@@ -24,7 +24,10 @@ extends CanvasLayer
 ## LIFECYCLE
 ## ==========================================
 
+var _focus_before: Control
+
 func _ready() -> void:
+	_focus_before = get_viewport().gui_get_focus_owner()
 	# Pause the engine the moment this overlay appears.
 	get_tree().paused = true
 	Voice.set_paused(true)
@@ -49,8 +52,7 @@ func _ready() -> void:
 ## Because this node's process_mode is WHEN_PAUSED, _unhandled_input still fires
 ## even though the rest of the scene tree is frozen.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		# ui_cancel is bound to Escape by default — treat it as a resume toggle.
+	if (event.is_action_pressed("back") or event.is_action_pressed("pause")):  # Esc or Backspace
 		_on_resume_button_pressed()
 
 ## ==========================================
@@ -62,6 +64,8 @@ func _on_resume_button_pressed() -> void:
 	click.play()
 	get_tree().paused = false
 	Voice.set_paused(false)
+	if is_instance_valid(_focus_before) and _focus_before.is_visible_in_tree():
+		_focus_before.grab_focus()
 	queue_free()
 
 ## Opens the settings overlay on top; Esc or Back returns here.

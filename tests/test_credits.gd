@@ -19,8 +19,8 @@ func _initialize() -> void:
 	var shown := " ".join(menu.find_children("*", "Label", true, false).map(func(l): return l.text))
 	for who in ["KerizzChika", "albrecht912", "meowpurristic", "AqilKanon", "Pix"]:
 		check(who + " is credited", shown.contains(who))
-	var esc := InputEventAction.new()
-	esc.action = "ui_cancel"
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
 	esc.pressed = true
 	root.push_input(esc)
 	await process_frame

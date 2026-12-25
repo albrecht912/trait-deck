@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bnyln7f65sd31"]
 
-[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="arrow"]
+[ext_resource type="PackedScene" path="res://scenes/waypoint_arrow.tscn" id="arrow"]
 [ext_resource type="PackedScene" uid="uid://bj7femcvqgql6" path="res://assets/characters/facilitator_m.glb" id="chr_facilitator_m"]
 [ext_resource type="Script" uid="uid://crv4q6nbih7yi" path="res://scenes/mahallah_room.gd" id="room_gd"]
 [ext_resource type="Script" uid="uid://djsec0eh8b6g" path="res://scenes/prayer_rows.gd" id="rows"]

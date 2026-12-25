@@ -52,6 +52,11 @@ const BAG_GAP: float = 0.35      # between two bag cards
 ## ==========================================
 
 @onready var pile: Control = $"../CardDrawpile"
+
+## The card chosen with the keys, if any. Nothing is chosen until the player presses a direction,
+## so no card is suggested and pressing Enter through the dialogue can't play one.
+var selected: CardUI
+var _answered := true
 @onready var drop_zone: Area2D = get_parent().get_node_or_null("DropZone") as Area2D
 
 ## ==========================================
@@ -68,6 +73,8 @@ func _ready() -> void:
 ## `bag_from` maps an item id to where its inventory card sits on screen (GameHUD.lend_items);
 ## cards that need one of those items arrive from the bag instead of the pile.
 func populate_hand_with_choices(cards_data_array: Array, bag_from: Dictionary = {}) -> void:
+	selected = null
+	_answered = false
 	# 1. Flush leftover cards from the previous question.
 	for child in get_children():
 		child.queue_free()
@@ -170,6 +177,8 @@ func _settle(card: CardUI, final_pos: Vector2, rot_rad: float) -> void:
 	# Snap local position to the exact fan slot so the layout is pixel-perfect.
 	card.position  = final_pos
 	card.rotation  = rot_rad
+	card.slot          = final_pos
+	card.slot_rotation = rot_rad
 	card.scale     = Vector2.ONE
 	card.pivot_offset = Vector2.ZERO
 	# Mark the card as ready for interaction.
@@ -299,6 +308,58 @@ func _sparkle(at: Vector2) -> void:
 	get_tree().create_timer(p.lifetime + 0.2).timeout.connect(p.queue_free)
 
 ## ==========================================
+## KEYBOARD: directions choose, Enter / Space places then submits, Backspace puts it back
+## ==========================================
+
+func _unhandled_input(event: InputEvent) -> void:
+	var step := KeyNav.direction(event)  # asked first, so a stick held since before the cards isn't a new push
+	if _answered or not is_visible_in_tree():
+		return
+	var cards: Array = get_children().filter(func(c: Node) -> bool: return c is CardUI and not c.is_queued_for_deletion())
+	if cards.is_empty() or cards.any(_is_busy):
+		return
+	var placed: Array = cards.filter(func(c: CardUI) -> bool: return c.drag_state == CardUI.DragState.PLACED)
+	if not placed.is_empty():
+		if event.is_action_pressed("ui_accept"):
+			placed[0].click.play()
+			placed[0]._confirm_answer()
+		elif event.is_action_pressed("back"):
+			placed[0].click.play()
+			selected = placed[0]
+			selected.return_by_key()
+		elif step == 0:
+			return
+	elif step != 0:
+		var at := cards.find(selected)
+		_select(cards[wrapi(at + step, 0, cards.size()) if at >= 0 else (0 if step > 0 else -1)])
+		swipe.play()
+	elif event.is_action_pressed("ui_accept") and is_instance_valid(selected):
+		selected.place_by_key()
+		swoosh.play()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+## Still being dealt, on its way to the middle, held by the mouse, or dissolving.
+func _is_busy(card: CardUI) -> bool:
+	return card.mouse_filter == MOUSE_FILTER_IGNORE or card.drag_state in [CardUI.DragState.DRAGGING, CardUI.DragState.RELEASED]
+
+func _input(event: InputEvent) -> void:
+	# Reaching for the mouse drops the key selection, so two cards never look chosen.
+	if event is InputEventMouseMotion and event.relative.length() > 4.0 and is_instance_valid(selected):
+		_select(null)
+
+func _select(card: CardUI) -> void:
+	if is_instance_valid(selected) and selected != card:
+		selected.set_selected(false)
+	selected = card
+	if card:
+		for other in get_children():
+			if other is CardUI and other != card and other.drag_state == CardUI.DragState.IDLE and other.scale != Vector2.ONE:
+				other._on_mouse_exited()  # the pointer may be resting on it
+		card.set_selected(true)
+
+## ==========================================
 ## FAN LAYOUT CALCULATION (returns target dicts)
 ## ==========================================
 
@@ -359,6 +420,7 @@ func _on_card_reparent_requested(child: CardUI) -> void:
 	update_fan_layout()
 
 func _on_card_answer_submitted(card: CardUI) -> void:
+	_answered = true
 	card_answer_submitted.emit(card)
 
 ## ==========================================

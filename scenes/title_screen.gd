@@ -50,6 +50,7 @@ func _input(event: InputEvent) -> void:
 		_typed = (_typed + char(event.unicode).to_lower()).right(DEV_CODE.length())
 		if _typed == DEV_CODE and not dev_button.visible:
 			dev_button.show()
+			$TitleCard/DevPeek.show()
 			$Menu/Rail.size.y += 92.0
 			click.play()
 	if menu_open or not event.is_pressed() or event.is_echo():

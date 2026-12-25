@@ -60,7 +60,9 @@ func _build_row(qi: int) -> Control:
 			b.add_theme_color_override(s, INK)
 		b.add_theme_stylebox_override("normal", _box(Palette.PAPER, Palette.SAND))
 		b.add_theme_stylebox_override("hover", _box(Palette.SAND, PEACH))
-		b.add_theme_stylebox_override("focus", _box(Color(0, 0, 0, 0), INK))
+		var ring := _box(Color(0, 0, 0, 0), INK)
+		ring.set_expand_margin_all(6)  # outside the button, so it shows on a chosen number too
+		b.add_theme_stylebox_override("focus", ring)
 		b.add_theme_stylebox_override("pressed", _box(Palette.CARAMEL, INK))
 		b.add_theme_stylebox_override("hover_pressed", _box(Palette.CARAMEL, INK))
 		b.pressed.connect(choose.bind(qi, v))
@@ -86,6 +88,9 @@ func _box(bg: Color, border: Color) -> StyleBoxFlat:
 	s.set_border_width_all(3)
 	s.set_corner_radius_all(32)
 	return s
+
+func _unhandled_input(event: InputEvent) -> void:
+	KeyNav.enter(event, _rows.find_child("Q0V3", true, false))  # the middle, so it leans neither way
 
 func choose(qi: int, value: int) -> void:
 	answers[qi] = value

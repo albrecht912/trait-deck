@@ -37,7 +37,7 @@ def scene(name, r):
         return rid
     res("Script", "res://scenes/mahallah_room.gd", "room_gd")
     res("PackedScene", f"res://assets/rooms/{name}.glb", "visual")
-    res("PackedScene", "res://assets/arrow.glb", "arrow")
+    res("PackedScene", "res://scenes/waypoint_arrow.tscn", "arrow")
     res("Script", "res://scenes/floor_snap.gd", "snap_fs")
 
     root = f'[node name="{r["title"]}" type="Node3D"]\nscript = ExtResource("room_gd")'

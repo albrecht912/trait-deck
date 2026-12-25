@@ -8,6 +8,16 @@ func check(name: String, ok: bool) -> void:
 	if not ok:
 		failed = true
 
+func press(key: Key) -> void:
+	for down in [true, false]:
+		var k := InputEventKey.new()
+		k.keycode = key
+		k.physical_keycode = key
+		k.pressed = down
+		Input.parse_input_event(k)
+		await process_frame
+		await process_frame
+
 func _initialize() -> void:
 	await process_frame  # autoload names resolve only after the first frame
 	var im = root.get_node("InventoryManager")
@@ -47,11 +57,36 @@ func _initialize() -> void:
 	hud._update_bubble()
 	check("hover bubble names the item", hud.get_node("%Bubble").visible and hud.get_node("%BubbleName").text == im.ITEMS["cat_treats"])
 
+	hud._hovered = -1
+	hud._expanded = false
+	check("the deck shows its button", hud._key_label.text == "I")
+	await press(KEY_I)
+	check("I opens the inventory on the top item", hud._expanded and hud._hovered == 2 and hud.get_node("%BubbleName").text == im.ITEMS["campus_map"])
+	await press(KEY_W)
+	await press(KEY_UP)
+	await press(KEY_UP)
+	check("W and up move along the fan and stop at the end", hud._hovered == 0 and hud.get_node("%BubbleName").text == im.ITEMS["umbrella"])
+	await press(KEY_I)
+	check("I closes it again", not hud._expanded and hud._hovered == -1 and not hud.get_node("%Bubble").visible)
+	await press(KEY_I)
+	await press(KEY_BACKSPACE)
+	check("so does Backspace", not hud._expanded)
+	var box := Button.new()
+	root.add_child(box)
+	box.grab_focus()
+	await press(KEY_I)
+	check("it stays shut behind a popup", not hud._expanded)
+	box.free()
+	await press(KEY_I)
+	check("(open again)", hud._expanded)
+
 	im.consume("cat_treats")
 	await process_frame
 	check("consuming an item removes its card", hud._cards.size() == 2 and not hud.get_node("%Bubble").visible)
 	im.clear()
 	await process_frame
 	check("clear hides the deck", not deck.visible)
+	await press(KEY_I)
+	check("nothing opens without items", not hud._expanded)
 
 	quit(1 if failed else 0)

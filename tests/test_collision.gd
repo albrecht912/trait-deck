@@ -54,6 +54,7 @@ func _initialize() -> void:
 		if rooms[path]:  # a group stands there
 			wp_ok = beside.call(wp)
 		check(tag + ": waypoint reachable", wp_ok)
+		check(tag + ": has the bouncing marker", room.get_node("ActiveWaypoint/arrow").scene_file_path == "res://scenes/waypoint_arrow.tscn")
 		var unreachable: Array = []
 		for n: Node3D in get_nodes_in_group("interactable"):
 			if room.is_ancestor_of(n) and not reach.call(n.global_position, INTERACT_RANGE) \

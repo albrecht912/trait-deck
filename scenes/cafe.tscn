@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b4h0m3crgt2uo" path="res://assets/rooms/cafe.glb" id="1_0dv7p"]
 [ext_resource type="Script" uid="uid://crv4q6nbih7yi" path="res://scenes/mahallah_room.gd" id="1_a6vgn"]
-[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="3_de0wi"]
+[ext_resource type="PackedScene" path="res://scenes/waypoint_arrow.tscn" id="3_de0wi"]
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="98_opt"]
 [ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="99_coll"]
 [ext_resource type="Script" uid="uid://ca2yhit33xmww" path="res://scenes/seated_student.gd" id="seat_ss"]

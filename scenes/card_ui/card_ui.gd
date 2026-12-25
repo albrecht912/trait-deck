@@ -36,6 +36,10 @@ var drag_state: DragState = DragState.IDLE
 # World-space position of the card when the player first clicks it.
 var original_global_position: Vector2 = Vector2.ZERO
 
+# Resting place and angle in the fan, set by Hand.gd once the card is dealt.
+var slot: Vector2 = Vector2.ZERO
+var slot_rotation: float = 0.0
+
 # Offset between the card's global_position and the cursor at the moment of click.
 var _drag_offset: Vector2 = Vector2.ZERO
 
@@ -62,6 +66,7 @@ var base_shadow_y_offset: float = 10.0
 ## ==========================================
 
 var tween_hover: Tween
+var tween_lift: Tween
 var tween_rot: Tween
 
 ## ==========================================
@@ -209,6 +214,67 @@ func _on_mouse_exited() -> void:
 	tween_hover.tween_property(self, "scale", Vector2.ONE, 0.55)
 
 ## ==========================================
+## KEYBOARD SELECTION (driven by Hand.gd)
+## ==========================================
+
+const LIFT := Vector2(-15, -76)  # up out of the fan, and left so the 1.2x card grows from its middle
+const GLOW_MARGIN := 30.0
+const GLOW_SHADER := preload("res://shaders/card_glow.gdshader")
+
+var _glow: ColorRect
+
+## Selected with the keys: the card rises out of the fan inside a glowing outline.
+## The glow is the same on every card, so it says nothing about what the card scores.
+func set_selected(on: bool) -> void:
+	if on and _glow == null:
+		_glow = ColorRect.new()
+		_glow.name = "Glow"
+		_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_glow.position = -Vector2.ONE * GLOW_MARGIN
+		_glow.size = size + Vector2.ONE * GLOW_MARGIN * 2.0
+		_glow.material = ShaderMaterial.new()
+		_glow.material.shader = GLOW_SHADER
+		_glow.material.set_shader_parameter("card", size)
+		_glow.material.set_shader_parameter("margin", GLOW_MARGIN)
+		add_child(_glow)
+	if _glow:
+		_glow.visible = on
+	if drag_state != DragState.IDLE:
+		return
+	if on:
+		_on_mouse_entered()
+	else:
+		_on_mouse_exited()
+	_kill_lift()
+	tween_lift = create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween_lift.tween_property(self, "position", slot + (LIFT if on else Vector2.ZERO), 0.18)
+	tween_lift.tween_property(self, "rotation", 0.0 if on else slot_rotation, 0.18)
+
+## Enter on a selected card: it glides to the middle, where the mouse would have dropped it.
+func place_by_key() -> void:
+	drag_state = DragState.RELEASED
+	_kill_hover_tweens()
+	_kill_lift()
+	var from := global_position
+	original_global_position = (get_parent() as Control).global_position + slot
+	top_level = true
+	global_position = from
+	z_index = 1
+	var zone: Vector2 = drop_zone.global_position if drop_zone else get_viewport_rect().size / 2.0
+	tween_lift = create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween_lift.tween_property(self, "global_position", zone - size / 2.0, 0.28)
+	tween_lift.tween_property(self, "scale", Vector2.ONE, 0.28)
+	tween_lift.tween_property(self, "rotation", 0.0, 0.28)
+	tween_lift.chain().tween_callback(_place_card)
+
+## Backspace on a placed card: it glides back into the fan, still selected (no bounce, it would fight the lift).
+func return_by_key() -> void:
+	var from := global_position
+	_cancel_drag(false)
+	global_position = from
+	set_selected(true)
+
+## ==========================================
 ## DRAG LIFECYCLE METHODS
 ## ==========================================
 
@@ -220,6 +286,7 @@ func _begin_drag() -> void:
 	global_position = get_global_mouse_position() + _drag_offset
 	drag_state = DragState.DRAGGING
 	_kill_hover_tweens()
+	_kill_lift()
 	scale = Vector2.ONE
 	_set_tilt(0.0, 0.0)
 
@@ -247,7 +314,7 @@ func _place_card() -> void:
 	scale = Vector2.ONE
 	_set_tilt(0.0, 0.0)
 
-func _cancel_drag() -> void:
+func _cancel_drag(bounce := true) -> void:
 	z_index = 0
 	top_level = false
 	global_position = original_global_position
@@ -255,8 +322,9 @@ func _cancel_drag() -> void:
 	scale = Vector2.ONE
 
 	# Juice C: Snap-back bounce — card settles into its slot with a rubber-band spring.
-	DampedOscillator.animate(self, "scale", 300.0, 8.0, 20.0, 1.0)
-	DampedOscillator.animate(self, "rotation_degrees", 250.0, 9.0, 15.0, 0.0)
+	if bounce:
+		DampedOscillator.animate(self, "scale", 300.0, 8.0, 20.0, 1.0)
+		DampedOscillator.animate(self, "rotation_degrees", 250.0, 9.0, 15.0, 0.0)
 
 	reparent_requested.emit(self)
 
@@ -351,6 +419,10 @@ func _kill_hover_tweens() -> void:
 		tween_hover.kill()
 	if tween_rot and tween_rot.is_running():
 		tween_rot.kill()
+
+func _kill_lift() -> void:
+	if tween_lift and tween_lift.is_running():
+		tween_lift.kill()
 
 ## ==========================================
 ## DATABASE HELPER

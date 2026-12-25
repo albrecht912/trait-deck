@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8k5gvrslmchm"]
 
-[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="arrow"]
+[ext_resource type="PackedScene" path="res://scenes/waypoint_arrow.tscn" id="arrow"]
 [ext_resource type="PackedScene" uid="uid://bwpe8rfjiyk50" path="res://assets/characters/stray_kitten.glb" id="kitten"]
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="opt"]
 [ext_resource type="PackedScene" uid="uid://dswsadqk7kqr4" path="res://assets/props/tidy_backpack.glb" id="pack"]

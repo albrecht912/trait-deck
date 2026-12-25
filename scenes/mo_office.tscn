@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bqe1jcd2e6j1u" path="res://assets/rooms/mo_office.glb" id="1_okm2r"]
 [ext_resource type="Script" uid="uid://crv4q6nbih7yi" path="res://scenes/mahallah_room.gd" id="1_vync6"]
 [ext_resource type="PackedScene" uid="uid://b4lps83vsrrnw" path="res://assets/props/table.glb" id="2_vi2ji"]
-[ext_resource type="PackedScene" uid="uid://ps4siwflgfxk" path="res://assets/arrow.glb" id="4_0c86e"]
+[ext_resource type="PackedScene" path="res://scenes/waypoint_arrow.tscn" id="4_0c86e"]
 [ext_resource type="PackedScene" path="res://scenes/optional_interactable.tscn" id="98_opt"]
 [ext_resource type="PackedScene" path="res://scenes/unmarked_collectible.tscn" id="99_coll"]
 [ext_resource type="PackedScene" uid="uid://bj7femcvqgql6" path="res://assets/characters/facilitator_m.glb" id="chr_fm"]

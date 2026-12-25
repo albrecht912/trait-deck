@@ -75,6 +75,8 @@ const QUIZ_SCRIPT := preload("res://scenes/ui/quiz_ui.gd")
 var _chapter_name := ""
 ## Act being played (a Story step "title" starting "Act"); reflected on when the next act starts or the game ends.
 var _act_title := ""
+## The card tutorial shows over the first hand only.
+var _cards_taught := false
 ## Weight of each end-of-act reflection answer against in-game Negative Emotionality evidence.
 const CHAPTER_EVAL_WEIGHT := 0.5
 
@@ -88,6 +90,7 @@ func _ready() -> void:
 	add_child(lighting)
 	lighting.setup(directional_light, world_environment.environment)
 	hud.player = player
+	hud.hand = hand
 	results_ui.visible = false
 	results_ui.restart_requested.connect(_on_restart_requested)
 
@@ -890,7 +893,10 @@ func _on_player_reached_waypoint() -> void:
 		Voice.speak("", _current_question_text)
 		return
 
-	# --- Show the AnswerUI ---
+	_show_answers()
+
+## Slides in the question and deals the cards.
+func _show_answers() -> void:
 	answer_ui.visible = true
 
 	# --- Slide the QuestionCard in with cached question data ---
@@ -904,6 +910,11 @@ func _on_player_reached_waypoint() -> void:
 	# L9: cards that need a held item fly out of the bag; its inventory card hides until the choice is made.
 	var bag_items: Array = _current_card_rows.map(func(r): return r["requires_item"]).filter(func(i): return i != null)
 	hand.populate_hand_with_choices(_current_card_rows, hud.lend_items(bag_items))
+	if not _cards_taught:
+		_cards_taught = true
+		var tutorial := CardTutorial.new()
+		tutorial.hand = hand
+		answer_ui.add_child(tutorial)
 
 ## ==========================================
 ## 4. ANSWER SUBMISSION HANDLER
